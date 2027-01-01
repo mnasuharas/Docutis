@@ -1,0 +1,28 @@
+import v891 from './sim-891.mjs'
+import v892 from './sim-892.mjs'
+import v893 from './sim-893.mjs'
+import v894 from './sim-894.mjs'
+import v895 from './sim-895.mjs'
+import v896 from './sim-896.mjs'
+import v897 from './sim-897.mjs'
+import v898 from './sim-898.mjs'
+import v899 from './sim-899.mjs'
+import v900 from './sim-900.mjs'
+import v901 from './sim-901.mjs'
+import v902 from './sim-902.mjs'
+import v903 from './sim-903.mjs'
+import v904 from './sim-904.mjs'
+import v905 from './sim-905.mjs'
+import v906 from './sim-906.mjs'
+import v907 from './sim-907.mjs'
+import v908 from './sim-908.mjs'
+import v909 from './sim-909.mjs'
+import v910 from './sim-910.mjs'
+import v911 from './sim-911.mjs'
+import v912 from './sim-912.mjs'
+import v913 from './sim-913.mjs'
+import v914 from './sim-914.mjs'
+
+export const v2Visits = [v891, v892, v893, v894, v895, v896, v897, v898, v899, v900]
+export const compactVisits = [v901, v902, v903, v904, v905, v906, v907, v908, v909, v910, v911, v912, v913, v914]
+export const visits = [...v2Visits, ...compactVisits]
