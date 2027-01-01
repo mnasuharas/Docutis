@@ -89,8 +89,8 @@ export default visit({
     d("d04", "followup", 1, [1, 1], t("Bei neuen Schleimhautblutungen?", "Yeni mukoza kanamasında?", "New mucosal bleeding?"), [
       a("a01", "supported", t("Heute Blutbild und Gerinnung", "Bugün hemogram ve koagülasyon", "Check counts and clotting today"),
         explain(t("Systemische Blutungszeichen separat abklären.", "Sistemik kanamayı ayrıca araştırın.", "Investigate systemic bleeding separately."))),
-      a("a02", "incomplete", t("Nur Fotokontrolle in vier Wochen", "Dört haftada fotoğraf kontrolü", "Only repeat photos in four weeks"),
-        explain(t("Lokalschaden erklärt das nicht.", "Lokal hasar bunu açıklamaz.", "Local damage cannot explain it.")))
+      a("a02", 'unsafe', t("Nur Fotokontrolle in vier Wochen", "Dört haftada fotoğraf kontrolü", "Only repeat photos in four weeks"),
+        explain(t('Schleimhautblutungen erklärt der lokale Schaden nicht. Vier Wochen Warten kann eine schwere Gerinnungsstörung übersehen.', 'Mukoza kanamasını lokal hasar açıklamaz. Dört hafta beklemek ağır bir pıhtılaşma bozukluğunu kaçırabilir.', 'Local damage does not explain mucosal bleeding. Waiting four weeks can miss a serious clotting disorder.')))
     ]),
     d("d05", "followup", 2, [1, 1], t("Wie reagieren Sie auf diesen Verlauf?", "Bu seyirde ne yaparsınız?", "How would you act on this course?"), [
       a("a01", "supported", t("Weiter schonen", "Korumayı sürdür", "Continue protection"),

@@ -176,9 +176,7 @@ export default visit({
     ]),
     d('d05', 'management', 2, [1, 1], t('Der Probenbefund liegt vor. Wie gehen Sie weiter?', 'Örnek sonucu geldi. Nasıl devam edersiniz?', 'The sample result is back. How do you proceed?'), [
       a('a01', 'supported', t('Bei Hefenachweis antimykotisch behandeln', 'Maya saptanırsa antifungal tedavi etmek', 'Treat with antifungal if yeasts are found'),
-        st('interpretation', 'yeast: Diagnosis and microscopy', 'Die Therapie richtet sich nach dem Befund. Eine Dosis wird hier nicht festgelegt.',
-          'Tedavi sonuca göre seçilir. Burada doz belirlenmez.',
-          'Treatment follows the result. No dose is set here.')),
+        st('consensus', 'mfr: 6. Management', 'Hefen sprechen auf Antimykotika an, nicht auf Antibiotika. Bei gesunder Abwehr wird zuerst lokal über 2 bis 4 Wochen behandelt, zum Beispiel mit einem Azol, Ciclopirox oder Selendisulfid. Tabletten kommen bei ausgedehntem Befall oder Abwehrschwäche in Frage.', 'Mayalar antibiyotiğe değil antifungale yanıt verir. Bağışıklık sağlamsa önce 2 ile 4 hafta lokal tedavi verilir, örneğin bir azol, siklopiroks veya selenyum disülfür. Yaygın tutulumda veya bağışıklık zayıfsa tablet düşünülür.', 'Yeasts respond to antifungals, not to antibiotics. With a healthy immune system, topical treatment comes first for 2 to 4 weeks, for example an azole, ciclopirox or selenium disulfide. Tablets are an option with extensive disease or weak immunity.')),
       a('a02', 'incomplete', t('Weiter Antibiotikum, auch bei Hefenachweis', 'Maya saptansa da antibiyotiğe devam', 'Continue antibiotic even if yeasts are found'),
         st('interpretation', 'mf: Case and diagnosis', 'Das bleibt falsch.',
           'Bu yanlış kalır.',

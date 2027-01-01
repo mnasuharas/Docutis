@@ -598,7 +598,7 @@ export default {
         },
         {
           id: "a03",
-          grade: "incomplete",
+          grade: "unsafe",
           label: {
             de: "Nur eine antibiotische Augensalbe geben",
             tr: "Yalnızca antibiyotikli göz merhemi vermek",
@@ -606,9 +606,9 @@ export default {
           },
           why: {
             text: {
-              de: "Das behandelt die virale Ursache nicht.",
-              tr: "Viral nedeni tedavi etmez.",
-              en: "This does not treat the viral cause."
+              de: "Die Salbe behandelt das Virus nicht. Bei unscharfem Sehen und Augenschmerz gehen dadurch Stunden bis zur wirksamen Therapie verloren.",
+              tr: "Merhem virüsü tedavi etmez. Bulanık görme ve göz ağrısında etkili tedaviye kadar saatler yitirilir.",
+              en: "The ointment does not treat the virus. With blurred vision and eye pain, hours are lost before effective treatment."
             },
             basis: "interpretation",
             refs: [
@@ -730,7 +730,7 @@ export default {
         },
         {
           id: "a04",
-          grade: "incomplete",
+          grade: "unsafe",
           label: {
             de: "Nur lokal auf die Stirn behandeln",
             tr: "Yalnızca alına lokal tedavi",
@@ -738,9 +738,9 @@ export default {
           },
           why: {
             text: {
-              de: "Die entscheidende Therapie ist systemisch, lokale Maßnahmen ergänzen.",
-              tr: "Belirleyici tedavi sistemiktir, lokal önlemler destekler.",
-              en: "The decisive treatment is systemic. Local measures are adjuncts."
+              de: "Ohne systemische Therapie drohen bleibende Schäden an Hornhaut und Sehen. Lokale Maßnahmen ergänzen nur.",
+              tr: "Sistemik tedavi olmazsa korneada ve görmede kalıcı hasar olabilir. Lokal önlemler yalnızca destekler.",
+              en: "Without systemic treatment there is a risk of lasting damage to the cornea and to sight. Local measures are only adjuncts."
             },
             basis: "guideline",
             refs: [

@@ -611,7 +611,7 @@ export default {
         },
         {
           id: "a03",
-          grade: "unsafe",
+          grade: "incomplete",
           label: {
             de: "Flächenhafte Ablösung wie bei einem schweren Allgemeinbild annehmen",
             tr: "Ağır genel tablodaki gibi yaygın soyulma kabul etmek",

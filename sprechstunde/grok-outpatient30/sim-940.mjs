@@ -86,7 +86,7 @@ export default visit({
     ]),
     d("d04", "followup", 1, [1, 1], t("Bei auffälligem Blutbild?", "Hemogram bozuksa?", "Abnormal blood count?"), [
       a("a01", "supported", t("Zeitnah gezielt weiterklären", "Hızla hedefli incele", "Prompt directed workup"),
-        explain(t("Labor nach Eingang bearbeiten, Hautkontrolle in 4 Wochen.", "Sonuç çıkar çıkmaz değerlendirin, cilt kontrolü 4 haftada.", "Act on results as received, skin review in 4 weeks."))),
+        explain(t('Eisenmangelanämie mit 67 Jahren heißt Blutungsquelle suchen, vor allem im Magen-Darm-Trakt. Labor nach Eingang bearbeiten, Hautkontrolle in 4 Wochen.', '67 yaşında demir eksikliği anemisi kanama kaynağı aramayı gerektirir, öncelikle mide ve bağırsakta. Sonuç çıkar çıkmaz değerlendirin, cilt kontrolü 4 haftada.', 'Iron deficiency anaemia at 67 means looking for a bleeding source, above all in the gut. Act on results as received, skin review in 4 weeks.'))),
       a("a02", "incomplete", t("Erst Pflegeerfolg abwarten", "Önce bakım yanıtını bekle", "Await skin response first"),
         explain(t("Rückgang schließt Systemursache nicht aus.", "Düzelme sistemik nedeni dışlamaz.", "Relief cannot exclude systemic causes.")))
     ]),

@@ -139,7 +139,7 @@ export default visit({
         st('interpretation', 'idsa: Impetigo and ecthyma, erysipeloid', 'Die Salbe hat das Fortschreiten nicht gestoppt. Die Berufsanamnese gehört zur gezielten Wahl und darf nicht ausgelassen werden.',
           'Merhem ilerlemeyi durdurmadı. Meslek öyküsü hedefli seçime aittir ve atlanmamalıdır.',
           'The ointment did not stop progression. The work history belongs to the targeted choice and must not be left out.')),
-      a('a03', 'unsafe', t('Die Plaque sofort chirurgisch eröffnen', 'Plağı hemen cerrahi olarak açmak', 'Open the plaque surgically at once'),
+      a('a03', 'unnecessary', t('Die Plaque sofort chirurgisch eröffnen', 'Plağı hemen cerrahi olarak açmak', 'Open the plaque surgically at once'),
         st('interpretation', '', 'Ohne Eiter ist das nicht begründet.',
           'İrin yokken bu gerekçesizdir.',
           'Without pus this is not justified.')),

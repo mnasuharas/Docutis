@@ -91,19 +91,15 @@ export default visit({
   tests: [
     i('i01', 'later', t('Gewebe für gezielte Untersuchung gewinnen, Labor vorher informieren', 'Hedefli inceleme için doku almak, laboratuvarı önceden bilgilendirmek', 'Obtain tissue for targeted testing and inform the laboratory beforehand'), 'unknown',
       t('Heute geplant, Ergebnis steht aus', 'Bugün planlandı, sonuç bekleniyor', 'Planned today, result pending'), 'supported',
-      st('interpretation', 'ntm: Culture, incubation and delayed diagnosis | ntmcdc: Case definition by culture', 'Das Labor muss die gesuchte Erregergruppe kennen. Nicht alles Gewebe darf in Formalin. Keine Kulturanleitung wird hier gegeben.',
-        'Laboratuvar aranan etken grubunu bilmelidir. Tüm doku formaline konmamalıdır. Burada kültür tarifi verilmez.',
-        'The laboratory must know the organism group being sought. Not all tissue may go into formalin. No culture protocol is given here.')),
+      st('interpretation', 'ntm: Discussion | ntmcdc: Case definition by culture', 'Das Labor muss Mykobakterien gezielt suchen. Ein Teil der Probe geht frisch in Kultur und PCR, ein Teil in Formalin zur Histologie.', 'Laboratuvar mikobakterileri hedefli aramalıdır. Örneğin bir kısmı taze olarak kültür ve PCR için, bir kısmı histoloji için formaline gider.', 'The laboratory must look for mycobacteria specifically. Part of the sample goes fresh to culture and PCR, part into formalin for histology.')),
     i('i02', 'now', t('Eine dritte gewöhnliche Antibiotikakur geben', 'Üçüncü bir olağan antibiyotik kürü vermek', 'Give a third ordinary antibiotic course'), 'unavailable',
       t('Nicht begonnen', 'Başlanmadı', 'Not started'), 'unsafe',
       st('interpretation', 'ntm: Culture, incubation and delayed diagnosis', 'Zwei erfolglose Kuren machen eine dritte ohne Probe unzureichend.',
         'İki başarısız kür, örnek olmadan üçüncüyü yetersiz kılar.',
         'Two failed courses make a third without a sample insufficient.')),
     i('i03', 'now', t('Alles Gewebe in Formalin geben', 'Bütün dokuyu formaline koymak', 'Put all tissue into formalin'), 'unavailable',
-      t('Nicht durchgeführt', 'Yapılmadı', 'Not done'), 'unsafe',
-      st('interpretation', 'ntm: Culture, incubation and delayed diagnosis', 'Dann kann der Erregernachweis misslingen.',
-        'O zaman etken tanısı başarısız olabilir.',
-        'Then organism detection can fail.'))
+      t('Nicht durchgeführt', 'Yapılmadı', 'Not done'), 'incomplete',
+      st('interpretation', 'ntm: Culture, incubation and delayed diagnosis', 'Die Histologie gelingt, die Kultur aber nicht mehr. Ohne Keim fehlt der Resistenztest, und es braucht eine zweite Probe.', 'Histoloji yapılabilir ama kültür artık yapılamaz. Etken olmadan direnç testi olmaz ve ikinci örnek gerekir.', 'Histology is possible, culture no longer is. Without the organism there is no resistance test, and a second sample is needed.'))
   ],
   steps: [
     d('d01', 'differential', 1, [1, 2], t('Welche Einordnung führen Sie?', 'Hangi değerlendirmeyi öne koyarsınız?', 'Which reading do you put first?'), [
@@ -130,13 +126,9 @@ export default visit({
           'Hedefli örnek olmadan neden belirsiz kalır.',
           'Without a targeted sample the cause stays unclear.')),
       a('a02', 'unsafe', t('Eine dritte gewöhnliche Antibiotikakur geben, obwohl die bisherigen Kuren versagt haben', 'Önceki kürler başarısız olsa da üçüncü olağan antibiyotik kürünü vermek', 'Give a third ordinary antibiotic course although the previous courses failed'),
-        st('interpretation', 'ntm: Culture, incubation and delayed diagnosis', 'Das wiederholt die bisherige Fehlbehandlung.',
-          'Bu şimdiye kadarki yanlış tedaviyi tekrarlar.',
-          'This repeats the previous wrong treatment.')),
-      a('a03', 'unsafe', t('Das gesamte entnommene Gewebe in Formalin geben', 'Alınan dokunun tamamını formaline koymak', 'Put all removed tissue into formalin'),
-        st('interpretation', 'ntm: Culture, incubation and delayed diagnosis', 'Dann kann der Nachweis misslingen.',
-          'O zaman tanı başarısız olabilir.',
-          'Then detection can fail.')),
+        st('interpretation', 'ntm: Culture, incubation and delayed diagnosis', 'Zwei Kuren haben versagt. Eine dritte ohne Keimnachweis verzögert die Diagnose, kann Resistenzen fördern und lässt Fisteln im Gesicht weiter vernarben.', 'İki kür başarısız oldu. Etken gösterilmeden üçüncüsü tanıyı geciktirir, direnci artırabilir ve yüzdeki fistüllerin iz bırakmasına yol açar.', 'Two courses have failed. A third without an identified organism delays the diagnosis, can promote resistance and lets facial sinuses go on scarring.')),
+      a('a03', 'incomplete', t('Das gesamte entnommene Gewebe in Formalin geben', 'Alınan dokunun tamamını formaline koymak', 'Put all removed tissue into formalin'),
+        st('interpretation', 'ntm: Culture, incubation and delayed diagnosis', 'So entsteht nur ein histologischer Befund. Art und Resistenz des Keims bestimmen aber die Therapie.', 'Böylece yalnız histoloji sonucu çıkar. Oysa tedaviyi etkenin türü ve direnci belirler.', 'This yields histology only. Yet the species and its resistance decide the treatment.')),
       a('a04', 'incomplete', t('Die Herde ohne Probe weiter nur beobachten', 'Odakları örnek almadan yalnızca izlemek', 'Keep observing the lesions only without a sample'),
         st('interpretation', '', 'Bei Fisteln und zwei erfolglosen Kuren unzureichend.',
           'Fistül ve iki başarısız kürde yetersizdir.',
@@ -180,9 +172,7 @@ export default visit({
     ]),
     d('d05', 'management', 2, [1, 1], t('Der Probenbefund liegt vor. Wie gehen Sie weiter?', 'Örnek sonucu geldi. Nasıl devam edersiniz?', 'The sample result is back. How do you proceed?'), [
       a('a01', 'supported', t('Therapie am Befund ausrichten und fachärztlich weiterführen', 'Tedaviyi sonuca göre ayarlamak ve uzman takibine almak', 'Align treatment with the result and continue with specialist care'),
-        st('interpretation', 'ntm: Culture, incubation and delayed diagnosis', 'Die Therapie wird hier nicht festgelegt. Sie gehört in fachkundige Hand.',
-          'Tedavi burada belirlenmez. Uzman ele aittir.',
-          'Treatment is not set here. It belongs in expert hands.')),
+        st('interpretation', 'ntm: Results, Management and Outcome', 'In einer Serie von 28 Fällen nach kosmetischen Eingriffen dauerte die Therapie im Mittel 8,8 Monate. Meist liefen Kombinationen mit Clarithromycin nach Resistenztest, oft zusammen mit Drainage oder Exzision.', 'Kozmetik işlem sonrası 28 olguluk seride tedavi ortalama 8,8 ay sürdü. Çoğunlukla direnç testine göre klaritromisinli kombinasyonlar, sıklıkla drenaj veya eksizyonla birlikte verildi.', 'In a series of 28 cases after cosmetic procedures, treatment lasted 8.8 months on average. Most received combinations with clarithromycin guided by resistance testing, often together with drainage or excision.')),
       a('a02', 'incomplete', t('Weiter gewöhnliche Antibiotika geben und den Befund nicht umsetzen', 'Olağan antibiyotiklere devam etmek ve sonucu uygulamamak', 'Continue ordinary antibiotics and do not act on the result'),
         st('interpretation', '', 'Das ignoriert den Befund.',
           'Bu sonucu yok sayar.',
@@ -264,9 +254,9 @@ export default visit({
       'İki başarısız kürden sonra laboratuvarı bilgilendirmeden üçüncüyü veren, tanıyı geciktirir.',
       'Anyone who gives a third course after two failed ones without informing the laboratory delays the diagnosis.'),
     detail: [
-      st('interpretation', 'ntm: Culture, incubation and delayed diagnosis', 'Der Nachweis kann lange dauern. Hier werden keine Kulturanleitungen gegeben.',
-        'Tanı uzun sürebilir. Burada kültür tarifi verilmez.',
-        'Detection can take a long time. No culture instructions are given here.')
+      st('interpretation', 'ntm: Culture, incubation and delayed diagnosis', 'Am häufigsten fanden sich schnell wachsende Keime des Mycobacterium-abscessus-Komplexes. Bis zur Diagnose vergingen im Mittel 9,8 Wochen.',
+        'En sık hızlı üreyen Mycobacterium abscessus kompleksi bulundu. Tanıya kadar ortalama 9,8 hafta geçti.',
+        'Rapidly growing organisms of the Mycobacterium abscessus complex were most frequent. It took 9.8 weeks on average to reach the diagnosis.')
     ]
   },
   gaps: [

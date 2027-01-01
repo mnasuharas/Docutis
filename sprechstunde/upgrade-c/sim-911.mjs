@@ -88,11 +88,9 @@ export default visit({
     ])
   ],
   tests: [
-    i('i01', 'later', t('Immunologische Abklärung in fachkundiger Hand', 'Uzman elde immünolojik inceleme', 'Immune evaluation in expert hands'), 'unknown',
+    i('i01', 'later', t('Pilzkultur, Blutzucker, HIV Test und immunologische Abklärung', 'Mantar kültürü, kan şekeri, HIV testi ve immünolojik inceleme', 'Fungal culture, blood glucose, HIV test and immune evaluation'), 'unknown',
       t('Heute nicht abgeschlossen', 'Bugün tamamlanmadı', 'Not completed today'), 'supported',
-      st('interpretation', 'cmc: Diagnostic approach to CMC', 'Die Abklärung gehört in fachkundige Hand, weil eine Immunstörung zugrunde liegen kann.',
-        'Altta bağışıklık bozukluğu olabileceği için inceleme uzman ele aittir.',
-        'Work-up belongs in expert hands because an immune disorder may underlie it.')),
+      st('interpretation', 'msdcmc: Diagnosis of Chronic Mucocutaneous Candidiasis', 'Zuerst wird Candida nachgewiesen und nach häufigeren Ursachen wie Diabetes oder erworbener Abwehrschwäche gesucht. Die weitere Immundiagnostik gehört in eine Fachambulanz.', 'Önce Candida gösterilir ve diyabet veya edinsel bağışıklık zayıflığı gibi daha sık nedenler aranır. İleri immün inceleme uzman polikliniğine aittir.', 'First Candida is confirmed and more common causes such as diabetes or acquired immunodeficiency are sought. Further immune testing belongs in a specialist clinic.')),
     i('i02', 'now', t('Nur erneut ein lokales Mittel geben', 'Yalnızca yeniden lokal ilaç vermek', 'Give another local medicine only'), 'unavailable',
       t('Nicht als alleinige Maßnahme gewählt', 'Tek önlem olarak seçilmedi', 'Not chosen as the only measure'), 'incomplete',
       st('interpretation', 'cmc: Diagnostic approach to CMC', 'Ein weiteres lokales Mittel ohne Ursachenklärung ist unzureichend.',
@@ -124,10 +122,8 @@ export default visit({
           'This does not explain the mouth coatings.'))
     ]),
     d('d02', 'management', 1, [1, 1], t('Was empfehlen Sie heute?', 'Bugün ne önerirsiniz?', 'What do you recommend today?'), [
-      a('a01', 'supported', t('Wiederkehrenden Verlauf dokumentieren und immunologisch abklären lassen', 'Tekrarlayan seyri kaydetmek ve immünolojik inceleme istemek', 'Document the recurrent course and arrange immune evaluation'),
-        st('interpretation', 'cmc: Diagnostic approach to CMC', 'Ohne Ursachenklärung bleibt jede lokale Therapie unvollständig.',
-          'Neden araştırması olmadan her lokal tedavi eksik kalır.',
-          'Without looking for the cause every local treatment stays incomplete.')),
+      a('a01', 'supported', t('Candida nachweisen, Ursachen suchen, systemisch behandeln, Immunologie', 'Candida göstermek, neden aramak, sistemik tedavi, immünoloji', 'Confirm Candida, look for causes, treat systemically, immunology'),
+        st('interpretation', 'msdcmc: Treatment of Chronic Mucocutaneous Candidiasis | cmc: Introduction', 'Lokale Mittel haben wiederholt versagt. Dann kommt ein systemisches Antimykotikum wie Fluconazol in Frage, am besten nach Kultur und Resistenztest. Parallel läuft die Ursachensuche.', 'Lokal ilaçlar tekrar tekrar başarısız oldu. O zaman flukonazol gibi sistemik bir antifungal düşünülür, tercihen kültür ve direnç testinden sonra. Neden araştırması paralel yürür.', 'Topical agents have failed repeatedly. A systemic antifungal such as fluconazole then becomes an option, ideally after culture and resistance testing. The search for the cause runs in parallel.')),
       a('a02', 'incomplete', t('Nur erneut ein lokales Antimykotikum für Mund und Nägel geben', 'Ağız ve tırnaklar için yalnızca yeniden lokal antifungal vermek', 'Give another local antifungal only for mouth and nails'),
         st('interpretation', 'cmc: Diagnostic approach to CMC', 'Das wiederholt die bisherige unzureichende Behandlung.',
           'Bu şimdiye kadarki yetersiz tedaviyi tekrarlar.',
@@ -136,10 +132,8 @@ export default visit({
         st('interpretation', '', 'Das klärt die Ursache nicht.',
           'Bu nedeni açıklamaz.',
           'This does not clarify the cause.')),
-      a('a04', 'unsafe', t('Heute schon eine genetische Diagnose ohne Abklärung festlegen', 'İnceleme olmadan bugün genetik bir tanı kesinleştirmek', 'Fix a genetic diagnosis today without any work-up'),
-        st('interpretation', 'cmc: Diagnostic approach to CMC', 'Eine genetische oder immunologische Diagnose wird in diesem Lehrfall nicht erfunden.',
-          'Bu eğitim vakasında genetik veya immünolojik tanı uydurulmaz.',
-          'No genetic or immune diagnosis is invented in this teaching case.'))
+      a('a04', 'incomplete', t('Heute schon eine genetische Diagnose ohne Abklärung festlegen', 'İnceleme olmadan bugün genetik bir tanı kesinleştirmek', 'Fix a genetic diagnosis today without any work-up'),
+        st('interpretation', 'cmc: Diagnostic approach to CMC', 'Anamnese und Familie lenken den Verdacht, beweisen aber keinen Gendefekt. Diabetes, HIV und der Erregernachweis blieben ungeprüft.', 'Öykü ve aile şüpheyi yönlendirir ama gen bozukluğunu kanıtlamaz. Diyabet, HIV ve etken kanıtı incelenmemiş kalır.', 'History and family guide the suspicion but do not prove a gene defect. Diabetes, HIV and confirmation of the organism would stay unchecked.'))
     ]),
     d('d03', 'counselling', 1, [2, 3], t('Was muss die Patientin heute mitnehmen?', 'Hasta bugün neyi öğrenmiş olarak çıkmalı?', 'What must she take away today?'), [
       a('a01', 'supported', t('Wiederkehr trotz lokaler Mittel ernst nehmen', 'Lokal ilaçlara rağmen tekrarı ciddiye almak', 'Take recurrence despite local medicines seriously'),
@@ -190,10 +184,8 @@ export default visit({
         st('interpretation', '', 'Nur wenn ein schwerer Infekt dazukommt.',
           'Yalnızca ağır enfeksiyon eklenirse.',
           'Only if a severe infection appears.')),
-      a('a04', 'unsafe', t('Eine genetische Diagnose ohne Befund festlegen', 'Sonuç olmadan genetik tanı koymak', 'Fix a genetic diagnosis without findings'),
-        st('interpretation', 'cmc: Diagnostic approach to CMC', 'Das bleibt unzulässig.',
-          'Bu kabul edilemez kalır.',
-          'This remains unacceptable.'))
+      a('a04', 'incomplete', t('Eine genetische Diagnose ohne Befund festlegen', 'Sonuç olmadan genetik tanı koymak', 'Fix a genetic diagnosis without findings'),
+        st('interpretation', 'cmc: Diagnostic approach to CMC', 'Ohne Befund bleibt es ein Verdacht. Eine falsche Festlegung belastet auch die Schwester.', 'Sonuç olmadan bu bir şüphe olarak kalır. Yanlış bir kesinlik kız kardeşi de yükler.', 'Without a result it remains a suspicion. A wrong label also burdens the sister.'))
     ])
   ],
   followup: {
@@ -249,9 +241,9 @@ export default visit({
       st('interpretation', 'cmc: Diagnostic approach to CMC', 'Häufige oder schwere Infekte brauchen rasche neue Prüfung.',
         'Sık veya ağır enfeksiyonlar hızlı yeni inceleme ister.',
         'Frequent or severe infections need prompt rechecking.'),
-      st('interpretation', '', 'Eine erfundene genetische Diagnose ist unzulässig.',
-        'Uydurma genetik tanı kabul edilemez.',
-        'An invented genetic diagnosis is unacceptable.')
+      st('interpretation', '', 'Schluckschmerz spricht für einen Befall der Speiseröhre und wird rasch abgeklärt. Vor Azolen Begleitmedikamente, Leberwerte und Schwangerschaft prüfen.',
+        'Yutma ağrısı yemek borusu tutulumunu düşündürür ve hızla incelenir. Azollerden önce eş ilaçlar, karaciğer değerleri ve gebelik kontrol edilir.',
+        'Pain on swallowing suggests oesophageal involvement and is checked promptly. Before azoles, check other medicines, liver values and pregnancy.')
     ],
     followup: st('interpretation', 'cmc: Diagnostic approach to CMC', 'Fachkundige Abklärung und Kontrolle. Symptomlinderung ersetzt die Ursachenklärung nicht.',
       'Uzman inceleme ve kontrol. Belirtiyi hafifletmek neden araştırmasının yerini tutmaz.',
@@ -263,9 +255,9 @@ export default visit({
       'Hep bir sonraki lokal ilacı veren, olası savunma bozukluğunu kaçırır.',
       'Anyone who always gives only the next local medicine misses the possible immune disorder.'),
     detail: [
-      st('interpretation', 'cmc: Diagnostic approach to CMC', 'Die Abklärung kann immunologische und genetische Schritte umfassen. In diesem Lehrfall wird kein Ergebnis erfunden.',
-        'İnceleme immünolojik ve genetik adımlar içerebilir. Bu eğitim vakasında sonuç uydurulmaz.',
-        'The work-up can include immunological and genetic steps. No result is invented in this teaching case.')
+      st('interpretation', 'cmc: Diagnostic approach to CMC', 'Die Abklärung umfasst Lymphozytentypisierung und bei passendem Verdacht Genetik. Bei der rezessiven Form kommen Nebennierenschwäche, Nebenschilddrüsenunterfunktion und Diabetes vor.',
+        'İnceleme lenfosit tiplendirmesini, uygun şüphede genetiği kapsar. Çekinik formda böbrek üstü bezi yetmezliği, paratiroit yetersizliği ve diyabet görülür.',
+        'The work-up covers lymphocyte typing and, with fitting suspicion, genetics. In the recessive form, adrenal insufficiency, hypoparathyroidism and diabetes occur.')
     ]
   },
   gaps: [

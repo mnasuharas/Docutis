@@ -75,7 +75,7 @@ export default visit({
         explain(t("Entzündung behandeln, weitere Vernarbung begrenzen.", "İnflamasyonu tedavi edip skarı sınırlayın.", "Suppress inflammation to limit further scarring."))),
       a("a02", "alternative", t("Mometason nach Präparateprüfung", "Ürünü doğrulayıp mometazon", "Mometasone after product check"),
         explain(t("S3 nennt auch Mometasonfuroat 0,1 %, konkrete Fachinformation beachten.", "S3 ayrıca %0,1 mometazon furoat belirtir, ürün bilgisine bakın.", "S3 also lists mometasone furoate 0.1%, verify specific label."))),
-      a("a03", "unsafe", t("Salbe nach Juckreiz dosieren, bei Bedarf nachverordnen", "Kaşıntıya göre pomad kullanıp gerektikçe reçeteyi yenile", "Use ointment for itching with repeat prescriptions"),
+      a("a03", 'incomplete', t("Salbe nach Juckreiz dosieren, bei Bedarf nachverordnen", "Kaşıntıya göre pomad kullanıp gerektikçe reçeteyi yenile", "Use ointment for itching with repeat prescriptions"),
         explain(t("Symptome allein erfassen neue Herde nicht. Neue Verhärtungen gezielt abklären.", "Yalnız kaşıntıya göre izlem yeni odakları gözden kaçırabilir. Yeni sertlikleri ayrıca değerlendir.", "Symptom-led refills can miss new lesions. Investigate new induration.")))
     ]),
     d("d03", "counselling", 1, [1, 1], t("Einweisung?", "Uygulama eğitimi?", "Technique?"), [
@@ -87,8 +87,8 @@ export default visit({
     d("d04", "followup", 1, [1, 1], t("Nach Induktion?", "İndüksiyon sonrası?", "After induction?"), [
       a("a01", "supported", t("Aktivität und Anatomie kontrollieren", "Aktivite ve anatomiyi değerlendir", "Review activity and anatomy"),
         explain(t("Nach 3 Monaten Menge, Zielareal und Erhaltung prüfen, langfristige Kontrollen vereinbaren.", "3 ayda miktar, alan ve idameyi değerlendirin, uzun dönem izleyin.", "Review amount, sites and maintenance at 3 months, arrange long-term surveillance."))),
-      a("a02", "incomplete", t("Nur bei erneutem Juckreiz vorstellen", "Yalnız kaşıntı tekrarlarsa kontrol", "Return only if itching recurs"),
-        explain(t("Symptomfreiheit schließt fokale Läsionen nicht aus.", "Semptomsuz odak olabilir.", "Focal lesions may be silent."))),
+      a("a02", 'unsafe', t("Nur bei erneutem Juckreiz vorstellen", "Yalnız kaşıntı tekrarlarsa kontrol", "Return only if itching recurs"),
+        explain(t('Symptomfreiheit schließt fokale Läsionen nicht aus. Ohne feste Kontrollen kann ein Karzinom lange unbemerkt bleiben.', 'Yakınma olmaması odak lezyonu dışlamaz. Düzenli kontrol olmazsa bir karsinom uzun süre fark edilmeyebilir.', 'Freedom from symptoms does not rule out focal lesions. Without fixed reviews a carcinoma can go unnoticed for a long time.'))),
       a("a03", "alternative", t("Kontrolltermin plus Selbstinspektion", "Kontrol ve kendi kendine muayene", "Scheduled review plus self-inspection"),
         explain(t("Neue umschriebene Veränderungen zwischen Terminen früh melden.", "Kontrol arası yeni sınırlı değişiklikleri erken bildirin.", "Report new focal changes between visits promptly.")))
     ]),
@@ -106,7 +106,7 @@ export default visit({
       ["neutral", t("7 mm harte blutende Papel.", "7 mm sert kanayan papül.", "7 mm firm bleeding papule.")]
     ]),
     scene("s02", omission, t("Architektur initial nicht kartiert.", "Başta anatomi kaydedilmedi.", "No baseline map."), [
-      ["neutral", t("Noch 2 Fissuren, Vorhaut verklebt.", "2 çatlak sürüyor, klitoral başlık yapışık.", "2 persistent fissures, hood adhesions.")]
+      ["neutral", t("Noch 2 Fissuren, Klitorisvorhaut verklebt.", "2 çatlak sürüyor, klitoral başlık yapışık.", "2 persistent fissures, hood adhesions.")]
     ]),
     scene("s03", null, t("Sitzen schmerzfrei.", "Oturmak ağrısız.", "Sitting comfortably."), [
       ["neutral", t("Fissur zu, keine Purpura, Labien unverändert.", "Çatlak kapandı, purpura yok, dudaklar aynı.", "Fissure healed, no purpura, labia unchanged.")]

@@ -612,7 +612,7 @@ export default {
         },
         {
           id: "a03",
-          grade: "incomplete",
+          grade: "unsafe",
           label: {
             de: "Nur den Nasenabstrich abwarten",
             tr: "Yalnızca burun sürüntüsünü beklemek",
@@ -620,9 +620,9 @@ export default {
           },
           why: {
             text: {
-              de: "Der Abstrich darf die Einweisung nicht aufhalten.",
-              tr: "Sürüntü yatışı geciktirmemelidir.",
-              en: "The swab must not hold up admission."
+              de: "Auf das Ergebnis zu warten verzögert Flüssigkeit, Schmerztherapie und Überwachung. Der Abstrich darf die Einweisung nicht aufhalten.",
+              tr: "Sonucu beklemek sıvı, ağrı tedavisi ve izlemi geciktirir. Sürüntü yatışı geciktirmemelidir.",
+              en: "Waiting for the result delays fluids, pain relief and monitoring. The swab must not hold up admission."
             },
             basis: "guideline",
             refs: [
@@ -698,7 +698,7 @@ export default {
         },
         {
           id: "a02",
-          grade: "incomplete",
+          grade: "unsafe",
           label: {
             de: "Nur lokal antiseptisch behandeln und systemisch abwarten",
             tr: "Yalnızca lokal antiseptik uygulayıp sistemiği beklemek",
@@ -706,9 +706,9 @@ export default {
           },
           why: {
             text: {
-              de: "Lokalmaßnahmen ergänzen, ersetzen aber die systemische Therapie beim generalisierten Bild nicht.",
-              tr: "Lokal önlemler destekler, yaygın tabloda sistemik tedavinin yerini tutmaz.",
-              en: "Local measures add to care. They do not replace systemic treatment in the generalised picture."
+              de: "Beim generalisierten Bild ersetzen Lokalmaßnahmen die systemische Therapie nicht. Ohne sie schreitet die toxinbedingte Ablösung bei einem kranken Kleinkind fort.",
+              tr: "Yaygın tabloda lokal önlemler sistemik tedavinin yerini tutmaz. Sistemik tedavi olmazsa hasta bir küçük çocukta toksine bağlı soyulma ilerler.",
+              en: "In the generalised picture, local measures do not replace systemic treatment. Without it, toxin-related peeling progresses in an unwell small child."
             },
             basis: "guideline",
             refs: [

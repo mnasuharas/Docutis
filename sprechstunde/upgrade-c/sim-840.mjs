@@ -64,7 +64,7 @@ export default visit({
   exam: [
     e('e01', 'key', t('Beide Vorfüße und Sohlen inspizieren', 'İki ön ayağı ve tabanları incelemek', 'Inspect both forefeet and soles'), [
       ['distribution', 'positive', t('Symmetrisch glänzend rote trockene Vorfüße', 'Simetrik parlak kırmızı kuru ön ayaklar', 'Symmetric shiny red dry forefeet')],
-      ['secondary', 'positive', t('Schmerzhaften Fissuren an den Ballen', 'Bası yerlerinde ağrılı çatlaklar', 'Tender fissures over the balls of the feet')],
+      ['secondary', 'positive', t('Schmerzhafte Fissuren an den Ballen', 'Bası yerlerinde ağrılı çatlaklar', 'Tender fissures over the balls of the feet')],
       ['distribution', 'negative', t('Zwischenräume und Gewölbe frei', 'Parmak araları ve ayak kavsi sağlam', 'Webs and arches spared')]
     ], { why: st('interpretation', 'jpd: Distribution, footwear and treatment', 'Glänzende Belastungszonen mit freien Zwischenräumen sind der Leitbefund.',
       'Aralıklar sağlamken parlak yük alanları ana bulgudur.',
@@ -185,9 +185,7 @@ export default visit({
           'Bu yeni bulguyu kaçırır.',
           'This misses the new finding.')),
       a('a03', 'unsafe', t('Sofort orales Antimykotikum ohne Probe geben', 'Örnek almadan hemen ağızdan antifungal vermek', 'Give an oral antifungal at once without a sample'),
-        st('interpretation', '', 'Ohne Probe und ohne geklärte Indikation nicht begründet. Ein Körpergewicht wurde nicht erfunden.',
-          'Örnek ve net endikasyon yokken gerekçesizdir. Vücut ağırlığı uydurulmadı.',
-          'Not justified without a sample and without a clarified indication. No body weight was invented.')),
+        st('interpretation', 'fiterb: 4.1–4.4 adult dose, liver disease, children not recommended', 'Die Diagnose ist noch nicht gesichert. Terbinafin ist laut Fachinformation für Kinder nicht empfohlen und kann die Leber schädigen. Zehenzwischenräume behandelt man zuerst lokal.', 'Tanı henüz kesin değil. Terbinafin ürün bilgisine göre çocuklara önerilmez ve karaciğere zarar verebilir. Parmak araları önce lokal tedavi edilir.', 'The diagnosis is not yet confirmed. According to the product information, terbinafine is not recommended for children and can harm the liver. Toe webs are treated topically first.')),
       a('a04', 'conditional', t('Bei weiter typischem Bild ohne Zwischenraumbefall die Pflege fortsetzen', 'Aralık tutulumu olmadan tablo hâlâ tipikse bakıma devam', 'Continue care if the picture stays typical without web involvement'),
         st('conditional', 'jpd: Distribution, footwear and treatment', 'Nur wenn die Zwischenräume frei bleiben.',
           'Yalnızca aralıklar sağlam kalırsa.',

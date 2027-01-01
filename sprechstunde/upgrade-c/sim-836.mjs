@@ -153,10 +153,8 @@ export default visit({
         st('interpretation', 'syr: Treatment', 'Gerade die Sorge vor dunklen Flecken muss vor dem Eingriff klar sein.',
           'Özellikle koyu leke kaygısı işlemden önce netleşmelidir.',
           'The fear of dark marks in particular must be clear before a procedure.')),
-      a('a04', 'incomplete', t('Täglich weiter ausdrücken lassen, bis die Papeln leer sind', 'Papüller boşalana kadar her gün sıktırmaya devam', 'Keep squeezing daily until the papules are empty'),
-        st('interpretation', 'syr: Clinical features', 'Es gibt nichts zu entleeren.',
-          'Boşaltılacak bir içerik yoktur.',
-          'There is nothing to empty.'))
+      a('a04', 'unsafe', t('Täglich weiter ausdrücken lassen, bis die Papeln leer sind', 'Papüller boşalana kadar her gün sıktırmaya devam', 'Keep squeezing daily until the papules are empty'),
+        st('interpretation', 'syr: Clinical features', 'Solide Papeln lassen sich nicht entleeren. Tägliches Drücken direkt am Auge verletzt das Lid.', 'Solid papüller boşaltılamaz. Gözün hemen yanında her gün sıkmak kapağı yaralar.', 'Solid papules cannot be emptied. Squeezing every day right next to the eye injures the lid.'))
     ]),
     d('d04', 'followup', 1, [1, 1], t('Welche Kontrolle vereinbaren Sie?', 'Nasıl bir kontrol planlarsınız?', 'What review do you arrange?'), [
       a('a01', 'supported', t('Wiedervorstellung bei Veränderung oder wenn ein Eingriff gewünscht bleibt', 'Değişiklikte veya işlem isteği sürerse kontrol', 'Review if something changes or if a procedure is still wanted'),

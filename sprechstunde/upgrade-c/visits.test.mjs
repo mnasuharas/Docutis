@@ -132,7 +132,7 @@ for (const d of drafts) {
     }
     assert.ok(scenes.size >= 1)
     const unsafeStep = d.steps.find(s => s.options.some(o => o.id === unsafe.id && o.grade === 'unsafe'))
-    const unsafeEvents = course(replay, d, { choose: (step, open) => step.id === unsafeStep.id && open.some(o => o.id === unsafe.id) ? [unsafe.id] : open.slice(0, step.pick[0]).map(o => o.id) })
+    const unsafeEvents = course(replay, d, { choose: (step, open) => step.id === unsafeStep.id && open.some(o => o.id === unsafe.id) ? [unsafe.id, ...open.filter(o => o.id !== unsafe.id).map(o => o.id)].slice(0, step.pick[0]) : open.slice(0, step.pick[0]).map(o => o.id) })
     const unsafeDone = replay(d, unsafeEvents, 0)
     assert.equal(judge(unsafe, unsafeDone).grade, 'unsafe')
   })

@@ -87,7 +87,7 @@ export default visit({
         'İyileşme olmazsa veya tümör şüphesinde histoloji sonraki adımdır.',
         'If healing fails or tumour is suspected, histology is the next step.')),
     i('i02', 'now', t('Sofortige Kryotherapie ohne weitere Prüfung', 'Ek inceleme olmadan hemen kriyoterapi', 'Immediate cryotherapy without further check'), 'unavailable',
-      t('Heute nicht durchgeführt', 'Bugün yapılmadı', 'Not done today'), 'unnecessary',
+      t('Heute nicht durchgeführt', 'Bugün yapılmadı', 'Not done today'), 'unsafe',
       st('interpretation', 'cnh: Clinical features, pressure relief and biopsy', 'Vereisen ohne Druckentlastung und ohne Tumorsuche ist der falsche erste Schritt.',
         'Bası azaltılmadan ve tümör aranmadan dondurmak yanlış ilk adımdır.',
         'Freezing without pressure relief and without looking for tumour is the wrong first step.')),

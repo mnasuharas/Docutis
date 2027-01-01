@@ -156,10 +156,8 @@ export default visit({
         st('guideline', 'nhsnew: Fever, feeding and responsiveness', 'Diese Warnzeichen gehören nicht zu harmlosen weißen Punkten.',
           'Bu uyarı işaretleri zararsız beyaz noktalara ait değildir.',
           'These warning signs do not belong to harmless white dots.')),
-      a('a04', 'incomplete', t('Die weißen Punkte zu Hause täglich ausdrücken lassen', 'Beyaz noktaları evde her gün sıktırıp bakımı sürdürmek', 'Have the white dots squeezed at home every day'),
-        st('interpretation', 'mil: Treatment of milia', 'Das Gegenteil ist richtig. Ausdrücken gefährdet die Haut.',
-          'Doğrusu tam tersidir. Sıkmak deriyi tehlikeye atar.',
-          'The opposite is true. Squeezing puts the skin at risk.'))
+      a('a04', 'unsafe', t('Die weißen Punkte zu Hause täglich ausdrücken lassen', 'Beyaz noktaları evde her gün sıktırıp bakımı sürdürmek', 'Have the white dots squeezed at home every day'),
+        st('interpretation', 'mil: Treatment of milia', 'Ausdrücken verletzt die Neugeborenenhaut und öffnet sie für Bakterien.', 'Sıkmak yenidoğan derisini yaralar ve bakterilere açar.', 'Squeezing injures newborn skin and opens it to bacteria.'))
     ]),
     d('d04', 'followup', 1, [1, 1], t('Welche Kontrolle vereinbaren Sie?', 'Nasıl bir kontrol planlarsınız?', 'What review do you arrange?'), [
       a('a01', 'supported', t('Kontrolle bei Warnzeichen oder ausbleibender Rückbildung', 'Uyarı işaretinde veya gerileme olmazsa kontrol', 'Review for warning signs or if clearing fails'),
@@ -170,7 +168,7 @@ export default visit({
         st('interpretation', '', 'Vertretbar, wenn die Eltern sonst täglich manipulieren würden. Kein Muss bei typischem Bild.',
           'Aile aksi halde her gün müdahale edecekse kabul edilebilir. Tipik tabloda zorunlu değildir.',
           'Reasonable if the parents would otherwise manipulate daily. Not required in a typical picture.')),
-      a('a03', 'incomplete', t('Tägliche Fotokontrolle in der Praxis vereinbaren', 'Muayenehanede günlük fotoğraf kontrolü planlamak', 'Arrange daily photo checks in clinic'),
+      a('a03', 'unnecessary', t('Tägliche Fotokontrolle in der Praxis vereinbaren', 'Muayenehanede günlük fotoğraf kontrolü planlamak', 'Arrange daily photo checks in clinic'),
         st('interpretation', '', 'Das überzieht einen harmlosen Verlauf und verunsichert eher.',
           'Bu zararsız seyri abartır ve daha çok kaygı yaratır.',
           'This overdoes a harmless course and tends to increase worry.')),
@@ -188,7 +186,7 @@ export default visit({
         st('conditional', 'nhsnew: Fever, feeding and responsiveness', 'Dann liegt kein harmloser Verlauf mehr vor.',
           'O zaman artık zararsız bir seyir yoktur.',
           'Then the course is no longer harmless.')),
-      a('a03', 'incomplete', t('Jetzt doch eine Aknebehandlung beginnen', 'Şimdi yine de akne tedavisi başlamak', 'Start acne treatment after all'),
+      a('a03', 'unnecessary', t('Jetzt doch eine Aknebehandlung beginnen', 'Şimdi yine de akne tedavisi başlamak', 'Start acne treatment after all'),
         st('interpretation', 'mil: Treatment of milia', 'Ohne Entzündung bleibt das unbegründet.',
           'İltihap yokken bu gerekçesiz kalır.',
           'Without inflammation this remains unjustified.')),

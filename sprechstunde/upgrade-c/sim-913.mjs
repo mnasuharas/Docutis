@@ -118,7 +118,7 @@ export default visit({
         'Bakım rahatlatabilir ama tanı ve hedefli tedavinin yerini tutmaz.',
         'Care can soothe but does not replace detection and targeted treatment.')),
     i('i04', 'now', t('Topisches Virustatikum als einzige Therapie geben', 'Tek tedavi olarak topikal antiviral vermek', 'Give a topical antiviral as the only treatment'), 'unavailable',
-      t('Nicht begonnen', 'Başlanmadı', 'Not started'), 'unsafe',
+      t('Nicht begonnen', 'Başlanmadı', 'Not started'), 'incomplete',
       st('guideline', 'hsv: Laboratory confirmation, recurrent disease, counselling', 'Topische Virustatika werden nicht empfohlen, weil sie schwächer wirken und Resistenz fördern können.',
         'Topikal antiviraller önerilmez, çünkü daha zayıf etki eder ve direnci artırabilir.',
         'Topical antivirals are not recommended because they work less well and can promote resistance.'))
@@ -151,14 +151,10 @@ export default visit({
         st('interpretation', '', 'Das lässt Nachweis und gezielte Therapie aus.',
           'Bu tanı ve hedefli tedaviyi dışarıda bırakır.',
           'This leaves out detection and targeted treatment.')),
-      a('a03', 'unsafe', t('Ohne Test sofort nur gegen eine bakterielle Ursache behandeln', 'Test yapmadan hemen yalnızca bakteri nedenine yönelik tedavi etmek', 'Treat at once only for a bacterial cause without a test'),
-        st('interpretation', '', 'Ohne Abstrich wird die wahrscheinliche Ursache verfehlt.',
-          'Sürüntü olmadan olası neden kaçırılır.',
-          'Without a swab the likely cause is missed.')),
-      a('a04', 'unsafe', t('Nur ein topisches Virustatikum auf die Erosionen geben', 'Erozyonlara yalnızca topikal antiviral vermek', 'Give only a topical antiviral on the erosions'),
-        st('guideline', 'hsv: Laboratory confirmation, recurrent disease, counselling', 'Topische Virustatika werden nicht empfohlen.',
-          'Topikal antiviraller önerilmez.',
-          'Topical antivirals are not recommended.'))
+      a('a03', 'incomplete', t('Ohne Test sofort nur gegen eine bakterielle Ursache behandeln', 'Test yapmadan hemen yalnızca bakteri nedenine yönelik tedavi etmek', 'Treat at once only for a bacterial cause without a test'),
+        st('interpretation', '', 'Antibiotika wirken nicht gegen Herpes. Die wahrscheinliche Ursache bliebe unbehandelt und ohne Nachweis.', 'Antibiyotikler herpese etki etmez. Olası neden tedavisiz ve kanıtsız kalır.', 'Antibiotics do not act on herpes. The likely cause would stay untreated and unconfirmed.')),
+      a('a04', 'incomplete', t('Nur ein topisches Virustatikum auf die Erosionen geben', 'Erozyonlara yalnızca topikal antiviral vermek', 'Give only a topical antiviral on the erosions'),
+        st('guideline', 'hsv: Laboratory confirmation, recurrent disease, counselling', 'Topische Virustatika wirken schwächer als Tabletten und können Resistenzen fördern. Die orale Therapie fehlt.', 'Topikal antiviraller tabletten zayıftır ve direnci artırabilir. Ağızdan tedavi eksiktir.', 'Topical antivirals work less well than tablets and can promote resistance. Oral treatment is missing.'))
     ]),
     d('d03', 'counselling', 1, [2, 3], t('Was muss die Patientin heute mitnehmen?', 'Hasta bugün neyi öğrenmiş olarak çıkmalı?', 'What must she take away today?'), [
       a('a01', 'supported', t('Den Partner behutsam informieren und Kondome bis zur Abheilung nutzen', 'Partneri nazikçe bilgilendirmek ve iyileşene dek kondom kullanmak', 'Inform the partner carefully and use condoms until healing'),
@@ -268,9 +264,9 @@ export default visit({
       st('guideline', 'hsv: Laboratory confirmation, recurrent disease, counselling', 'Topische Virustatika werden nicht empfohlen.',
         'Topikal antiviraller önerilmez.',
         'Topical antivirals are not recommended.'),
-      st('guideline', 'fiaci: 4.1–4.2 genital herpes treatment and prophylaxis', 'In der Stillzeit soll Aciclovir nicht gegeben werden. In der Schwangerschaft nur, wenn der Nutzen das Risiko überwiegt.',
-        'Emzirmede asiklovir verilmemelidir. Gebelikte yalnızca yarar riskten ağır basarsa.',
-        'Aciclovir should not be given while breastfeeding. In pregnancy only if the benefit outweighs the risk.'),
+      st('guideline', 'fiaci: 4.1–4.2 genital herpes treatment and prophylaxis', 'Nach deutscher Fachinformation soll unter Aciclovir nicht gestillt werden. In der Schwangerschaft nur, wenn der Nutzen das Risiko überwiegt. Bei Nierenschwäche Dosis anpassen und auf Trinken achten.',
+        'Alman ürün bilgisine göre asiklovir alırken emzirilmemelidir. Gebelikte yalnızca yarar riskten ağır basarsa verilir. Böbrek yetersizliğinde doz ayarlanır, sıvı alımına dikkat edilir.',
+        'According to the German product information, breastfeeding should stop while taking aciclovir. In pregnancy only if the benefit outweighs the risk. In kidney impairment, adjust the dose and keep up fluids.'),
       st('guideline', 'syph: Primary syphilis and ulcer work-up', 'Ein einzelnes derbes Ulkus muss auf Syphilis untersucht werden.',
         'Tek sert ülser sifiliz için incelenmelidir.',
         'A single firm ulcer must be tested for syphilis.')

@@ -112,7 +112,7 @@ export default visit({
           'Soyulan bir el ve iki ayak buna uyar.',
           'One scaling hand and both feet fit this.')),
       a('a02', 'incomplete', t('Handekzem allein', 'Yalnızca el egzaması', 'Hand eczema alone'),
-        st('interpretation', '', 'Das erklärt die freien linken Hand und die Fußnägel nicht.',
+        st('interpretation', '', 'Das erklärt die freie linke Hand und die Fußnägel nicht.',
           'Bu sağlam sol eli ve ayak tırnaklarını açıklamaz.',
           'This does not explain the clear left hand and the toenails.')),
       a('a03', 'incomplete', t('Psoriasis', 'Psoriazis', 'Psoriasis'),

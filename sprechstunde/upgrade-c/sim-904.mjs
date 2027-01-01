@@ -93,7 +93,7 @@ export default visit({
         'Tedavi başarısızlığında örnek anlamlıdır, çünkü sonraki seçim sonuca bağlıdır.',
         'When treatment fails a sample is useful because further choice depends on the result.')),
     i('i02', 'now', t('Das Antibiotikum ohne Probe verlängern', 'Örnek almadan antibiyotiği uzatmak', 'Extend the antibiotic without a sample'), 'unavailable',
-      t('Nicht als Untersuchung', 'İnceleme olarak değil', 'Not as an investigation'), 'unsafe',
+      t('Nicht als Untersuchung', 'İnceleme olarak değil', 'Not as an investigation'), 'incomplete',
       st('guideline', 'ac: Antibiotic duration and combination therapy', 'Weitere Verlängerung ohne Probe fördert Resistenz und klärt die Ursache nicht.',
         'Örnek olmadan uzatma direnci artırır ve nedeni açıklamaz.',
         'Further extension without a sample promotes resistance and does not clarify the cause.')),
@@ -127,7 +127,7 @@ export default visit({
         st('guideline', 'sau: Deep infection, culture and systemic treatment | ac: Antibiotic duration and combination therapy', 'Ohne Probe ist eine weitere Verlängerung unzureichend.',
           'Örnek olmadan uzatma yetersizdir.',
           'Without a sample further extension is insufficient.')),
-      a('a02', 'unsafe', t('Das bisherige Antibiotikum unverändert verlängern', 'Önceki antibiyotiği değiştirmeden uzatmak', 'Extend the previous antibiotic unchanged'),
+      a('a02', 'incomplete', t('Das bisherige Antibiotikum unverändert verlängern', 'Önceki antibiyotiği değiştirmeden uzatmak', 'Extend the previous antibiotic unchanged'),
         st('guideline', 'ac: Antibiotic duration and combination therapy', 'Das fördert Resistenz und klärt die Ursache nicht.',
           'Bu direnci artırır ve nedeni açıklamaz.',
           'This promotes resistance and does not clarify the cause.')),
@@ -189,10 +189,8 @@ export default visit({
         st('conditional', 'gnf: 3.2 Gram-negative folliculitis', 'Nur nach vorliegendem Befund.',
           'Yalnızca sonuç geldikten sonra.',
           'Only after the result is available.')),
-      a('a04', 'unnecessary', t('Sofort Isotretinoin ohne neue Prüfung beginnen', 'Yeni inceleme olmadan hemen izotretinoin başlamak', 'Start isotretinoin at once without a new check'),
-        st('interpretation', 'ac: Antibiotic duration and combination therapy', 'Heute ist zuerst die neue Ursache zu klären.',
-          'Bugün önce yeni neden netleşmelidir.',
-          'Today the new cause must be clarified first.'))
+      a('a04', 'conditional', t('Isotretinoin nach Befund und Sicherheitsprüfung erwägen', 'Bulguya ve güvenlik kontrolüne göre izotretinoin düşünmek', 'Consider isotretinoin after the result and safety checks'),
+        st('interpretation', 'gnfiso: Abstract', 'Bestätigen sich gramnegative Keime, gilt Isotretinoin als wirksamste Option. Die Übersicht von 2003 nennt 0,5 bis 1 mg/kg täglich über 4 bis 5 Monate. Doxycyclin muss vorher beendet sein.', 'Gram negatif bakteri doğrulanırsa izotretinoin en etkili seçenek sayılır. 2003 derlemesi 4 ile 5 ay boyunca günde 0,5 ile 1 mg/kg verir. Önce doksisiklin kesilmiş olmalıdır.', 'If Gram-negative bacteria are confirmed, isotretinoin counts as the most effective option. The 2003 review gives 0.5 to 1 mg/kg daily for 4 to 5 months. Doxycycline must be stopped first.'))
     ])
   ],
   followup: {

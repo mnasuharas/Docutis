@@ -246,7 +246,7 @@ export default {
       note: {
         kind: "negative",
         text: {
-          de: "Keine neuroologischen Warnzeichen",
+          de: "Keine neurologischen Warnzeichen",
           tr: "Nörolojik uyarı yok",
           en: "No neurological warning signs"
         }
@@ -1052,20 +1052,7 @@ export default {
         ]
       ]
     },
-    medication: {
-      text: {
-        de: "Keine Dosis in diesem Entwurf. Die europäische Leitlinie nennt Benzathin Benzylpenicillin als erste Wahl der frühen Syphilis und schließt Azithromycin aus. Schwangerschaft und Penicillinallergie ändern den Weg.",
-        tr: "Bu taslakta doz yok. Avrupa kılavuzu erken sifilizde ilk seçenek olarak benzatin benzilpenisilin belirtir ve azitromisini dışlar. Gebelik ve penisilin alerjisi yolu değiştirir.",
-        en: "No dose in this draft. The European guideline names benzathine benzylpenicillin as first choice for early syphilis and excludes azithromycin. Pregnancy and penicillin allergy change the path."
-      },
-      basis: "guideline",
-      refs: [
-        [
-          "syph",
-          "Primary syphilis"
-        ]
-      ]
-    },
+    medication: { text: { de: "Die europäische Leitlinie nennt Benzathin-Benzylpenicillin als erste Wahl der frühen Syphilis und schließt Azithromycin aus. Das MSD Manual nennt 2,4 Millionen Einheiten einmalig in den Muskel, meist auf beide Gesäßseiten verteilt. Schwangerschaft und Penicillinallergie ändern den Weg.", tr: "Avrupa kılavuzu erken sifilizde ilk seçenek olarak benzatin benzilpenisilin belirtir ve azitromisini dışlar. MSD Manual kas içine bir kez 2,4 milyon ünite verir, doz genellikle iki kalçaya bölünür. Gebelik ve penisilin alerjisi yolu değiştirir.", en: "The European guideline names benzathine benzylpenicillin as first choice for early syphilis and excludes azithromycin. The MSD Manual gives 2.4 million units once into the muscle, usually split between both buttocks. Pregnancy and penicillin allergy change the path." }, basis: "guideline", refs: [["syph", "Primary syphilis"], ["msdsy", "Treatment of Syphilis, primary, secondary and early latent syphilis"]] },
     safety: [
       {
         text: {
@@ -1094,7 +1081,8 @@ export default {
             "Primary syphilis"
           ]
         ]
-      }
+      },
+      { text: { de: "Vor der ersten Dosis aufklären: Binnen 6 bis 12 Stunden können Fieber, Schüttelfrost und Kopfschmerz auftreten. Diese Jarisch-Herxheimer-Reaktion ist keine Penicillinallergie.", tr: "İlk dozdan önce bilgilendirin: 6 ile 12 saat içinde ateş, titreme ve baş ağrısı olabilir. Bu Jarisch-Herxheimer reaksiyonu penisilin alerjisi değildir.", en: "Explain before the first dose: fever, rigors and headache can occur within 6 to 12 hours. This Jarisch-Herxheimer reaction is not a penicillin allergy." }, basis: "interpretation", refs: [["msdsy", "Jarisch-Herxheimer reaction (JHR)"]] }
     ],
     followup: {
       text: {

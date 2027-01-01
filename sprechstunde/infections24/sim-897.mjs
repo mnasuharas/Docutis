@@ -819,7 +819,7 @@ export default {
         },
         {
           id: "a03",
-          grade: "unsafe",
+          grade: "incomplete",
           label: {
             de: "Die Behandlung nach gewachsener Kultur beenden",
             tr: "Kültür üredikten sonra tedaviyi bitirmek",
@@ -1055,7 +1055,8 @@ export default {
             "Sampling and European cases including Germany"
           ]
         ]
-      }
+      },
+      { text: { de: "Itraconazol ist bei Herzinsuffizienz in der Vorgeschichte kontraindiziert, außer die Infektion ist lebensbedrohlich. Es hemmt CYP3A4. Simvastatin und Atorvastatin dürfen nicht gleichzeitig laufen.", tr: "Öyküde kalp yetmezliği varsa itrakonazol kontrendikedir, hayatı tehdit eden enfeksiyon dışında. CYP3A4 enzimini baskılar. Simvastatin ve atorvastatin aynı anda kullanılmaz.", en: "Itraconazole is contraindicated with a history of heart failure unless the infection is life-threatening. It inhibits CYP3A4. Simvastatin and atorvastatin must not run at the same time." }, basis: "guideline", refs: [["fiitra", "4.3 to 4.5"]] }
     ],
     followup: {
       text: {
