@@ -1,161 +1,130 @@
-import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
+import { a, adj, d, ddx, e, i, q, scene, st, t, visit } from './format.mjs'
 
-// Traction-related hair loss at the hairline
+const sources = "tr: Features, management"
+const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
+const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
+
+// First matching condition governs both the return scene and its decision.
+const complication = { picked: ['d02.a03'] }
+const omission = { any: [{ not: { asked: ['q03'] } }, { not: { asked: ['q02'] } }] }
+const nextCare = [
+    explain(t("Kurze intakte Haare zeigen Erholung.", "Kısa sağlam saç iyileşme işaretidir.", "Short intact shafts suggest recovery.")),
+    explain(t("Versteckte Spannung am Seitenclip suchen.", "Yan klipsteki gerilmeyi arayın.", "Check hidden tension at lateral clip.")),
+    explain(t("Vernarbung jetzt gezielt abklären.", "Şimdi skarı araştırın.", "Investigate possible scarring now."))
+  ]
+
 export default visit({
   id: "sim-934", skill: "morphology", level: "resident",
-  patient: { who: t("Patientin, 22 Jahre, Tänzerin", "Kadın hasta, 22 yaşında, dansçı", "Woman, 22, dancer"), visit: t("Haarverlust am Haaransatz", "Saç çizgisinde dökülme", "Hair loss at the hairline") },
-  opening: t("Am Stirnansatz werden die Haare dünner. Ich trage den Dutt seit Jahren sehr fest. Manchmal tut die Kopfhaut weh.", "Alın çizgisinde saçlar inceliyor. Yıllardır topuzu çok sıkı yapıyorum. Bazen saçlı derim acıyor.", "Hair at the frontal hairline is thinning. I have worn a very tight bun for years. Sometimes the scalp hurts."),
+  patient: { who: t("Tänzerin, 22", "Dansçı, kadın, 22", "Female dancer, 22"), visit: t("Lücken an Schläfen", "Şakaklarda açıklık", "Temple gaps") },
+  opening: t("Im Bühnenlicht sieht man seitlich die Kopfhaut. Darf ich Extensions einsetzen lassen?", "Sahne ışığında yanlar görünüyor. Saç ekletebilir miyim?", "Stage lights show my scalp at the sides. Can I get extensions?"),
   history: [
-    q("q01", "complaint", "useful", t("Was stört Sie heute am meisten?", "Bugün sizi en çok ne rahatsız ediyor?", "What bothers you most today?"),
-      t("Am Stirnansatz werden die Haare dünner. Ich trage den Dutt seit Jahren sehr fest. Manchmal tut die Kopfhaut weh.", "Alın çizgisinde saçlar inceliyor. Yıllardır topuzu çok sıkı yapıyorum. Bazen saçlı derim acıyor.", "Hair at the frontal hairline is thinning. I have worn a very tight bun for years. Sometimes the scalp hurts."),
-      "positive", t("Aktuelle Hauptbeschwerde", "Güncel ana yakınma", "Current main complaint")),
-    q("q02", "onset", "useful", t("Seit wann besteht das, und wie hat es sich entwickelt?", "Bu ne zamandır var, nasıl gelişti?", "How long has this been present, and how has it developed?"),
-      t("Seit mehreren Wochen bis Monaten, nicht nur seit gestern.", "Birkaç hafta ile ay arası, yalnızca dünden beri değil.", "For several weeks to months, not only since yesterday."),
-      "positive", t("Längerer Verlauf", "Uzun seyir", "Longer course")),
-    q("q03", "medication", "key", t("Welche Mittel haben Sie benutzt, und haben Sie die Packung dabei?", "Hangi ürünleri kullandınız, kutu yanınızda mı?", "Which products have you used, and do you have the pack?"),
-      t("Eine Creme, den Namen weiß ich nicht sicher. Die Packung habe ich dabei.", "Bir krem, adından emin değilim. Kutu yanımda.", "A cream, I am not sure of the name. I have the pack with me."),
-      "neutral", t("Packung liegt vor", "Kutu mevcut", "Pack is available"), { med: "m01", why: st("interpretation", "tricho: diameter diversity and miniaturisation", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q04", "application", "key", t("Wie oft und wie haben Sie die Creme wirklich benutzt?", "Kremi gerçekte ne sıklıkla ve nasıl kullandınız?", "How often and how did you actually use the cream?"),
-      t("Fast täglich, aber oft nur dünn und unregelmäßig.", "Neredeyse her gün ama çoğu zaman ince ve düzensiz.", "Almost daily, but often only thinly and irregularly."),
-      "positive", t("Anwendung nicht durchgehend gesichert", "Uygulama kesintisiz doğrulanmadı", "Use not fully confirmed"), { after: { asked: ["q03"] }, why: st("interpretation", "tricho: diameter diversity and miniaturisation", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q05", "previous", "useful", t("Was wurde früher schon versucht?", "Daha önce ne denendi?", "What has been tried before?"),
-      t("Hausmittel und eine Creme vom Hausarzt.", "Ev yöntemleri ve aile hekiminden bir krem.", "Home remedies and a cream from the GP."),
-      "positive", t("Vorbehandlung ohne klaren Wirkstoff", "Etkeni net olmayan ön tedavi", "Pretreatment without a clear ingredient")),
-    q("q06", "adverse", "useful", t("Hat die bisherige Behandlung Beschwerden gemacht?", "Önceki tedavi yakınma yaptı mı?", "Did previous treatment cause complaints?"),
-      t("Manchmal Brennen oder Spannen.", "Bazen yanma veya gerginlik.", "Sometimes burning or tightness."),
-      "positive", t("Gelegentliches Brennen", "Ara sıra yanma", "Occasional burning")),
-    q("q07", "comorbid", "useful", t("Haben Sie andere Erkrankungen oder nehmen Sie Medikamente?", "Başka hastalığınız var mı, ilaç alıyor musunuz?", "Do you have other conditions or take medicines?"),
-      t("Nichts Regelmäßiges.", "Düzenli bir şey yok.", "Nothing regular."),
-      "negative", t("Keine Dauermedikation angegeben", "Sürekli ilaç bildirilmiyor", "No regular medicine reported")),
-    q("q08", "allergy", "useful", t("Gab es Unverträglichkeiten gegen Medikamente?", "İlaçlara intolerans oldu mu?", "Have there been intolerances to medicines?"),
-      t("Nicht dass ich wüsste.", "Bildiğim kadarıyla yok.", "Not that I know of."),
-      "negative", t("Keine bekannte Unverträglichkeit", "Bilinen intolerans yok", "No known intolerance")),
-    q("q09", "occupation", "useful", t("Was machen Sie beruflich, und spielt das eine Rolle?", "Mesleğiniz nedir, bunun rolü var mı?", "What is your job, and does it play a role?"),
-      t("Patientin, 22 Jahre, Tänzerin", "Kadın hasta, 22 yaşında, dansçı", "Woman, 22, dancer"),
-      "positive", t("Beruf angegeben", "Meslek bildirildi", "Occupation stated")),
-    q("q10", "psychosocial", "useful", t("Wie sehr belastet Sie das im Alltag?", "Bu günlük hayatta sizi ne kadar yüklüyor?", "How much does this burden you in daily life?"),
-      t("Es stört bei der Arbeit und im Umgang mit anderen.", "İşte ve insanlarla ilişkide rahatsız ediyor.", "It bothers me at work and with other people."),
-      "positive", t("Alltagsbelastung angegeben", "Günlük yük bildirildi", "Daily burden reported")),
-    q("q11", "expectations", "useful", t("Was erwarten Sie von der heutigen Vorstellung?", "Bugünkü başvurudan ne bekliyorsunuz?", "What do you expect from today’s visit?"),
-      t("Eine klare Einschätzung und einen Plan, der im Alltag klappt.", "Net bir değerlendirme ve günlük hayatta işleyen bir plan.", "A clear assessment and a plan that works in daily life."),
-      "positive", t("Wunsch nach klarem Plan", "Net plan isteği", "Wish for a clear plan")),
-    q("q12", "family", "background", t("Gibt es ähnliche Beschwerden in der Familie?", "Ailede benzer yakınmalar var mı?", "Are there similar complaints in the family?"),
-      t("Nicht bekannt.", "Bilinen yok.", "None known."),
-      "negative", t("Keine familiäre Angabe", "Aile öyküsü yok", "No family history given")),
+    q("q01", "onset", "useful", t("Wann aufgefallen?", "Ne zaman fark ettiniz?", "First noticed?"),
+      t("Auf Tourfotos vor 6 Monaten.", "6 ay önce turne fotoğraflarında.", "Tour photos 6 months ago."), "positive", t("Auf Tourfotos vor 6 Monaten aufgefallen", "6 ay önce turne fotoğraflarında.", "Tour photos 6 months ago.")),
+    q("q02", "occupation", "key", t("Bühnenfrisur?", "Sahne saçınız?", "Stage style?"),
+      t("Hoher Dutt an 6 Tagen pro Woche.", "Haftada 6 gün yüksek topuz.", "High bun 6 days a week."), "positive", t("Hoher Dutt an 6 Tagen pro Woche", "Haftada 6 gün yüksek topuz.", "High bun 6 days a week."), { why: explain(t("Belastungsvektor mit Ausfall vergleichen.", "Çekiş yönünü kayıpla karşılaştırın.", "Match direction of force to loss.")) }),
+    q("q03", "symptoms", "key", t("Gefühl nach der Probe?", "Prova sonrası nasıl?", "After rehearsal?"),
+      t("Schläfen schmerzen, bis ich das Band löse.", "Bandı çözene kadar şakaklarım ağrıyor.", "Temple pain until I release the tie."), "positive", t("Temporaler Schmerz bis Öffnen des Bandes", "Bandı çözene kadar şakaklarım ağrıyor.", "Temple pain until I release the tie."), { after: { asked: ["q02"] }, why: explain(t("Schmerz beim Binden ist ein Warnsignal.", "Toplarken ağrı uyarıdır.", "Pain on styling warns of excess tension.")) }),
+    q("q04", "environment", "useful", t("Wie befestigt?", "Nasıl sabitliyorsunuz?", "Fasteners?"),
+      t("Metallclips über beiden Ohren.", "İki kulağın üstünde metal klips.", "Metal clips above both ears."), "positive", t("Metallclips supraaurikulär beidseits", "İki kulağın üstünde metal klips.", "Metal clips above both ears."), { after: { asked: ["q02"] } }),
+    q("q05", "previous", "useful", t("Glättung oder Färbung?", "Düzleştirme veya boya?", "Relaxers or dye?"),
+      t("Keine Chemie, selten Föhn.", "Kimyasal yok, nadiren fön.", "No chemicals, rarely blow dry."), "negative", t("Keine chemische Behandlung, selten Föhn", "Kimyasal yok, nadiren fön.", "No chemicals, rarely blow dry.")),
+    q("q06", "adherence", "useful", t("Probenpause versucht?", "Provaya ara verdiniz mi?", "Any break from rehearsal?"),
+      t("In den Ferien offen, dann kein Schmerz.", "Tatilde açık bıraktım, ağrı geçti.", "Loose on holiday, pain resolved."), "positive", t("Schmerzfrei mit offenem Haar", "Tatilde açık bıraktım, ağrı geçti.", "Loose on holiday, pain resolved.")),
+    q("q07", "symptoms", "useful", t("Andere kahle Stellen?", "Başka açıklık?", "Bald spots elsewhere?"),
+      t("Keine, auch Brauen normal.", "Yok, kaşlar da normal.", "None, brows normal too."), "negative", t("Keine weiteren Herde, Brauen normal", "Yok, kaşlar da normal.", "None, brows normal too.")),
+    q("q08", "comorbid", "useful", t("Gewichtsänderung oder Infekt?", "Kilo değişimi veya enfeksiyon?", "Weight change or illness?"),
+      t("Gewicht stabil, gesund.", "Kilom sabit, sağlıklıyım.", "Stable weight, well."), "negative", t("Gewicht stabil, kein Infekt", "Kilom sabit, sağlıklıyım.", "Stable weight, well.")),
+    q("q09", "medication", "useful", t("Haarmittel?", "Saç ilacı?", "Hair medicines?"),
+      t("Nur normales Shampoo.", "Sadece normal şampuan.", "Ordinary shampoo only."), "negative", t("Nur Shampoo", "Sadece normal şampuan.", "Ordinary shampoo only.")),
+    q("q10", "psychosocial", "useful", t("Vorgaben der Leitung?", "Yönetim şartı?", "Company rules?"),
+      t("Nacken frei, sonst flexibel.", "Ense açık olsun yeter.", "Neck visible, otherwise flexible."), "positive", t("Beruflich freier Nacken erforderlich", "Ense açık olsun yeter.", "Neck visible, otherwise flexible."))
   ],
-  meds: [
-    med("m01", t("Bisherige Creme", "Önceki krem", "Previous cream"), "interpretation", "", [
-      ["ingredient", t("Wirkstoff noch zu klären", "Etken madde henüz netleşmedi", "Ingredient still to be clarified")],
-      ["use", t("Unregelmäßig", "Düzensiz", "Irregular")],
-    ]),
-  ],
+  meds: [],
   exam: [
-    e("e01", "key", t("Betroffene Region bei gutem Licht untersuchen", "Etkilenen bölgeyi iyi ışıkta incelemek", "Examine the affected region in good light"), [
-      ["distribution", "positive", t("Ausdünnung am frontotemporalen Ansatz, einzelne abgebrochene Haare, Zugschmerz", "Frontotemporal çizgide incelme, tek tek kırık kıl, çekmede ağrı", "Thinning at the frontotemporal hairline, a few broken hairs, pain on pull")],
-      ["secondary", "positive", t("Kratzspuren oder Schuppung je nach Bild", "Tabloya göre kaşıma izi veya skuam", "Scratch marks or scale depending on the picture")],
-      ["other", "negative", t("Keine Fieberzeichen", "Ateş bulgusu yok", "No signs of fever")],
-    ], { why: st("interpretation", "tricho: diameter diversity and miniaturisation", "Morphologie und Verteilung tragen die Einordnung.", "Morfoloji ve dağılım değerlendirmeyi taşır.", "Morphology and distribution carry the reading.") }),
-    e("e02", "useful", t("Angrenzende Haut und Nägel mitbeurteilen", "Komşu deri ve tırnakları da değerlendirmek", "Also assess adjacent skin and nails"), [
-      ["nails", "neutral", t("Nägel mitbeurteilt, Befund dokumentiert", "Tırnaklar değerlendirildi, bulgu kaydedildi", "Nails assessed, finding documented")],
+    e("e01", "useful", t("Haargrenze", "Saç çizgisi", "Hairline"), [
+      ["distribution", "positive", t("Beidseits temporal 2 cm breite Ausdünnung mit erhaltenem vorderem Haarsaum.", "İki şakakta 2 cm genişliğinde seyrelme, ön saç şeridi korunmuş.", "Bilateral 2 cm temporal thinning with retained marginal fringe.")]
     ]),
-    e("e03", "useful", t("Allgemeinzustand kurz prüfen", "Genel durumu kısaca kontrol etmek", "Briefly check general condition"), [
-      ["general", "negative", t("Wirkt nicht akut krank", "Akut hasta görünmüyor", "Does not look acutely ill")],
+    e("e02", "useful", t("Trichoskopie der Ränder", "Kenar trikoskopisi", "Margin trichoscopy"), [
+      ["dermoscopy", "positive", t("Offene Ostien, unterschiedlich kurze Bruchhaare, einzelne Haarmanschetten.", "Açık ostiumlar, farklı boyda kırık saçlar, birkaç saç kılıfı.", "Visible ostia, variable broken lengths, scattered hair casts.")]
     ]),
+    e("e03", "useful", t("Scheitel und Brauen", "Ayrım ve kaşlar", "Part and brows"), [
+      ["scars", "negative", t("Keine weißen Narbenfelder, Brauen vollständig.", "Beyaz skar alanı yok, kaşlar tam.", "No white scar patches, intact brows.")]
+    ])
   ],
   tests: [
-    i("i01", "now", t("Gezielte Probe oder Messung je nach Fragestellung", "Soruya göre hedefli örnek veya ölçüm", "Targeted sample or measurement according to the question"), "neutral",
-      t("Heute geplant oder durchgeführt, Ergebnis je nach Test", "Bugün planlandı veya yapıldı, sonuç teste göre", "Planned or done today, result depending on the test"), "supported",
-      st("interpretation", "tricho: diameter diversity and miniaturisation", "Die Untersuchung soll die Entscheidung tragen.", "İnceleme kararı taşımalıdır.", "The investigation should carry the decision.")),
-    i("i02", "later", t("Weiterführende Diagnostik mit späterem Ergebnis", "Sonucu sonra gelen ileri inceleme", "Further diagnostics with a later result"), "unknown",
-      t("Ergebnis steht aus", "Sonuç bekleniyor", "Result pending"), "conditional",
-      st("interpretation", "tricho: diameter diversity and miniaturisation", "Sinnvoll, wenn der erste Schritt die Frage nicht klärt.", "İlk adım soruyu netleştirmezse yararlıdır.", "Useful if the first step does not settle the question.")),
-    i("i03", "now", t("Ungezieltes Routinelabor ohne Fragestellung", "Sorusuz hedefsiz rutin laboratuvar", "Untargeted routine labs without a question"), "neutral",
-      t("Nicht bestimmt", "Bakılmadı", "Not measured"), "unnecessary",
-      st("interpretation", "tricho: diameter diversity and miniaturisation", "Ohne klinische Frage heute nicht nötig.", "Klinik soru yokken bugün gerekli değil.", "Not needed today without a clinical question.")),
+    i("i01", "now", t("Vergleich mit Bühnenfoto", "Sahne fotoğrafıyla karşılaştır", "Compare stage photo"), "positive", t("Lücken genau an Clipansätzen.", "Açıklıklar klips yerlerinde.", "Gaps align with clips."),
+      "supported", explain(t("Örtliche Übereinstimmung stützt mechanische Ursache.", "Yer uyumu mekanik nedeni destekler.", "Spatial match supports mechanical injury."))),
+    i("i02", "none", t("Randbiopsie", "Kenar biyopsisi", "Margin biopsy"), "unavailable", t("Noch keine Histologie.", "Henüz histoloji yok.", "No histology yet."),
+      "conditional", explain(t("Bei Ostienverlust oder Progress trotz Entlastung.", "Açıklık kaybında veya gevşetmeye rağmen ilerlemede.", "For ostial loss or progression despite release.")))
   ],
   steps: [
-    d("d01", "differential", 1, [1, 2], t("Wie ordnen Sie den Befund ein?", "Bulguyu nasıl değerlendirirsiniz?", "How do you classify the findings?"), [
-      a("a01", "supported", t("Traktionsbedingter Haarverlust am Haaransatz", "Saç çizgisinde traksiyona bağlı dökülme", "Traction-related hair loss at the hairline"),
-        st("interpretation", "tricho: diameter diversity and miniaturisation", "Morphologie und Verlauf tragen diese Einordnung.", "Morfoloji ve seyir bu değerlendirmeyi taşır.", "Morphology and course carry this reading.")),
-      a("a02", "incomplete", t("Nur unspezifische Reizung", "Yalnızca özgül olmayan tahriş ve önceki seyri kaydetmek", "Only nonspecific irritation"),
-        st("interpretation", "tricho: diameter diversity and miniaturisation", "Das erklärt den typischen Befund nicht.", "Bu tipik bulguyu açıklamaz.", "This does not explain the typical finding.")),
-      a("a03", "conditional", t("Andere Ursache bei neuem Warnzeichen", "Yeni uyarıda başka neden", "Other cause if a new warning appears"),
-        st("interpretation", "tricho: diameter diversity and miniaturisation", "Nur bei Fieber, rascher Ausbreitung oder Schmerz.", "Yalnızca ateş, hızlı yayılma veya ağrıda.", "Only with fever, rapid spread or pain.")),
-      a("a04", "incomplete", t("Rein kosmetisches Problem", "Yalnızca kozmetik sorun", "Purely cosmetic problem"),
-        st("interpretation", "tricho: diameter diversity and miniaturisation", "Beschwerden und Befund sprechen dagegen.", "Yakınma ve bulgu buna karşıdır.", "Complaints and findings argue against this.")),
+    d("d01", "differential", 1, [1, 1], t("Muster zuordnen", "Örüntüyü tanı", "Identify pattern"), [
+      a("a01", "supported", t("Frühe Traktionsalopezie", "Erken traksiyon alopesisi", "Early traction alopecia"),
+        explain(t("Erhaltener Saum und Bruch im Zuggebiet.", "Çekilen bölgede ön şerit korunmuş ve saç kırılmış.", "Retained fringe and breakage at tension sites."))),
+      a("a02", "incomplete", t("Frontale fibrosierende Alopezie", "Frontal fibrozan alopesi", "Frontal fibrosing alopecia"),
+        explain(t("Ostien und Brauen erhalten, keine bandförmige Narbe.", "Ostiumlar ve kaşlar korunmuş, bant skarı yok.", "Intact openings and brows, no scar band."))),
+      a("a03", "incomplete", t("Alopecia areata", "Alopesi areata", "Alopecia areata"),
+        explain(t("Kein glattes rundes Areal abseits der Clips.", "Klips dışında düzgün yuvarlak alan yok.", "No smooth round patch away from clips.")))
     ]),
-    d("d02", "management", 1, [1, 1], t("Was ist heute der richtige Schritt?", "Bugün doğru adım nedir?", "What is the right step today?"), [
-      a("a01", "supported", t("Zug vermeiden, Trichoskopie, reversible Phase nutzen", "Çekmeyi bırakmak, trikoskopi, geri dönüşlü evreyi kullanmak", "Avoid traction, trichoscopy, use the reversible phase"),
-        st("interpretation", "tricho: diameter diversity and miniaturisation", "Anhaltender Zug kann später vernarben.", "Kaynak notu bu kararı destekler.", "The source note supports this decision.")),
-      a("a02", "alternative", t("Engmaschig kontrollieren und Plan schriftlich geben", "Sık kontrol etmek ve planı yazılı vermek", "Review closely and give the plan in writing"),
-        st("interpretation", "tricho: diameter diversity and miniaturisation", "Vertretbar, wenn die Diagnose noch unsicher ist.", "Tanı hâlâ belirsizse kabul edilebilir.", "Acceptable if the diagnosis is still uncertain.")),
-      a("a03", "incomplete", t("Nur Minoxidil und den Dutt belassen", "Yalnızca minoksidil verip topuzu sürdürmek ve önceki seyri kaydetmek", "Only minoxidil and keep the bun"),
-        st("interpretation", "tricho: diameter diversity and miniaturisation", "Das lässt die Ursache oder das Versagen unbearbeitet.", "Bu, nedeni veya başarısızlığı işlemez bırakır.", "This leaves the cause or the failure unaddressed.")),
-      a("a04", "unsafe", t("Ohne Untersuchung sofort stark behandeln", "İncelemeden hemen güçlü tedavi etmek", "Treat strongly at once without examination"),
-        st("interpretation", "tricho: diameter diversity and miniaturisation", "Ohne Befund und Gegenanzeigen ist das unsicher.", "Bulgu ve kontrendikasyon olmadan bu güvensizdir.", "Without findings and contraindications this is unsafe.")),
+    d("d02", "management", 1, [1, 1], t("Für die Tour?", "Turne için?", "On tour?"), [
+      a("a01", "supported", t("Haare locker und zugfrei hochstecken", "Saçı çekmeden gevşek topla", "Tie hair up without traction"),
+        explain(t("Spannungsfrei befestigen, Ansatzpunkte wechseln.", "Germeden tutturun, yer değiştirin.", "Secure without tension and rotate attachment sites."))),
+      a("a02", "alternative", t("Kurzhaarfrisur nach Wunsch", "İsterse kısa kesim", "Short cut by preference"),
+        explain(t("Entlastet ebenfalls bei Verzicht auf Clips.", "Klipssiz kullanılırsa yükü azaltır.", "Also unloads follicles if clips avoided."))),
+      a("a03", "unsafe", t("Verdichtung mit schweren Extensions", "Ağır ek saçla yoğunlaştırma", "Heavy extensions for coverage"),
+        explain(t("Zusatzgewicht verstärkt Zug.", "Ek ağırlık germeyi artırır.", "Extra weight increases tension.")))
     ]),
-    d("d03", "counselling", 1, [2, 3], t("Was muss die Person heute mitnehmen?", "Kişi bugün neyi öğrenmiş olarak çıkmalı?", "What must the person take away today?"), [
-      a("a01", "supported", t("Plan und Warnzeichen erklären", "Planı ve uyarıları anlatmak", "Explain the plan and warning signs"),
-        st("interpretation", "tricho: diameter diversity and miniaturisation", "Das sichert die Umsetzung.", "Bu uygulamayı güvenceye alır.", "This secures implementation.")),
-      a("a02", "supported", t("Bisherige Mittel mitbringen lassen", "Önceki ürünleri getirtmek", "Have previous products brought in"),
-        st("interpretation", "tricho: diameter diversity and miniaturisation", "Ohne Wirkstoff bleibt die Beurteilung unsicher.", "Etken madde olmadan değerlendirme belirsiz kalır.", "Without the ingredient the assessment stays uncertain.")),
-      a("a03", "supported", t("Kontrolle fest vereinbaren", "Kontrolü sabitlemek", "Fix a review appointment"),
-        st("interpretation", "tricho: diameter diversity and miniaturisation", "Ein festes Intervall verhindert Abbruch.", "Sabit aralık bırakmayı önler.", "A fixed interval prevents drop-out.")),
-      a("a04", "incomplete", t("Nur abwarten ohne Plan und den bisherigen Verlauf notieren", "Plansız yalnızca beklemek", "Only wait without a plan and note the previous course"),
-        st("interpretation", "tricho: diameter diversity and miniaturisation", "Ohne Plan bleibt der Verlauf unklar.", "Plan olmadan seyir belirsiz kalır.", "Without a plan the course stays unclear.")),
+    d("d03", "counselling", 1, [1, 1], t("Prognose?", "Prognoz?", "Prognosis?"), [
+      a("a01", "supported", t("Erholung möglich, Narbenrisiko", "Düzelebilir, skar riski var", "Recovery possible, scarring risk"),
+        explain(t("Anhaltender Zug zerstört Follikel dauerhaft.", "Sürekli çekiş folikülü kalıcı yıkabilir.", "Persistent tension may permanently destroy follicles."))),
+      a("a02", "incomplete", t("Sichere vollständige Erholung", "Tam düzelme garantisi ver", "Promise full hair restoration"),
+        explain(t("Ostien erlauben Hoffnung, keine Garantie.", "Açıklıklar umut verir, garanti değil.", "Openings offer hope but no guarantee.")))
     ]),
-    d("d04", "followup", 1, [1, 1], t("Welche Kontrolle vereinbaren Sie?", "Nasıl bir kontrol planlarsınız?", "What review do you arrange?"), [
-      a("a01", "supported", t("Kontrolle in wenigen Wochen", "Birkaç hafta sonra kontrol", "Review in a few weeks"),
-        st("interpretation", "tricho: diameter diversity and miniaturisation", "Ein festes Intervall erlaubt die Beurteilung.", "Sabit aralık değerlendirmeye izin verir.", "A fixed interval allows judgement.")),
-      a("a02", "incomplete", t("Nur bei Bedarf wiederkommen", "Yalnızca gerekirse gelmek", "Return only if needed"),
-        st("interpretation", "tricho: diameter diversity and miniaturisation", "Dann fehlt der Zeitpunkt für die nächste Stufe.", "O zaman sonraki basamağın zamanı kalmaz.", "Then the moment for the next step is missing.")),
-      a("a03", "incomplete", t("Schon nach zwei Tagen Endurteil", "Daha iki gün sonra nihai karar", "Final judgement after only two days"),
-        st("interpretation", "tricho: diameter diversity and miniaturisation", "Zu früh.", "Çok erken.", "Too early.")),
-      a("a04", "alternative", t("Kontrolle nach acht Wochen", "Sekiz hafta sonra kontrol", "Review after eight weeks"),
-        st("interpretation", "tricho: diameter diversity and miniaturisation", "Möglich, wenn der Verlauf stabil ist.", "Seyir sabitse mümkün.", "Possible if the course is stable.")),
+    d("d04", "followup", 1, [1, 1], t("Verlauf messen?", "İzlem ölçütü?", "Track progress?"), [
+      a("a01", "supported", t("Beide Schläfen im gleichen Winkel fotografieren", "Standart şakak fotoğrafları", "Matched photos of both temples"),
+        explain(t("Gleicher Winkel und Licht nach 90 Tagen.", "90 gün sonra aynı açı ve ışık.", "Match angle and light at 90 days."))),
+      a("a02", "incomplete", t("Täglich ausgekämmte Haare zählen", "Günlük tarakta saç sayımı", "Count shed hairs each day"),
+        explain(t("Bruch lokal schlechter abgebildet.", "Bölgesel kırılmayı yansıtmaz.", "Misses focal breakage."))),
+      a("a03", "alternative", t("Clipposition und Schmerzen protokollieren", "Klips yerini ve ağrıyı kaydet", "Record clip position and pain"),
+        explain(t("Das Tagebuch ergänzt die objektive Verlaufskontrolle.", "Günlük nesnel izlemi tamamlar.", "A diary complements objective assessment.")))
     ]),
-    d("d05", "management", 2, [1, 1], t("Wie gehen Sie in der Kontrolle vor?", "Kontrolde nasıl ilerlersiniz?", "How do you proceed at review?"), [
-      a("a01", "supported", t("Bei unzureichendem Ansprechen Stufe anpassen", "Yanıt yetersizse basamağı uyarlamak", "Adjust the step if response is inadequate"),
-        st("interpretation", "tricho: diameter diversity and miniaturisation", "Die Kontrolle prüft Wirkung und Verträglichkeit.", "Kontrol etki ve toleransı denetler.", "The review checks effect and tolerability.")),
-      a("a02", "incomplete", t("Unverändert weiter trotz fehlender Wirkung", "Etki yokken aynen sürdürmek", "Continue unchanged despite no effect"),
-        st("interpretation", "tricho: diameter diversity and miniaturisation", "Fehlende Wirkung verlangt eine Neubewertung.", "Etki yokluğu yeniden değerlendirme ister.", "Lack of effect requires reassessment.")),
-      a("a03", "unsafe", t("Warnzeichen ignorieren und abwarten", "Uyarıları yok sayıp beklemek", "Ignore warning signs and wait"),
-        st("interpretation", "tricho: diameter diversity and miniaturisation", "Warnzeichen ändern die Dringlichkeit.", "Uyarılar aciliyeti değiştirir.", "Warning signs change urgency.")),
-      a("a04", "alternative", t("Erhaltung nach gutem Ansprechen", "İyi yanıttan sonra idame", "Maintenance after a good response"),
-        st("interpretation", "tricho: diameter diversity and miniaturisation", "Sinnvoll, wenn das Ziel erreicht ist.", "Hedef tuttuysa uygundur.", "Appropriate if the target is met.")),
-    ]),
+    d("d05", "followup", 2, [1, 1], t("Wie reagieren Sie auf diesen Verlauf?", "Bu seyirde ne yaparsınız?", "How would you act on this course?"), [
+      a("a01", "supported", t("Entlastung fortführen", "Yükü azaltmayı sürdür", "Maintain release"),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "incomplete", nextCare[1])] }),
+      a("a02", "incomplete", t("Frisieren demonstrieren lassen", "Toplamayı göstermesini iste", "Watch her style her hair"),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "supported", nextCare[1])] }),
+      a("a03", "incomplete", t("Entfernen und Randbiopsie prüfen", "Ekleri çıkar, kenar biyopsisini değerlendir", "Remove extensions, assess biopsy"),
+        nextCare[0], { adjust: [adj(complication, "supported", nextCare[2]), adj(omission, "incomplete", nextCare[1])] })
+    ])
   ],
-  followup: { delayDays: 28, when: t("Kontrolle nach 4 Wochen", "4 hafta sonra kontrol", "Review after 4 weeks"), scenes: [
-    scene("s01", {"picked": ["d02.a03"]}, t("Die bisherige Behandlung wurde fortgesetzt. Der Befund ist kaum besser.", "Önceki tedavi sürdürüldü. Bulgu neredeyse düzelmedi.", "The previous treatment was continued. The finding is hardly better."), [
-      ["positive", t("Unzureichendes Ansprechen", "Yetersiz yanıt", "Inadequate response")],
+  followup: { delayDays: 90, when: t("Kontrolle nach 90 Tagen", "90 gün sonra kontrol", "Review after 90 days"), scenes: [
+    scene("s01", complication, t("Nach Extensions glatte Lücke.", "Ek saç sonrası düz açıklık.", "Smooth gap after extensions."), [
+      ["neutral", t("Rechts 8 mm ohne erkennbare Ostien.", "Sağda 8 mm ostium seçilmiyor.", "8 mm without visible ostia on right.")]
     ]),
-    scene("s02", null, t("Der vereinbarte Plan wurde umgesetzt. Es geht besser, ganz weg ist es nicht.", "Kararlaştırılan plan uygulandı. Daha iyi ama tamamen geçmedi.", "The agreed plan was followed. It is better but not gone."), [
-      ["positive", t("Teilweises Ansprechen", "Kısmi yanıt", "Partial response")],
+    scene("s02", omission, t("Proben schmerzen weiter.", "Provalar hâlâ ağrılı.", "Rehearsals still hurt."), [
+      ["neutral", t("Frische Bruchhaare links.", "Solda yeni kırıklar.", "New breakage on left.")]
     ]),
+    scene("s03", null, t("Locker gebunden, schmerzfrei.", "Gevşek bağlı, ağrısız.", "Loose ties, painless."), [
+      ["neutral", t("1 cm neue Randhaare.", "Kenarda 1 cm yeni saç.", "1 cm new marginal hairs.")]
+    ])
   ] },
   report: {
-    objective: t("Die leitende Entscheidung dieser Vorstellung treffen.", "Bu başvurunun yönlendirici kararını vermek.", "Make the guiding decision of this visit."),
-    second: t("Vorbehandlung, Morphologie und Sicherheit zusammenführen.", "Ön tedavi, morfoloji ve güvenliği birleştirmek.", "Bring pretreatment, morphology and safety together."),
-    takeaway: st("interpretation", "tricho: diameter diversity and miniaturisation", "Anhaltender Zug kann später vernarben.", "Bu olgunun ana kararı kaynak nota dayanır.", "The main decision of this case rests on the source note."),
-    summary: st("interpretation", "tricho: diameter diversity and miniaturisation", "Patientin, 22 Jahre, Tänzerin. Haarverlust am Haaransatz. Ausdünnung am frontotemporalen Ansatz, einzelne abgebrochene Haare, Zugschmerz", "Kadın hasta, 22 yaşında, dansçı. Saç çizgisinde dökülme. Frontotemporal çizgide incelme, tek tek kırık kıl, çekmede ağrı", "Woman, 22, dancer. Hair loss at the hairline. Thinning at the frontotemporal hairline, a few broken hairs, pain on pull"),
-    diagnosis: st("interpretation", "tricho: diameter diversity and miniaturisation", "Klinische Einordnung: Traktionsbedingter Haarverlust am Haaransatz", "Klinik değerlendirme: Saç çizgisinde traksiyona bağlı dökülme", "Clinical reading: Traction-related hair loss at the hairline"),
-    exam: st("interpretation", "tricho: diameter diversity and miniaturisation", "Untersuchungsbefund: Ausdünnung am frontotemporalen Ansatz, einzelne abgebrochene Haare, Zugschmerz", "Muayene bulgusu: Frontotemporal çizgide incelme, tek tek kırık kıl, çekmede ağrı", "Examination finding: Thinning at the frontotemporal hairline, a few broken hairs, pain on pull"),
-    followup: st("interpretation", "tricho: diameter diversity and miniaturisation", "Kontrolle in wenigen Wochen mit Blick auf Wirkung und Warnzeichen.", "Birkaç hafta sonra etki ve uyarı kontrolü.", "Review in a few weeks looking at effect and warning signs."),
-    changes: st("interpretation", "tricho: diameter diversity and miniaturisation", "Neue Warnzeichen oder ein anderer Verlauf würden den Plan ändern.", "Yeni uyarılar veya farklı seyir planı değiştirirdi.", "New warning signs or a different course would change the plan."),
-    reconsider: st("interpretation", "tricho: diameter diversity and miniaturisation", "Wer nur die Beschwerde hört, übersieht Morphologie und Vorbehandlung.", "Yalnızca yakınmayı dinleyen morfolojiyi ve ön tedaviyi kaçırır.", "Hearing only the complaint misses morphology and pretreatment."),
-    medication: st("interpretation", "tricho: diameter diversity and miniaturisation", "Bisherige Mittel müssen über die Packung geklärt werden.", "Önceki ürünler kutu üzerinden netleştirilmelidir.", "Previous products must be clarified from the pack."),
+    objective: t("Frühe mechanische Schäden erkennen", "Erken mekanik hasarı tanı", "Detect early mechanical damage"),
+    second: t("Anhaltender Zug zerstört Follikel dauerhaft.", "Sürekli çekiş folikülü kalıcı yıkabilir.", "Persistent tension may permanently destroy follicles."),
+    takeaway: explain(t("Schmerzhafte Frisuren ändern, solange die Ostien sichtbar sind.", "Ostiumlar görünürken ağrılı modeli değiştirin.", "Change painful styles while openings remain.")),
+    summary: explain(combine(t("Tänzerin, 22", "Dansçı, kadın, 22", "Female dancer, 22"), t("Lücken an Schläfen", "Şakaklarda açıklık", "Temple gaps"), t("Frühe Traktionsalopezie", "Erken traksiyon alopesisi", "Early traction alopecia"))),
+    diagnosis: explain(combine(t("Frühe Traktionsalopezie", "Erken traksiyon alopesisi", "Early traction alopecia"), t("Erhaltener Saum und Bruch im Zuggebiet.", "Çekilen bölgede ön şerit korunmuş ve saç kırılmış.", "Retained fringe and breakage at tension sites."))),
+    exam: explain(t("Erhaltener Saum und Bruch im Zuggebiet.", "Çekilen bölgede ön şerit korunmuş ve saç kırılmış.", "Retained fringe and breakage at tension sites.")),
+    medication: explain(t("Keine empirische Injektion bei fehlender aktiver Entzündung. Mechanische Entlastung ab heute.", "Aktif iltihap yokken ampirik enjeksiyon yok. Bugün çekişi kaldırın.", "No empirical injections without active inflammation. Release tension today.")),
     differentials: [
-      ddx(t("Unspezifische Reizung", "Özgül olmayan tahriş", "Nonspecific irritation"), st("interpretation", "tricho: diameter diversity and miniaturisation", "Dazu fehlten die typischen Primäreffloreszenzen.", "Buna tipik primer lezyonlar eşlik etmezdi.", "Typical primary lesions would be missing.")),
-      ddx(t("Andere entzündliche Dermatose", "Başka iltihaplı dermatoz", "Other inflammatory dermatosis"), st("interpretation", "tricho: diameter diversity and miniaturisation", "Das bleibt möglich, wenn der Verlauf nicht passt.", "Seyir uymazsa bu mümkün kalır.", "This remains possible if the course does not fit.")),
+      ddx(t("Frontale fibrosierende Alopezie", "Frontal fibrozan alopesi", "Frontal fibrosing alopecia"), explain(t("Ostien und Brauen erhalten, keine bandförmige Narbe.", "Ostiumlar ve kaşlar korunmuş, bant skarı yok.", "Intact openings and brows, no scar band."))),
+      ddx(t("Alopecia areata", "Alopesi areata", "Alopecia areata"), explain(t("Kein glattes rundes Areal abseits der Clips.", "Klips dışında düzgün yuvarlak alan yok.", "No smooth round patch away from clips.")))
     ],
-    safety: [
-      st("interpretation", "tricho: diameter diversity and miniaturisation", "Warnzeichen und Gegenanzeigen vor Therapie prüfen.", "Tedavi öncesi uyarıları ve kontrendikasyonları kontrol etmek.", "Check warning signs and contraindications before treatment."),
-    ],
-    detail: [
-      st("interpretation", "tricho: diameter diversity and miniaturisation", "Anhaltender Zug kann später vernarben.", "Ayrıntı hekim incelemesine bırakılmıştır.", "The detail is left to physician review."),
-    ]
+    safety: [explain(t("Progress trotz Entlastung verlangt erneute Trichoskopie.", "Gevşetmeye rağmen ilerlemede trikoskopiyi tekrarlayın.", "Progression despite release requires repeat trichoscopy."))],
+    detail: [explain(t("Spannungsfrei befestigen, Ansatzpunkte wechseln.", "Germeden tutturun, yer değiştirin.", "Secure without tension and rotate attachment sites."))],
+    followup: explain(t("Gleicher Winkel und Licht nach 90 Tagen.", "90 gün sonra aynı açı ve ışık.", "Match angle and light at 90 days.")),
+    changes: nextCare[2],
+    reconsider: nextCare[1]
   },
-  gaps: [
-    t("Einzelne Dosierungen und Intervalle sind redaktionell und brauchen ärztliche Prüfung.", "Bazı dozlar ve aralıklar editör seçimidir, hekim incelemesi gerekir.", "Some doses and intervals are editorial and need physician review."),
-  ]
+  gaps: [t("Biopsieschwelle bei erhaltenem Saum?", "Ön şerit korunmuşsa biyopsi eşiği?", "Biopsy threshold with retained fringe?")]
 })

@@ -1,161 +1,138 @@
-import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
+import { a, adj, d, ddx, e, i, q, scene, st, t, visit } from './format.mjs'
 
-// Chronic venous leg ulcer without clear infection
+const sources = "ucv: pp. 30, 34, 37–38, 70 | komp: p. 29, multicomponent systems"
+const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
+const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
+
+// First matching condition governs both the return scene and its decision.
+const complication = { picked: ['d02.a03'] }
+const omission = {"not": {"tested": ["i01"]}}
+const nextCare = [
+    explain(t("Flächenrückgang spricht für Wirksamkeit.", "Alan küçülmesi etkiyi destekler.", "Area reduction supports response.")),
+    explain(t("Sichere Kompression nicht weiter verzögern.", "Güvenli kompresyonu daha fazla geciktirmeyin.", "Avoid further delay to safe compression.")),
+    explain(t("Akute Ischämie unabhängig vom alten ABI ausschließen.", "Eski ABI’dan bağımsız akut iskemiyi dışlayın.", "Exclude acute ischaemia regardless of prior ABI."))
+  ]
+
 export default visit({
-  id: "sim-950", skill: "safety", level: "advanced",
-  patient: { who: t("Patientin, 74 Jahre, Rentnerin", "Kadın hasta, 74 yaşında, emekli", "Woman, 74, retired"), visit: t("Offenes Bein ohne klares Infektzeichen", "Belirgin enfeksiyon bulgusu olmayan açık bacak", "Open leg without clear signs of infection") },
-  opening: t("Am Innenknöchel ist seit Wochen eine offene Stelle. Es nässt, aber ich habe kein Fieber. Die Wade ist abends dick.", "İç ayak bileğimde haftalardır açık bir yer var. Sulanıyor ama ateşim yok. Baldırım akşamları şiş.", "There has been an open spot on the inner ankle for weeks. It weeps, but I have no fever. The calf is thick in the evening."),
+  id: "sim-950", skill: "safety", level: "resident",
+  patient: { who: t("Rentnerin, 74", "Emekli, kadın, 74", "Retired woman, 74"), visit: t("Offenes Bein", "Bacak yarası", "Open leg wound") },
+  opening: t("Die Kompresse ist morgens gelb. Meine Nachbarin sagt, jetzt muss ein Antibiotikum her.", "Sabah gazlı bez sarı. Komşum artık antibiyotik gerek diyor.", "The pad is yellow in the morning. My neighbour says it's antibiotic time."),
   history: [
-    q("q01", "complaint", "useful", t("Was stört Sie heute am meisten?", "Bugün sizi en çok ne rahatsız ediyor?", "What bothers you most today?"),
-      t("Am Innenknöchel ist seit Wochen eine offene Stelle. Es nässt, aber ich habe kein Fieber. Die Wade ist abends dick.", "İç ayak bileğimde haftalardır açık bir yer var. Sulanıyor ama ateşim yok. Baldırım akşamları şiş.", "There has been an open spot on the inner ankle for weeks. It weeps, but I have no fever. The calf is thick in the evening."),
-      "positive", t("Aktuelle Hauptbeschwerde", "Güncel ana yakınma", "Current main complaint")),
-    q("q02", "onset", "useful", t("Seit wann besteht das, und wie hat es sich entwickelt?", "Bu ne zamandır var, nasıl gelişti?", "How long has this been present, and how has it developed?"),
-      t("Seit mehreren Wochen bis Monaten, nicht nur seit gestern.", "Birkaç hafta ile ay arası, yalnızca dünden beri değil.", "For several weeks to months, not only since yesterday."),
-      "positive", t("Längerer Verlauf", "Uzun seyir", "Longer course")),
-    q("q03", "medication", "key", t("Welche Mittel haben Sie benutzt, und haben Sie die Packung dabei?", "Hangi ürünleri kullandınız, kutu yanınızda mı?", "Which products have you used, and do you have the pack?"),
-      t("Eine Creme, den Namen weiß ich nicht sicher. Die Packung habe ich dabei.", "Bir krem, adından emin değilim. Kutu yanımda.", "A cream, I am not sure of the name. I have the pack with me."),
-      "neutral", t("Packung liegt vor", "Kutu mevcut", "Pack is available"), { med: "m01", why: st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q04", "application", "key", t("Wie oft und wie haben Sie die Creme wirklich benutzt?", "Kremi gerçekte ne sıklıkla ve nasıl kullandınız?", "How often and how did you actually use the cream?"),
-      t("Fast täglich, aber oft nur dünn und unregelmäßig.", "Neredeyse her gün ama çoğu zaman ince ve düzensiz.", "Almost daily, but often only thinly and irregularly."),
-      "positive", t("Anwendung nicht durchgehend gesichert", "Uygulama kesintisiz doğrulanmadı", "Use not fully confirmed"), { after: { asked: ["q03"] }, why: st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q05", "previous", "useful", t("Was wurde früher schon versucht?", "Daha önce ne denendi?", "What has been tried before?"),
-      t("Hausmittel und eine Creme vom Hausarzt.", "Ev yöntemleri ve aile hekiminden bir krem.", "Home remedies and a cream from the GP."),
-      "positive", t("Vorbehandlung ohne klaren Wirkstoff", "Etkeni net olmayan ön tedavi", "Pretreatment without a clear ingredient")),
-    q("q06", "adverse", "useful", t("Hat die bisherige Behandlung Beschwerden gemacht?", "Önceki tedavi yakınma yaptı mı?", "Did previous treatment cause complaints?"),
-      t("Manchmal Brennen oder Spannen.", "Bazen yanma veya gerginlik.", "Sometimes burning or tightness."),
-      "positive", t("Gelegentliches Brennen", "Ara sıra yanma", "Occasional burning")),
-    q("q07", "comorbid", "useful", t("Haben Sie andere Erkrankungen oder nehmen Sie Medikamente?", "Başka hastalığınız var mı, ilaç alıyor musunuz?", "Do you have other conditions or take medicines?"),
-      t("Nichts Regelmäßiges.", "Düzenli bir şey yok.", "Nothing regular."),
-      "negative", t("Keine Dauermedikation angegeben", "Sürekli ilaç bildirilmiyor", "No regular medicine reported")),
-    q("q08", "allergy", "useful", t("Gab es Unverträglichkeiten gegen Medikamente?", "İlaçlara intolerans oldu mu?", "Have there been intolerances to medicines?"),
-      t("Nicht dass ich wüsste.", "Bildiğim kadarıyla yok.", "Not that I know of."),
-      "negative", t("Keine bekannte Unverträglichkeit", "Bilinen intolerans yok", "No known intolerance")),
-    q("q09", "occupation", "useful", t("Was machen Sie beruflich, und spielt das eine Rolle?", "Mesleğiniz nedir, bunun rolü var mı?", "What is your job, and does it play a role?"),
-      t("Patientin, 74 Jahre, Rentnerin", "Kadın hasta, 74 yaşında, emekli", "Woman, 74, retired"),
-      "positive", t("Beruf angegeben", "Meslek bildirildi", "Occupation stated")),
-    q("q10", "psychosocial", "useful", t("Wie sehr belastet Sie das im Alltag?", "Bu günlük hayatta sizi ne kadar yüklüyor?", "How much does this burden you in daily life?"),
-      t("Es stört bei der Arbeit und im Umgang mit anderen.", "İşte ve insanlarla ilişkide rahatsız ediyor.", "It bothers me at work and with other people."),
-      "positive", t("Alltagsbelastung angegeben", "Günlük yük bildirildi", "Daily burden reported")),
-    q("q11", "expectations", "useful", t("Was erwarten Sie von der heutigen Vorstellung?", "Bugünkü başvurudan ne bekliyorsunuz?", "What do you expect from today’s visit?"),
-      t("Eine klare Einschätzung und einen Plan, der im Alltag klappt.", "Net bir değerlendirme ve günlük hayatta işleyen bir plan.", "A clear assessment and a plan that works in daily life."),
-      "positive", t("Wunsch nach klarem Plan", "Net plan isteği", "Wish for a clear plan")),
-    q("q12", "family", "background", t("Gibt es ähnliche Beschwerden in der Familie?", "Ailede benzer yakınmalar var mı?", "Are there similar complaints in the family?"),
-      t("Nicht bekannt.", "Bilinen yok.", "None known."),
-      "negative", t("Keine familiäre Angabe", "Aile öyküsü yok", "No family history given")),
+    q("q01", "onset", "useful", t("Wie entstand die Wunde?", "Yara nasıl başladı?", "How did it start?"),
+      t("Vor 10 Wochen links am Knöchel angestoßen.", "10 hafta önce sol bileğimi çarptım.", "Bumped my left ankle 10 weeks ago."), "positive", t("Trauma linker Knöchel vor 10 Wochen", "10 hafta önce sol bileğimi çarptım.", "Bumped my left ankle 10 weeks ago.")),
+    q("q02", "symptoms", "key", t("Schwellung im Tagesverlauf?", "Şişlik gün içinde nasıl?", "Swelling pattern?"),
+      t("Abends passen die Schuhe nicht, morgens besser.", "Akşam ayakkabım olmuyor, sabah daha iyi.", "Shoes tight by evening, better mornings."), "positive", t("Abendliche Schwellung mit morgendlicher Besserung", "Akşam ayakkabım olmuyor, sabah daha iyi.", "Shoes tight by evening, better mornings."), { why: explain(t("Lageabhängiges Ödem stützt Stauung.", "Pozisyona bağlı ödem göllenmeyi destekler.", "Dependent swelling supports congestion.")) }),
+    q("q03", "symptoms", "safety", t("Ruheschmerz, kalte Zehen oder Gehpausen?", "İstirahat ağrısı, soğuk parmak, yürürken durma?", "Rest pain, cold toes or walking stops?"),
+      t("Keine, ich gehe täglich einkaufen.", "Hiçbiri yok, her gün alışverişe yürürüm.", "None, I walk to shops daily."), "negative", t("Keine Ruheschmerzen, kalten Zehen oder Gehpausen", "Hiçbiri yok, her gün alışverişe yürürüm.", "None, I walk to shops daily."), { why: explain(t("Beschwerdefreiheit ersetzt Druckmessung nicht.", "Belirtisizlik basınç ölçümünün yerini tutmaz.", "No symptoms cannot substitute for pressure measurement.")) }),
+    q("q04", "symptoms", "useful", t("Fieber oder mehr Wundschmerz?", "Ateş veya artan yara ağrısı?", "Fever or more wound pain?"),
+      t("Kein Fieber, seit Wochen 2/10.", "Ateş yok, haftalardır 2/10.", "No fever, 2/10 for weeks."), "negative", t("Afebril, Schmerz stabil 2/10", "Ateş yok, haftalardır 2/10.", "No fever, 2/10 for weeks.")),
+    q("q05", "comorbid", "useful", t("Luftnot im Liegen oder Herzschwäche?", "Yatınca nefes darlığı veya kalp yetmezliği?", "Orthopnoea or heart failure?"),
+      t("Nein, flach schlafen geht.", "Hayır düz yatabiliyorum.", "No, comfortable lying flat."), "negative", t("Keine Orthopnoe oder bekannte Herzschwäche", "Hayır düz yatabiliyorum.", "No, comfortable lying flat.")),
+    q("q06", "previous", "useful", t("Frühere Gefäßprobleme?", "Eski damar sorunları?", "Previous vascular disease?"),
+      t("Seit Jahrzehnten Krampfadern.", "On yıllardır varis.", "Varicose veins for decades."), "positive", t("Langjährige Varikosis", "On yıllardır varis.", "Varicose veins for decades.")),
+    q("q07", "application", "useful", t("Wundversorgung bisher?", "Şimdiye kadar yara bakımı?", "Dressings so far?"),
+      t("Tochter spült täglich mit Kochsalz und legt Mull auf.", "Kızım her gün serum fizyolojikle yıkayıp gazlı bez koyuyor.", "Daughter rinses daily with saline and applies gauze."), "positive", t("Täglich Kochsalzspülung und Mull durch Tochter", "Kızım her gün serum fizyolojikle yıkayıp gazlı bez koyuyor.", "Daughter rinses daily with saline and applies gauze.")),
+    q("q08", "adherence", "useful", t("Kompression versucht?", "Kompresyon denediniz mi?", "Compression tried?"),
+      t("Alte Strümpfe seit 2 Jahren nicht mehr angezogen, Hände zu steif.", "Ellerim sert, eski çorapları 2 yıldır giyemedim.", "Hands too stiff for old stockings for 2 years."), "positive", t("Seit 2 Jahren keine Strümpfe wegen eingeschränkter Handbeweglichkeit", "Ellerim sert, eski çorapları 2 yıldır giyemedim.", "Hands too stiff for old stockings for 2 years."), { after: { asked: ["q07"] } }),
+    q("q09", "allergy", "useful", t("Reaktionen auf Auflagen?", "Örtü reaksiyonu?", "Dressing reactions?"),
+      t("Bisher keine Hautreaktion.", "Henüz cilt reaksiyonu yok.", "No skin reaction so far."), "negative", t("Keine Auflagenreaktion", "Henüz cilt reaksiyonu yok.", "No skin reaction so far.")),
+    q("q10", "medication", "useful", t("Antibiotika zuletzt?", "Son antibiyotik?", "Recent antibiotics?"),
+      t("Dieses Jahr keine.", "Bu yıl hiç yok.", "None this year."), "negative", t("Dieses Jahr keine Antibiose", "Bu yıl hiç yok.", "None this year.")),
+    q("q11", "contacts", "useful", t("Wer kann beim Anlegen helfen?", "Sarmaya kim yardım edebilir?", "Who could help apply the wrap?"),
+      t("Meine Tochter würde es sich zeigen lassen.", "Kızım öğrenmek istiyor.", "My daughter would like to learn."), "positive", t("Tochter zur Anleitung bereit", "Kızım öğrenmek istiyor.", "My daughter would like to learn."), { after: { asked: ["q08"] } }),
+    q("q12", "previous", "useful", t("Frühere offene Stellen?", "Eski yara var mı?", "Any earlier wounds?"),
+      t("Am selben Bein vor 3 Jahren, nach Wickeln abgeheilt.", "Aynı bacakta 3 yıl önce, bandajla kapandı.", "Same leg 3 years ago, healed with bandaging."), "positive", t("Ipsilateraler Vorbefund vor 3 Jahren, Heilung unter Wickelung", "Aynı bacakta 3 yıl önce, bandajla kapandı.", "Same leg 3 years ago, healed with bandaging."), { after: { asked: ["q06"] } })
   ],
-  meds: [
-    med("m01", t("Bisherige Creme", "Önceki krem", "Previous cream"), "interpretation", "", [
-      ["ingredient", t("Wirkstoff noch zu klären", "Etken madde henüz netleşmedi", "Ingredient still to be clarified")],
-      ["use", t("Unregelmäßig", "Düzensiz", "Irregular")],
-    ]),
-  ],
+  meds: [],
   exam: [
-    e("e01", "key", t("Betroffene Region bei gutem Licht untersuchen", "Etkilenen bölgeyi iyi ışıkta incelemek", "Examine the affected region in good light"), [
-      ["distribution", "positive", t("Offene Stelle am Innenknöchel, Stauungszeichen, Pulse tastbar, kein Fieber", "İç malleolde açık yara, staz bulguları, nabızlar alınıyor, ateş yok", "Open sore at the medial malleolus, stasis signs, pulses palpable, no fever")],
-      ["secondary", "positive", t("Kratzspuren oder Schuppung je nach Bild", "Tabloya göre kaşıma izi veya skuam", "Scratch marks or scale depending on the picture")],
-      ["other", "negative", t("Keine Fieberzeichen", "Ateş bulgusu yok", "No signs of fever")],
-    ], { why: st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Morphologie und Verteilung tragen die Einordnung.", "Morfoloji ve dağılım değerlendirmeyi taşır.", "Morphology and distribution carry the reading.") }),
-    e("e02", "useful", t("Angrenzende Haut und Nägel mitbeurteilen", "Komşu deri ve tırnakları da değerlendirmek", "Also assess adjacent skin and nails"), [
-      ["nails", "neutral", t("Nägel mitbeurteilt, Befund dokumentiert", "Tırnaklar değerlendirildi, bulgu kaydedildi", "Nails assessed, finding documented")],
+    e("e01", "useful", t("Wunde ausmessen", "Yarayı ölç", "Measure wound"), [
+      ["extent", "positive", t("Links über Innenknöchel flacher unregelmäßiger Defekt 4 × 3 cm, 70 % Granulation, dünner Fibrinfilm, klares gelbes Exsudat.", "Sol iç malleol üstünde yüzeyel düzensiz 4 × 3 cm defekt, %70 granülasyon, ince fibrin, berrak sarı eksüda.", "Shallow irregular 4 × 3 cm defect above left medial malleolus, 70% granulation, thin fibrin, clear yellow exudate.")]
     ]),
-    e("e03", "useful", t("Allgemeinzustand kurz prüfen", "Genel durumu kısaca kontrol etmek", "Briefly check general condition"), [
-      ["general", "negative", t("Wirkt nicht akut krank", "Akut hasta görünmüyor", "Does not look acutely ill")],
+    e("e02", "useful", t("Umgebung", "Çevre", "Surrounding skin"), [
+      ["colour", "positive", t("Braune Pigmentierung, eindrückbares Ödem und Varizen, keine fortschreitende Rötung oder Überwärmung.", "Kahverengi pigment, gode bırakan ödem ve varis, yayılan eritem veya ısı artışı yok.", "Brown pigmentation, pitting oedema and varices, no spreading redness or heat.")]
     ]),
+    e("e03", "useful", t("Fußperfusion", "Ayak perfüzyonu", "Foot perfusion"), [
+      ["palpation", "positive", t("Fuß warm, Pulse durch Ödem schwer tastbar.", "Ayak sıcak, ödemden nabızlar zor alınıyor.", "Warm foot, pulses difficult through oedema.")]
+    ])
   ],
   tests: [
-    i("i01", "now", t("Gezielte Probe oder Messung je nach Fragestellung", "Soruya göre hedefli örnek veya ölçüm", "Targeted sample or measurement according to the question"), "neutral",
-      t("Heute geplant oder durchgeführt, Ergebnis je nach Test", "Bugün planlandı veya yapıldı, sonuç teste göre", "Planned or done today, result depending on the test"), "supported",
-      st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Die Untersuchung soll die Entscheidung tragen.", "İnceleme kararı taşımalıdır.", "The investigation should carry the decision.")),
-    i("i02", "later", t("Weiterführende Diagnostik mit späterem Ergebnis", "Sonucu sonra gelen ileri inceleme", "Further diagnostics with a later result"), "unknown",
-      t("Ergebnis steht aus", "Sonuç bekleniyor", "Result pending"), "conditional",
-      st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Sinnvoll, wenn der erste Schritt die Frage nicht klärt.", "İlk adım soruyu netleştirmezse yararlıdır.", "Useful if the first step does not settle the question.")),
-    i("i03", "now", t("Ungezieltes Routinelabor ohne Fragestellung", "Sorusuz hedefsiz rutin laboratuvar", "Untargeted routine labs without a question"), "neutral",
-      t("Nicht bestimmt", "Bakılmadı", "Not measured"), "unnecessary",
-      st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Ohne klinische Frage heute nicht nötig.", "Klinik soru yokken bugün gerekli değil.", "Not needed today without a clinical question.")),
+    i("i01", "now", t("Dopplerdrücke links", "Solda Doppler basınçları", "Left Doppler pressures"), "positive", t("Arm 130 mmHg, Knöchel 130 mmHg, ABI 1,0, Zehe 82 mmHg.", "Kol 130 mmHg, bilek 130 mmHg, ABI 1,0, parmak 82 mmHg.", "Arm 130 mmHg, ankle 130 mmHg, ABI 1.0, toe 82 mmHg."),
+      "supported", explain(t("Hier kein Druckhinweis auf relevante arterielle Einschränkung.", "Basınçlar belirgin arter sorunu düşündürmüyor.", "No pressure evidence of significant arterial impairment here."))),
+    i("i02", "later", t("Farbduplex der Beinvenen", "Bacak toplardamar renkli Doppleri", "Leg vein duplex"), "positive", t("Reflux der V. saphena magna links, tiefe Venen durchgängig.", "Sol büyük safende reflü, derin venler açık.", "Left great saphenous reflux, patent deep veins."),
+      "supported", explain(t("Kausale Refluxbehandlung früh mitplanen.", "Reflü tedavisini erkenden planlayın.", "Plan early evaluation for reflux intervention."))),
+    i("i03", "none", t("Routinemäßiger Wundabstrich", "Rutin yara sürüntüsü", "Routine wound swab"), "unavailable", t("Keine mikrobiologische Probe.", "Mikrobiyolojik örnek yok.", "No microbiology sample."),
+      "unnecessary", explain(t("Kolonisation allein steuert keine Antibiotikagabe.", "Kolonizasyon tek başına antibiyotik gerekçesi değildir.", "Colonisation alone does not direct antibiotics.")))
   ],
   steps: [
-    d("d01", "differential", 1, [1, 2], t("Wie ordnen Sie den Befund ein?", "Bulguyu nasıl değerlendirirsiniz?", "How do you classify the findings?"), [
-      a("a01", "supported", t("Chronisches Ulcus cruris venosum ohne klare Infektion", "Belirgin enfeksiyonu olmayan kronik venöz bacak ülseri", "Chronic venous leg ulcer without clear infection"),
-        st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Morphologie und Verlauf tragen diese Einordnung.", "Morfoloji ve seyir bu değerlendirmeyi taşır.", "Morphology and course carry this reading.")),
-      a("a02", "incomplete", t("Nur unspezifische Reizung", "Yalnızca özgül olmayan tahriş ve önceki seyri kaydetmek", "Only nonspecific irritation"),
-        st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Das erklärt den typischen Befund nicht.", "Bu tipik bulguyu açıklamaz.", "This does not explain the typical finding.")),
-      a("a03", "conditional", t("Andere Ursache bei neuem Warnzeichen und den bisherigen Verlauf notieren", "Yeni uyarıda başka neden", "Other cause if a new warning appears and note the previous course"),
-        st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Nur bei Fieber, rascher Ausbreitung oder Schmerz.", "Yalnızca ateş, hızlı yayılma veya ağrıda.", "Only with fever, rapid spread or pain.")),
-      a("a04", "incomplete", t("Rein kosmetisches Problem", "Yalnızca kozmetik sorun", "Purely cosmetic problem"),
-        st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Beschwerden und Befund sprechen dagegen.", "Yakınma ve bulgu buna karşıdır.", "Complaints and findings argue against this.")),
+    d("d01", "differential", 1, [1, 1], t("Wahrscheinliche Ursache?", "Olası neden?", "Likely cause?"), [
+      a("a01", "supported", t("Venöses Ulcus cruris", "Venöz bacak ülseri", "Venous leg ulcer"),
+        explain(t("Mediale Lage, Stauungspigment und Tagesödem.", "Medial konum, staz pigmenti ve gün sonu ödemi.", "Medial site, stasis pigment and dependent oedema."))),
+      a("a02", "conditional", t("Gemischtes Gefäßulkus", "Karma damar ülseri", "Mixed vascular ulcer"),
+        explain(t("Bei verminderten Drücken neu gewichten.", "Düşük basınçta tekrar değerlendirin.", "Reconsider if pressures reduced."))),
+      a("a03", "incomplete", t("Bakteriell infizierte Wunde", "Bakteriyel enfekte yara", "Bacterially infected wound"),
+        explain(t("Seröses Exsudat ohne zunehmende Entzündung.", "Artan inflamasyon olmadan seröz eksüda.", "Serous fluid without progressive inflammation.")))
     ]),
-    d("d02", "management", 1, [1, 1], t("Was ist heute der richtige Schritt?", "Bugün doğru adım nedir?", "What is the right step today?"), [
-      a("a01", "supported", t("ABI messen, Kompression nach Gefäßbefund erklären", "ABI ölçmek, damar bulgusuna göre kompresyonu anlatmak", "Measure ABI, explain compression according to vascular findings"),
-        st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Vor Kompression sollen Kontraindikationen und der ABI geprüft werden.", "Kaynak notu bu kararı destekler.", "The source note supports this decision.")),
-      a("a02", "alternative", t("Engmaschig kontrollieren und Plan schriftlich geben", "Sık kontrol etmek ve planı yazılı vermek", "Review closely and give the plan in writing"),
-        st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Vertretbar, wenn die Diagnose noch unsicher ist.", "Tanı hâlâ belirsizse kabul edilebilir.", "Acceptable if the diagnosis is still uncertain.")),
-      a("a03", "incomplete", t("Kompression ohne Gefäßprüfung beginnen", "Damar kontrolü olmadan kompresyon başlamak ve önceki seyri kaydetmek", "Start compression without vascular assessment and note the previous course"),
-        st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Das lässt die Ursache oder das Versagen unbearbeitet.", "Bu, nedeni veya başarısızlığı işlemez bırakır.", "This leaves the cause or the failure unaddressed.")),
-      a("a04", "unsafe", t("Ohne Untersuchung sofort stark behandeln", "İncelemeden hemen güçlü tedavi etmek", "Treat strongly at once without examination"),
-        st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Ohne Befund und Gegenanzeigen ist das unsicher.", "Bulgu ve kontrendikasyon olmadan bu güvensizdir.", "Without findings and contraindications this is unsafe.")),
+    d("d02", "management", 1, [1, 1], t("Versorgung?", "Bakım?", "Care plan?"), [
+      a("a01", "supported", t("Kompression nach Druckmessung mit Wundauflage", "Basınca göre kompresyon ve yara örtüsü", "Pressure-guided compression with dressing"),
+        explain(t("Mehrkomponentenverband nach arterieller Prüfung, nicht haftende saugende Auflage.", "Arter değerlendirmesi sonrası çok bileşenli bandaj ve yapışmayan emici örtü.", "Multicomponent wrap after arterial assessment with nonadherent absorbent dressing."))),
+      a("a02", "alternative", t("Adaptives System nach Perfusionsprüfung", "Perfüzyon kontrolüyle ayarlanabilir sistem", "Adjustable system after perfusion check"),
+        explain(t("Bei steifen Händen Hilfsperson einweisen.", "Eller sertse yardımcıyı eğitin.", "Train a helper for limited dexterity."))),
+      a("a03", "unsafe", t("Fest wickeln auch bei kalten schmerzhaften Zehen", "Soğuk ağrılı parmaklarda da sıkı sar", "Tight wrap despite painful cold toes"),
+        explain(t("Ischämiezeichen erfordern sofortige Entlastung.", "İskemi bulgusunda basıyı hemen kaldırın.", "Ischaemic signs require immediate release."))),
+      a("a04", "conditional", t("Reduzierte Kompression nach Gefäßbefund", "Damar bulgusuna göre düşük kompresyon", "Reduced compression by vascular findings"),
+        explain(t("Bei mäßiger arterieller Mitbeteiligung individuell prüfen. Hier sprechen die Werte für Standarddruck.", "Orta arter tutulumunda bireysel değerlendirin. Burada değerler standart basıncı destekliyor.", "Consider individually with moderate arterial disease. These readings support standard pressure.")))
     ]),
-    d("d03", "counselling", 1, [2, 3], t("Was muss die Person heute mitnehmen?", "Kişi bugün neyi öğrenmiş olarak çıkmalı?", "What must the person take away today?"), [
-      a("a01", "supported", t("Plan und Warnzeichen erklären", "Planı ve uyarıları anlatmak", "Explain the plan and warning signs"),
-        st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Das sichert die Umsetzung.", "Bu uygulamayı güvenceye alır.", "This secures implementation.")),
-      a("a02", "supported", t("Bisherige Mittel mitbringen lassen", "Önceki ürünleri getirtmek", "Have previous products brought in"),
-        st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Ohne Wirkstoff bleibt die Beurteilung unsicher.", "Etken madde olmadan değerlendirme belirsiz kalır.", "Without the ingredient the assessment stays uncertain.")),
-      a("a03", "supported", t("Kontrolle fest vereinbaren", "Kontrolü sabitlemek", "Fix a review appointment"),
-        st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Ein festes Intervall verhindert Abbruch.", "Sabit aralık bırakmayı önler.", "A fixed interval prevents drop-out.")),
-      a("a04", "incomplete", t("Nur abwarten ohne Plan und den bisherigen Verlauf notieren", "Plansız yalnızca beklemek", "Only wait without a plan and note the previous course"),
-        st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Ohne Plan bleibt der Verlauf unklar.", "Plan olmadan seyir belirsiz kalır.", "Without a plan the course stays unclear.")),
+    d("d03", "counselling", 1, [1, 1], t("Gelbe Auflage?", "Sarı örtü?", "Yellow pad?"), [
+      a("a01", "supported", t("Exsudat steuern, kein Antibiotikum", "Eksüdayı yönet, antibiyotik verme", "Manage exudate, no antibiotic"),
+        explain(t("Keine klinischen Infektzeichen, Wechsel nach Sättigung.", "Klinik enfeksiyon yok, doygunluğa göre değişim.", "No clinical infection, change according to saturation."))),
+      a("a02", "incomplete", t("Oral bis Auflage trocken bleibt", "Örtü kuruyana kadar oral antibiyotik", "Oral antibiotic until dressing dry"),
+        explain(t("Antibiotika senken keinen Stauungsdruck.", "Antibiyotik staz basıncını düşürmez.", "Antibiotics cannot lower stasis pressure."))),
+      a("a03", "alternative", t("Saugende Auflage und engmaschige Inspektion", "Emici örtü ve yakın gözlem", "Absorbent pad and close inspection"),
+        explain(t("Umgebende Haut vor Mazeration schützen.", "Çevre deriyi maserasyondan koruyun.", "Protect surrounding skin from maceration.")))
     ]),
-    d("d04", "followup", 1, [1, 1], t("Welche Kontrolle vereinbaren Sie?", "Nasıl bir kontrol planlarsınız?", "What review do you arrange?"), [
-      a("a01", "supported", t("Kontrolle in wenigen Wochen", "Birkaç hafta sonra kontrol", "Review in a few weeks"),
-        st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Ein festes Intervall erlaubt die Beurteilung.", "Sabit aralık değerlendirmeye izin verir.", "A fixed interval allows judgement.")),
-      a("a02", "incomplete", t("Nur bei Bedarf wiederkommen", "Yalnızca gerekirse gelmek", "Return only if needed"),
-        st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Dann fehlt der Zeitpunkt für die nächste Stufe.", "O zaman sonraki basamağın zamanı kalmaz.", "Then the moment for the next step is missing.")),
-      a("a03", "incomplete", t("Schon nach zwei Tagen Endurteil", "Daha iki gün sonra nihai karar", "Final judgement after only two days"),
-        st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Zu früh.", "Çok erken.", "Too early.")),
-      a("a04", "alternative", t("Kontrolle nach acht Wochen", "Sekiz hafta sonra kontrol", "Review after eight weeks"),
-        st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Möglich, wenn der Verlauf stabil ist.", "Seyir sabitse mümkün.", "Possible if the course is stable.")),
+    d("d04", "followup", 1, [1, 1], t("Bei ausbleibender Heilung?", "İyileşmezse?", "Failure to heal?"), [
+      a("a01", "supported", t("Ursache und Biopsiebedarf prüfen", "Nedeni ve biyopsiyi değerlendir", "Review cause and biopsy need"),
+        explain(t("Nach 6 Wochen adäquater Therapie ohne Heilungstendenz bei unklarer Genese biopsieren, bei Tumorverdacht sofort.", "Uygun tedaviyle 6 haftada düzelme yok ve neden belirsizse biyopsi, tümör şüphesinde hemen.", "Biopsy if cause uncertain without progress after 6 weeks of adequate therapy, immediately if tumour suspected."))),
+      a("a02", "incomplete", t("Nur Saugstärke der Auflage erhöhen", "Yalnız örtü emiciliğini artır", "Increase dressing absorbency alone"),
+        explain(t("Übersieht alternative Ursachen.", "Alternatif nedenleri atlar.", "Misses alternative aetiologies.")))
     ]),
-    d("d05", "management", 2, [1, 1], t("Wie gehen Sie in der Kontrolle vor?", "Kontrolde nasıl ilerlersiniz?", "How do you proceed at review?"), [
-      a("a01", "supported", t("Bei unzureichendem Ansprechen Stufe anpassen", "Yanıt yetersizse basamağı uyarlamak", "Adjust the step if response is inadequate"),
-        st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Die Kontrolle prüft Wirkung und Verträglichkeit.", "Kontrol etki ve toleransı denetler.", "The review checks effect and tolerability.")),
-      a("a02", "incomplete", t("Unverändert weiter trotz fehlender Wirkung", "Etki yokken aynen sürdürmek", "Continue unchanged despite no effect"),
-        st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Fehlende Wirkung verlangt eine Neubewertung.", "Etki yokluğu yeniden değerlendirme ister.", "Lack of effect requires reassessment.")),
-      a("a03", "unsafe", t("Warnzeichen ignorieren und abwarten", "Uyarıları yok sayıp beklemek", "Ignore warning signs and wait"),
-        st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Warnzeichen ändern die Dringlichkeit.", "Uyarılar aciliyeti değiştirir.", "Warning signs change urgency.")),
-      a("a04", "alternative", t("Erhaltung nach gutem Ansprechen", "İyi yanıttan sonra idame", "Maintenance after a good response"),
-        st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Sinnvoll, wenn das Ziel erreicht ist.", "Hedef tuttuysa uygundur.", "Appropriate if the target is met.")),
-    ]),
+    d("d05", "followup", 2, [1, 1], t("Wie reagieren Sie auf diesen Verlauf?", "Bu seyirde ne yaparsınız?", "How would you act on this course?"), [
+      a("a01", "supported", t("Kompression und Refluxabklärung", "Kompresyon ve reflü incelemesi", "Compression and reflux review"),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "incomplete", nextCare[1])] }),
+      a("a02", "incomplete", t("Heute Durchblutung messen", "Bugün perfüzyonu ölç", "Measure perfusion today"),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "supported", nextCare[1])] }),
+      a("a03", "incomplete", t("Sofort abnehmen, akut Gefäße prüfen", "Hemen çıkar, acil damar incelemesi", "Remove now, urgent vascular exam"),
+        nextCare[0], { adjust: [adj(complication, "supported", nextCare[2]), adj(omission, "incomplete", nextCare[1])] })
+    ])
   ],
-  followup: { delayDays: 28, when: t("Kontrolle nach 4 Wochen", "4 hafta sonra kontrol", "Review after 4 weeks"), scenes: [
-    scene("s01", {"picked": ["d02.a03"]}, t("Die bisherige Behandlung wurde fortgesetzt. Der Befund ist kaum besser.", "Önceki tedavi sürdürüldü. Bulgu neredeyse düzelmedi.", "The previous treatment was continued. The finding is hardly better."), [
-      ["positive", t("Unzureichendes Ansprechen", "Yetersiz yanıt", "Inadequate response")],
+  followup: { delayDays: 14, when: t("Kontrolle nach 14 Tagen", "14 gün sonra kontrol", "Review after 14 days"), scenes: [
+    scene("s01", complication, t("Beim heutigen Neuverband plötzlich Schmerz.", "Bugünkü yeni bandajda ani ağrı.", "Sudden pain during today's rewrap."), [
+      ["neutral", t("Zehen kalt und blass, Schmerz 8/10.", "Parmaklar soğuk soluk, ağrı 8/10.", "Cold pale toes, pain 8/10.")]
     ]),
-    scene("s02", null, t("Der vereinbarte Plan wurde umgesetzt. Es geht besser, ganz weg ist es nicht.", "Kararlaştırılan plan uygulandı. Daha iyi ama tamamen geçmedi.", "The agreed plan was followed. It is better but not gone."), [
-      ["positive", t("Teilweises Ansprechen", "Kısmi yanıt", "Partial response")],
+    scene("s02", omission, t("Ohne Druckwerte bislang nur Auflage.", "Basınç ölçülmedi, yalnız örtü kullanıldı.", "Dressings only pending pressures."), [
+      ["neutral", t("4 × 3 cm, abends weiter Ödem.", "4 × 3 cm, akşam ödemi sürüyor.", "4 × 3 cm, persistent evening oedema.")]
     ]),
+    scene("s03", null, t("Tochter hilft beim Verband.", "Kızı pansumana yardım ediyor.", "Daughter helps with wraps."), [
+      ["neutral", t("3 × 2 cm, Ödem rückläufig.", "3 × 2 cm, ödem geriliyor.", "3 × 2 cm, less oedema.")]
+    ])
   ] },
   report: {
-    objective: t("Die leitende Entscheidung dieser Vorstellung treffen.", "Bu başvurunun yönlendirici kararını vermek.", "Make the guiding decision of this visit."),
-    second: t("Vorbehandlung, Morphologie und Sicherheit zusammenführen.", "Ön tedavi, morfoloji ve güvenliği birleştirmek.", "Bring pretreatment, morphology and safety together."),
-    takeaway: st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Vor Kompression sollen Kontraindikationen und der ABI geprüft werden.", "Bu olgunun ana kararı kaynak nota dayanır.", "The main decision of this case rests on the source note."),
-    summary: st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Patientin, 74 Jahre, Rentnerin. Offenes Bein ohne klares Infektzeichen. Offene Stelle am Innenknöchel, Stauungszeichen, Pulse tastbar, kein Fieber", "Kadın hasta, 74 yaşında, emekli. Belirgin enfeksiyon bulgusu olmayan açık bacak. İç malleolde açık yara, staz bulguları, nabızlar alınıyor, ateş yok", "Woman, 74, retired. Open leg without clear signs of infection. Open sore at the medial malleolus, stasis signs, pulses palpable, no fever"),
-    diagnosis: st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Klinische Einordnung: Chronisches Ulcus cruris venosum ohne klare Infektion", "Klinik değerlendirme: Belirgin enfeksiyonu olmayan kronik venöz bacak ülseri", "Clinical reading: Chronic venous leg ulcer without clear infection"),
-    exam: st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Untersuchungsbefund: Offene Stelle am Innenknöchel, Stauungszeichen, Pulse tastbar, kein Fieber", "Muayene bulgusu: İç malleolde açık yara, staz bulguları, nabızlar alınıyor, ateş yok", "Examination finding: Open sore at the medial malleolus, stasis signs, pulses palpable, no fever"),
-    followup: st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Kontrolle in wenigen Wochen mit Blick auf Wirkung und Warnzeichen.", "Birkaç hafta sonra etki ve uyarı kontrolü.", "Review in a few weeks looking at effect and warning signs."),
-    changes: st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Neue Warnzeichen oder ein anderer Verlauf würden den Plan ändern.", "Yeni uyarılar veya farklı seyir planı değiştirirdi.", "New warning signs or a different course would change the plan."),
-    reconsider: st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Wer nur die Beschwerde hört, übersieht Morphologie und Vorbehandlung.", "Yalnızca yakınmayı dinleyen morfolojiyi ve ön tedaviyi kaçırır.", "Hearing only the complaint misses morphology and pretreatment."),
-    medication: st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Bisherige Mittel müssen über die Packung geklärt werden.", "Önceki ürünler kutu üzerinden netleştirilmelidir.", "Previous products must be clarified from the pack."),
+    objective: t("Perfusion vor Kompression prüfen", "Kompresyon öncesi perfüzyon", "Assess perfusion before compression"),
+    second: t("Keine klinischen Infektzeichen, Wechsel nach Sättigung.", "Klinik enfeksiyon yok, doygunluğa göre değişim.", "No clinical infection, change according to saturation."),
+    takeaway: explain(t("Gelbliches Sekret allein ist kein Infektionsnachweis.", "Sarı sıvı tek başına enfeksiyon göstermez.", "Yellow exudate alone cannot diagnose infection.")),
+    summary: explain(combine(t("Rentnerin, 74", "Emekli, kadın, 74", "Retired woman, 74"), t("Offenes Bein", "Bacak yarası", "Open leg wound"), t("Venöses Ulcus cruris", "Venöz bacak ülseri", "Venous leg ulcer"))),
+    diagnosis: explain(combine(t("Venöses Ulcus cruris", "Venöz bacak ülseri", "Venous leg ulcer"), t("Mediale Lage, Stauungspigment und Tagesödem.", "Medial konum, staz pigmenti ve gün sonu ödemi.", "Medial site, stasis pigment and dependent oedema."))),
+    exam: explain(t("Mediale Lage, Stauungspigment und Tagesödem.", "Medial konum, staz pigmenti ve gün sonu ödemi.", "Medial site, stasis pigment and dependent oedema.")),
+    medication: explain(t("Hier nach unauffälligen Drücken gepolstertes Mehrkomponentensystem mit etwa 40 mmHg am Knöchel durch geschulte Kraft. Zehen sofort prüfen, Verband früh kontrollieren, Gehtraining.", "Burada normal basınçlarla eğitimli personel bilekte yaklaşık 40 mmHg sağlayan pedli çok bileşenli sistem uygular. Parmakları hemen, bandajı erken kontrol edin, yürüyüş önerin.", "Here after normal pressures, trained application of a padded multicomponent system at about 40 mmHg at ankle. Check toes immediately, review wrap early and encourage walking.")),
     differentials: [
-      ddx(t("Unspezifische Reizung", "Özgül olmayan tahriş", "Nonspecific irritation"), st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Dazu fehlten die typischen Primäreffloreszenzen.", "Buna tipik primer lezyonlar eşlik etmezdi.", "Typical primary lesions would be missing.")),
-      ddx(t("Andere entzündliche Dermatose", "Başka iltihaplı dermatoz", "Other inflammatory dermatosis"), st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Das bleibt möglich, wenn der Verlauf nicht passt.", "Seyir uymazsa bu mümkün kalır.", "This remains possible if the course does not fit.")),
+      ddx(t("Gemischtes Gefäßulkus", "Karma damar ülseri", "Mixed vascular ulcer"), explain(t("Bei verminderten Drücken neu gewichten.", "Düşük basınçta tekrar değerlendirin.", "Reconsider if pressures reduced."))),
+      ddx(t("Bakteriell infizierte Wunde", "Bakteriyel enfekte yara", "Bacterially infected wound"), explain(t("Seröses Exsudat ohne zunehmende Entzündung.", "Artan inflamasyon olmadan seröz eksüda.", "Serous fluid without progressive inflammation.")))
     ],
-    safety: [
-      st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Warnzeichen und Gegenanzeigen vor Therapie prüfen.", "Tedavi öncesi uyarıları ve kontrendikasyonları kontrol etmek.", "Check warning signs and contraindications before treatment."),
-    ],
-    detail: [
-      st("interpretation", "ucv: ABI before compression, compression as standard, contraindications", "Vor Kompression sollen Kontraindikationen und der ABI geprüft werden.", "Ayrıntı hekim incelemesine bırakılmıştır.", "The detail is left to physician review."),
-    ]
+    safety: [explain(t("Keine Standardkompression bei kritischer Ischämie oder dekompensierter Herzinsuffizienz. Fieber oder rasche Rötung sofort prüfen.", "Kritik iskemi veya dekompanse kalp yetmezliğinde standart kompresyon yok. Ateş ve hızla yayılan eritemi hemen inceleyin.", "Avoid standard compression with critical ischaemia or decompensated heart failure. Review fever or spreading redness immediately."))],
+    detail: [explain(t("Mehrkomponentenverband nach arterieller Prüfung, nicht haftende saugende Auflage.", "Arter değerlendirmesi sonrası çok bileşenli bandaj ve yapışmayan emici örtü.", "Multicomponent wrap after arterial assessment with nonadherent absorbent dressing."))],
+    followup: explain(t("Nach 6 Wochen adäquater Therapie ohne Heilungstendenz bei unklarer Genese biopsieren, bei Tumorverdacht sofort.", "Uygun tedaviyle 6 haftada düzelme yok ve neden belirsizse biyopsi, tümör şüphesinde hemen.", "Biopsy if cause uncertain without progress after 6 weeks of adequate therapy, immediately if tumour suspected.")),
+    changes: nextCare[2],
+    reconsider: nextCare[1]
   },
-  gaps: [
-    t("Einzelne Dosierungen und Intervalle sind redaktionell und brauchen ärztliche Prüfung.", "Bazı dozlar ve aralıklar editör seçimidir, hekim incelemesi gerekir.", "Some doses and intervals are editorial and need physician review."),
-  ]
+  gaps: [t("Lokales System und Zeitpunkt der Refluxintervention?", "Yerel sistem ve reflü girişimi zamanı?", "Local device and timing of reflux intervention?")]
 })

@@ -1,6 +1,10 @@
 import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
 
 // Adult female acne with hormonal history and treatment selection.
+const alarm = { picked: ['d02.a03'] }
+const warning = st("guideline", "khk: 4.3–4.4", "Migräne mit Aura spricht gegen kombinierte hormonelle Kontrazeption. Neue Sehstörungen sofort neurologisch abklären.", "Auralı migrende kombine hormonal kontrasepsiyon kontrendikedir. Yeni görme bozukluğu acil nörolojik değerlendirme gerektirir.", "Migraine with aura contraindicates combined hormonal contraception. New visual symptoms require immediate neurological assessment.")
+const routine = { adjust: [adj(alarm, "unsafe", warning)] }
+
 export default visit({
   id: "sim-924", skill: "history", level: "resident",
   patient: { who: t("Patientin, 31 Jahre, Steuerfachangestellte", "Kadın hasta, 31 yaşında, vergi memuru", "Woman, 31, tax clerk"), visit: t("Erstvorstellung, Kinn und Unterkiefer", "İlk başvuru, çene ve alt çene", "First visit, chin and jawline") },
@@ -75,33 +79,33 @@ export default visit({
   ],
   steps: [
     d("d01", "differential", 1, [1, 2], t("Wie ordnen Sie den Befund ein?", "Bulguyu nasıl değerlendirirsiniz?", "How do you classify the findings?"), [
-      a("a01", "supported", t("Erwachsenenform mit hormonellem Bezug", "Hormonal ilişkili erişkin form", "Adult form with a hormonal link"),
+      a("a01", "supported", t("Zyklusabhängige Akne", "Döngüyle ilişkili akne", "Cycle-related acne"),
         st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Kinn, Zyklus und Haarwuchs tragen diese Einordnung.", "Çene, döngü ve kıl bu değerlendirmeyi taşır.", "Chin, cycle and hair carry this reading.")),
-      a("a02", "incomplete", t("Nur Kosmetikreaktion", "Yalnızca kozmetik tepki ve önceki seyri kaydetmek", "Only a cosmetic reaction and note the previous course"),
+      a("a02", "incomplete", t("Nur Kosmetikreaktion", "Yalnızca kozmetik tepki", "Only a cosmetic reaction"),
         st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Komedonen und Knoten sprechen dagegen.", "Komedon ve nodüller buna karşıdır.", "Comedones and nodules argue against this.")),
-      a("a03", "conditional", t("Andere hormonelle Störung und den bisherigen Verlauf notieren", "Başka hormonal bozukluk", "Other hormonal disorder"),
+      a("a03", "conditional", t("Andere hormonelle Störung", "Başka hormonal bozukluk", "Other hormonal disorder"),
         st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Bei weiterem Haarausfall oder Galaktorrhoe neu prüfen.", "Ek saç dökülmesi veya galaktorede yeniden bakılır.", "Reassess if hair loss or galactorrhoea appears.")),
       a("a04", "incomplete", t("Reine Rosazea", "Yalnızca rozase", "Pure rosacea"),
         st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Komedonen und Zyklusbezug passen nicht.", "Komedon ve döngü ilişkisi uymaz.", "Comedones and cycle link do not fit.")),
     ]),
     d("d02", "management", 1, [1, 1], t("Welche Therapie wählen Sie heute?", "Bugün hangi tedaviyi seçersiniz?", "Which treatment do you choose today?"), [
-      a("a01", "supported", t("Topische Kombination, hormonelle Option ohne Pille besprechen", "Topikal kombinasyon, hapsız hormonal seçeneği konuşmak", "Topical combination, discuss a hormonal option without the pill"),
+      a("a01", "supported", t("Lokal kombinieren, Antiandrogen besprechen", "Topikal kombinasyon ve antiandrojen görüşmesi", "Topical combination, discuss antiandrogens"),
         st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Die Leitlinie nennt bei Frauen Spironolacton off-label neben topischer Therapie. Migräne mit Aura spricht gegen kombinierte Pille.", "Kılavuz kadınlarda topikal tedavi yanında spironolaktonu endikasyon dışı sayar. Auralı migren kombine hapa karşıdır.", "The guideline lists spironolactone off-label in women beside topical therapy. Migraine with aura argues against a combined pill.")),
-      a("a02", "alternative", t("Nur topische Fixkombination für 12 Wochen und den bisherigen Verlauf notieren", "Yalnızca 12 hafta topikal sabit kombinasyon ve önceki seyri kaydetmek", "Only a topical fixed combination for 12 weeks"),
+      a("a02", "alternative", t("Nur topische Fixkombination für 12 Wochen", "Yalnızca 12 hafta topikal sabit kombinasyon", "Only a topical fixed combination for 12 weeks"),
         st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Vertretbar als erster Schritt, wenn sie keine weitere Option will.", "Başka seçenek istemezse ilk adım olarak kabul edilebilir.", "Acceptable as a first step if she wants no further option.")),
-      a("a03", "incomplete", t("Kombinierte Pille trotz Migräne mit Aura", "Auralı migrene rağmen kombine hap", "Combined pill despite migraine with aura"),
+      a("a03", "unsafe", t("Östrogenhaltige Kombinationspille verordnen", "Östrojen içeren kombine hap reçete et", "Prescribe a combined estrogen-containing pill"),
         st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Migräne mit Aura ist eine Gegenanzeige für kombinierte hormonelle Kontrazeption.", "Auralı migren kombine hormonal korunma için kontrendikasyondur.", "Migraine with aura is a contraindication to combined hormonal contraception.")),
-      a("a04", "unsafe", t("Isotretinoin ohne Verhütungsplan beginnen", "Korunma planı olmadan izotretinoin başlamak", "Start isotretinoin without a contraception plan and note the previous course"),
+      a("a04", "unsafe", t("Isotretinoin ohne Verhütungsplan beginnen", "Korunma planı olmadan izotretinoin başlamak", "Start isotretinoin without a contraception plan"),
         st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Ohne sichere Verhütung darf das nicht begonnen werden.", "Güvenli korunma olmadan başlanamaz.", "This must not be started without reliable contraception.")),
     ]),
     d("d03", "counselling", 1, [2, 3], t("Was erklären Sie ihr?", "Ona ne anlatırsınız?", "What do you explain to her?"), [
-      a("a01", "supported", t("Wirkung erst nach Wochen beurteilen", "Etkiyi ancak haftalar sonra değerlendirmek", "Judge effect only after weeks"),
+      a("a01", "supported", t("Wirkung braucht Wochen", "Etki haftalar alır", "Allow several weeks"),
         st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Frühes Abbrechen verhindert ein Urteil.", "Erken bırakmak değerlendirmeyi engeller.", "Stopping early prevents a judgement.")),
       a("a02", "supported", t("Kinn nicht ausdrücken", "Çeneyi sıkmamak", "Do not squeeze the chin"),
         st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Das mindert Flecken und Narben.", "Bu leke ve izi azaltır.", "This reduces marks and scars.")),
       a("a03", "supported", t("Zyklus weiter notieren", "Döngüyü kaydetmeye devam etmek", "Keep noting the cycle"),
         st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Der Verlauf steuert die nächste Stufe.", "Seyir sonraki basamağı yönlendirir.", "The course steers the next step.")),
-      a("a04", "incomplete", t("Nur die Ernährung umstellen und den bisherigen Verlauf notieren", "Yalnızca beslenmeyi değiştirmek ve önceki seyri kaydetmek", "Only change the diet and note the previous course"),
+      a("a04", "incomplete", t("Nur die Ernährung umstellen", "Yalnızca beslenmeyi değiştirmek", "Only change the diet"),
         st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Das ersetzt keine Behandlung.", "Bu tedavinin yerini tutmaz.", "This does not replace treatment.")),
     ]),
     d("d04", "followup", 1, [1, 1], t("Welche Kontrolle planen Sie?", "Nasıl bir kontrol planlarsınız?", "What review do you plan?"), [
@@ -116,18 +120,21 @@ export default visit({
     ]),
     d("d05", "management", 2, [1, 1], t("Wie gehen Sie in der Kontrolle vor?", "Kontrolde nasıl ilerlersiniz?", "How do you proceed at review?"), [
       a("a01", "supported", t("Bei unzureichendem Ansprechen nächste Stufe anbieten", "Yanıt yetersizse sonraki basamağı önermek", "Offer the next step if response is inadequate"),
-        st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Nach 12 Wochen soll bei fehlendem Ziel eine Änderung angeboten werden.", "12 hafta sonra hedef yoksa değişiklik önerilmelidir.", "After 12 weeks a change should be offered if the target is missed.")),
+        st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Nach 12 Wochen soll bei fehlendem Ziel eine Änderung angeboten werden.", "12 hafta sonra hedef yoksa değişiklik önerilmelidir.", "After 12 weeks a change should be offered if the target is missed."), routine),
       a("a02", "incomplete", t("Unverändert weiter trotz neuer Knoten", "Yeni nodüllere rağmen aynen sürdürmek", "Continue unchanged despite new nodules"),
-        st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Neue Knoten verlangen eine Neubewertung.", "Yeni nodüller yeniden değerlendirme ister.", "New nodules require reassessment.")),
+        st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Neue Knoten verlangen eine Neubewertung.", "Yeni nodüller yeniden değerlendirme ister.", "New nodules require reassessment."), routine),
       a("a03", "unsafe", t("Pille trotz Migräne mit Aura beginnen", "Auralı migrene rağmen hap başlamak", "Start the pill despite migraine with aura"),
-        st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Das bleibt kontraindiziert.", "Bu kontrendike kalır.", "This remains contraindicated.")),
-      a("a04", "alternative", t("Topisch erhalten nach gutem Ansprechen und den bisherigen Verlauf notieren", "İyi yanıttan sonra topikal idame", "Topical maintenance after a good response"),
-        st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Sinnvoll, wenn das Ziel erreicht ist.", "Hedef tuttuysa uygundur.", "Appropriate if the target is met.")),
+        st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Das bleibt kontraindiziert.", "Bu kontrendike kalır.", "This remains contraindicated."), routine),
+      a("a04", "alternative", t("Topisch erhalten nach gutem Ansprechen", "İyi yanıttan sonra topikal idame", "Topical maintenance after a good response"),
+        st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Sinnvoll, wenn das Ziel erreicht ist.", "Hedef tuttuysa uygundur.", "Appropriate if the target is met."), routine),
+      a("a05", "unnecessary", t("Kombinationspille absetzen und sofort notfallmäßig abklären", "Kombine hapı kes ve derhal acil değerlendirmeye yönlendir", "Stop the combined pill and arrange emergency assessment now"),
+        st("interpretation", "", "Der stabile Verlauf zeigt diese Warnzeichen nicht.", "Bu stabil seyirde söz konusu alarm bulguları yok.", "The stable course lacks these warning signs."),
+        { adjust: [adj(alarm, "supported", warning)] })
     ]),
   ],
   followup: { delayDays: 84, when: t("Kontrolle nach 12 Wochen", "12 hafta sonra kontrol", "Review after 12 weeks"), scenes: [
-    scene("s01", {"picked": ["d02.a03"]}, t("Sie hat die Pille bekommen. Seit drei Wochen Kopfschmerzen mit Flimmern.", "Hap almış. Üç haftadır ışık çakmasıyla baş ağrısı.", "She was given the pill. For three weeks headache with flickering lights."), [
-      ["positive", t("Neue Kopfschmerzen mit Aura unter kombinierter Pille", "Kombine hap altında auralı yeni baş ağrısı", "New headache with aura on the combined pill")],
+    scene("s01", alarm, t("Unter der Kombinationspille treten gerade neue Sehstörungen und Kopfschmerzen auf.", "Kombine hap kullanırken şu anda yeni görme bozukluğu ve baş ağrısı başladı.", "New visual symptoms and headache have just developed on the combined pill."), [
+      ["positive", t("Neue Sehstörung mit Kopfschmerz unter kombinierter Pille", "Kombine hap kullanırken baş ağrısıyla yeni görme bozukluğu", "New visual symptoms with headache on the combined pill")],
     ]),
     scene("s02", null, t("Die Schübe vor der Periode sind seltener. Ganz weg sind sie nicht.", "Adet öncesi ataklar seyreldi. Tamamen geçmedi.", "Flares before the period are rarer. They are not gone."), [
       ["positive", t("Weniger Papeln am Kinn, Zyklus weiter unregelmäßig", "Çenede daha az papül, döngü hâlâ düzensiz", "Fewer chin papules, cycle still irregular")],

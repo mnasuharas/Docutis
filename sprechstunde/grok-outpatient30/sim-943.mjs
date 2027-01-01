@@ -1,161 +1,136 @@
 import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
 
-// Psoriasis before a biologic with infection screening
+const sources = "psl: pp. 22–23, 174–176 | sec: 4.1–4.5"
+const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
+const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
+
+// First matching condition governs both the return scene and its decision.
+const complication = { picked: ['d02.a03'] }
+const omission = {"not": {"tested": ["i01"]}}
+const nextCare = [
+    explain(t("Freigabe und Kontrollweg dokumentieren.", "Onay ve izlemi belgeleyin.", "Record clearance and surveillance.")),
+    explain(t("Fehlender Befund ist nicht negativ.", "Eksik sonuç negatif değildir.", "Missing results are not negative.")),
+    explain(t("Ansteckungsfähigkeit bis zur Klärung berücksichtigen.", "Netleşene kadar bulaş riskini gözetin.", "Consider transmission until resolved."))
+  ]
+
 export default visit({
-  id: "sim-943", skill: "safety", level: "advanced",
-  patient: { who: t("Patientin, 50 Jahre, Köchin", "Kadın hasta, 50 yaşında, aşçı", "Woman, 50, cook"), visit: t("Beratung vor Systemtherapie", "Sistemik tedavi öncesi danışmanlık", "Counselling before systemic therapy") },
-  opening: t("Man hat mir Spritzen gegen die Schuppenflechte angeboten. Ich hatte früher Tuberkulose. Was muss vorher geklärt werden?", "Deri hastalığım için iğne önerildi. Eskiden tüberküloz geçirdim. Önceden ne netleşmeli?", "Injections for my skin disease were offered to me. I had tuberculosis before. What must be clarified first?"),
+  id: "sim-943", skill: "safety", level: "resident",
+  patient: { who: t("Köchin, 50", "Aşçı, kadın, 50", "Female cook, 50"), visit: t("Termin vor erster Spritze", "İlk iğne öncesi", "Before first injection") },
+  opening: t("Der Pen liegt noch in der Apotheke. Kann ich heute anfangen? Ich habe extra freigenommen.", "Kalem hâlâ eczanede. Bugün başlasam? Özellikle izin aldım.", "The pen is still at the pharmacy. Can I start today? I took leave."),
   history: [
-    q("q01", "complaint", "useful", t("Was stört Sie heute am meisten?", "Bugün sizi en çok ne rahatsız ediyor?", "What bothers you most today?"),
-      t("Man hat mir Spritzen gegen die Schuppenflechte angeboten. Ich hatte früher Tuberkulose. Was muss vorher geklärt werden?", "Deri hastalığım için iğne önerildi. Eskiden tüberküloz geçirdim. Önceden ne netleşmeli?", "Injections for my skin disease were offered to me. I had tuberculosis before. What must be clarified first?"),
-      "positive", t("Aktuelle Hauptbeschwerde", "Güncel ana yakınma", "Current main complaint")),
-    q("q02", "onset", "useful", t("Seit wann besteht das, und wie hat es sich entwickelt?", "Bu ne zamandır var, nasıl gelişti?", "How long has this been present, and how has it developed?"),
-      t("Seit mehreren Wochen bis Monaten, nicht nur seit gestern.", "Birkaç hafta ile ay arası, yalnızca dünden beri değil.", "For several weeks to months, not only since yesterday."),
-      "positive", t("Längerer Verlauf", "Uzun seyir", "Longer course")),
-    q("q03", "medication", "key", t("Welche Mittel haben Sie benutzt, und haben Sie die Packung dabei?", "Hangi ürünleri kullandınız, kutu yanınızda mı?", "Which products have you used, and do you have the pack?"),
-      t("Eine Creme, den Namen weiß ich nicht sicher. Die Packung habe ich dabei.", "Bir krem, adından emin değilim. Kutu yanımda.", "A cream, I am not sure of the name. I have the pack with me."),
-      "neutral", t("Packung liegt vor", "Kutu mevcut", "Pack is available"), { med: "m01", why: st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q04", "application", "key", t("Wie oft und wie haben Sie die Creme wirklich benutzt?", "Kremi gerçekte ne sıklıkla ve nasıl kullandınız?", "How often and how did you actually use the cream?"),
-      t("Fast täglich, aber oft nur dünn und unregelmäßig.", "Neredeyse her gün ama çoğu zaman ince ve düzensiz.", "Almost daily, but often only thinly and irregularly."),
-      "positive", t("Anwendung nicht durchgehend gesichert", "Uygulama kesintisiz doğrulanmadı", "Use not fully confirmed"), { after: { asked: ["q03"] }, why: st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q05", "previous", "useful", t("Was wurde früher schon versucht?", "Daha önce ne denendi?", "What has been tried before?"),
-      t("Hausmittel und eine Creme vom Hausarzt.", "Ev yöntemleri ve aile hekiminden bir krem.", "Home remedies and a cream from the GP."),
-      "positive", t("Vorbehandlung ohne klaren Wirkstoff", "Etkeni net olmayan ön tedavi", "Pretreatment without a clear ingredient")),
-    q("q06", "adverse", "useful", t("Hat die bisherige Behandlung Beschwerden gemacht?", "Önceki tedavi yakınma yaptı mı?", "Did previous treatment cause complaints?"),
-      t("Manchmal Brennen oder Spannen.", "Bazen yanma veya gerginlik.", "Sometimes burning or tightness."),
-      "positive", t("Gelegentliches Brennen", "Ara sıra yanma", "Occasional burning")),
-    q("q07", "comorbid", "useful", t("Haben Sie andere Erkrankungen oder nehmen Sie Medikamente?", "Başka hastalığınız var mı, ilaç alıyor musunuz?", "Do you have other conditions or take medicines?"),
-      t("Nichts Regelmäßiges.", "Düzenli bir şey yok.", "Nothing regular."),
-      "negative", t("Keine Dauermedikation angegeben", "Sürekli ilaç bildirilmiyor", "No regular medicine reported")),
-    q("q08", "allergy", "useful", t("Gab es Unverträglichkeiten gegen Medikamente?", "İlaçlara intolerans oldu mu?", "Have there been intolerances to medicines?"),
-      t("Nicht dass ich wüsste.", "Bildiğim kadarıyla yok.", "Not that I know of."),
-      "negative", t("Keine bekannte Unverträglichkeit", "Bilinen intolerans yok", "No known intolerance")),
-    q("q09", "occupation", "useful", t("Was machen Sie beruflich, und spielt das eine Rolle?", "Mesleğiniz nedir, bunun rolü var mı?", "What is your job, and does it play a role?"),
-      t("Patientin, 50 Jahre, Köchin", "Kadın hasta, 50 yaşında, aşçı", "Woman, 50, cook"),
-      "positive", t("Beruf angegeben", "Meslek bildirildi", "Occupation stated")),
-    q("q10", "psychosocial", "useful", t("Wie sehr belastet Sie das im Alltag?", "Bu günlük hayatta sizi ne kadar yüklüyor?", "How much does this burden you in daily life?"),
-      t("Es stört bei der Arbeit und im Umgang mit anderen.", "İşte ve insanlarla ilişkide rahatsız ediyor.", "It bothers me at work and with other people."),
-      "positive", t("Alltagsbelastung angegeben", "Günlük yük bildirildi", "Daily burden reported")),
-    q("q11", "expectations", "useful", t("Was erwarten Sie von der heutigen Vorstellung?", "Bugünkü başvurudan ne bekliyorsunuz?", "What do you expect from today’s visit?"),
-      t("Eine klare Einschätzung und einen Plan, der im Alltag klappt.", "Net bir değerlendirme ve günlük hayatta işleyen bir plan.", "A clear assessment and a plan that works in daily life."),
-      "positive", t("Wunsch nach klarem Plan", "Net plan isteği", "Wish for a clear plan")),
-    q("q12", "family", "background", t("Gibt es ähnliche Beschwerden in der Familie?", "Ailede benzer yakınmalar var mı?", "Are there similar complaints in the family?"),
-      t("Nicht bekannt.", "Bilinen yok.", "None known."),
-      "negative", t("Keine familiäre Angabe", "Aile öyküsü yok", "No family history given")),
+    q("q01", "previous", "useful", t("Warum Umstellung?", "Neden değişim?", "Why switch?"),
+      t("Trotz Licht und Cremes neue Herde.", "Işık ve kreme rağmen yeni odaklar.", "New lesions despite light and creams."), "positive", t("Neue Herde trotz UV und Lokaltherapie", "Işık ve kreme rağmen yeni odaklar.", "New lesions despite light and creams.")),
+    q("q02", "medication", "useful", t("Welcher Pen?", "Hangi kalem?", "Which pen?"),
+      t("Im Brief steht Secukinumab, noch nie gespritzt.", "Raporda sekukinumab, hiç başlamadım.", "Letter says secukinumab, never injected."), "positive", t("Secukinumab geplant, noch keine Injektion", "Raporda sekukinumab, hiç başlamadım.", "Letter says secukinumab, never injected."), { med: "m01" }),
+    q("q03", "contacts", "safety", t("Tuberkulose im Umfeld?", "Çevrede tüberküloz?", "TB exposure?"),
+      t("Mein Vater wurde vor Jahren wegen Lungentuberkulose isoliert.", "Babam yıllar önce akciğer tüberkülozuyla izole edildi.", "Father was isolated for pulmonary TB years ago."), "positive", t("Vater wegen Lungentuberkulose isoliert", "Babam yıllar önce akciğer tüberkülozuyla izole edildi.", "Father was isolated for pulmonary TB years ago."), { why: explain(t("Haushaltsnähe verändert das Expositionsrisiko.", "Ev içi yakınlık riski değiştirir.", "Household proximity changes exposure risk.")) }),
+    q("q04", "environment", "useful", t("Damals zusammen gewohnt?", "O zaman birlikte miydiniz?", "Living together then?"),
+      t("Ja, ich wurde nie nachuntersucht.", "Evet, hiç taranmadım.", "Yes, I never had follow-up."), "positive", t("Damals gemeinsamer Haushalt ohne Nachuntersuchung", "Evet, hiç taranmadım.", "Yes, I never had follow-up."), { after: { asked: ["q03"] } }),
+    q("q05", "symptoms", "safety", t("Husten, Bluthusten oder Fieber?", "Öksürük, kanlı balgam veya ateş?", "Cough, haemoptysis or fever?"),
+      t("Keines davon.", "Hiçbiri yok.", "None of those."), "negative", t("Kein Husten, Bluthusten oder Fieber", "Hiçbiri yok.", "None of those."), { why: explain(t("Symptomfreiheit schließt aktive TB nicht allein aus.", "Belirtisizlik aktif TB’yi tek başına dışlamaz.", "Absence of symptoms alone cannot exclude active TB.")) }),
+    q("q06", "symptoms", "useful", t("Gewichtsverlust oder Nachtschweiß?", "Kilo kaybı veya gece terlemesi?", "Weight loss or night sweats?"),
+      t("Gewicht stabil, Bett trocken.", "Kilo sabit, gece terlemem yok.", "Stable weight, dry nights."), "negative", t("Kein Gewichtsverlust oder Nachtschweiß", "Kilo sabit, gece terlemem yok.", "Stable weight, dry nights.")),
+    q("q07", "comorbid", "useful", t("Hepatitis oder chronische Infekte?", "Hepatit veya kronik enfeksiyon?", "Hepatitis or chronic infections?"),
+      t("Mir nicht bekannt.", "Bildiğim kadarıyla yok.", "None I know of."), "negative", t("Keine Hepatitis oder chronische Infektion bekannt", "Bildiğim kadarıyla yok.", "None I know of.")),
+    q("q08", "previous", "useful", t("Impfunterlagen?", "Aşı belgeleri?", "Vaccination record?"),
+      t("Impfbuch von gestern dabei.", "Dün aldığım kart yanımda.", "Brought the record from yesterday."), "positive", t("Impfbuch vorhanden", "Dün aldığım kart yanımda.", "Brought the record from yesterday.")),
+    q("q09", "medication", "useful", t("Weitere Immunsuppression?", "Başka immün baskı?", "Other immunosuppression?"),
+      t("Keine Tabletten oder Spritzen.", "Hap ve iğne yok.", "No tablets or injections."), "negative", t("Keine weitere Immunsuppression", "Hap ve iğne yok.", "No tablets or injections.")),
+    q("q10", "reproductive", "useful", t("Schwangerschaft geplant oder möglich?", "Gebelik planı veya ihtimali?", "Pregnant or planning?"),
+      t("Nein, postmenopausal.", "Hayır, menopozdayım.", "No, postmenopausal."), "negative", t("Postmenopausal", "Hayır, menopozdayım.", "No, postmenopausal.")),
+    q("q11", "contacts", "useful", t("Vorbeugende Medikamente erhalten?", "Koruyucu ilaç aldınız mı?", "Any preventive course?"),
+      t("Nein, auch keine Unterlagen vom Gesundheitsamt.", "Hayır, sağlık dairesinden belge de yok.", "No, no public health records either."), "negative", t("Keine frühere Prävention oder Unterlagen", "Hayır, sağlık dairesinden belge de yok.", "No, no public health records either."), { after: { asked: ["q04"] } })
   ],
   meds: [
-    med("m01", t("Bisherige Creme", "Önceki krem", "Previous cream"), "interpretation", "", [
-      ["ingredient", t("Wirkstoff noch zu klären", "Etken madde henüz netleşmedi", "Ingredient still to be clarified")],
-      ["use", t("Unregelmäßig", "Düzensiz", "Irregular")],
-    ]),
+    med("m01", t("Secukinumab", "Sekukinumab", "Secukinumab"), "interpretation", "", [["ingredient", t("Secukinumab", "Sekukinumab", "Secukinumab")], ["form", t("300 mg Fertigpen", "300 mg hazır kalem", "300 mg prefilled pen")]])
   ],
   exam: [
-    e("e01", "key", t("Betroffene Region bei gutem Licht untersuchen", "Etkilenen bölgeyi iyi ışıkta incelemek", "Examine the affected region in good light"), [
-      ["distribution", "positive", t("Bekannte schuppende Plaques, aktuell mäßige Aktivität", "Bilinen skuamlı plaklar, şu an orta aktivite", "Known scaly plaques, currently moderate activity")],
-      ["secondary", "positive", t("Kratzspuren oder Schuppung je nach Bild", "Tabloya göre kaşıma izi veya skuam", "Scratch marks or scale depending on the picture")],
-      ["other", "negative", t("Keine Fieberzeichen", "Ateş bulgusu yok", "No signs of fever")],
-    ], { why: st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Morphologie und Verteilung tragen die Einordnung.", "Morfoloji ve dağılım değerlendirmeyi taşır.", "Morphology and distribution carry the reading.") }),
-    e("e02", "useful", t("Angrenzende Haut und Nägel mitbeurteilen", "Komşu deri ve tırnakları da değerlendirmek", "Also assess adjacent skin and nails"), [
-      ["nails", "neutral", t("Nägel mitbeurteilt, Befund dokumentiert", "Tırnaklar değerlendirildi, bulgu kaydedildi", "Nails assessed, finding documented")],
+    e("e01", "useful", t("Ausdehnung", "Yaygınlık", "Extent"), [
+      ["primary", "positive", t("Infiltrierte silbrig schuppende Streckseitenplaques, PASI 14, BSA 15 %.", "İnfiltre gümüş skuamlı ekstansör plaklar, PASI 14, BSA %15.", "Indurated silvery extensor plaques, PASI 14, BSA 15%.")]
     ]),
-    e("e03", "useful", t("Allgemeinzustand kurz prüfen", "Genel durumu kısaca kontrol etmek", "Briefly check general condition"), [
-      ["general", "negative", t("Wirkt nicht akut krank", "Akut hasta görünmüyor", "Does not look acutely ill")],
+    e("e02", "useful", t("Lymphstationen", "Lenf alanları", "Node stations"), [
+      ["nodes", "negative", t("Keine tastbare zervikale oder supraklavikuläre Vergrößerung.", "Servikal ve supraklaviküler büyüme yok.", "No enlarged cervical or supraclavicular nodes.")]
     ]),
+    e("e03", "useful", t("Allgemeinzustand", "Genel durum", "General state"), [
+      ["general", "positive", t("Wach, 36,7 °C, ruhige Atmung.", "Uyanık, 36,7 °C, rahat solunum.", "Alert, 36.7 °C, breathing comfortably.")]
+    ])
   ],
   tests: [
-    i("i01", "now", t("Gezielte Probe oder Messung je nach Fragestellung", "Soruya göre hedefli örnek veya ölçüm", "Targeted sample or measurement according to the question"), "neutral",
-      t("Heute geplant oder durchgeführt, Ergebnis je nach Test", "Bugün planlandı veya yapıldı, sonuç teste göre", "Planned or done today, result depending on the test"), "supported",
-      st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Die Untersuchung soll die Entscheidung tragen.", "İnceleme kararı taşımalıdır.", "The investigation should carry the decision.")),
-    i("i02", "later", t("Weiterführende Diagnostik mit späterem Ergebnis", "Sonucu sonra gelen ileri inceleme", "Further diagnostics with a later result"), "unknown",
-      t("Ergebnis steht aus", "Sonuç bekleniyor", "Result pending"), "conditional",
-      st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Sinnvoll, wenn der erste Schritt die Frage nicht klärt.", "İlk adım soruyu netleştirmezse yararlıdır.", "Useful if the first step does not settle the question.")),
-    i("i03", "now", t("Ungezieltes Routinelabor ohne Fragestellung", "Sorusuz hedefsiz rutin laboratuvar", "Untargeted routine labs without a question"), "neutral",
-      t("Nicht bestimmt", "Bakılmadı", "Not measured"), "unnecessary",
-      st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Ohne klinische Frage heute nicht nötig.", "Klinik soru yokken bugün gerekli değil.", "Not needed today without a clinical question.")),
+    i("i01", "now", t("IGRA im Vorlabor abrufen", "Önceki IGRA sonucunu getir", "Retrieve prior IGRA"), "positive", t("IGRA positiv bei gültigen Kontrollen.", "Kontroller geçerli, IGRA pozitif.", "Positive IGRA with valid controls."),
+      "supported", explain(t("Unterscheidet latent nicht von aktiv.", "Latent ve aktifi ayırmaz.", "Does not separate latent from active disease."))),
+    i("i02", "now", t("Virusserologien prüfen", "Viral serolojileri incele", "Review viral screen"), "negative", t("HBsAg, anti-HBc, HCV-AK und HIV negativ.", "HBsAg, anti-HBc, HCV antikoru ve HIV negatif.", "HBsAg, anti-HBc, HCV antibody and HIV negative."),
+      "supported", explain(t("Ersetzt TB-Screening nicht.", "TB taramasının yerini tutmaz.", "Does not replace TB screening."))),
+    i("i03", "none", t("IGRA zur Aktivitätsmessung", "Aktivite için IGRA", "IGRA for activity"), "unavailable", t("Kein Zweittest.", "İkinci test yok.", "No second assay."),
+      "unnecessary", explain(t("Klinik und Bildgebung statt Aktivitätsmessung mit IGRA.", "IGRA ile aktivite yerine klinik ve görüntüleme.", "Use clinical review and imaging for activity.")))
   ],
   steps: [
-    d("d01", "differential", 1, [1, 2], t("Wie ordnen Sie den Befund ein?", "Bulguyu nasıl değerlendirirsiniz?", "How do you classify the findings?"), [
-      a("a01", "supported", t("Psoriasis vor Biologikum mit Infektionsscreening", "Enfeksiyon taramasıyla biyolojik öncesi psoriazis", "Psoriasis before a biologic with infection screening"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Morphologie und Verlauf tragen diese Einordnung.", "Morfoloji ve seyir bu değerlendirmeyi taşır.", "Morphology and course carry this reading.")),
-      a("a02", "incomplete", t("Nur unspezifische Reizung", "Yalnızca özgül olmayan tahriş ve önceki seyri kaydetmek", "Only nonspecific irritation"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Das erklärt den typischen Befund nicht.", "Bu tipik bulguyu açıklamaz.", "This does not explain the typical finding.")),
-      a("a03", "conditional", t("Andere Ursache bei neuem Warnzeichen und den bisherigen Verlauf notieren", "Yeni uyarıda başka neden", "Other cause if a new warning appears and note the previous course"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Nur bei Fieber, rascher Ausbreitung oder Schmerz.", "Yalnızca ateş, hızlı yayılma veya ağrıda.", "Only with fever, rapid spread or pain.")),
-      a("a04", "incomplete", t("Rein kosmetisches Problem", "Yalnızca kozmetik sorun", "Purely cosmetic problem"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Beschwerden und Befund sprechen dagegen.", "Yakınma ve bulgu buna karşıdır.", "Complaints and findings argue against this.")),
+    d("d01", "differential", 1, [1, 1], t("Bei positivem IGRA?", "Pozitif IGRA’da?", "Positive IGRA interpretation?"), [
+      a("a01", "supported", t("TB-Infektion, Aktivität offen", "TB enfeksiyonu, aktivite belirsiz", "TB infection, activity unresolved"),
+        explain(t("Kontakt und Immunantwort stützen Infektion, keine Aussage zur Ansteckungsfähigkeit.", "Temas ve bağışıklık yanıtı enfeksiyonu destekler, bulaştırıcılığı göstermez.", "Exposure and response support infection but cannot establish infectiousness."))),
+      a("a02", "incomplete", t("Latente TB allein wegen Symptomfreiheit", "Belirtisizlikten latent TB kararı", "Latent TB solely from absent symptoms"),
+        explain(t("Aktive Erkrankung erst abklären.", "Önce aktif hastalığı araştırın.", "Assess for active disease first."))),
+      a("a03", "incomplete", t("Offene Lungentuberkulose", "Bulaşıcı akciğer tüberkülozu", "Contagious pulmonary TB"),
+        explain(t("Dafür fehlt mikrobiologischer Nachweis.", "Mikrobiyolojik kanıt yok.", "Microbiological evidence lacking.")))
     ]),
-    d("d02", "management", 1, [1, 1], t("Was ist heute der richtige Schritt?", "Bugün doğru adım nedir?", "What is the right step today?"), [
-      a("a01", "supported", t("Infektionsscreening, Impfstatus, Aufklärung vor Therapiebeginn", "Tedavi öncesi enfeksiyon taraması, aşı durumu, bilgilendirme", "Infection screening, vaccination status, counselling before starting"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Vor Biologika gehört ein Tuberkulose-Screening dazu.", "Kaynak notu bu kararı destekler.", "The source note supports this decision.")),
-      a("a02", "alternative", t("Engmaschig kontrollieren und Plan schriftlich geben", "Sık kontrol etmek ve planı yazılı vermek ve önceki seyri kaydetmek", "Review closely and give the plan in writing and note the previous course"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Vertretbar, wenn die Diagnose noch unsicher ist.", "Tanı hâlâ belirsizse kabul edilebilir.", "Acceptable if the diagnosis is still uncertain.")),
-      a("a03", "incomplete", t("Biologikum ohne Screening beginnen", "Tarama olmadan biyolojik başlamak", "Start a biologic without screening"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Das lässt die Ursache oder das Versagen unbearbeitet.", "Bu, nedeni veya başarısızlığı işlemez bırakır.", "This leaves the cause or the failure unaddressed.")),
-      a("a04", "unsafe", t("Ohne Untersuchung sofort stark behandeln", "İncelemeden hemen güçlü tedavi etmek", "Treat strongly at once without examination"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Ohne Befund und Gegenanzeigen ist das unsicher.", "Bulgu ve kontrendikasyon olmadan bu güvensizdir.", "Without findings and contraindications this is unsafe.")),
+    d("d02", "management", 1, [1, 1], t("Freigabe bei Expositionsrisiko?", "Maruziyet riskinde onay?", "Clearance with exposure risk?"), [
+      a("a01", "supported", t("Beginn verschieben, Lunge abklären", "Ertele, akciğeri değerlendir", "Defer treatment and assess lungs"),
+        explain(t("Bei positivem IGRA Anamnese, Untersuchung, Röntgen-Thorax und bei Auffälligkeit Pneumologie.", "Pozitif IGRA’da öykü, muayene, akciğer grafisi, anormallikte göğüs hastalıkları.", "Positive IGRA warrants history, exam, chest radiograph and respiratory review if abnormal."))),
+      a("a02", "alternative", t("Abklärung direkt über TB-Ambulanz", "Doğrudan TB birimine yönlendir", "Defer to specialist TB service"),
+        explain(t("Mit gesicherter Rückmeldung gleichwertiger Weg.", "Sonuç dönüşü sağlanırsa uygundur.", "Equivalent with reliable handover."))),
+      a("a03", "unsafe", t("Heute trotz offener Abklärung spritzen", "İnceleme bitmeden bugün uygula", "Inject today before workup complete"),
+        explain(t("Aktive TB ist eine Gegenanzeige.", "Aktif TB kontrendikedir.", "Active TB is a contraindication.")))
     ]),
-    d("d03", "counselling", 1, [2, 3], t("Was muss die Person heute mitnehmen?", "Kişi bugün neyi öğrenmiş olarak çıkmalı?", "What must the person take away today?"), [
-      a("a01", "supported", t("Plan und Warnzeichen erklären", "Planı ve uyarıları anlatmak", "Explain the plan and warning signs"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Das sichert die Umsetzung.", "Bu uygulamayı güvenceye alır.", "This secures implementation.")),
-      a("a02", "supported", t("Bisherige Mittel mitbringen lassen", "Önceki ürünleri getirtmek", "Have previous products brought in"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Ohne Wirkstoff bleibt die Beurteilung unsicher.", "Etken madde olmadan değerlendirme belirsiz kalır.", "Without the ingredient the assessment stays uncertain.")),
-      a("a03", "supported", t("Kontrolle fest vereinbaren", "Kontrolü sabitlemek", "Fix a review appointment"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Ein festes Intervall verhindert Abbruch.", "Sabit aralık bırakmayı önler.", "A fixed interval prevents drop-out.")),
-      a("a04", "incomplete", t("Nur abwarten ohne Plan und den bisherigen Verlauf notieren", "Plansız yalnızca beklemek", "Only wait without a plan and note the previous course"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Ohne Plan bleibt der Verlauf unklar.", "Plan olmadan seyir belirsiz kalır.", "Without a plan the course stays unclear.")),
+    d("d03", "counselling", 1, [1, 1], t("Bei neuen Bluthustenepisoden?", "Yeni kanlı balgamda?", "New haemoptysis?"), [
+      a("a01", "supported", t("Sofort getrennt akut abklären", "Hemen ayrı alanda değerlendir", "Urgent separate assessment"),
+        explain(t("Bei TB-Verdacht Infektionsschutz und vorangekündigte Zuweisung.", "TB şüphesinde izolasyon önlemleri ve haberli sevk.", "Use infection precautions and pre-alert receiving team."))),
+      a("a02", "unsafe", t("Reguläre Injektionssprechstunde", "Rutin enjeksiyon randevusu", "Routine injection clinic"),
+        explain(t("Exposition anderer vermeiden.", "Başkalarını koruyun.", "Avoid exposing others.")))
     ]),
-    d("d04", "followup", 1, [1, 1], t("Welche Kontrolle vereinbaren Sie?", "Nasıl bir kontrol planlarsınız?", "What review do you arrange?"), [
-      a("a01", "supported", t("Kontrolle in wenigen Wochen", "Birkaç hafta sonra kontrol", "Review in a few weeks"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Ein festes Intervall erlaubt die Beurteilung.", "Sabit aralık değerlendirmeye izin verir.", "A fixed interval allows judgement.")),
-      a("a02", "incomplete", t("Nur bei Bedarf wiederkommen", "Yalnızca gerekirse gelmek", "Return only if needed"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Dann fehlt der Zeitpunkt für die nächste Stufe.", "O zaman sonraki basamağın zamanı kalmaz.", "Then the moment for the next step is missing.")),
-      a("a03", "incomplete", t("Schon nach zwei Tagen Endurteil", "Daha iki gün sonra nihai karar", "Final judgement after only two days"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Zu früh.", "Çok erken.", "Too early.")),
-      a("a04", "alternative", t("Kontrolle nach acht Wochen", "Sekiz hafta sonra kontrol", "Review after eight weeks"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Möglich, wenn der Verlauf stabil ist.", "Seyir sabitse mümkün.", "Possible if the course is stable.")),
+    d("d04", "followup", 1, [1, 1], t("Bei latenter Infektion?", "Latent enfeksiyonda?", "If latent infection?"), [
+      a("a01", "supported", t("Prävention individuell abstimmen", "Koruyucu tedaviyi değerlendir", "Individualise preventive therapy"),
+        explain(t("Vor Secukinumab TB-Prävention fachärztlich abwägen und Symptome überwachen.", "Sekukinumab öncesi uzmanla TB profilaksisini tartıp belirtileri izleyin.", "Consider TB prevention with specialist before secukinumab and monitor symptoms."))),
+      a("a02", "incomplete", t("Alle Wirkstoffklassen dauerhaft sperren", "Tüm ilaç sınıflarını kalıcı yasakla", "Permanently exclude every drug class"),
+        explain(t("Risiko ist wirkstoffabhängig.", "Risk ilaca göre değişir.", "Risk varies by agent."))),
+      a("a03", "incomplete", t("Einen negativen Kontroll-IGRA abwarten", "Negatif kontrol IGRA bekle", "Wait for a negative repeat IGRA"),
+        explain(t("Testkonversion ist kein geeignetes Freigabekriterium.", "Testin negatifleşmesi uygun başlama ölçütü değil.", "Test reversion is not a suitable clearance criterion.")))
     ]),
-    d("d05", "management", 2, [1, 1], t("Wie gehen Sie in der Kontrolle vor?", "Kontrolde nasıl ilerlersiniz?", "How do you proceed at review?"), [
-      a("a01", "supported", t("Bei unzureichendem Ansprechen Stufe anpassen", "Yanıt yetersizse basamağı uyarlamak", "Adjust the step if response is inadequate"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Die Kontrolle prüft Wirkung und Verträglichkeit.", "Kontrol etki ve toleransı denetler.", "The review checks effect and tolerability.")),
-      a("a02", "incomplete", t("Unverändert weiter trotz fehlender Wirkung", "Etki yokken aynen sürdürmek", "Continue unchanged despite no effect"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Fehlende Wirkung verlangt eine Neubewertung.", "Etki yokluğu yeniden değerlendirme ister.", "Lack of effect requires reassessment.")),
-      a("a03", "unsafe", t("Warnzeichen ignorieren und abwarten", "Uyarıları yok sayıp beklemek", "Ignore warning signs and wait"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Warnzeichen ändern die Dringlichkeit.", "Uyarılar aciliyeti değiştirir.", "Warning signs change urgency.")),
-      a("a04", "alternative", t("Erhaltung nach gutem Ansprechen", "İyi yanıttan sonra idame", "Maintenance after a good response"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Sinnvoll, wenn das Ziel erreicht ist.", "Hedef tuttuysa uygundur.", "Appropriate if the target is met.")),
-    ]),
+    d("d05", "followup", 2, [1, 1], t("Wie reagieren Sie auf diesen Verlauf?", "Bu seyirde ne yaparsınız?", "How would you act on this course?"), [
+      a("a01", "supported", t("Präventionsplan vor Start fixieren", "Başlamadan korunma planını belirle", "Agree prevention before start"),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "incomplete", nextCare[1])] }),
+      a("a02", "incomplete", t("IGRA beschaffen, Start verschieben", "IGRA’yı edin, başlangıcı ertele", "Obtain IGRA and defer"),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "supported", nextCare[1])] }),
+      a("a03", "incomplete", t("Isolieren, pausieren, akut abklären", "İzole et, durdur, acil incele", "Isolate, hold and investigate urgently"),
+        nextCare[0], { adjust: [adj(complication, "supported", nextCare[2]), adj(omission, "incomplete", nextCare[1])] })
+    ])
   ],
-  followup: { delayDays: 28, when: t("Kontrolle nach 4 Wochen", "4 hafta sonra kontrol", "Review after 4 weeks"), scenes: [
-    scene("s01", {"picked": ["d02.a03"]}, t("Die bisherige Behandlung wurde fortgesetzt. Der Befund ist kaum besser.", "Önceki tedavi sürdürüldü. Bulgu neredeyse düzelmedi.", "The previous treatment was continued. The finding is hardly better."), [
-      ["positive", t("Unzureichendes Ansprechen", "Yetersiz yanıt", "Inadequate response")],
+  followup: { delayDays: 14, when: t("Kontrolle nach 14 Tagen", "14 gün sonra kontrol", "Review after 14 days"), scenes: [
+    scene("s01", complication, t("Nach erster Gabe Husten und Nachtschweiß.", "İlk dozdan sonra öksürük ve gece terlemesi.", "Cough and sweats after first dose."), [
+      ["neutral", t("38 °C, TB-Verdacht.", "38 °C, TB şüphesi.", "38 °C, suspected TB.")]
     ]),
-    scene("s02", null, t("Der vereinbarte Plan wurde umgesetzt. Es geht besser, ganz weg ist es nicht.", "Kararlaştırılan plan uygulandı. Daha iyi ama tamamen geçmedi.", "The agreed plan was followed. It is better but not gone."), [
-      ["positive", t("Teilweises Ansprechen", "Kısmi yanıt", "Partial response")],
+    scene("s02", omission, t("Laborbericht fehlt weiter.", "Laboratuvar raporu hâlâ eksik.", "Lab report still missing."), [
+      ["neutral", t("Keine Freigabe, PASI 15.", "Onay yok, PASI 15.", "No clearance, PASI 15.")]
     ]),
+    scene("s03", null, t("TB-Ambulanz schließt aktive Erkrankung aus.", "TB birimi aktif hastalığı dışladı.", "TB service excluded active disease."), [
+      ["neutral", t("Thorax unauffällig, latente Infektion.", "Toraks normal, latent enfeksiyon.", "Normal chest film, latent infection.")]
+    ])
   ] },
   report: {
-    objective: t("Die leitende Entscheidung dieser Vorstellung treffen.", "Bu başvurunun yönlendirici kararını vermek.", "Make the guiding decision of this visit."),
-    second: t("Vorbehandlung, Morphologie und Sicherheit zusammenführen.", "Ön tedavi, morfoloji ve güvenliği birleştirmek.", "Bring pretreatment, morphology and safety together."),
-    takeaway: st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Vor Biologika gehört ein Tuberkulose-Screening dazu.", "Bu olgunun ana kararı kaynak nota dayanır.", "The main decision of this case rests on the source note."),
-    summary: st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Patientin, 50 Jahre, Köchin. Beratung vor Systemtherapie. Bekannte schuppende Plaques, aktuell mäßige Aktivität", "Kadın hasta, 50 yaşında, aşçı. Sistemik tedavi öncesi danışmanlık. Bilinen skuamlı plaklar, şu an orta aktivite", "Woman, 50, cook. Counselling before systemic therapy. Known scaly plaques, currently moderate activity"),
-    diagnosis: st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Klinische Einordnung: Psoriasis vor Biologikum mit Infektionsscreening", "Klinik değerlendirme: Enfeksiyon taramasıyla biyolojik öncesi psoriazis", "Clinical reading: Psoriasis before a biologic with infection screening"),
-    exam: st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Untersuchungsbefund: Bekannte schuppende Plaques, aktuell mäßige Aktivität", "Muayene bulgusu: Bilinen skuamlı plaklar, şu an orta aktivite", "Examination finding: Known scaly plaques, currently moderate activity"),
-    followup: st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Kontrolle in wenigen Wochen mit Blick auf Wirkung und Warnzeichen.", "Birkaç hafta sonra etki ve uyarı kontrolü.", "Review in a few weeks looking at effect and warning signs."),
-    changes: st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Neue Warnzeichen oder ein anderer Verlauf würden den Plan ändern.", "Yeni uyarılar veya farklı seyir planı değiştirirdi.", "New warning signs or a different course would change the plan."),
-    reconsider: st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Wer nur die Beschwerde hört, übersieht Morphologie und Vorbehandlung.", "Yalnızca yakınmayı dinleyen morfolojiyi ve ön tedaviyi kaçırır.", "Hearing only the complaint misses morphology and pretreatment."),
-    medication: st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Bisherige Mittel müssen über die Packung geklärt werden.", "Önceki ürünler kutu üzerinden netleştirilmelidir.", "Previous products must be clarified from the pack."),
+    objective: t("TB-Risiko vor Psoriasistherapie einordnen", "Psoriasis tedavisi öncesi TB riski", "Assess TB risk before psoriasis treatment"),
+    second: t("Bei TB-Verdacht Infektionsschutz und vorangekündigte Zuweisung.", "TB şüphesinde izolasyon önlemleri ve haberli sevk.", "Use infection precautions and pre-alert receiving team."),
+    takeaway: explain(t("Ein IGRA ist keine Aktivitätsmessung.", "IGRA aktiviteyi ölçmez.", "IGRA is not an activity assay.")),
+    summary: explain(combine(t("Köchin, 50", "Aşçı, kadın, 50", "Female cook, 50"), t("Termin vor erster Spritze", "İlk iğne öncesi", "Before first injection"), t("TB-Infektion, Aktivität offen", "TB enfeksiyonu, aktivite belirsiz", "TB infection, activity unresolved"))),
+    diagnosis: explain(combine(t("TB-Infektion, Aktivität offen", "TB enfeksiyonu, aktivite belirsiz", "TB infection, activity unresolved"), t("Kontakt und Immunantwort stützen Infektion, keine Aussage zur Ansteckungsfähigkeit.", "Temas ve bağışıklık yanıtı enfeksiyonu destekler, bulaştırıcılığı göstermez.", "Exposure and response support infection but cannot establish infectiousness."))),
+    exam: explain(t("Kontakt und Immunantwort stützen Infektion, keine Aussage zur Ansteckungsfähigkeit.", "Temas ve bağışıklık yanıtı enfeksiyonu destekler, bulaştırıcılığı göstermez.", "Exposure and response support infection but cannot establish infectiousness.")),
+    medication: explain(t("Heute keine Injektion. Bei Freigabe für Plaque-Psoriasis regulär Secukinumab 300 mg s.c. Wochen 0, 1, 2, 3, 4, dann monatlich.", "Bugün enjeksiyon yok. Onay sonrası plak psoriasiste sekukinumab 300 mg s.c. hafta 0, 1, 2, 3, 4 sonra aylık.", "No injection today. After clearance for plaque psoriasis, standard secukinumab 300 mg SC weeks 0, 1, 2, 3, 4 then monthly.")),
     differentials: [
-      ddx(t("Unspezifische Reizung", "Özgül olmayan tahriş", "Nonspecific irritation"), st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Dazu fehlten die typischen Primäreffloreszenzen.", "Buna tipik primer lezyonlar eşlik etmezdi.", "Typical primary lesions would be missing.")),
-      ddx(t("Andere entzündliche Dermatose", "Başka iltihaplı dermatoz", "Other inflammatory dermatosis"), st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Das bleibt möglich, wenn der Verlauf nicht passt.", "Seyir uymazsa bu mümkün kalır.", "This remains possible if the course does not fit.")),
+      ddx(t("Latente TB allein wegen Symptomfreiheit", "Belirtisizlikten latent TB kararı", "Latent TB solely from absent symptoms"), explain(t("Aktive Erkrankung erst abklären.", "Önce aktif hastalığı araştırın.", "Assess for active disease first."))),
+      ddx(t("Offene Lungentuberkulose", "Bulaşıcı akciğer tüberkülozu", "Contagious pulmonary TB"), explain(t("Dafür fehlt mikrobiologischer Nachweis.", "Mikrobiyolojik kanıt yok.", "Microbiological evidence lacking.")))
     ],
-    safety: [
-      st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Warnzeichen und Gegenanzeigen vor Therapie prüfen.", "Tedavi öncesi uyarıları ve kontrendikasyonları kontrol etmek.", "Check warning signs and contraindications before treatment."),
-    ],
-    detail: [
-      st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Vor Biologika gehört ein Tuberkulose-Screening dazu.", "Ayrıntı hekim incelemesine bırakılmıştır.", "The detail is left to physician review."),
-    ]
+    safety: [explain(t("Vor Beginn Impfstatus und weitere Infekte klären, keine gleichzeitigen Lebendimpfungen.", "Başlamadan aşı ve enfeksiyonları inceleyin, eşzamanlı canlı aşı yok.", "Review vaccines and other infections before initiation, no concurrent live vaccines."))],
+    detail: [explain(t("Bei positivem IGRA Anamnese, Untersuchung, Röntgen-Thorax und bei Auffälligkeit Pneumologie.", "Pozitif IGRA’da öykü, muayene, akciğer grafisi, anormallikte göğüs hastalıkları.", "Positive IGRA warrants history, exam, chest radiograph and respiratory review if abnormal."))],
+    followup: explain(t("Vor Secukinumab TB-Prävention fachärztlich abwägen und Symptome überwachen.", "Sekukinumab öncesi uzmanla TB profilaksisini tartıp belirtileri izleyin.", "Consider TB prevention with specialist before secukinumab and monitor symptoms.")),
+    changes: nextCare[2],
+    reconsider: nextCare[1]
   },
-  gaps: [
-    t("Einzelne Dosierungen und Intervalle sind redaktionell und brauchen ärztliche Prüfung.", "Bazı dozlar ve aralıklar editör seçimidir, hekim incelemesi gerekir.", "Some doses and intervals are editorial and need physician review."),
-  ]
+  gaps: [t("Prävention und Startzeitpunkt mit TB-Ambulanz?", "TB birimiyle profilaksi ve başlangıç zamanı?", "Prevention and starting date with TB service?")]
 })

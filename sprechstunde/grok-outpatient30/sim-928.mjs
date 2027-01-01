@@ -1,161 +1,138 @@
 import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
 
-// Allergic contact dermatitis from acrylates
+const sources = "acr: Exposure, diagnosis and prevention | ha: pp. 7–8, 15–17, 42 | dg: §2.1–2.3 and §202 SGB VII | mo: 4.1–4.4"
+const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
+const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
+
+// First matching condition governs both the return scene and its decision.
+const complication = { picked: ['d02.a03'] }
+const omission = {"not": {"tested": ["i01"]}}
+const nextCare = [
+    explain(t("Exposition, Spätreaktion und Karenzeffekt passen zusammen.", "Temas, geç reaksiyon ve kaçınma yanıtı uyumlu.", "Exposure, delayed reaction and avoidance response agree.")),
+    explain(t("Vor dauerhafter Einschränkung Relevanz klären.", "Kalıcı kısıtlamadan önce ilişkiyi araştırın.", "Establish relevance before lasting restrictions.")),
+    explain(t("Rohgelreaktion ist nicht standardisiert auswertbar.", "Ham jel testi standart yorumlanamaz.", "Raw gel reaction cannot be scored reliably."))
+  ]
+
 export default visit({
   id: "sim-928", skill: "history", level: "resident",
-  patient: { who: t("Patientin, 27 Jahre, Nageldesignerin", "Kadın hasta, 27 yaşında, tırnak tasarımcısı", "Woman, 27, nail designer"), visit: t("Ekzem an Fingern und Lidern", "Parmak ve göz kapaklarında egzama", "Eczema on fingers and eyelids") },
-  opening: t("Seit ich mit den neuen Gelnägeln arbeite, jucken meine Finger und die Augenlider. Handschuhe helfen nicht.", "Yeni jel tırnaklarla çalışmaya başladığımdan beri parmaklarım ve göz kapaklarım kaşınıyor. Eldiven işe yaramıyor.", "Since I started working with the new gel nails, my fingers and eyelids itch. Gloves do not help."),
+  patient: { who: t("Angestellte Nageldesignerin, 28", "Maaşlı tırnak uzmanı, kadın, 28", "Employed nail technician, 28, female"), visit: t("Finger und Lider", "Parmak ve kapaklar", "Fingers and eyelids") },
+  opening: t("Die Kunden fragen nach meinen Händen. Verliere ich jetzt meine Stelle?", "Müşteriler ellerimi soruyor. İşimi kaybedecek miyim?", "Clients ask about my hands. Will I lose my job?"),
   history: [
-    q("q01", "complaint", "useful", t("Was stört Sie heute am meisten?", "Bugün sizi en çok ne rahatsız ediyor?", "What bothers you most today?"),
-      t("Seit ich mit den neuen Gelnägeln arbeite, jucken meine Finger und die Augenlider. Handschuhe helfen nicht.", "Yeni jel tırnaklarla çalışmaya başladığımdan beri parmaklarım ve göz kapaklarım kaşınıyor. Eldiven işe yaramıyor.", "Since I started working with the new gel nails, my fingers and eyelids itch. Gloves do not help."),
-      "positive", t("Aktuelle Hauptbeschwerde", "Güncel ana yakınma", "Current main complaint")),
-    q("q02", "onset", "useful", t("Seit wann besteht das, und wie hat es sich entwickelt?", "Bu ne zamandır var, nasıl gelişti?", "How long has this been present, and how has it developed?"),
-      t("Seit mehreren Wochen bis Monaten, nicht nur seit gestern.", "Birkaç hafta ile ay arası, yalnızca dünden beri değil.", "For several weeks to months, not only since yesterday."),
-      "positive", t("Längerer Verlauf", "Uzun seyir", "Longer course")),
-    q("q03", "medication", "key", t("Welche Mittel haben Sie benutzt, und haben Sie die Packung dabei?", "Hangi ürünleri kullandınız, kutu yanınızda mı?", "Which products have you used, and do you have the pack?"),
-      t("Eine Creme, den Namen weiß ich nicht sicher. Die Packung habe ich dabei.", "Bir krem, adından emin değilim. Kutu yanımda.", "A cream, I am not sure of the name. I have the pack with me."),
-      "neutral", t("Packung liegt vor", "Kutu mevcut", "Pack is available"), { med: "m01", why: st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q04", "application", "key", t("Wie oft und wie haben Sie die Creme wirklich benutzt?", "Kremi gerçekte ne sıklıkla ve nasıl kullandınız?", "How often and how did you actually use the cream?"),
-      t("Fast täglich, aber oft nur dünn und unregelmäßig.", "Neredeyse her gün ama çoğu zaman ince ve düzensiz.", "Almost daily, but often only thinly and irregularly."),
-      "positive", t("Anwendung nicht durchgehend gesichert", "Uygulama kesintisiz doğrulanmadı", "Use not fully confirmed"), { after: { asked: ["q03"] }, why: st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q05", "previous", "useful", t("Was wurde früher schon versucht?", "Daha önce ne denendi?", "What has been tried before?"),
-      t("Hausmittel und eine Creme vom Hausarzt.", "Ev yöntemleri ve aile hekiminden bir krem.", "Home remedies and a cream from the GP."),
-      "positive", t("Vorbehandlung ohne klaren Wirkstoff", "Etkeni net olmayan ön tedavi", "Pretreatment without a clear ingredient")),
-    q("q06", "adverse", "useful", t("Hat die bisherige Behandlung Beschwerden gemacht?", "Önceki tedavi yakınma yaptı mı?", "Did previous treatment cause complaints?"),
-      t("Manchmal Brennen oder Spannen.", "Bazen yanma veya gerginlik.", "Sometimes burning or tightness."),
-      "positive", t("Gelegentliches Brennen", "Ara sıra yanma", "Occasional burning")),
-    q("q07", "comorbid", "useful", t("Haben Sie andere Erkrankungen oder nehmen Sie Medikamente?", "Başka hastalığınız var mı, ilaç alıyor musunuz?", "Do you have other conditions or take medicines?"),
-      t("Nichts Regelmäßiges.", "Düzenli bir şey yok.", "Nothing regular."),
-      "negative", t("Keine Dauermedikation angegeben", "Sürekli ilaç bildirilmiyor", "No regular medicine reported")),
-    q("q08", "allergy", "useful", t("Gab es Unverträglichkeiten gegen Medikamente?", "İlaçlara intolerans oldu mu?", "Have there been intolerances to medicines?"),
-      t("Nicht dass ich wüsste.", "Bildiğim kadarıyla yok.", "Not that I know of."),
-      "negative", t("Keine bekannte Unverträglichkeit", "Bilinen intolerans yok", "No known intolerance")),
-    q("q09", "occupation", "useful", t("Was machen Sie beruflich, und spielt das eine Rolle?", "Mesleğiniz nedir, bunun rolü var mı?", "What is your job, and does it play a role?"),
-      t("Patientin, 27 Jahre, Nageldesignerin", "Kadın hasta, 27 yaşında, tırnak tasarımcısı", "Woman, 27, nail designer"),
-      "positive", t("Beruf angegeben", "Meslek bildirildi", "Occupation stated")),
-    q("q10", "psychosocial", "useful", t("Wie sehr belastet Sie das im Alltag?", "Bu günlük hayatta sizi ne kadar yüklüyor?", "How much does this burden you in daily life?"),
-      t("Es stört bei der Arbeit und im Umgang mit anderen.", "İşte ve insanlarla ilişkide rahatsız ediyor.", "It bothers me at work and with other people."),
-      "positive", t("Alltagsbelastung angegeben", "Günlük yük bildirildi", "Daily burden reported")),
-    q("q11", "expectations", "useful", t("Was erwarten Sie von der heutigen Vorstellung?", "Bugünkü başvurudan ne bekliyorsunuz?", "What do you expect from today’s visit?"),
-      t("Eine klare Einschätzung und einen Plan, der im Alltag klappt.", "Net bir değerlendirme ve günlük hayatta işleyen bir plan.", "A clear assessment and a plan that works in daily life."),
-      "positive", t("Wunsch nach klarem Plan", "Net plan isteği", "Wish for a clear plan")),
-    q("q12", "family", "background", t("Gibt es ähnliche Beschwerden in der Familie?", "Ailede benzer yakınmalar var mı?", "Are there similar complaints in the family?"),
-      t("Nicht bekannt.", "Bilinen yok.", "None known."),
-      "negative", t("Keine familiäre Angabe", "Aile öyküsü yok", "No family history given")),
+    q("q01", "onset", "useful", t("Seit wann?", "Ne zamandır?", "How long?"),
+      t("Seit dem Sortimentswechsel vor 4 Monaten.", "4 ay önce ürün değişince başladı.", "Since the range changed 4 months ago."), "positive", t("Beginn nach Produktwechsel vor 4 Monaten", "4 ay önce ürün değişince başladı.", "Since the range changed 4 months ago.")),
+    q("q02", "occupation", "key", t("Welcher Arbeitsschritt?", "Hangi işlem?", "Which task?"),
+      t("UV-Aufbaugel, laut Datenblatt HEMA.", "UV yapı jeli, bilgi formunda HEMA var.", "UV builder gel, HEMA on the data sheet."), "positive", t("HEMA-haltiges UV-Aufbaugel", "UV yapı jeli, bilgi formunda HEMA var.", "UV builder gel, HEMA on the data sheet."), { why: explain(t("Produktliste mit Testreaktion abgleichen.", "Ürün listesini testle karşılaştırın.", "Match ingredients to test reactions.")) }),
+    q("q03", "environment", "key", t("Wie kommt Gel auf die Haut?", "Jel deriye nasıl değiyor?", "How does gel reach skin?"),
+      t("Ich wische nasses Gel mit dem Zeigefinger ab.", "Islak jeli işaret parmağımla siliyorum.", "I wipe uncured gel with my index finger."), "positive", t("Feuchtes Gel am Zeigefinger", "Islak jeli işaret parmağımla siliyorum.", "I wipe uncured gel with my index finger."), { after: { asked: ["q02"] }, why: explain(t("Flüssiges Monomer erreicht die Fingerkuppe.", "Sıvı monomer parmak ucuna ulaşıyor.", "Liquid monomer reaches the pulp.")) }),
+    q("q04", "occupation", "useful", t("Handschuhe?", "Eldiven?", "Gloves?"),
+      t("Zum Feilen, beim Modellieren nicht.", "Törpülerken var, şekillendirirken yok.", "For filing but not sculpting."), "positive", t("Handschuhe nur zum Feilen", "Törpülerken var, şekillendirirken yok.", "For filing but not sculpting."), { after: { asked: ["q03"] } }),
+    q("q05", "symptoms", "useful", t("Wann schwellen die Lider?", "Kapaklar ne zaman şişiyor?", "When do lids swell?"),
+      t("Am Morgen danach. Ich reibe oft die Augen.", "Ertesi sabah. Gözlerimi sık ovuştururum.", "Next morning. I rub my eyes often."), "positive", t("Lidschwellung am Folgetag, häufiges Augenreiben", "Ertesi sabah. Gözlerimi sık ovuştururum.", "Next morning. I rub my eyes often.")),
+    q("q06", "environment", "useful", t("An freien Tagen?", "İzinlerde?", "Time off?"),
+      t("Nach 10 Tagen Urlaub fast weg.", "10 gün tatilde neredeyse geçti.", "Almost clear after 10 days off."), "positive", t("Fast beschwerdefrei nach 10 Tagen Karenz", "10 gün tatilde neredeyse geçti.", "Almost clear after 10 days off.")),
+    q("q07", "medication", "useful", t("Welche Selbstbehandlung?", "Kendiniz ne kullandınız?", "Self-treatment?"),
+      t("Apothekencreme für die Finger.", "Parmaklara eczaneden krem.", "Pharmacy cream for fingers."), "positive", t("Apothekencreme an Fingern", "Parmaklara eczaneden krem.", "Pharmacy cream for fingers."), { med: "m01" }),
+    q("q08", "application", "useful", t("Mit welchem Effekt?", "Etkisi?", "Effect?"),
+      t("7 Abende dünn, weniger Jucken, nach Kundentermin wieder da. Dann abgesetzt.", "7 akşam ince sürdüm, kaşıntı azaldı, müşteri sonrası dönünce bıraktım.", "Thinly for 7 evenings, less itch, relapsed after a client so I stopped."), "positive", t("7 Abende dünn, weniger Pruritus, nach Reexposition Rezidiv und Abbruch", "7 akşam ince sürdüm, kaşıntı azaldı, müşteri sonrası dönünce bıraktım.", "Thinly for 7 evenings, less itch, relapsed after a client so I stopped."), { after: { asked: ["q07"] } }),
+    q("q09", "symptoms", "useful", t("Sehprobleme oder Augenschmerz?", "Görme sorunu veya göz ağrısı?", "Visual change or eye pain?"),
+      t("Nur die Haut juckt.", "Yalnız cilt kaşınıyor.", "Only skin itch."), "negative", t("Nur Hautpruritus, keine Augensymptome", "Yalnız cilt kaşınıyor.", "Only skin itch.")),
+    q("q10", "reproductive", "useful", t("Schwanger oder stillend?", "Gebelik, emzirme?", "Pregnancy or nursing?"),
+      t("Beides nein.", "İkisi de yok.", "Neither."), "negative", t("Keine Schwangerschaft oder Stillzeit", "İkisi de yok.", "Neither.")),
+    q("q11", "occupation", "useful", t("Zugang zu Sicherheitsdatenblättern?", "Güvenlik bilgi formları var mı?", "Access to safety sheets?"),
+      t("Die Chefin schickt die Listen für Primer und Versiegler.", "Patronum primer ve son kat listesini gönderecek.", "Manager will forward primer and top coat details."), "positive", t("Weitere Produktlisten angefordert", "Patronum primer ve son kat listesini gönderecek.", "Manager will forward primer and top coat details."), { after: { asked: ["q02"] } }),
+    q("q12", "environment", "useful", t("Was benutzen Sie direkt am Lid?", "Kapağa ne uyguluyorsunuz?", "Anything directly on the lid?"),
+      t("Nur Wasser, keine Augenkosmetik.", "Sadece su, göz kozmetiği yok.", "Water only, no eye makeup."), "positive", t("Lidreinigung mit Wasser ohne Kosmetik", "Sadece su, göz kozmetiği yok.", "Water only, no eye makeup."), { after: { asked: ["q05"] } })
   ],
   meds: [
-    med("m01", t("Bisherige Creme", "Önceki krem", "Previous cream"), "interpretation", "", [
-      ["ingredient", t("Wirkstoff noch zu klären", "Etken madde henüz netleşmedi", "Ingredient still to be clarified")],
-      ["use", t("Unregelmäßig", "Düzensiz", "Irregular")],
-    ]),
+    med("m01", t("Hydrocortison", "Hidrokortizon", "Hydrocortisone"), "interpretation", "", [["ingredient", t("Hydrocortison", "Hidrokortizon", "Hydrocortisone")], ["form", t("0,5 % Creme", "%0,5 krem", "0.5% cream")], ["use", t("7 Abende dünn, weniger Jucken, nach Kundentermin wieder da. Dann abgesetzt.", "7 akşam ince sürdüm, kaşıntı azaldı, müşteri sonrası dönünce bıraktım.", "Thinly for 7 evenings, less itch, relapsed after a client so I stopped."), "q08"]])
   ],
   exam: [
-    e("e01", "key", t("Betroffene Region bei gutem Licht untersuchen", "Etkilenen bölgeyi iyi ışıkta incelemek", "Examine the affected region in good light"), [
-      ["distribution", "positive", t("Ekzem an Fingerkuppen und Lidern, Nagelmodellage sichtbar", "Parmak uçları ve kapaklarda egzama, tırnak modelajı görünür", "Eczema on fingertips and eyelids, nail modelling visible")],
-      ["secondary", "positive", t("Kratzspuren oder Schuppung je nach Bild", "Tabloya göre kaşıma izi veya skuam", "Scratch marks or scale depending on the picture")],
-      ["other", "negative", t("Keine Fieberzeichen", "Ateş bulgusu yok", "No signs of fever")],
-    ], { why: st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Morphologie und Verteilung tragen die Einordnung.", "Morfoloji ve dağılım değerlendirmeyi taşır.", "Morphology and distribution carry the reading.") }),
-    e("e02", "useful", t("Angrenzende Haut und Nägel mitbeurteilen", "Komşu deri ve tırnakları da değerlendirmek", "Also assess adjacent skin and nails"), [
-      ["nails", "neutral", t("Nägel mitbeurteilt, Befund dokumentiert", "Tırnaklar değerlendirildi, bulgu kaydedildi", "Nails assessed, finding documented")],
+    e("e01", "useful", t("Nagelfalze", "Tırnak kıvrımları", "Nail folds"), [
+      ["primary", "positive", t("Rechts an Daumen und Zeigefinger rote schuppende Nagelwälle, 5 Mikrovesikel, Kuppen eingerissen.", "Sağ baş ve işaret parmağında kırmızı skuamlı tırnak kıvrımları, 5 mikrovezikül, uçlarda çatlak.", "Red scaly right thumb and index folds, 5 microvesicles, cracked pulps.")]
     ]),
-    e("e03", "useful", t("Allgemeinzustand kurz prüfen", "Genel durumu kısaca kontrol etmek", "Briefly check general condition"), [
-      ["general", "negative", t("Wirkt nicht akut krank", "Akut hasta görünmüyor", "Does not look acutely ill")],
+    e("e02", "useful", t("Oberlider", "Üst kapaklar", "Upper lids"), [
+      ["eyes", "positive", t("Beidseits feine Schuppen auf rosa Ödem, Konjunktiven frei.", "İki taraflı pembe ödem üstünde ince skuam, konjonktiva temiz.", "Bilateral fine scale on pink swelling, clear conjunctivae.")]
     ]),
+    e("e03", "useful", t("Finger palpieren", "Parmak palpasyonu", "Palpate digits"), [
+      ["palpation", "negative", t("Kein Eiter oder Druckschmerz.", "İrin veya hassasiyet yok.", "No pus or tenderness.")]
+    ])
   ],
   tests: [
-    i("i01", "now", t("Gezielte Probe oder Messung je nach Fragestellung", "Soruya göre hedefli örnek veya ölçüm", "Targeted sample or measurement according to the question"), "neutral",
-      t("Heute geplant oder durchgeführt, Ergebnis je nach Test", "Bugün planlandı veya yapıldı, sonuç teste göre", "Planned or done today, result depending on the test"), "supported",
-      st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Die Untersuchung soll die Entscheidung tragen.", "İnceleme kararı taşımalıdır.", "The investigation should carry the decision.")),
-    i("i02", "later", t("Weiterführende Diagnostik mit späterem Ergebnis", "Sonucu sonra gelen ileri inceleme", "Further diagnostics with a later result"), "unknown",
-      t("Ergebnis steht aus", "Sonuç bekleniyor", "Result pending"), "conditional",
-      st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Sinnvoll, wenn der erste Schritt die Frage nicht klärt.", "İlk adım soruyu netleştirmezse yararlıdır.", "Useful if the first step does not settle the question.")),
-    i("i03", "now", t("Ungezieltes Routinelabor ohne Fragestellung", "Sorusuz hedefsiz rutin laboratuvar", "Untargeted routine labs without a question"), "neutral",
-      t("Nicht bestimmt", "Bakılmadı", "Not measured"), "unnecessary",
-      st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Ohne klinische Frage heute nicht nötig.", "Klinik soru yokken bugün gerekli değil.", "Not needed today without a clinical question.")),
+    i("i01", "later", t("Standard- und Nagelserie epikutan", "Standart ve tırnak serisi yama", "Baseline and nail patch series"), "positive", t("HEMA Tag 2 +, Tag 3 ++, Duftstoffmix I +, übrige negativ.", "HEMA gün 2 +, gün 3 ++, koku karışımı I +, diğerleri negatif.", "HEMA day 2 +, day 3 ++, fragrance mix I +, others negative."),
+      "supported", explain(t("HEMA passt zum Gel. Für Duftstoffe fehlt bisher die Zuordnung.", "HEMA jelle uyumlu. Koku ilişkisi henüz belirsiz.", "HEMA matches gel. Fragrance relevance unresolved."))),
+    i("i02", "none", t("Pricktest auf Latex", "Lateks prik testi", "Latex prick test"), "unavailable", t("Kein Soforttest erfolgt.", "Ani tip test yapılmadı.", "No immediate test done."),
+      "unnecessary", explain(t("Keine Sofortquaddeln beschrieben.", "Ani ürtiker tariflenmiyor.", "No immediate whealing.")))
   ],
   steps: [
-    d("d01", "differential", 1, [1, 2], t("Wie ordnen Sie den Befund ein?", "Bulguyu nasıl değerlendirirsiniz?", "How do you classify the findings?"), [
-      a("a01", "supported", t("Allergisches Kontaktekzem durch Acrylate", "Akrilatlara bağlı alerjik kontakt dermatit", "Allergic contact dermatitis from acrylates"),
-        st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Morphologie und Verlauf tragen diese Einordnung.", "Morfoloji ve seyir bu değerlendirmeyi taşır.", "Morphology and course carry this reading.")),
-      a("a02", "incomplete", t("Nur unspezifische Reizung", "Yalnızca özgül olmayan tahriş ve önceki seyri kaydetmek", "Only nonspecific irritation"),
-        st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Das erklärt den typischen Befund nicht.", "Bu tipik bulguyu açıklamaz.", "This does not explain the typical finding.")),
-      a("a03", "conditional", t("Andere Ursache bei neuem Warnzeichen", "Yeni uyarıda başka neden", "Other cause if a new warning appears"),
-        st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Nur bei Fieber, rascher Ausbreitung oder Schmerz.", "Yalnızca ateş, hızlı yayılma veya ağrıda.", "Only with fever, rapid spread or pain.")),
-      a("a04", "incomplete", t("Rein kosmetisches Problem", "Yalnızca kozmetik sorun", "Purely cosmetic problem"),
-        st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Beschwerden und Befund sprechen dagegen.", "Yakınma ve bulgu buna karşıdır.", "Complaints and findings argue against this.")),
+    d("d01", "differential", 1, [1, 1], t("Verdacht vor Testung?", "Test öncesi şüphe?", "Pretest suspicion?"), [
+      a("a01", "supported", t("Acrylat-Kontaktallergie", "Akrilat temas alerjisi", "Acrylate contact allergy"),
+        explain(t("Verzögertes Lid- und Fingerbild nach Nassgel.", "Yaş jel sonrası gecikmiş kapak ve parmak bulgusu.", "Delayed lid and finger eruption after wet gel."))),
+      a("a02", "incomplete", t("Irritatives Feilekzem", "Törpüye bağlı irritan egzama", "Irritant filing dermatitis"),
+        explain(t("Reibung allein erklärt Lidrezidive schlechter.", "Sürtünme kapak nüksünü az açıklar.", "Friction poorly explains recurrent lid disease."))),
+      a("a03", "incomplete", t("Bakterielle Paronychie", "Bakteriyel paronişi", "Bacterial paronychia"),
+        explain(t("Juckende Bläschen ohne Eiter sprechen dagegen.", "İrinsiz kaşıntılı veziküller aleyhte.", "Itchy vesicles without pus argue against it.")))
     ]),
-    d("d02", "management", 1, [1, 1], t("Was ist heute der richtige Schritt?", "Bugün doğru adım nedir?", "What is the right step today?"), [
-      a("a01", "supported", t("Exposition stoppen, Epikutantest mit Acrylatreihe planen", "Maruziyeti kesmek, akrilat serisiyle yama testi planlamak", "Stop exposure, plan patch testing with an acrylate series"),
-        st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Lidbeteiligung bei Handekzem spricht für Übertragung von Allergenen.", "Kaynak notu bu kararı destekler.", "The source note supports this decision.")),
-      a("a02", "alternative", t("Engmaschig kontrollieren und Plan schriftlich geben", "Sık kontrol etmek ve planı yazılı vermek", "Review closely and give the plan in writing and note the previous course"),
-        st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Vertretbar, wenn die Diagnose noch unsicher ist.", "Tanı hâlâ belirsizse kabul edilebilir.", "Acceptable if the diagnosis is still uncertain.")),
-      a("a03", "incomplete", t("Nur Kortison und weiter modellieren", "Yalnızca kortizon verip modelaja devam etmek ve önceki seyri kaydetmek", "Only steroid and continue modelling"),
-        st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Das lässt die Ursache oder das Versagen unbearbeitet.", "Bu, nedeni veya başarısızlığı işlemez bırakır.", "This leaves the cause or the failure unaddressed.")),
-      a("a04", "unsafe", t("Ohne Untersuchung sofort stark behandeln", "İncelemeden hemen güçlü tedavi etmek", "Treat strongly at once without examination"),
-        st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Ohne Befund und Gegenanzeigen ist das unsicher.", "Bulgu ve kontrendikasyon olmadan bu güvensizdir.", "Without findings and contraindications this is unsafe.")),
+    d("d02", "management", 1, [1, 1], t("Studio bis zur Klärung?", "Sonuca dek iş?", "Work pending results?"), [
+      a("a01", "supported", t("Gelarbeit aussetzen, Hände behandeln", "Jel işine ara ver, elleri tedavi et", "Suspend gel work, treat hands"),
+        explain(t("Rezeption ohne Produktumgang ermöglicht Karenz.", "Ürünsüz resepsiyon işi kaçınmayı sağlar.", "Reception duties permit avoidance."))),
+      a("a02", "alternative", t("Expositionsfreie Umsetzung und Testung", "Maruziyetsiz göreve geçiş ve test", "Exposure-free reassignment and testing"),
+        explain(t("Auch externe Aufgaben sind möglich.", "Salon dışı görevler de olur.", "Off-site duties also work."))),
+      a("a03", "unsafe", t("Eigenes Rohgel okklusiv testen", "Ham jeli kapalı test et", "Patch test with neat uncured gel"),
+        explain(t("Sensibilisierungsrisiko durch Rohmonomere.", "Ham monomer duyarlılık oluşturabilir.", "Raw monomers may sensitise."))),
+      a("a04", "incomplete", t("Auf ein als HEMA-frei beworbenes Gel wechseln", "HEMA içermediği söylenen jele geç", "Switch directly to a HEMA-free gel"),
+        explain(t("Weitere Monomere und Mitreaktionen erst prüfen.", "Önce diğer monomerleri ve eş duyarlılığı araştırın.", "Review other monomers and co-sensitisation first.")))
     ]),
-    d("d03", "counselling", 1, [2, 3], t("Was muss die Person heute mitnehmen?", "Kişi bugün neyi öğrenmiş olarak çıkmalı?", "What must the person take away today?"), [
-      a("a01", "supported", t("Plan und Warnzeichen erklären", "Planı ve uyarıları anlatmak", "Explain the plan and warning signs"),
-        st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Das sichert die Umsetzung.", "Bu uygulamayı güvenceye alır.", "This secures implementation.")),
-      a("a02", "supported", t("Bisherige Mittel mitbringen lassen", "Önceki ürünleri getirtmek", "Have previous products brought in"),
-        st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Ohne Wirkstoff bleibt die Beurteilung unsicher.", "Etken madde olmadan değerlendirme belirsiz kalır.", "Without the ingredient the assessment stays uncertain.")),
-      a("a03", "supported", t("Kontrolle fest vereinbaren", "Kontrolü sabitlemek", "Fix a review appointment"),
-        st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Ein festes Intervall verhindert Abbruch.", "Sabit aralık bırakmayı önler.", "A fixed interval prevents drop-out.")),
-      a("a04", "incomplete", t("Nur abwarten ohne Plan und den bisherigen Verlauf notieren", "Plansız yalnızca beklemek", "Only wait without a plan and note the previous course"),
-        st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Ohne Plan bleibt der Verlauf unklar.", "Plan olmadan seyir belirsiz kalır.", "Without a plan the course stays unclear.")),
+    d("d03", "counselling", 1, [1, 1], t("Bedeutung der Lider?", "Kapakların anlamı?", "Lid mechanism?"), [
+      a("a01", "supported", t("Verschleppung berücksichtigen", "Elle taşınmayı düşün", "Consider hand transfer"),
+        explain(t("Monomerreste gelangen beim Reiben ans Lid.", "Ovuşturma monomeri kapağa taşır.", "Rubbing transfers residues to lids."))),
+      a("a02", "incomplete", t("Augencreme als einzige Quelle", "Tek kaynak göz kremi", "Eye cream as sole cause"),
+        explain(t("Fingerbefall bleibt offen.", "Parmaklar açıklanmaz.", "Leaves fingers unexplained.")))
     ]),
-    d("d04", "followup", 1, [1, 1], t("Welche Kontrolle vereinbaren Sie?", "Nasıl bir kontrol planlarsınız?", "What review do you arrange?"), [
-      a("a01", "supported", t("Kontrolle in wenigen Wochen", "Birkaç hafta sonra kontrol", "Review in a few weeks"),
-        st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Ein festes Intervall erlaubt die Beurteilung.", "Sabit aralık değerlendirmeye izin verir.", "A fixed interval allows judgement.")),
-      a("a02", "incomplete", t("Nur bei Bedarf wiederkommen", "Yalnızca gerekirse gelmek", "Return only if needed"),
-        st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Dann fehlt der Zeitpunkt für die nächste Stufe.", "O zaman sonraki basamağın zamanı kalmaz.", "Then the moment for the next step is missing.")),
-      a("a03", "incomplete", t("Schon nach zwei Tagen Endurteil", "Daha iki gün sonra nihai karar", "Final judgement after only two days"),
-        st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Zu früh.", "Çok erken.", "Too early.")),
-      a("a04", "alternative", t("Kontrolle nach acht Wochen", "Sekiz hafta sonra kontrol", "Review after eight weeks"),
-        st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Möglich, wenn der Verlauf stabil ist.", "Seyir sabitse mümkün.", "Possible if the course is stable.")),
+    d("d04", "followup", 1, [1, 1], t("Beruflicher Schutz?", "Mesleki korunma?", "Occupational protection?"), [
+      a("a01", "supported", t("Hautarztverfahren einleiten", "Hautarztverfahren başlat", "Start occupational referral"),
+        explain(t("F6050 bei Einverständnis an UV-Träger, arbeitsmedizinische Schutzberatung.", "Onamla F6050 kaza sigortasına, iş hekimliğiyle korunma planı.", "With consent send F6050 to accident insurer and plan workplace protection."))),
+      a("a02", "incomplete", t("Erst Berufswechsel abwarten", "Önce meslek değişimini bekle", "Wait for a career change"),
+        explain(t("Prävention beginnt bei Verdacht.", "Koruma şüphede başlar.", "Prevention starts at suspicion."))),
+      a("a03", "incomplete", t("Erst nach gesicherter Berufskrankheit melden", "Yalnız meslek hastalığı kesinleşince bildir", "Report only after occupational disease is established"),
+        explain(t("Das Hautarztverfahren soll bereits der Entstehung vorbeugen.", "Hautarztverfahren hastalık gelişimini de önlemeyi amaçlar.", "The procedure also aims to prevent occupational disease.")))
     ]),
-    d("d05", "management", 2, [1, 1], t("Wie gehen Sie in der Kontrolle vor?", "Kontrolde nasıl ilerlersiniz?", "How do you proceed at review?"), [
-      a("a01", "supported", t("Bei unzureichendem Ansprechen Stufe anpassen", "Yanıt yetersizse basamağı uyarlamak", "Adjust the step if response is inadequate"),
-        st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Die Kontrolle prüft Wirkung und Verträglichkeit.", "Kontrol etki ve toleransı denetler.", "The review checks effect and tolerability.")),
-      a("a02", "incomplete", t("Unverändert weiter trotz fehlender Wirkung", "Etki yokken aynen sürdürmek", "Continue unchanged despite no effect"),
-        st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Fehlende Wirkung verlangt eine Neubewertung.", "Etki yokluğu yeniden değerlendirme ister.", "Lack of effect requires reassessment.")),
-      a("a03", "unsafe", t("Warnzeichen ignorieren und abwarten", "Uyarıları yok sayıp beklemek", "Ignore warning signs and wait"),
-        st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Warnzeichen ändern die Dringlichkeit.", "Uyarılar aciliyeti değiştirir.", "Warning signs change urgency.")),
-      a("a04", "alternative", t("Erhaltung nach gutem Ansprechen", "İyi yanıttan sonra idame", "Maintenance after a good response"),
-        st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Sinnvoll, wenn das Ziel erreicht ist.", "Hedef tuttuysa uygundur.", "Appropriate if the target is met.")),
-    ]),
+    d("d05", "followup", 2, [1, 1], t("Wie reagieren Sie auf diesen Verlauf?", "Bu seyirde ne yaparsınız?", "How would you act on this course?"), [
+      a("a01", "supported", t("HEMA meiden, Pass ausstellen", "HEMA önlemi ve alerji kartı", "Avoid HEMA, issue allergy card"),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "incomplete", nextCare[1])] }),
+      a("a02", "incomplete", t("Gezielte Testung nachholen", "Hedefli testi tamamla", "Arrange directed patch testing"),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "supported", nextCare[1])] }),
+      a("a03", "incomplete", t("Akut versorgen, Rohgel meiden", "Akut bakım, ham jelden kaçın", "Treat reaction, avoid raw gel"),
+        nextCare[0], { adjust: [adj(complication, "supported", nextCare[2]), adj(omission, "incomplete", nextCare[1])] })
+    ])
   ],
-  followup: { delayDays: 28, when: t("Kontrolle nach 4 Wochen", "4 hafta sonra kontrol", "Review after 4 weeks"), scenes: [
-    scene("s01", {"picked": ["d02.a03"]}, t("Die bisherige Behandlung wurde fortgesetzt. Der Befund ist kaum besser.", "Önceki tedavi sürdürüldü. Bulgu neredeyse düzelmedi.", "The previous treatment was continued. The finding is hardly better."), [
-      ["positive", t("Unzureichendes Ansprechen", "Yetersiz yanıt", "Inadequate response")],
+  followup: { delayDays: 35, when: t("Kontrolle nach 35 Tagen", "35 gün sonra kontrol", "Review after 35 days"), scenes: [
+    scene("s01", complication, t("Nach Rohgeltest Blasen am Arm.", "Ham jel testi sonrası kolda kabarcık.", "Arm blisters after testing raw gel."), [
+      ["neutral", t("3 cm nässendes Testfeld.", "3 cm sulantılı alan.", "3 cm weeping site.")]
     ]),
-    scene("s02", null, t("Der vereinbarte Plan wurde umgesetzt. Es geht besser, ganz weg ist es nicht.", "Kararlaştırılan plan uygulandı. Daha iyi ama tamamen geçmedi.", "The agreed plan was followed. It is better but not gone."), [
-      ["positive", t("Teilweises Ansprechen", "Kısmi yanıt", "Partial response")],
+    scene("s02", omission, t("Ohne Test jetzt Beratung im Studio.", "Testsiz salonda danışmanlık yapıyor.", "Advising in salon without testing."), [
+      ["neutral", t("Noch 3 juckende Nagelfalze.", "3 tırnak kıvrımında kaşıntı sürüyor.", "3 itchy folds remain.")]
     ]),
+    scene("s03", null, t("Rezeption seit 5 Wochen.", "5 haftadır resepsiyonda.", "Reception for 5 weeks."), [
+      ["neutral", t("Lider frei, nur 1 Rhagade.", "Kapaklar temiz, 1 çatlak kaldı.", "Clear lids, 1 split remains.")]
+    ])
   ] },
   report: {
-    objective: t("Die leitende Entscheidung dieser Vorstellung treffen.", "Bu başvurunun yönlendirici kararını vermek.", "Make the guiding decision of this visit."),
-    second: t("Vorbehandlung, Morphologie und Sicherheit zusammenführen.", "Ön tedavi, morfoloji ve güvenliği birleştirmek.", "Bring pretreatment, morphology and safety together."),
-    takeaway: st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Lidbeteiligung bei Handekzem spricht für Übertragung von Allergenen.", "Bu olgunun ana kararı kaynak nota dayanır.", "The main decision of this case rests on the source note."),
-    summary: st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Patientin, 27 Jahre, Nageldesignerin. Ekzem an Fingern und Lidern. Ekzem an Fingerkuppen und Lidern, Nagelmodellage sichtbar", "Kadın hasta, 27 yaşında, tırnak tasarımcısı. Parmak ve göz kapaklarında egzama. Parmak uçları ve kapaklarda egzama, tırnak modelajı görünür", "Woman, 27, nail designer. Eczema on fingers and eyelids. Eczema on fingertips and eyelids, nail modelling visible"),
-    diagnosis: st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Klinische Einordnung: Allergisches Kontaktekzem durch Acrylate", "Klinik değerlendirme: Akrilatlara bağlı alerjik kontakt dermatit", "Clinical reading: Allergic contact dermatitis from acrylates"),
-    exam: st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Untersuchungsbefund: Ekzem an Fingerkuppen und Lidern, Nagelmodellage sichtbar", "Muayene bulgusu: Parmak uçları ve kapaklarda egzama, tırnak modelajı görünür", "Examination finding: Eczema on fingertips and eyelids, nail modelling visible"),
-    followup: st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Kontrolle in wenigen Wochen mit Blick auf Wirkung und Warnzeichen.", "Birkaç hafta sonra etki ve uyarı kontrolü.", "Review in a few weeks looking at effect and warning signs."),
-    changes: st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Neue Warnzeichen oder ein anderer Verlauf würden den Plan ändern.", "Yeni uyarılar veya farklı seyir planı değiştirirdi.", "New warning signs or a different course would change the plan."),
-    reconsider: st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Wer nur die Beschwerde hört, übersieht Morphologie und Vorbehandlung.", "Yalnızca yakınmayı dinleyen morfolojiyi ve ön tedaviyi kaçırır.", "Hearing only the complaint misses morphology and pretreatment."),
-    medication: st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Bisherige Mittel müssen über die Packung geklärt werden.", "Önceki ürünler kutu üzerinden netleştirilmelidir.", "Previous products must be clarified from the pack."),
+    objective: t("Fernmanifestation zuordnen", "Uzak tutulumu yorumla", "Link distant dermatitis"),
+    second: t("Monomerreste gelangen beim Reiben ans Lid.", "Ovuşturma monomeri kapağa taşır.", "Rubbing transfers residues to lids."),
+    takeaway: explain(t("Ein positives Testergebnis allein begründet kein Berufsverbot.", "Pozitif test tek başına meslek yasağı gerekçesi değildir.", "A positive patch alone cannot justify excluding someone from work.")),
+    summary: explain(combine(t("Angestellte Nageldesignerin, 28", "Maaşlı tırnak uzmanı, kadın, 28", "Employed nail technician, 28, female"), t("Finger und Lider", "Parmak ve kapaklar", "Fingers and eyelids"), t("Acrylat-Kontaktallergie", "Akrilat temas alerjisi", "Acrylate contact allergy"))),
+    diagnosis: explain(combine(t("Acrylat-Kontaktallergie", "Akrilat temas alerjisi", "Acrylate contact allergy"), t("Verzögertes Lid- und Fingerbild nach Nassgel.", "Yaş jel sonrası gecikmiş kapak ve parmak bulgusu.", "Delayed lid and finger eruption after wet gel."))),
+    exam: explain(t("Verzögertes Lid- und Fingerbild nach Nassgel.", "Yaş jel sonrası gecikmiş kapak ve parmak bulgusu.", "Delayed lid and finger eruption after wet gel.")),
+    medication: explain(t("Hier Mometasonfuroat 1 mg/g Salbe täglich dünn für 7 Tage auf intakte entzündete Fingerhaut. Lider reizarm pflegen.", "Burada mometazon furoat 1 mg/g pomad, bütünlüğü korunmuş iltihaplı parmak derisine günde bir ince, 7 gün. Kapağa sade bakım.", "Here mometasone furoate 1 mg/g ointment thinly daily for 7 days to intact inflamed finger skin. Bland lid care.")),
     differentials: [
-      ddx(t("Unspezifische Reizung", "Özgül olmayan tahriş", "Nonspecific irritation"), st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Dazu fehlten die typischen Primäreffloreszenzen.", "Buna tipik primer lezyonlar eşlik etmezdi.", "Typical primary lesions would be missing.")),
-      ddx(t("Andere entzündliche Dermatose", "Başka iltihaplı dermatoz", "Other inflammatory dermatosis"), st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Das bleibt möglich, wenn der Verlauf nicht passt.", "Seyir uymazsa bu mümkün kalır.", "This remains possible if the course does not fit.")),
+      ddx(t("Irritatives Feilekzem", "Törpüye bağlı irritan egzama", "Irritant filing dermatitis"), explain(t("Reibung allein erklärt Lidrezidive schlechter.", "Sürtünme kapak nüksünü az açıklar.", "Friction poorly explains recurrent lid disease."))),
+      ddx(t("Bakterielle Paronychie", "Bakteriyel paronişi", "Bacterial paronychia"), explain(t("Juckende Bläschen ohne Eiter sprechen dagegen.", "İrinsiz kaşıntılı veziküller aleyhte.", "Itchy vesicles without pus argue against it.")))
     ],
-    safety: [
-      st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Warnzeichen und Gegenanzeigen vor Therapie prüfen.", "Tedavi öncesi uyarıları ve kontrendikasyonları kontrol etmek.", "Check warning signs and contraindications before treatment."),
-    ],
-    detail: [
-      st("interpretation", "ha: wet work, patch test after 3 months or treatment failure", "Lidbeteiligung bei Handekzem spricht für Übertragung von Allergenen.", "Ayrıntı hekim incelemesine bırakılmıştır.", "The detail is left to physician review."),
-    ]
+    safety: [explain(t("Kein Mometason an Lidern, offenen Rissen oder bei Infekt.", "Kapakta, açık çatlakta veya enfeksiyonda mometazon kullanmayın.", "No mometasone on lids, open cracks or infection."))],
+    detail: [explain(t("Rezeption ohne Produktumgang ermöglicht Karenz.", "Ürünsüz resepsiyon işi kaçınmayı sağlar.", "Reception duties permit avoidance."))],
+    followup: explain(t("F6050 bei Einverständnis an UV-Träger, arbeitsmedizinische Schutzberatung.", "Onamla F6050 kaza sigortasına, iş hekimliğiyle korunma planı.", "With consent send F6050 to accident insurer and plan workplace protection.")),
+    changes: nextCare[2],
+    reconsider: nextCare[1]
   },
-  gaps: [
-    t("Einzelne Dosierungen und Intervalle sind redaktionell und brauchen ärztliche Prüfung.", "Bazı dozlar ve aralıklar editör seçimidir, hekim incelemesi gerekir.", "Some doses and intervals are editorial and need physician review."),
-  ]
+  gaps: [t("Welche Ersatzprodukte und Handschuhdurchbruchzeiten?", "Hangi alternatif ürünler ve eldiven geçirgenlik süreleri?", "Which substitutes and glove breakthrough times?")]
 })

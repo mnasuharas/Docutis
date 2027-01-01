@@ -1,161 +1,132 @@
-import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
+import { a, adj, d, ddx, e, i, q, scene, st, t, visit } from './format.mjs'
 
-// Telogen effluvium after a defined trigger
+const sources = "hair: trigger timing and expected recovery"
+const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
+const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
+
+// First matching condition governs both the return scene and its decision.
+const complication = { picked: ['d02.a03'] }
+const omission = {"not": {"asked": ["q02"]}}
+const nextCare = [
+    explain(t("Neuwuchs erklärt kurze abstehende Haare.", "Kısa dik saçlar yeni büyümedir.", "Short flyaways reflect regrowth.")),
+    explain(t("Fieber und Beginn auf Kalender markieren.", "Ateş ve başlangıcı takvimde işaretleyin.", "Map fever and onset on a calendar.")),
+    explain(t("Einnahmemenge und Toxizität zeitnah klären.", "Alınan miktar ve toksisiteyi hızla inceleyin.", "Assess dose and toxicity promptly."))
+  ]
+
 export default visit({
-  id: "sim-933", skill: "history", level: "foundation",
-  patient: { who: t("Patientin, 29 Jahre, Erzieherin", "Kadın hasta, 29 yaşında, eğitimci", "Woman, 29, nursery teacher"), visit: t("Diffuser Haarverlust nach Infekt", "Enfeksiyon sonrası yaygın saç dökülmesi", "Diffuse hair loss after infection") },
-  opening: t("Drei Monate nach einer fieberhaften Grippe gehen mir beim Waschen viele Haare aus. Die Kopfhaut juckt nicht.", "Ateşli gripten üç ay sonra yıkarken çok saç dökülüyor. Saçlı derim kaşınmıyor.", "Three months after a feverish flu, lots of hair comes out when I wash. My scalp does not itch."),
+  id: "sim-933", skill: "history", level: "resident",
+  patient: { who: t("Erzieherin, 29", "Anaokulu öğretmeni, kadın, 29", "Nursery teacher, 29, female"), visit: t("Haare im Abfluss", "Giderde saçlar", "Hair in drain") },
+  opening: t("Ich habe den Beutel mitgebracht. Das ist von einer einzigen Wäsche!", "Poşeti getirdim. Bu tek yıkamada döküldü!", "I brought this bag. That's from one wash!"),
   history: [
-    q("q01", "complaint", "useful", t("Was stört Sie heute am meisten?", "Bugün sizi en çok ne rahatsız ediyor?", "What bothers you most today?"),
-      t("Drei Monate nach einer fieberhaften Grippe gehen mir beim Waschen viele Haare aus. Die Kopfhaut juckt nicht.", "Ateşli gripten üç ay sonra yıkarken çok saç dökülüyor. Saçlı derim kaşınmıyor.", "Three months after a feverish flu, lots of hair comes out when I wash. My scalp does not itch."),
-      "positive", t("Aktuelle Hauptbeschwerde", "Güncel ana yakınma", "Current main complaint")),
-    q("q02", "onset", "useful", t("Seit wann besteht das, und wie hat es sich entwickelt?", "Bu ne zamandır var, nasıl gelişti?", "How long has this been present, and how has it developed?"),
-      t("Seit mehreren Wochen bis Monaten, nicht nur seit gestern.", "Birkaç hafta ile ay arası, yalnızca dünden beri değil.", "For several weeks to months, not only since yesterday."),
-      "positive", t("Längerer Verlauf", "Uzun seyir", "Longer course")),
-    q("q03", "medication", "key", t("Welche Mittel haben Sie benutzt, und haben Sie die Packung dabei?", "Hangi ürünleri kullandınız, kutu yanınızda mı?", "Which products have you used, and do you have the pack?"),
-      t("Eine Creme, den Namen weiß ich nicht sicher. Die Packung habe ich dabei.", "Bir krem, adından emin değilim. Kutu yanımda.", "A cream, I am not sure of the name. I have the pack with me."),
-      "neutral", t("Packung liegt vor", "Kutu mevcut", "Pack is available"), { med: "m01", why: st("interpretation", "hair: trigger timing and expected recovery", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q04", "application", "key", t("Wie oft und wie haben Sie die Creme wirklich benutzt?", "Kremi gerçekte ne sıklıkla ve nasıl kullandınız?", "How often and how did you actually use the cream?"),
-      t("Fast täglich, aber oft nur dünn und unregelmäßig.", "Neredeyse her gün ama çoğu zaman ince ve düzensiz.", "Almost daily, but often only thinly and irregularly."),
-      "positive", t("Anwendung nicht durchgehend gesichert", "Uygulama kesintisiz doğrulanmadı", "Use not fully confirmed"), { after: { asked: ["q03"] }, why: st("interpretation", "hair: trigger timing and expected recovery", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q05", "previous", "useful", t("Was wurde früher schon versucht?", "Daha önce ne denendi?", "What has been tried before?"),
-      t("Hausmittel und eine Creme vom Hausarzt.", "Ev yöntemleri ve aile hekiminden bir krem.", "Home remedies and a cream from the GP."),
-      "positive", t("Vorbehandlung ohne klaren Wirkstoff", "Etkeni net olmayan ön tedavi", "Pretreatment without a clear ingredient")),
-    q("q06", "adverse", "useful", t("Hat die bisherige Behandlung Beschwerden gemacht?", "Önceki tedavi yakınma yaptı mı?", "Did previous treatment cause complaints?"),
-      t("Manchmal Brennen oder Spannen.", "Bazen yanma veya gerginlik.", "Sometimes burning or tightness."),
-      "positive", t("Gelegentliches Brennen", "Ara sıra yanma", "Occasional burning")),
-    q("q07", "comorbid", "useful", t("Haben Sie andere Erkrankungen oder nehmen Sie Medikamente?", "Başka hastalığınız var mı, ilaç alıyor musunuz?", "Do you have other conditions or take medicines?"),
-      t("Nichts Regelmäßiges.", "Düzenli bir şey yok.", "Nothing regular."),
-      "negative", t("Keine Dauermedikation angegeben", "Sürekli ilaç bildirilmiyor", "No regular medicine reported")),
-    q("q08", "allergy", "useful", t("Gab es Unverträglichkeiten gegen Medikamente?", "İlaçlara intolerans oldu mu?", "Have there been intolerances to medicines?"),
-      t("Nicht dass ich wüsste.", "Bildiğim kadarıyla yok.", "Not that I know of."),
-      "negative", t("Keine bekannte Unverträglichkeit", "Bilinen intolerans yok", "No known intolerance")),
-    q("q09", "occupation", "useful", t("Was machen Sie beruflich, und spielt das eine Rolle?", "Mesleğiniz nedir, bunun rolü var mı?", "What is your job, and does it play a role?"),
-      t("Patientin, 29 Jahre, Erzieherin", "Kadın hasta, 29 yaşında, eğitimci", "Woman, 29, nursery teacher"),
-      "positive", t("Beruf angegeben", "Meslek bildirildi", "Occupation stated")),
-    q("q10", "psychosocial", "useful", t("Wie sehr belastet Sie das im Alltag?", "Bu günlük hayatta sizi ne kadar yüklüyor?", "How much does this burden you in daily life?"),
-      t("Es stört bei der Arbeit und im Umgang mit anderen.", "İşte ve insanlarla ilişkide rahatsız ediyor.", "It bothers me at work and with other people."),
-      "positive", t("Alltagsbelastung angegeben", "Günlük yük bildirildi", "Daily burden reported")),
-    q("q11", "expectations", "useful", t("Was erwarten Sie von der heutigen Vorstellung?", "Bugünkü başvurudan ne bekliyorsunuz?", "What do you expect from today’s visit?"),
-      t("Eine klare Einschätzung und einen Plan, der im Alltag klappt.", "Net bir değerlendirme ve günlük hayatta işleyen bir plan.", "A clear assessment and a plan that works in daily life."),
-      "positive", t("Wunsch nach klarem Plan", "Net plan isteği", "Wish for a clear plan")),
-    q("q12", "family", "background", t("Gibt es ähnliche Beschwerden in der Familie?", "Ailede benzer yakınmalar var mı?", "Are there similar complaints in the family?"),
-      t("Nicht bekannt.", "Bilinen yok.", "None known."),
-      "negative", t("Keine familiäre Angabe", "Aile öyküsü yok", "No family history given")),
+    q("q01", "onset", "useful", t("Wann begann der Verlust?", "Dökülme ne zaman başladı?", "When did shedding start?"),
+      t("Schlagartig vor 4 Wochen.", "4 hafta önce aniden.", "Suddenly 4 weeks ago."), "positive", t("Abrupter Beginn vor 4 Wochen", "4 hafta önce aniden.", "Suddenly 4 weeks ago.")),
+    q("q02", "comorbid", "key", t("Erkrankungen davor?", "Öncesinde hastalık?", "Preceding illness?"),
+      t("Vor 4 Monaten Lungenentzündung mit hohem Fieber.", "4 ay önce yüksek ateşli zatürre.", "Pneumonia with high fever 4 months ago."), "positive", t("Hochfieberhafte Pneumonie vor 4 Monaten", "4 ay önce yüksek ateşli zatürre.", "Pneumonia with high fever 4 months ago."), { why: explain(t("Latenz von rund drei Monaten ist typisch.", "Yaklaşık üç aylık gecikme tipik.", "About three months of latency is typical.")) }),
+    q("q03", "medication", "useful", t("Neue Dauermittel danach?", "Sonra yeni sürekli ilaç?", "New long-term drugs afterwards?"),
+      t("Nur kurz Antibiotikum im Krankenhaus, seither nichts.", "Yalnız hastanede kısa süre antibiyotik, sonra yok.", "Brief inpatient antibiotics only, nothing since."), "positive", t("Kurze stationäre Antibiose, keine Folgemedikation", "Yalnız hastanede kısa süre antibiyotik, sonra yok.", "Brief inpatient antibiotics only, nothing since."), { after: { asked: ["q02"] } }),
+    q("q04", "symptoms", "useful", t("Jucken oder Schmerzen?", "Kaşıntı veya ağrı?", "Scalp symptoms?"),
+      t("Weder Brennen noch Schmerzen.", "Yanma ve ağrı yok.", "No burning or pain."), "negative", t("Keine Schmerzen oder Brennen", "Yanma ve ağrı yok.", "No burning or pain.")),
+    q("q05", "complaint", "useful", t("Verteilung?", "Dağılım?", "Distribution?"),
+      t("Überall, der Zopf ist dünner.", "Her yerde, örgüm inceldi.", "All over, thinner ponytail."), "positive", t("Diffuse Ausdünnung", "Her yerde, örgüm inceldi.", "All over, thinner ponytail.")),
+    q("q06", "reproductive", "key", t("Blutungen, Geburt?", "Kanama, doğum?", "Bleeding or delivery?"),
+      t("Regel leicht, nie schwanger.", "Adet hafif, hiç gebe kalmadım.", "Light periods, never pregnant."), "positive", t("Schwache Menstruation, nulligravida", "Adet hafif, hiç gebe kalmadım.", "Light periods, never pregnant."), { why: explain(t("Blutverlust und Wochenbett ändern die Gewichtung.", "Kan kaybı ve lohusalık yorumu değiştirir.", "Blood loss or recent delivery changes attribution.")) }),
+    q("q07", "environment", "useful", t("Diät oder Gewichtsverlust?", "Diyet veya kilo kaybı?", "Diet or weight loss?"),
+      t("Gewicht stabil, Mischkost.", "Kilom sabit, karışık besleniyorum.", "Stable weight, varied diet."), "negative", t("Gewicht stabil unter Mischkost", "Kilom sabit, karışık besleniyorum.", "Stable weight, varied diet.")),
+    q("q08", "family", "useful", t("Scheitel in der Familie?", "Ailede ayrım genişlemesi?", "Family pattern?"),
+      t("Mama hat seit Jahren einen breiten Scheitel.", "Annemin saç ayrımı yıllardır geniş.", "Mum has a wide parting."), "positive", t("Mutter mit verbreitertem Scheitel", "Annemin saç ayrımı yıllardır geniş.", "Mum has a wide parting.")),
+    q("q09", "previous", "useful", t("Schon behandelt?", "Tedavi denediniz mi?", "Any treatment?"),
+      t("Noch nichts gekauft.", "Henüz bir şey almadım.", "Nothing bought yet."), "negative", t("Keine Vorbehandlung", "Henüz bir şey almadım.", "Nothing bought yet.")),
+    q("q10", "expectations", "useful", t("Größte Sorge?", "En büyük endişe?", "Biggest fear?"),
+      t("Dass ich bald eine Perücke brauche.", "Yakında peruk gerekecek diye korkuyorum.", "Needing a wig soon."), "positive", t("Sorge vor Perückenbedarf", "Yakında peruk gerekecek diye korkuyorum.", "Needing a wig soon.")),
+    q("q11", "symptoms", "useful", t("Fällt es beim Waschen oder auch trocken aus?", "Sadece yıkarken mi kuru saçta da mı?", "Only during washing or also dry?"),
+      t("Auch auf dem Kissen liegen lange Haare.", "Yastıkta da uzun saç var.", "Long hairs on my pillow too."), "positive", t("Auch spontan lange Haare auf dem Kopfkissen", "Yastıkta da uzun saç var.", "Long hairs on my pillow too."), { after: { asked: ["q05"] } })
   ],
-  meds: [
-    med("m01", t("Bisherige Creme", "Önceki krem", "Previous cream"), "interpretation", "", [
-      ["ingredient", t("Wirkstoff noch zu klären", "Etken madde henüz netleşmedi", "Ingredient still to be clarified")],
-      ["use", t("Unregelmäßig", "Düzensiz", "Irregular")],
-    ]),
-  ],
+  meds: [],
   exam: [
-    e("e01", "key", t("Betroffene Region bei gutem Licht untersuchen", "Etkilenen bölgeyi iyi ışıkta incelemek", "Examine the affected region in good light"), [
-      ["distribution", "positive", t("Diffuser Haarverlust ohne kahle Herde, Zugtest positiv, Kopfhaut reizlos", "Kel alan olmadan yaygın dökülme, çekme testi pozitif, saçlı deri sakin", "Diffuse hair loss without bald patches, pull test positive, scalp calm")],
-      ["secondary", "positive", t("Kratzspuren oder Schuppung je nach Bild", "Tabloya göre kaşıma izi veya skuam", "Scratch marks or scale depending on the picture")],
-      ["other", "negative", t("Keine Fieberzeichen", "Ateş bulgusu yok", "No signs of fever")],
-    ], { why: st("interpretation", "hair: trigger timing and expected recovery", "Morphologie und Verteilung tragen die Einordnung.", "Morfoloji ve dağılım değerlendirmeyi taşır.", "Morphology and distribution carry the reading.") }),
-    e("e02", "useful", t("Angrenzende Haut und Nägel mitbeurteilen", "Komşu deri ve tırnakları da değerlendirmek", "Also assess adjacent skin and nails"), [
-      ["nails", "neutral", t("Nägel mitbeurteilt, Befund dokumentiert", "Tırnaklar değerlendirildi, bulgu kaydedildi", "Nails assessed, finding documented")],
+    e("e01", "useful", t("Zugtest an mehreren Arealen", "Çeşitli bölgelerde çekme testi", "Multisite pull test"), [
+      ["hair", "positive", t("Frontal und okzipital leicht lösbare Kolbenhaare, kein Bruch.", "Ön ve oksipitalde kolay ayrılan topuz saçlar, kırılma yok.", "Easily extracted frontal and occipital club hairs, no breakage.")]
     ]),
-    e("e03", "useful", t("Allgemeinzustand kurz prüfen", "Genel durumu kısaca kontrol etmek", "Briefly check general condition"), [
-      ["general", "negative", t("Wirkt nicht akut krank", "Akut hasta görünmüyor", "Does not look acutely ill")],
+    e("e02", "useful", t("Trichoskopie", "Trikoskopi", "Trichoscopy"), [
+      ["dermoscopy", "positive", t("Ostien erhalten, recht einheitliche Schaftdicke, kurze nachwachsende Haare.", "Açıklıklar korunmuş, kalınlık benzer, kısa yeni saçlar.", "Preserved openings, fairly uniform diameter, short regrowth.")]
     ]),
+    e("e03", "useful", t("Scheitel und Brauen", "Ayrım ve kaşlar", "Part and brows"), [
+      ["distribution", "negative", t("Kein umschriebener Ausfall, Brauen dicht.", "Sınırlı açıklık yok, kaşlar sık.", "No focal loss, full brows.")]
+    ])
   ],
   tests: [
-    i("i01", "now", t("Gezielte Probe oder Messung je nach Fragestellung", "Soruya göre hedefli örnek veya ölçüm", "Targeted sample or measurement according to the question"), "neutral",
-      t("Heute geplant oder durchgeführt, Ergebnis je nach Test", "Bugün planlandı veya yapıldı, sonuç teste göre", "Planned or done today, result depending on the test"), "supported",
-      st("interpretation", "hair: trigger timing and expected recovery", "Die Untersuchung soll die Entscheidung tragen.", "İnceleme kararı taşımalıdır.", "The investigation should carry the decision.")),
-    i("i02", "later", t("Weiterführende Diagnostik mit späterem Ergebnis", "Sonucu sonra gelen ileri inceleme", "Further diagnostics with a later result"), "unknown",
-      t("Ergebnis steht aus", "Sonuç bekleniyor", "Result pending"), "conditional",
-      st("interpretation", "hair: trigger timing and expected recovery", "Sinnvoll, wenn der erste Schritt die Frage nicht klärt.", "İlk adım soruyu netleştirmezse yararlıdır.", "Useful if the first step does not settle the question.")),
-    i("i03", "now", t("Ungezieltes Routinelabor ohne Fragestellung", "Sorusuz hedefsiz rutin laboratuvar", "Untargeted routine labs without a question"), "neutral",
-      t("Nicht bestimmt", "Bakılmadı", "Not measured"), "unnecessary",
-      st("interpretation", "hair: trigger timing and expected recovery", "Ohne klinische Frage heute nicht nötig.", "Klinik soru yokken bugün gerekli değil.", "Not needed today without a clinical question.")),
+    i("i01", "later", t("Blutbild, Ferritin, TSH", "Hemogram, ferritin, TSH", "CBC, ferritin, TSH"), "negative", t("Hb 13 g/dl, Ferritin 65 µg/l, TSH 1,8 mIU/l, im Referenzbereich.", "Hb 13 g/dl, ferritin 65 µg/l, TSH 1,8 mIU/l, referans içinde.", "Hb 13 g/dl, ferritin 65 µg/l, TSH 1.8 mIU/l, within reference."),
+      "alternative", explain(t("Bei diffuser Ausdünnung behandelbare Mitursachen suchen.", "Yaygın seyrelmede düzeltilebilir nedenleri araştırın.", "Look for treatable contributors to diffuse thinning."))),
+    i("i02", "none", t("Kopfhautbiopsie", "Saçlı deri biyopsisi", "Scalp biopsy"), "unavailable", t("Keine Stanze entnommen.", "Punch alınmadı.", "No punch taken."),
+      "unnecessary", explain(t("Bei Vernarbungszeichen früher indiziert.", "Skar bulgusunda erkene alın.", "Earlier indication if scarring appears.")))
   ],
   steps: [
-    d("d01", "differential", 1, [1, 2], t("Wie ordnen Sie den Befund ein?", "Bulguyu nasıl değerlendirirsiniz?", "How do you classify the findings?"), [
-      a("a01", "supported", t("Telogenes Effluvium nach definiertem Auslöser", "Tanımlı tetik sonrası telogen efluviyum", "Telogen effluvium after a defined trigger"),
-        st("interpretation", "hair: trigger timing and expected recovery", "Morphologie und Verlauf tragen diese Einordnung.", "Morfoloji ve seyir bu değerlendirmeyi taşır.", "Morphology and course carry this reading.")),
-      a("a02", "incomplete", t("Nur unspezifische Reizung", "Yalnızca özgül olmayan tahriş ve önceki seyri kaydetmek", "Only nonspecific irritation"),
-        st("interpretation", "hair: trigger timing and expected recovery", "Das erklärt den typischen Befund nicht.", "Bu tipik bulguyu açıklamaz.", "This does not explain the typical finding.")),
-      a("a03", "conditional", t("Andere Ursache bei neuem Warnzeichen", "Yeni uyarıda başka neden", "Other cause if a new warning appears"),
-        st("interpretation", "hair: trigger timing and expected recovery", "Nur bei Fieber, rascher Ausbreitung oder Schmerz.", "Yalnızca ateş, hızlı yayılma veya ağrıda.", "Only with fever, rapid spread or pain.")),
-      a("a04", "incomplete", t("Rein kosmetisches Problem", "Yalnızca kozmetik sorun", "Purely cosmetic problem"),
-        st("interpretation", "hair: trigger timing and expected recovery", "Beschwerden und Befund sprechen dagegen.", "Yakınma ve bulgu buna karşıdır.", "Complaints and findings argue against this.")),
+    d("d01", "differential", 1, [1, 1], t("Was passt zeitlich?", "Zamanlama neye uyar?", "Temporal fit?"), [
+      a("a01", "supported", t("Akutes Telogeneffluvium", "Akut telojen efluviyum", "Acute telogen effluvium"),
+        explain(t("Diffuser Kolbenhaarverlust zeitversetzt nach Fieber.", "Ateşten sonra gecikmiş yaygın topuz saç kaybı.", "Delayed diffuse club hair loss after fever."))),
+      a("a02", "conditional", t("Androgenetische Alopezie", "Androgenetik alopesi", "Female pattern hair loss"),
+        explain(t("Familiär möglich, Scheitel bisher unauffällig.", "Ailesel olabilir, ayrım şimdilik normal.", "Possible predisposition, currently normal part."))),
+      a("a03", "incomplete", t("Diffuse Alopecia areata", "Diffüz alopesi areata", "Diffuse alopecia areata"),
+        explain(t("Keine typischen dystrophen Haare.", "Tipik distrofik saç yok.", "No characteristic dystrophic hairs.")))
     ]),
-    d("d02", "management", 1, [1, 1], t("Was ist heute der richtige Schritt?", "Bugün doğru adım nedir?", "What is the right step today?"), [
-      a("a01", "supported", t("Auslöser und Zeitachse sichern, gezieltes Labor, Verlauf abwarten", "Tetik ve zaman çizelgesini netleştirmek, hedefli laboratuvar, seyri izlemek", "Confirm trigger and timeline, targeted labs, watch the course"),
-        st("interpretation", "hair: trigger timing and expected recovery", "Nach einem Auslöser beginnt der Verlust oft nach zwei bis drei Monaten.", "Kaynak notu bu kararı destekler.", "The source note supports this decision.")),
-      a("a02", "alternative", t("Engmaschig kontrollieren und Plan schriftlich geben und den bisherigen Verlauf notieren", "Sık kontrol etmek ve planı yazılı vermek ve önceki seyri kaydetmek", "Review closely and give the plan in writing and note the previous course"),
-        st("interpretation", "hair: trigger timing and expected recovery", "Vertretbar, wenn die Diagnose noch unsicher ist.", "Tanı hâlâ belirsizse kabul edilebilir.", "Acceptable if the diagnosis is still uncertain.")),
-      a("a03", "incomplete", t("Sofort Minoxidil ohne Anamnese beginnen", "Öykü almadan hemen minoksidil başlamak", "Start minoxidil at once without history"),
-        st("interpretation", "hair: trigger timing and expected recovery", "Das lässt die Ursache oder das Versagen unbearbeitet.", "Bu, nedeni veya başarısızlığı işlemez bırakır.", "This leaves the cause or the failure unaddressed.")),
-      a("a04", "unsafe", t("Ohne Untersuchung sofort stark behandeln", "İncelemeden hemen güçlü tedavi etmek", "Treat strongly at once without examination"),
-        st("interpretation", "hair: trigger timing and expected recovery", "Ohne Befund und Gegenanzeigen ist das unsicher.", "Bulgu ve kontrendikasyon olmadan bu güvensizdir.", "Without findings and contraindications this is unsafe.")),
+    d("d02", "management", 1, [1, 1], t("Was hilft jetzt?", "Şimdi ne faydalı?", "What helps now?"), [
+      a("a01", "supported", t("Verlauf erklären, Ausgangsfoto", "Seyri anlat, başlangıç fotoğrafı", "Explain course and photograph"),
+        explain(t("Nach Triggerende oft spontane Erholung, Dichte folgt verzögert.", "Tetikleyici bitince sıklıkla kendiliğinden düzelir, yoğunluk geç döner.", "Recovery often spontaneous after trigger resolution, density lags."))),
+      a("a02", "alternative", t("Kontrollierter Verlauf mit Labor", "Laboratuvarla kontrollü izlem", "Observation with targeted labs"),
+        explain(t("Bei Sorge um Eisenmangel nachvollziehbar.", "Demir eksikliği kaygısında makul.", "Reasonable if iron deficiency suspected."))),
+      a("a03", "unsafe", t("Hochdosiert Eisen auf Verdacht", "Ampirik yüksek doz demir", "Empirical high-dose iron"),
+        explain(t("Ohne Mangel unnötiges Toxizitätsrisiko.", "Eksiklik yoksa gereksiz toksisite riski.", "Unnecessary toxicity without deficiency."))),
+      a("a04", "incomplete", t("Unbefristet Minoxidil beginnen", "Süresiz minoksidil başla", "Start indefinite minoxidil"),
+        explain(t("Zunächst Verlauf nach einmaligem Auslöser prüfen. Musterverlust wäre eine andere Indikation.", "Önce tek tetikleyici sonrası seyri izleyin. Patern kayıp ayrı değerlendirilir.", "Observe recovery from a discrete trigger first. Pattern loss is a different question.")))
     ]),
-    d("d03", "counselling", 1, [2, 3], t("Was muss die Person heute mitnehmen?", "Kişi bugün neyi öğrenmiş olarak çıkmalı?", "What must the person take away today?"), [
-      a("a01", "supported", t("Plan und Warnzeichen erklären", "Planı ve uyarıları anlatmak", "Explain the plan and warning signs"),
-        st("interpretation", "hair: trigger timing and expected recovery", "Das sichert die Umsetzung.", "Bu uygulamayı güvenceye alır.", "This secures implementation.")),
-      a("a02", "supported", t("Bisherige Mittel mitbringen lassen", "Önceki ürünleri getirtmek", "Have previous products brought in"),
-        st("interpretation", "hair: trigger timing and expected recovery", "Ohne Wirkstoff bleibt die Beurteilung unsicher.", "Etken madde olmadan değerlendirme belirsiz kalır.", "Without the ingredient the assessment stays uncertain.")),
-      a("a03", "supported", t("Kontrolle fest vereinbaren", "Kontrolü sabitlemek", "Fix a review appointment"),
-        st("interpretation", "hair: trigger timing and expected recovery", "Ein festes Intervall verhindert Abbruch.", "Sabit aralık bırakmayı önler.", "A fixed interval prevents drop-out.")),
-      a("a04", "incomplete", t("Nur abwarten ohne Plan und den bisherigen Verlauf notieren", "Plansız yalnızca beklemek", "Only wait without a plan and note the previous course"),
-        st("interpretation", "hair: trigger timing and expected recovery", "Ohne Plan bleibt der Verlauf unklar.", "Plan olmadan seyir belirsiz kalır.", "Without a plan the course stays unclear.")),
+    d("d03", "counselling", 1, [1, 1], t("Erwartbare Dauer?", "Beklenen süre?", "Likely duration?"), [
+      a("a01", "supported", t("Meist 3 bis 6 Monate Ausfall", "Genelde 3 ila 6 ay dökülme", "Usually 3 to 6 months shedding"),
+        explain(t("Neue Haare brauchen länger bis zur alten Länge.", "Yeni saçın uzaması daha uzun sürer.", "Length returns later."))),
+      a("a02", "incomplete", t("Volle Dichte nach einem Monat", "Bir ayda tam yoğunluk", "Full density in one month"),
+        explain(t("Unrealistische Zusage verstärkt Angst.", "Gerçekçi olmayan söz kaygıyı artırır.", "Unrealistic promises increase anxiety.")))
     ]),
-    d("d04", "followup", 1, [1, 1], t("Welche Kontrolle vereinbaren Sie?", "Nasıl bir kontrol planlarsınız?", "What review do you arrange?"), [
-      a("a01", "supported", t("Kontrolle in wenigen Wochen", "Birkaç hafta sonra kontrol", "Review in a few weeks"),
-        st("interpretation", "hair: trigger timing and expected recovery", "Ein festes Intervall erlaubt die Beurteilung.", "Sabit aralık değerlendirmeye izin verir.", "A fixed interval allows judgement.")),
-      a("a02", "incomplete", t("Nur bei Bedarf wiederkommen", "Yalnızca gerekirse gelmek", "Return only if needed"),
-        st("interpretation", "hair: trigger timing and expected recovery", "Dann fehlt der Zeitpunkt für die nächste Stufe.", "O zaman sonraki basamağın zamanı kalmaz.", "Then the moment for the next step is missing.")),
-      a("a03", "incomplete", t("Schon nach zwei Tagen Endurteil", "Daha iki gün sonra nihai karar", "Final judgement after only two days"),
-        st("interpretation", "hair: trigger timing and expected recovery", "Zu früh.", "Çok erken.", "Too early.")),
-      a("a04", "alternative", t("Kontrolle nach acht Wochen", "Sekiz hafta sonra kontrol", "Review after eight weeks"),
-        st("interpretation", "hair: trigger timing and expected recovery", "Möglich, wenn der Verlauf stabil ist.", "Seyir sabitse mümkün.", "Possible if the course is stable.")),
+    d("d04", "followup", 1, [1, 1], t("Bei verbreitertem Scheitel?", "Ayrım genişlerse?", "Widening part?"), [
+      a("a01", "supported", t("Frontal und okzipital vergleichen", "Ön ve oksipitali karşılaştır", "Compare frontal and occipital sites"),
+        explain(t("Bei Miniaturisierung zusätzliche Musteralopezie prüfen.", "Minyatürleşmede ek patern alopesiyi değerlendirin.", "Miniaturisation warrants assessment for concurrent pattern loss."))),
+      a("a02", "incomplete", t("Erneut nur Infektzeitpunkt prüfen", "Sadece enfeksiyon tarihini sorgula", "Recheck only infection timing"),
+        explain(t("Ein Trigger schließt Koexistenz nicht aus.", "Tetikleyici birlikteliği dışlamaz.", "A trigger does not exclude coexistence.")))
     ]),
-    d("d05", "management", 2, [1, 1], t("Wie gehen Sie in der Kontrolle vor?", "Kontrolde nasıl ilerlersiniz?", "How do you proceed at review?"), [
-      a("a01", "supported", t("Bei unzureichendem Ansprechen Stufe anpassen", "Yanıt yetersizse basamağı uyarlamak", "Adjust the step if response is inadequate"),
-        st("interpretation", "hair: trigger timing and expected recovery", "Die Kontrolle prüft Wirkung und Verträglichkeit.", "Kontrol etki ve toleransı denetler.", "The review checks effect and tolerability.")),
-      a("a02", "incomplete", t("Unverändert weiter trotz fehlender Wirkung", "Etki yokken aynen sürdürmek", "Continue unchanged despite no effect"),
-        st("interpretation", "hair: trigger timing and expected recovery", "Fehlende Wirkung verlangt eine Neubewertung.", "Etki yokluğu yeniden değerlendirme ister.", "Lack of effect requires reassessment.")),
-      a("a03", "unsafe", t("Warnzeichen ignorieren und abwarten", "Uyarıları yok sayıp beklemek", "Ignore warning signs and wait"),
-        st("interpretation", "hair: trigger timing and expected recovery", "Warnzeichen ändern die Dringlichkeit.", "Uyarılar aciliyeti değiştirir.", "Warning signs change urgency.")),
-      a("a04", "alternative", t("Erhaltung nach gutem Ansprechen", "İyi yanıttan sonra idame", "Maintenance after a good response"),
-        st("interpretation", "hair: trigger timing and expected recovery", "Sinnvoll, wenn das Ziel erreicht ist.", "Hedef tuttuysa uygundur.", "Appropriate if the target is met.")),
-    ]),
+    d("d05", "followup", 2, [1, 1], t("Wie reagieren Sie auf diesen Verlauf?", "Bu seyirde ne yaparsınız?", "How would you act on this course?"), [
+      a("a01", "supported", t("Verlauf beobachten", "Seyri izle", "Observe recovery"),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "incomplete", nextCare[1])] }),
+      a("a02", "incomplete", t("Trigger rekonstruieren", "Tetikleyiciyi sorgula", "Reconstruct triggers"),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "supported", nextCare[1])] }),
+      a("a03", "incomplete", t("Eisen pausieren, Dosis prüfen", "Demire ara ver, dozu incele", "Hold iron, review dose"),
+        nextCare[0], { adjust: [adj(complication, "supported", nextCare[2]), adj(omission, "incomplete", nextCare[1])] })
+    ])
   ],
-  followup: { delayDays: 28, when: t("Kontrolle nach 4 Wochen", "4 hafta sonra kontrol", "Review after 4 weeks"), scenes: [
-    scene("s01", {"picked": ["d02.a03"]}, t("Die bisherige Behandlung wurde fortgesetzt. Der Befund ist kaum besser.", "Önceki tedavi sürdürüldü. Bulgu neredeyse düzelmedi.", "The previous treatment was continued. The finding is hardly better."), [
-      ["positive", t("Unzureichendes Ansprechen", "Yetersiz yanıt", "Inadequate response")],
+  followup: { delayDays: 84, when: t("Kontrolle nach 84 Tagen", "84 gün sonra kontrol", "Review after 84 days"), scenes: [
+    scene("s01", complication, t("Seit Eisentabletten Verstopfung.", "Demirden beri kabızlık.", "Constipation since iron."), [
+      ["neutral", t("Ausfall unverändert, Bauchdruck.", "Dökülme aynı, karında baskı.", "Unchanged loss, abdominal pressure.")]
     ]),
-    scene("s02", null, t("Der vereinbarte Plan wurde umgesetzt. Es geht besser, ganz weg ist es nicht.", "Kararlaştırılan plan uygulandı. Daha iyi ama tamamen geçmedi.", "The agreed plan was followed. It is better but not gone."), [
-      ["positive", t("Teilweises Ansprechen", "Kısmi yanıt", "Partial response")],
+    scene("s02", omission, t("Zeitachse blieb offen, sie zählt täglich.", "Zamanlama belirsiz kaldı, günlük sayıyor.", "Still counting daily without a timeline."), [
+      ["neutral", t("Diffuser Zugtest noch positiv.", "Yaygın çekme hâlâ pozitif.", "Pull still diffusely positive.")]
     ]),
+    scene("s03", null, t("Weniger Haare im Sieb.", "Süzgeçte saç azaldı.", "Less hair in strainer."), [
+      ["neutral", t("Zugtest negativ, 3 cm Nachwuchs.", "Çekme negatif, 3 cm yeni saç.", "Negative pull, 3 cm regrowth.")]
+    ])
   ] },
   report: {
-    objective: t("Die leitende Entscheidung dieser Vorstellung treffen.", "Bu başvurunun yönlendirici kararını vermek.", "Make the guiding decision of this visit."),
-    second: t("Vorbehandlung, Morphologie und Sicherheit zusammenführen.", "Ön tedavi, morfoloji ve güvenliği birleştirmek.", "Bring pretreatment, morphology and safety together."),
-    takeaway: st("interpretation", "hair: trigger timing and expected recovery", "Nach einem Auslöser beginnt der Verlust oft nach zwei bis drei Monaten.", "Bu olgunun ana kararı kaynak nota dayanır.", "The main decision of this case rests on the source note."),
-    summary: st("interpretation", "hair: trigger timing and expected recovery", "Patientin, 29 Jahre, Erzieherin. Diffuser Haarverlust nach Infekt. Diffuser Haarverlust ohne kahle Herde, Zugtest positiv, Kopfhaut reizlos", "Kadın hasta, 29 yaşında, eğitimci. Enfeksiyon sonrası yaygın saç dökülmesi. Kel alan olmadan yaygın dökülme, çekme testi pozitif, saçlı deri sakin", "Woman, 29, nursery teacher. Diffuse hair loss after infection. Diffuse hair loss without bald patches, pull test positive, scalp calm"),
-    diagnosis: st("interpretation", "hair: trigger timing and expected recovery", "Klinische Einordnung: Telogenes Effluvium nach definiertem Auslöser", "Klinik değerlendirme: Tanımlı tetik sonrası telogen efluviyum", "Clinical reading: Telogen effluvium after a defined trigger"),
-    exam: st("interpretation", "hair: trigger timing and expected recovery", "Untersuchungsbefund: Diffuser Haarverlust ohne kahle Herde, Zugtest positiv, Kopfhaut reizlos", "Muayene bulgusu: Kel alan olmadan yaygın dökülme, çekme testi pozitif, saçlı deri sakin", "Examination finding: Diffuse hair loss without bald patches, pull test positive, scalp calm"),
-    followup: st("interpretation", "hair: trigger timing and expected recovery", "Kontrolle in wenigen Wochen mit Blick auf Wirkung und Warnzeichen.", "Birkaç hafta sonra etki ve uyarı kontrolü.", "Review in a few weeks looking at effect and warning signs."),
-    changes: st("interpretation", "hair: trigger timing and expected recovery", "Neue Warnzeichen oder ein anderer Verlauf würden den Plan ändern.", "Yeni uyarılar veya farklı seyir planı değiştirirdi.", "New warning signs or a different course would change the plan."),
-    reconsider: st("interpretation", "hair: trigger timing and expected recovery", "Wer nur die Beschwerde hört, übersieht Morphologie und Vorbehandlung.", "Yalnızca yakınmayı dinleyen morfolojiyi ve ön tedaviyi kaçırır.", "Hearing only the complaint misses morphology and pretreatment."),
-    medication: st("interpretation", "hair: trigger timing and expected recovery", "Bisherige Mittel müssen über die Packung geklärt werden.", "Önceki ürünler kutu üzerinden netleştirilmelidir.", "Previous products must be clarified from the pack."),
+    objective: t("Verzögerung erklären", "Gecikmeyi açıkla", "Explain latency"),
+    second: t("Neue Haare brauchen länger bis zur alten Länge.", "Yeni saçın uzaması daha uzun sürer.", "Length returns later."),
+    takeaway: explain(t("Vom ersten Ausfall rückwärts fragen.", "İlk dökülmeden geriye giderek sorgulayın.", "Work backwards from first shedding.")),
+    summary: explain(combine(t("Erzieherin, 29", "Anaokulu öğretmeni, kadın, 29", "Nursery teacher, 29, female"), t("Haare im Abfluss", "Giderde saçlar", "Hair in drain"), t("Akutes Telogeneffluvium", "Akut telojen efluviyum", "Acute telogen effluvium"))),
+    diagnosis: explain(combine(t("Akutes Telogeneffluvium", "Akut telojen efluviyum", "Acute telogen effluvium"), t("Diffuser Kolbenhaarverlust zeitversetzt nach Fieber.", "Ateşten sonra gecikmiş yaygın topuz saç kaybı.", "Delayed diffuse club hair loss after fever."))),
+    exam: explain(t("Diffuser Kolbenhaarverlust zeitversetzt nach Fieber.", "Ateşten sonra gecikmiş yaygın topuz saç kaybı.", "Delayed diffuse club hair loss after fever.")),
+    medication: explain(t("Bei normaler Versorgung keine routinemäßige Substitution. Schonend kämmen.", "Eksiklik yoksa rutin takviye yok. Nazikçe tarayın.", "No routine supplements if replete. Comb gently.")),
     differentials: [
-      ddx(t("Unspezifische Reizung", "Özgül olmayan tahriş", "Nonspecific irritation"), st("interpretation", "hair: trigger timing and expected recovery", "Dazu fehlten die typischen Primäreffloreszenzen.", "Buna tipik primer lezyonlar eşlik etmezdi.", "Typical primary lesions would be missing.")),
-      ddx(t("Andere entzündliche Dermatose", "Başka iltihaplı dermatoz", "Other inflammatory dermatosis"), st("interpretation", "hair: trigger timing and expected recovery", "Das bleibt möglich, wenn der Verlauf nicht passt.", "Seyir uymazsa bu mümkün kalır.", "This remains possible if the course does not fit.")),
+      ddx(t("Androgenetische Alopezie", "Androgenetik alopesi", "Female pattern hair loss"), explain(t("Familiär möglich, Scheitel bisher unauffällig.", "Ailesel olabilir, ayrım şimdilik normal.", "Possible predisposition, currently normal part."))),
+      ddx(t("Diffuse Alopecia areata", "Diffüz alopesi areata", "Diffuse alopecia areata"), explain(t("Keine typischen dystrophen Haare.", "Tipik distrofik saç yok.", "No characteristic dystrophic hairs.")))
     ],
-    safety: [
-      st("interpretation", "hair: trigger timing and expected recovery", "Warnzeichen und Gegenanzeigen vor Therapie prüfen.", "Tedavi öncesi uyarıları ve kontrendikasyonları kontrol etmek.", "Check warning signs and contraindications before treatment."),
-    ],
-    detail: [
-      st("interpretation", "hair: trigger timing and expected recovery", "Nach einem Auslöser beginnt der Verlust oft nach zwei bis drei Monaten.", "Ayrıntı hekim incelemesine bırakılmıştır.", "The detail is left to physician review."),
-    ]
+    safety: [explain(t("Entzündung oder Ostienverlust zeitnah erneut untersuchen.", "İnflamasyon veya açıklık kaybında erken kontrol.", "Review inflammation or ostial loss promptly."))],
+    detail: [explain(t("Nach Triggerende oft spontane Erholung, Dichte folgt verzögert.", "Tetikleyici bitince sıklıkla kendiliğinden düzelir, yoğunluk geç döner.", "Recovery often spontaneous after trigger resolution, density lags."))],
+    followup: explain(t("Bei Miniaturisierung zusätzliche Musteralopezie prüfen.", "Minyatürleşmede ek patern alopesiyi değerlendirin.", "Miniaturisation warrants assessment for concurrent pattern loss.")),
+    changes: nextCare[2],
+    reconsider: nextCare[1]
   },
-  gaps: [
-    t("Einzelne Dosierungen und Intervalle sind redaktionell und brauchen ärztliche Prüfung.", "Bazı dozlar ve aralıklar editör seçimidir, hekim incelemesi gerekir.", "Some doses and intervals are editorial and need physician review."),
-  ]
+  gaps: [t("Laborumfang bei klarem Auslöser?", "Açık tetikleyicide tetkik kapsamı?", "Lab scope with clear trigger?")]
 })

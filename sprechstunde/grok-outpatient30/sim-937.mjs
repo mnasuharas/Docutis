@@ -1,161 +1,134 @@
 import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
 
-// Persistent onychodystrophy after terbinafine, clarify the cause again
+const sources = "onych: p. 7, sampling and susceptibility | ter: 4.1–4.5"
+const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
+const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
+
+// First matching condition governs both the return scene and its decision.
+const complication = { picked: ['d02.a03'] }
+const omission = {"not": {"tested": ["i01"]}}
+const nextCare = [
+    explain(t("Klarer Anteil wächst.", "Temiz alan artıyor.", "Clear segment is widening.")),
+    explain(t("Aktive Kante statt freie Spitze untersuchen.", "Serbest uç yerine aktif sınırı inceleyin.", "Sample active border rather than tip.")),
+    explain(t("Unverzüglich Leberdiagnostik bei Verdacht auf Toxizität.", "Toksisite şüphesinde hemen karaciğer incelemesi.", "Immediate hepatic evaluation for suspected toxicity."))
+  ]
+
 export default visit({
-  id: "sim-937", skill: "followup", level: "advanced",
-  patient: { who: t("Patient, 61 Jahre, Busfahrer", "Erkek hasta, 61 yaşında, otobüs şoförü", "Man, 61, bus driver"), visit: t("Nagel bleibt dick nach Tabletten", "Haplardan sonra tırnak kalın kaldı", "Nail stays thick after tablets") },
-  opening: t("Ich habe drei Monate Tabletten für den Nagel genommen. Der Nagel ist immer noch dick und gelb. Jetzt soll ich noch eine Kur machen.", "Tırnak için üç ay hap aldım. Tırnak hâlâ kalın ve sarı. Şimdi bir kür daha yapmam isteniyor.", "I took tablets for the nail for three months. The nail is still thick and yellow. Now I am supposed to take another course."),
+  id: "sim-937", skill: "followup", level: "resident",
+  patient: { who: t("Busfahrer, 61", "Şoför, erkek, 61", "Male driver, 61"), visit: t("Dicker Großzehennagel", "Kalın başparmak tırnağı", "Thick great toenail") },
+  opening: t("Drei Packungen und vorne ist alles gelb. Soll ich gleich das nächste Rezept holen?", "Üç kutu bitti, ucu hâlâ sarı. Yenisini alayım mı?", "Three packs and the tip is still yellow. Should I get a refill?"),
   history: [
-    q("q01", "complaint", "useful", t("Was stört Sie heute am meisten?", "Bugün sizi en çok ne rahatsız ediyor?", "What bothers you most today?"),
-      t("Ich habe drei Monate Tabletten für den Nagel genommen. Der Nagel ist immer noch dick und gelb. Jetzt soll ich noch eine Kur machen.", "Tırnak için üç ay hap aldım. Tırnak hâlâ kalın ve sarı. Şimdi bir kür daha yapmam isteniyor.", "I took tablets for the nail for three months. The nail is still thick and yellow. Now I am supposed to take another course."),
-      "positive", t("Aktuelle Hauptbeschwerde", "Güncel ana yakınma", "Current main complaint")),
-    q("q02", "onset", "useful", t("Seit wann besteht das, und wie hat es sich entwickelt?", "Bu ne zamandır var, nasıl gelişti?", "How long has this been present, and how has it developed?"),
-      t("Seit mehreren Wochen bis Monaten, nicht nur seit gestern.", "Birkaç hafta ile ay arası, yalnızca dünden beri değil.", "For several weeks to months, not only since yesterday."),
-      "positive", t("Längerer Verlauf", "Uzun seyir", "Longer course")),
-    q("q03", "medication", "key", t("Welche Mittel haben Sie benutzt, und haben Sie die Packung dabei?", "Hangi ürünleri kullandınız, kutu yanınızda mı?", "Which products have you used, and do you have the pack?"),
-      t("Eine Creme, den Namen weiß ich nicht sicher. Die Packung habe ich dabei.", "Bir krem, adından emin değilim. Kutu yanımda.", "A cream, I am not sure of the name. I have the pack with me."),
-      "neutral", t("Packung liegt vor", "Kutu mevcut", "Pack is available"), { med: "m01", why: st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q04", "application", "key", t("Wie oft und wie haben Sie die Creme wirklich benutzt?", "Kremi gerçekte ne sıklıkla ve nasıl kullandınız?", "How often and how did you actually use the cream?"),
-      t("Fast täglich, aber oft nur dünn und unregelmäßig.", "Neredeyse her gün ama çoğu zaman ince ve düzensiz.", "Almost daily, but often only thinly and irregularly."),
-      "positive", t("Anwendung nicht durchgehend gesichert", "Uygulama kesintisiz doğrulanmadı", "Use not fully confirmed"), { after: { asked: ["q03"] }, why: st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q05", "previous", "useful", t("Was wurde früher schon versucht?", "Daha önce ne denendi?", "What has been tried before?"),
-      t("Hausmittel und eine Creme vom Hausarzt.", "Ev yöntemleri ve aile hekiminden bir krem.", "Home remedies and a cream from the GP."),
-      "positive", t("Vorbehandlung ohne klaren Wirkstoff", "Etkeni net olmayan ön tedavi", "Pretreatment without a clear ingredient")),
-    q("q06", "adverse", "useful", t("Hat die bisherige Behandlung Beschwerden gemacht?", "Önceki tedavi yakınma yaptı mı?", "Did previous treatment cause complaints?"),
-      t("Manchmal Brennen oder Spannen.", "Bazen yanma veya gerginlik.", "Sometimes burning or tightness."),
-      "positive", t("Gelegentliches Brennen", "Ara sıra yanma", "Occasional burning")),
-    q("q07", "comorbid", "useful", t("Haben Sie andere Erkrankungen oder nehmen Sie Medikamente?", "Başka hastalığınız var mı, ilaç alıyor musunuz?", "Do you have other conditions or take medicines?"),
-      t("Nichts Regelmäßiges.", "Düzenli bir şey yok.", "Nothing regular."),
-      "negative", t("Keine Dauermedikation angegeben", "Sürekli ilaç bildirilmiyor", "No regular medicine reported")),
-    q("q08", "allergy", "useful", t("Gab es Unverträglichkeiten gegen Medikamente?", "İlaçlara intolerans oldu mu?", "Have there been intolerances to medicines?"),
-      t("Nicht dass ich wüsste.", "Bildiğim kadarıyla yok.", "Not that I know of."),
-      "negative", t("Keine bekannte Unverträglichkeit", "Bilinen intolerans yok", "No known intolerance")),
-    q("q09", "occupation", "useful", t("Was machen Sie beruflich, und spielt das eine Rolle?", "Mesleğiniz nedir, bunun rolü var mı?", "What is your job, and does it play a role?"),
-      t("Patient, 61 Jahre, Busfahrer", "Erkek hasta, 61 yaşında, otobüs şoförü", "Man, 61, bus driver"),
-      "positive", t("Beruf angegeben", "Meslek bildirildi", "Occupation stated")),
-    q("q10", "psychosocial", "useful", t("Wie sehr belastet Sie das im Alltag?", "Bu günlük hayatta sizi ne kadar yüklüyor?", "How much does this burden you in daily life?"),
-      t("Es stört bei der Arbeit und im Umgang mit anderen.", "İşte ve insanlarla ilişkide rahatsız ediyor.", "It bothers me at work and with other people."),
-      "positive", t("Alltagsbelastung angegeben", "Günlük yük bildirildi", "Daily burden reported")),
-    q("q11", "expectations", "useful", t("Was erwarten Sie von der heutigen Vorstellung?", "Bugünkü başvurudan ne bekliyorsunuz?", "What do you expect from today’s visit?"),
-      t("Eine klare Einschätzung und einen Plan, der im Alltag klappt.", "Net bir değerlendirme ve günlük hayatta işleyen bir plan.", "A clear assessment and a plan that works in daily life."),
-      "positive", t("Wunsch nach klarem Plan", "Net plan isteği", "Wish for a clear plan")),
-    q("q12", "family", "background", t("Gibt es ähnliche Beschwerden in der Familie?", "Ailede benzer yakınmalar var mı?", "Are there similar complaints in the family?"),
-      t("Nicht bekannt.", "Bilinen yok.", "None known."),
-      "negative", t("Keine familiäre Angabe", "Aile öyküsü yok", "No family history given")),
+    q("q01", "previous", "key", t("Ausgangsbefund?", "İlk bulgu?", "Original result?"),
+      t("Im Laborbrief stand Trichophyton rubrum rechts.", "Raporda sağda Trichophyton rubrum yazıyordu.", "Letter reported Trichophyton rubrum on right."), "positive", t("Vorbefund rechts Trichophyton rubrum", "Raporda sağda Trichophyton rubrum yazıyordu.", "Letter reported Trichophyton rubrum on right."), { why: explain(t("Früherer Nachweis sagt nichts über heutige Vitalität.", "Eski sonuç bugünkü canlılığı göstermez.", "Past detection cannot establish current viability.")) }),
+    q("q02", "medication", "useful", t("Welches Rezept?", "Hangi reçete?", "Which prescription?"),
+      t("Apothekenausdruck dabei.", "Eczane dökümü yanımda.", "I have the pharmacy record."), "positive", t("Apothekenliste vorgelegt", "Eczane dökümü yanımda.", "I have the pharmacy record."), { med: "m01" }),
+    q("q03", "adherence", "key", t("Einnahmeschema?", "Kullanım düzeni?", "Course taken?"),
+      t("Eine täglich 12 Wochen ohne Lücken, Ende vor 4 Monaten.", "12 hafta her gün bir tane aksatmadan, 4 ay önce bitti.", "One daily for 12 weeks without gaps, ended 4 months ago."), "positive", t("Täglich eine Tablette für 12 Wochen, lückenlos, Ende vor 4 Monaten", "12 hafta her gün bir tane aksatmadan, 4 ay önce bitti.", "One daily for 12 weeks without gaps, ended 4 months ago."), { after: { asked: ["q02"] }, why: explain(t("Adhärenz vor Resistenzannahme klären.", "Direnç demeden uyumu sorgulayın.", "Establish adherence before suspecting resistance.")) }),
+    q("q04", "adverse", "useful", t("Verträglichkeit?", "Tolerans?", "Tolerance?"),
+      t("Gut, Leberwerte vorher und in Woche 5 normal.", "İyi, önce ve hafta 5 karaciğer değerleri normal.", "Fine, liver tests normal at baseline and week 5."), "positive", t("Gut vertragen, Leberwerte initial und in Woche 5 normal", "İyi, önce ve hafta 5 karaciğer değerleri normal.", "Fine, liver tests normal at baseline and week 5."), { after: { asked: ["q03"] } }),
+    q("q05", "application", "useful", t("Seitdem Lack?", "Sonra oje?", "Lacquer since?"),
+      t("Nein, nur gekürzt.", "Hayır sadece kestim.", "No, trimming only."), "negative", t("Kein Lack, nur gekürzt", "Hayır sadece kestim.", "No, trimming only.")),
+    q("q06", "complaint", "useful", t("Nachwuchs?", "Yeni uzama?", "New growth?"),
+      t("Hinten rosa, vorne bröselt es.", "Arkası pembe, ucu ufalanıyor.", "Pink at base, crumbling tip."), "positive", t("Proximal rosa, distal bröckelig", "Arkası pembe, ucu ufalanıyor.", "Pink at base, crumbling tip.")),
+    q("q07", "occupation", "useful", t("Schuhdruck?", "Ayakkabı baskısı?", "Shoe pressure?"),
+      t("Rechts stößt der Zeh beim Bremsen an.", "Frende sağ parmak öne çarpıyor.", "Right toe hits shoe when braking."), "positive", t("Druck am rechten Zeh beim Bremsen", "Frende sağ parmak öne çarpıyor.", "Right toe hits shoe when braking.")),
+    q("q08", "symptoms", "useful", t("Zehenzwischenräume?", "Parmak araları?", "Toe webs?"),
+      t("Kein Jucken oder Nässen.", "Kaşıntı ve sulanma yok.", "No itch or ooze."), "negative", t("Interdigital weder Jucken noch Nässen", "Kaşıntı ve sulanma yok.", "No itch or ooze.")),
+    q("q09", "comorbid", "useful", t("Lebererkrankung?", "Karaciğer hastalığı?", "Liver disease?"),
+      t("Keine bekannt.", "Bildiğim yok.", "None known."), "negative", t("Keine Lebererkrankung bekannt", "Bildiğim yok.", "None known.")),
+    q("q10", "medication", "useful", t("Weitere Tabletten?", "Başka haplar?", "Other pills?"),
+      t("Metoprolol morgens.", "Sabah metoprolol.", "Morning metoprolol."), "positive", t("Metoprolol morgens", "Sabah metoprolol.", "Morning metoprolol.")),
+    q("q11", "medication", "useful", t("Schwindel während der Tablettenkur?", "Kür sırasında baş dönmesi?", "Dizzy during the course?"),
+      t("Nein, Puls war wie gewohnt.", "Hayır, nabız da normaldi.", "No, pulse as usual."), "negative", t("Keine Kreislaufbeschwerden unter Vorbehandlung", "Hayır, nabız da normaldi.", "No, pulse as usual."), { after: { asked: ["q10"] } })
   ],
   meds: [
-    med("m01", t("Bisherige Creme", "Önceki krem", "Previous cream"), "interpretation", "", [
-      ["ingredient", t("Wirkstoff noch zu klären", "Etken madde henüz netleşmedi", "Ingredient still to be clarified")],
-      ["use", t("Unregelmäßig", "Düzensiz", "Irregular")],
-    ]),
+    med("m01", t("Terbinafin", "Terbinafin", "Terbinafine"), "interpretation", "", [["ingredient", t("Terbinafin", "Terbinafin", "Terbinafine")], ["form", t("250 mg Tabletten", "250 mg tablet", "250 mg tablets")], ["use", t("Eine täglich 12 Wochen ohne Lücken, Ende vor 4 Monaten.", "12 hafta her gün bir tane aksatmadan, 4 ay önce bitti.", "One daily for 12 weeks without gaps, ended 4 months ago."), "q03"], ["response", t("Gut, Leberwerte vorher und in Woche 5 normal.", "İyi, önce ve hafta 5 karaciğer değerleri normal.", "Fine, liver tests normal at baseline and week 5."), "q04"]])
   ],
   exam: [
-    e("e01", "key", t("Betroffene Region bei gutem Licht untersuchen", "Etkilenen bölgeyi iyi ışıkta incelemek", "Examine the affected region in good light"), [
-      ["distribution", "positive", t("Verdickter gelber Großzehennagel, langsame Besserung proximal, andere Nägel weniger", "Kalın sarı ayak başparmak tırnağı, proksimal yavaş düzelme, diğer tırnaklar daha az", "Thick yellow great toenail, slow proximal improvement, other nails less involved")],
-      ["secondary", "positive", t("Kratzspuren oder Schuppung je nach Bild", "Tabloya göre kaşıma izi veya skuam", "Scratch marks or scale depending on the picture")],
-      ["other", "negative", t("Keine Fieberzeichen", "Ateş bulgusu yok", "No signs of fever")],
-    ], { why: st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Morphologie und Verteilung tragen die Einordnung.", "Morfoloji ve dağılım değerlendirmeyi taşır.", "Morphology and distribution carry the reading.") }),
-    e("e02", "useful", t("Angrenzende Haut und Nägel mitbeurteilen", "Komşu deri ve tırnakları da değerlendirmek", "Also assess adjacent skin and nails"), [
-      ["nails", "neutral", t("Nägel mitbeurteilt, Befund dokumentiert", "Tırnaklar değerlendirildi, bulgu kaydedildi", "Nails assessed, finding documented")],
+    e("e01", "useful", t("Platte messen", "Plağı ölç", "Measure plate"), [
+      ["extent", "positive", t("Rechts Großzehe distal 40 % gelb verdickt, subungual bröckelig. Proximal 5 mm glatt rosa.", "Sağ ayak başparmağı distal %40 sarı kalın, altta kırıntı. Proksimal 5 mm düz pembe.", "Right great nail distal 40% thick yellow with debris, proximal 5 mm smooth pink.")]
     ]),
-    e("e03", "useful", t("Allgemeinzustand kurz prüfen", "Genel durumu kısaca kontrol etmek", "Briefly check general condition"), [
-      ["general", "negative", t("Wirkt nicht akut krank", "Akut hasta görünmüyor", "Does not look acutely ill")],
+    e("e02", "useful", t("Übergang", "Geçiş", "Transition"), [
+      ["dermoscopy", "positive", t("Glatte Quergrenze, keine proximalen Zacken.", "Düz enine sınır, proksimal sivri uzantı yok.", "Smooth transverse margin, no proximal spikes.")]
     ]),
+    e("e03", "useful", t("Restliche Nägel und Füße", "Diğer tırnak ve ayaklar", "Other nails and feet"), [
+      ["distribution", "negative", t("9 weitere Nägel klar, Zehenzwischenräume intakt.", "Diğer 9 tırnak temiz, aralar sağlam.", "Other 9 nails clear, intact webs.")]
+    ])
   ],
   tests: [
-    i("i01", "now", t("Gezielte Probe oder Messung je nach Fragestellung", "Soruya göre hedefli örnek veya ölçüm", "Targeted sample or measurement according to the question"), "neutral",
-      t("Heute geplant oder durchgeführt, Ergebnis je nach Test", "Bugün planlandı veya yapıldı, sonuç teste göre", "Planned or done today, result depending on the test"), "supported",
-      st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Die Untersuchung soll die Entscheidung tragen.", "İnceleme kararı taşımalıdır.", "The investigation should carry the decision.")),
-    i("i02", "later", t("Weiterführende Diagnostik mit späterem Ergebnis", "Sonucu sonra gelen ileri inceleme", "Further diagnostics with a later result"), "unknown",
-      t("Ergebnis steht aus", "Sonuç bekleniyor", "Result pending"), "conditional",
-      st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Sinnvoll, wenn der erste Schritt die Frage nicht klärt.", "İlk adım soruyu netleştirmezse yararlıdır.", "Useful if the first step does not settle the question.")),
-    i("i03", "now", t("Ungezieltes Routinelabor ohne Fragestellung", "Sorusuz hedefsiz rutin laboratuvar", "Untargeted routine labs without a question"), "neutral",
-      t("Nicht bestimmt", "Bakılmadı", "Not measured"), "unnecessary",
-      st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Ohne klinische Frage heute nicht nötig.", "Klinik soru yokken bugün gerekli değil.", "Not needed today without a clinical question.")),
+    i("i01", "later", t("Späne von proximaler Befallsgrenze", "Tutulumun proksimalinden kırıntı", "Shavings at proximal disease edge"), "negative", t("Mikroskopie negativ, Kultur nach 4 Wochen steril.", "Mikroskopi negatif, 4 haftada üreme yok.", "Negative microscopy, no growth at 4 weeks."),
+      "supported", explain(t("Negative Probe mit Wachstum beurteilen, kein alleiniger Heilbeweis.", "Negatifliği uzamayla yorumlayın, tek başına şifa göstermez.", "Interpret negative sample with growth, not proof of cure."))),
+    i("i02", "none", t("Resistenztest", "Direnç testi", "Susceptibility testing"), "unavailable", t("Kein Isolat verfügbar.", "İzolat yok.", "No isolate available."),
+      "conditional", explain(t("Bei erneutem Nachweis trotz adäquater Therapie erwägen.", "Yeterli tedaviye rağmen üreme varsa düşünün.", "Consider for persistent growth despite adequate therapy.")))
   ],
   steps: [
-    d("d01", "differential", 1, [1, 2], t("Wie ordnen Sie den Befund ein?", "Bulguyu nasıl değerlendirirsiniz?", "How do you classify the findings?"), [
-      a("a01", "supported", t("Persistierende Onychodystrophie nach Terbinafin, Ursache neu klären", "Terbinafin sonrası süren onikodistrofi, nedeni yeniden netleştirmek", "Persistent onychodystrophy after terbinafine, clarify the cause again"),
-        st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Morphologie und Verlauf tragen diese Einordnung.", "Morfoloji ve seyir bu değerlendirmeyi taşır.", "Morphology and course carry this reading.")),
-      a("a02", "incomplete", t("Nur unspezifische Reizung", "Yalnızca özgül olmayan tahriş ve önceki seyri kaydetmek", "Only nonspecific irritation"),
-        st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Das erklärt den typischen Befund nicht.", "Bu tipik bulguyu açıklamaz.", "This does not explain the typical finding.")),
-      a("a03", "conditional", t("Andere Ursache bei neuem Warnzeichen und den bisherigen Verlauf notieren", "Yeni uyarıda başka neden", "Other cause if a new warning appears and note the previous course"),
-        st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Nur bei Fieber, rascher Ausbreitung oder Schmerz.", "Yalnızca ateş, hızlı yayılma veya ağrıda.", "Only with fever, rapid spread or pain.")),
-      a("a04", "incomplete", t("Rein kosmetisches Problem", "Yalnızca kozmetik sorun", "Purely cosmetic problem"),
-        st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Beschwerden und Befund sprechen dagegen.", "Yakınma ve bulgu buna karşıdır.", "Complaints and findings argue against this.")),
+    d("d01", "differential", 1, [1, 1], t("Aktuelle Erklärung?", "Bugünkü açıklama?", "Current explanation?"), [
+      a("a01", "supported", t("Auswachsende Restdystrophie", "Kalıntı distrofi", "Growing out residual damage"),
+        explain(t("Gesunder proximaler Streifen trotz alter distaler Trübung.", "Distal eski bulanıklığa rağmen sağlıklı proksimal şerit.", "Healthy proximal strip despite old distal opacity."))),
+      a("a02", "conditional", t("Persistierende Onychomykose", "Süren onikomikoz", "Persistent onychomycosis"),
+        explain(t("Erneute proximale Ausbreitung wäre verdächtig.", "Proksimale yeni yayılım şüpheli olur.", "Renewed proximal spread would raise suspicion."))),
+      a("a03", "conditional", t("Traumatische Onycholyse", "Travmatik onikoliz", "Traumatic onycholysis"),
+        explain(t("Schuhdruck kann distal mitwirken.", "Ayakkabı baskısı uçta etkili olabilir.", "Shoe impact may contribute distally.")))
     ]),
-    d("d02", "management", 1, [1, 1], t("Was ist heute der richtige Schritt?", "Bugün doğru adım nedir?", "What is the right step today?"), [
-      a("a01", "supported", t("Neue Probe nach Lackpause, nicht automatisch dieselbe Kur verlängern", "Cila arasından sonra yeni örnek, aynı kürü otomatik uzatmamak", "New sample after a lacquer break, do not automatically extend the same course"),
-        st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Bei Nichtansprechen an Resistenz, falsche Diagnose und zu kurze Beobachtung denken.", "Kaynak notu bu kararı destekler.", "The source note supports this decision.")),
-      a("a02", "alternative", t("Engmaschig kontrollieren und Plan schriftlich geben und den bisherigen Verlauf notieren", "Sık kontrol etmek ve planı yazılı vermek ve önceki seyri kaydetmek", "Review closely and give the plan in writing and note the previous course"),
-        st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Vertretbar, wenn die Diagnose noch unsicher ist.", "Tanı hâlâ belirsizse kabul edilebilir.", "Acceptable if the diagnosis is still uncertain.")),
-      a("a03", "incomplete", t("Dieselbe Tablette ohne neue Probe verlängern", "Yeni örnek olmadan aynı hapı uzatmak", "Extend the same tablet without a new sample"),
-        st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Das lässt die Ursache oder das Versagen unbearbeitet.", "Bu, nedeni veya başarısızlığı işlemez bırakır.", "This leaves the cause or the failure unaddressed.")),
-      a("a04", "unsafe", t("Ohne Untersuchung sofort stark behandeln", "İncelemeden hemen güçlü tedavi etmek", "Treat strongly at once without examination"),
-        st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Ohne Befund und Gegenanzeigen ist das unsicher.", "Bulgu ve kontrendikasyon olmadan bu güvensizdir.", "Without findings and contraindications this is unsafe.")),
+    d("d02", "management", 1, [1, 1], t("Zweiter Kurs?", "İkinci kür?", "Second course?"), [
+      a("a01", "supported", t("Erneut beproben und Nagelwachstum messen", "Örnek al, uzamayı izle", "Resample and measure nail growth"),
+        explain(t("Distale Farbe allein rechtfertigt keine Wiederholung.", "Uçtaki renk tek başına tekrar nedeni değil.", "Distal colour alone cannot justify retreatment."))),
+      a("a02", "alternative", t("Druck entlasten und eng kontrollieren", "Basıyı azalt, yakın izle", "Relieve pressure and follow closely"),
+        explain(t("Bei klarem proximalem Nachwuchs vertretbar.", "Proksimal sağlıklı uzamada uygun.", "Reasonable when healthy growth is apparent."))),
+      a("a03", "unsafe", t("Resttabletten selbstständig fortsetzen", "Kalan tabletlere kendi başına devam", "Self-restart leftover tablets"),
+        explain(t("Leberrisiko und Wechselwirkungen vor neuer Gabe prüfen.", "Yeni kür öncesi karaciğer riski ve etkileşimleri inceleyin.", "Review hepatic risk and interactions before retreating.")))
     ]),
-    d("d03", "counselling", 1, [2, 3], t("Was muss die Person heute mitnehmen?", "Kişi bugün neyi öğrenmiş olarak çıkmalı?", "What must the person take away today?"), [
-      a("a01", "supported", t("Plan und Warnzeichen erklären", "Planı ve uyarıları anlatmak", "Explain the plan and warning signs"),
-        st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Das sichert die Umsetzung.", "Bu uygulamayı güvenceye alır.", "This secures implementation.")),
-      a("a02", "supported", t("Bisherige Mittel mitbringen lassen", "Önceki ürünleri getirtmek", "Have previous products brought in"),
-        st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Ohne Wirkstoff bleibt die Beurteilung unsicher.", "Etken madde olmadan değerlendirme belirsiz kalır.", "Without the ingredient the assessment stays uncertain.")),
-      a("a03", "supported", t("Kontrolle fest vereinbaren", "Kontrolü sabitlemek", "Fix a review appointment"),
-        st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Ein festes Intervall verhindert Abbruch.", "Sabit aralık bırakmayı önler.", "A fixed interval prevents drop-out.")),
-      a("a04", "incomplete", t("Nur abwarten ohne Plan und den bisherigen Verlauf notieren", "Plansız yalnızca beklemek", "Only wait without a plan and note the previous course"),
-        st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Ohne Plan bleibt der Verlauf unklar.", "Plan olmadan seyir belirsiz kalır.", "Without a plan the course stays unclear.")),
+    d("d03", "counselling", 1, [1, 1], t("Verlaufsmarker?", "İzlem göstergesi?", "Follow-up marker?"), [
+      a("a01", "supported", t("Klaren Streifen fotografieren", "Temiz şeridi fotoğrafla", "Photograph clear band"),
+        explain(t("Proximalen Abstand mit Maßstab erfassen.", "Proksimal mesafeyi cetvelle ölçün.", "Measure clear proximal distance with ruler."))),
+      a("a02", "incomplete", t("Nur Nagelspitze vergleichen", "Yalnız tırnak ucunu karşılaştır", "Compare nail tip alone"),
+        explain(t("Schneiden verändert die Spitze.", "Kesim ucu değiştirir.", "Clipping alters the tip."))),
+      a("a03", "alternative", t("Grenze in Millimetern protokollieren", "Sınırı milimetreyle kaydet", "Chart border in millimetres"),
+        explain(t("Auch ohne Foto ist der Abstand zum proximalen Falz reproduzierbar.", "Fotoğraf olmadan da proksimal kıvrım mesafesi izlenebilir.", "Distance from proximal fold is measurable without photography.")))
     ]),
-    d("d04", "followup", 1, [1, 1], t("Welche Kontrolle vereinbaren Sie?", "Nasıl bir kontrol planlarsınız?", "What review do you arrange?"), [
-      a("a01", "supported", t("Kontrolle in wenigen Wochen", "Birkaç hafta sonra kontrol", "Review in a few weeks"),
-        st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Ein festes Intervall erlaubt die Beurteilung.", "Sabit aralık değerlendirmeye izin verir.", "A fixed interval allows judgement.")),
-      a("a02", "incomplete", t("Nur bei Bedarf wiederkommen", "Yalnızca gerekirse gelmek", "Return only if needed"),
-        st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Dann fehlt der Zeitpunkt für die nächste Stufe.", "O zaman sonraki basamağın zamanı kalmaz.", "Then the moment for the next step is missing.")),
-      a("a03", "incomplete", t("Schon nach zwei Tagen Endurteil", "Daha iki gün sonra nihai karar", "Final judgement after only two days"),
-        st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Zu früh.", "Çok erken.", "Too early.")),
-      a("a04", "alternative", t("Kontrolle nach acht Wochen", "Sekiz hafta sonra kontrol", "Review after eight weeks"),
-        st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Möglich, wenn der Verlauf stabil ist.", "Seyir sabitse mümkün.", "Possible if the course is stable.")),
+    d("d04", "followup", 1, [1, 1], t("Bei erneutem Erregernachweis?", "Yeniden üreme olursa?", "If organism recovered again?"), [
+      a("a01", "supported", t("Spezies und Empfindlichkeit prüfen", "Tür ve duyarlılığı incele", "Review species and susceptibility"),
+        explain(t("Bei echtem Versagen gezielte Resistenzabklärung erwägen.", "Gerçek başarısızlıkta direnç incelemesi düşünün.", "Consider targeted resistance testing for true failure."))),
+      a("a02", "incomplete", t("Automatisch auf Itraconazol umstellen", "Doğrudan itrakonazole geç", "Automatically switch to itraconazole"),
+        explain(t("Erst Erreger und Interaktionen klären.", "Önce etken ve etkileşimleri araştırın.", "Check pathogen and interactions first.")))
     ]),
-    d("d05", "management", 2, [1, 1], t("Wie gehen Sie in der Kontrolle vor?", "Kontrolde nasıl ilerlersiniz?", "How do you proceed at review?"), [
-      a("a01", "supported", t("Bei unzureichendem Ansprechen Stufe anpassen", "Yanıt yetersizse basamağı uyarlamak", "Adjust the step if response is inadequate"),
-        st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Die Kontrolle prüft Wirkung und Verträglichkeit.", "Kontrol etki ve toleransı denetler.", "The review checks effect and tolerability.")),
-      a("a02", "incomplete", t("Unverändert weiter trotz fehlender Wirkung", "Etki yokken aynen sürdürmek", "Continue unchanged despite no effect"),
-        st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Fehlende Wirkung verlangt eine Neubewertung.", "Etki yokluğu yeniden değerlendirme ister.", "Lack of effect requires reassessment.")),
-      a("a03", "unsafe", t("Warnzeichen ignorieren und abwarten", "Uyarıları yok sayıp beklemek", "Ignore warning signs and wait"),
-        st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Warnzeichen ändern die Dringlichkeit.", "Uyarılar aciliyeti değiştirir.", "Warning signs change urgency.")),
-      a("a04", "alternative", t("Erhaltung nach gutem Ansprechen", "İyi yanıttan sonra idame", "Maintenance after a good response"),
-        st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Sinnvoll, wenn das Ziel erreicht ist.", "Hedef tuttuysa uygundur.", "Appropriate if the target is met.")),
-    ]),
+    d("d05", "followup", 2, [1, 1], t("Wie reagieren Sie auf diesen Verlauf?", "Bu seyirde ne yaparsınız?", "How would you act on this course?"), [
+      a("a01", "supported", t("Weiter auswachsen lassen", "Uzamasını izle", "Allow growth"),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "incomplete", nextCare[1])] }),
+      a("a02", "incomplete", t("Keil proximal beproben", "Kamadan proksimal örnek", "Sample proximal wedge"),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "supported", nextCare[1])] }),
+      a("a03", "incomplete", t("Sofort stoppen und akut abklären", "Hemen kes, acil incele", "Stop now, urgent assessment"),
+        nextCare[0], { adjust: [adj(complication, "supported", nextCare[2]), adj(omission, "incomplete", nextCare[1])] })
+    ])
   ],
-  followup: { delayDays: 28, when: t("Kontrolle nach 4 Wochen", "4 hafta sonra kontrol", "Review after 4 weeks"), scenes: [
-    scene("s01", {"picked": ["d02.a03"]}, t("Die bisherige Behandlung wurde fortgesetzt. Der Befund ist kaum besser.", "Önceki tedavi sürdürüldü. Bulgu neredeyse düzelmedi.", "The previous treatment was continued. The finding is hardly better."), [
-      ["positive", t("Unzureichendes Ansprechen", "Yetersiz yanıt", "Inadequate response")],
+  followup: { delayDays: 84, when: t("Kontrolle nach 84 Tagen", "84 gün sonra kontrol", "Review after 84 days"), scenes: [
+    scene("s01", complication, t("Nach eigenem Neustart heute dunkler Urin.", "Kendi başına yeniden başladı, bugün idrar koyu.", "Dark urine today after self-restart."), [
+      ["neutral", t("Übelkeit und gelbe Skleren.", "Bulantı ve sarı sklera.", "Nausea and scleral icterus.")]
     ]),
-    scene("s02", null, t("Der vereinbarte Plan wurde umgesetzt. Es geht besser, ganz weg ist es nicht.", "Kararlaştırılan plan uygulandı. Daha iyi ama tamamen geçmedi.", "The agreed plan was followed. It is better but not gone."), [
-      ["positive", t("Teilweises Ansprechen", "Kısmi yanıt", "Partial response")],
+    scene("s02", omission, t("Ohne Nachprobe jetzt seitliche Trübung.", "Kontrol örneği yok, yanda bulanıklık başladı.", "No repeat sample, new lateral opacity."), [
+      ["neutral", t("Gelber Keil bis 2 mm vor Falz.", "Kıvrıma 2 mm kalan sarı kama.", "Yellow wedge within 2 mm of fold.")]
     ]),
+    scene("s03", null, t("Nur noch gelbe Spitze.", "Sadece uç sarı.", "Yellow tip only."), [
+      ["neutral", t("Proximal 8 mm klar.", "Proksimal 8 mm temiz.", "Clear proximal 8 mm.")]
+    ])
   ] },
   report: {
-    objective: t("Die leitende Entscheidung dieser Vorstellung treffen.", "Bu başvurunun yönlendirici kararını vermek.", "Make the guiding decision of this visit."),
-    second: t("Vorbehandlung, Morphologie und Sicherheit zusammenführen.", "Ön tedavi, morfoloji ve güvenliği birleştirmek.", "Bring pretreatment, morphology and safety together."),
-    takeaway: st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Bei Nichtansprechen an Resistenz, falsche Diagnose und zu kurze Beobachtung denken.", "Bu olgunun ana kararı kaynak nota dayanır.", "The main decision of this case rests on the source note."),
-    summary: st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Patient, 61 Jahre, Busfahrer. Nagel bleibt dick nach Tabletten. Verdickter gelber Großzehennagel, langsame Besserung proximal, andere Nägel weniger", "Erkek hasta, 61 yaşında, otobüs şoförü. Haplardan sonra tırnak kalın kaldı. Kalın sarı ayak başparmak tırnağı, proksimal yavaş düzelme, diğer tırnaklar daha az", "Man, 61, bus driver. Nail stays thick after tablets. Thick yellow great toenail, slow proximal improvement, other nails less involved"),
-    diagnosis: st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Klinische Einordnung: Persistierende Onychodystrophie nach Terbinafin, Ursache neu klären", "Klinik değerlendirme: Terbinafin sonrası süren onikodistrofi, nedeni yeniden netleştirmek", "Clinical reading: Persistent onychodystrophy after terbinafine, clarify the cause again"),
-    exam: st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Untersuchungsbefund: Verdickter gelber Großzehennagel, langsame Besserung proximal, andere Nägel weniger", "Muayene bulgusu: Kalın sarı ayak başparmak tırnağı, proksimal yavaş düzelme, diğer tırnaklar daha az", "Examination finding: Thick yellow great toenail, slow proximal improvement, other nails less involved"),
-    followup: st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Kontrolle in wenigen Wochen mit Blick auf Wirkung und Warnzeichen.", "Birkaç hafta sonra etki ve uyarı kontrolü.", "Review in a few weeks looking at effect and warning signs."),
-    changes: st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Neue Warnzeichen oder ein anderer Verlauf würden den Plan ändern.", "Yeni uyarılar veya farklı seyir planı değiştirirdi.", "New warning signs or a different course would change the plan."),
-    reconsider: st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Wer nur die Beschwerde hört, übersieht Morphologie und Vorbehandlung.", "Yalnızca yakınmayı dinleyen morfolojiyi ve ön tedaviyi kaçırır.", "Hearing only the complaint misses morphology and pretreatment."),
-    medication: st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Bisherige Mittel müssen über die Packung geklärt werden.", "Önceki ürünler kutu üzerinden netleştirilmelidir.", "Previous products must be clarified from the pack."),
+    objective: t("Therapieversagen objektivieren", "Başarısızlığı nesnelleştir", "Verify treatment failure"),
+    second: t("Proximalen Abstand mit Maßstab erfassen.", "Proksimal mesafeyi cetvelle ölçün.", "Measure clear proximal distance with ruler."),
+    takeaway: explain(t("Der proximale Verlauf zählt mehr als alte distale Farbe.", "Proksimal seyir eski uç renginden önemlidir.", "Proximal change outweighs old distal colour.")),
+    summary: explain(combine(t("Busfahrer, 61", "Şoför, erkek, 61", "Male driver, 61"), t("Dicker Großzehennagel", "Kalın başparmak tırnağı", "Thick great toenail"), t("Auswachsende Restdystrophie", "Kalıntı distrofi", "Growing out residual damage"))),
+    diagnosis: explain(combine(t("Auswachsende Restdystrophie", "Kalıntı distrofi", "Growing out residual damage"), t("Gesunder proximaler Streifen trotz alter distaler Trübung.", "Distal eski bulanıklığa rağmen sağlıklı proksimal şerit.", "Healthy proximal strip despite old distal opacity."))),
+    exam: explain(t("Gesunder proximaler Streifen trotz alter distaler Trübung.", "Distal eski bulanıklığa rağmen sağlıklı proksimal şerit.", "Healthy proximal strip despite old distal opacity.")),
+    medication: explain(t("Kein neues Rezept. Vor oralem Terbinafin Leberstatus und CYP2D6-Interaktionen prüfen, Leberwerte nach 4 bis 6 Wochen.", "Yeni reçete yok. Oral terbinafin öncesi karaciğer ve CYP2D6 etkileşimlerini, 4 ila 6 haftada karaciğer testlerini kontrol edin.", "No refill. Check hepatic status and CYP2D6 interactions before oral terbinafine, liver tests at 4 to 6 weeks.")),
     differentials: [
-      ddx(t("Unspezifische Reizung", "Özgül olmayan tahriş", "Nonspecific irritation"), st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Dazu fehlten die typischen Primäreffloreszenzen.", "Buna tipik primer lezyonlar eşlik etmezdi.", "Typical primary lesions would be missing.")),
-      ddx(t("Andere entzündliche Dermatose", "Başka iltihaplı dermatoz", "Other inflammatory dermatosis"), st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Das bleibt möglich, wenn der Verlauf nicht passt.", "Seyir uymazsa bu mümkün kalır.", "This remains possible if the course does not fit.")),
+      ddx(t("Persistierende Onychomykose", "Süren onikomikoz", "Persistent onychomycosis"), explain(t("Erneute proximale Ausbreitung wäre verdächtig.", "Proksimale yeni yayılım şüpheli olur.", "Renewed proximal spread would raise suspicion."))),
+      ddx(t("Traumatische Onycholyse", "Travmatik onikoliz", "Traumatic onycholysis"), explain(t("Schuhdruck kann distal mitwirken.", "Ayakkabı baskısı uçta etkili olabilir.", "Shoe impact may contribute distally.")))
     ],
-    safety: [
-      st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Warnzeichen und Gegenanzeigen vor Therapie prüfen.", "Tedavi öncesi uyarıları ve kontrendikasyonları kontrol etmek.", "Check warning signs and contraindications before treatment."),
-    ],
-    detail: [
-      st("interpretation", "onych: sampling, terbinafine, nail psoriasis differential, treatment failure", "Bei Nichtansprechen an Resistenz, falsche Diagnose und zu kurze Beobachtung denken.", "Ayrıntı hekim incelemesine bırakılmıştır.", "The detail is left to physician review."),
-    ]
+    safety: [explain(t("Bei aktiver oder chronischer Lebererkrankung vermeiden.", "Aktif veya kronik karaciğer hastalığında kaçının.", "Avoid with active or chronic liver disease."))],
+    detail: [explain(t("Distale Farbe allein rechtfertigt keine Wiederholung.", "Uçtaki renk tek başına tekrar nedeni değil.", "Distal colour alone cannot justify retreatment."))],
+    followup: explain(t("Bei echtem Versagen gezielte Resistenzabklärung erwägen.", "Gerçek başarısızlıkta direnç incelemesi düşünün.", "Consider targeted resistance testing for true failure.")),
+    changes: nextCare[2],
+    reconsider: nextCare[1]
   },
-  gaps: [
-    t("Einzelne Dosierungen und Intervalle sind redaktionell und brauchen ärztliche Prüfung.", "Bazı dozlar ve aralıklar editör seçimidir, hekim incelemesi gerekir.", "Some doses and intervals are editorial and need physician review."),
-  ]
+  gaps: [t("Wann zusätzliche PCR nach Vorbehandlung?", "Tedavi sonrası ne zaman ek PCR?", "When to add PCR after treatment?")]
 })

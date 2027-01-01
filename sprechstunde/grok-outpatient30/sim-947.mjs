@@ -1,161 +1,133 @@
-import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
+import { a, adj, d, ddx, e, i, q, scene, st, t, visit } from './format.mjs'
 
-// Phototoxic reaction on doxycycline
+const sources = "fidoxy: §§4.4–4.5 pp. 3–4 | photo: Features, management and prevention"
+const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
+const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
+
+// First matching condition governs both the return scene and its decision.
+const complication = { picked: ['d02.a03', 'd03.a02'] }
+const omission = {"not": {"tested": ["i01"]}}
+const nextCare = [
+    explain(t("Alternative ohne erneute Provokation wählen.", "Tekrar provokasyonsuz alternatif seçin.", "Choose alternative without rechallenge.")),
+    explain(t("Wiederholung durch Arzneipass verhindern.", "İlaç kartıyla tekrarı önleyin.", "Document culprit to prevent recurrence.")),
+    explain(t("Verbrennungsausmaß und Kreislauf beurteilen.", "Yanık alanı ve dolaşımı değerlendirin.", "Assess burn extent and circulation."))
+  ]
+
 export default visit({
   id: "sim-947", skill: "safety", level: "resident",
-  patient: { who: t("Patient, 26 Jahre, Dachdecker", "Erkek hasta, 26 yaşında, çatı ustası", "Man, 26, roofer"), visit: t("Sonnenbrandartige Rötung unter Tabletten", "Hap altında güneş yanığı gibi kızarıklık", "Sunburn-like redness on tablets") },
-  opening: t("Seit ich die Tabletten gegen Pickel nehme, brennt das Gesicht nach der Arbeit in der Sonne. Gestern kamen Blasen.", "Sivilce haplarını aldığımdan beri işte güneşte yüzüm yanıyor. Dün kabarcıklar çıktı.", "Since I started the tablets for spots, my face burns after work in the sun. Yesterday blisters appeared."),
+  patient: { who: t("Dachdecker, 26", "Çatı ustası, erkek, 26", "Male roofer, 26"), visit: t("Brennende Arme", "Kollarda yanma", "Burning arms") },
+  opening: t("So rot war ich noch nie nach einer Schicht. Unter der Uhr ist alles weiß geblieben.", "Bir vardiyada hiç böyle kızarmadım. Saatimin altı bembeyaz kaldı.", "I've never gone this red after one shift. It's white under my watch."),
   history: [
-    q("q01", "complaint", "useful", t("Was stört Sie heute am meisten?", "Bugün sizi en çok ne rahatsız ediyor?", "What bothers you most today?"),
-      t("Seit ich die Tabletten gegen Pickel nehme, brennt das Gesicht nach der Arbeit in der Sonne. Gestern kamen Blasen.", "Sivilce haplarını aldığımdan beri işte güneşte yüzüm yanıyor. Dün kabarcıklar çıktı.", "Since I started the tablets for spots, my face burns after work in the sun. Yesterday blisters appeared."),
-      "positive", t("Aktuelle Hauptbeschwerde", "Güncel ana yakınma", "Current main complaint")),
-    q("q02", "onset", "useful", t("Seit wann besteht das, und wie hat es sich entwickelt?", "Bu ne zamandır var, nasıl gelişti?", "How long has this been present, and how has it developed?"),
-      t("Seit mehreren Wochen bis Monaten, nicht nur seit gestern.", "Birkaç hafta ile ay arası, yalnızca dünden beri değil.", "For several weeks to months, not only since yesterday."),
-      "positive", t("Längerer Verlauf", "Uzun seyir", "Longer course")),
-    q("q03", "medication", "key", t("Welche Mittel haben Sie benutzt, und haben Sie die Packung dabei?", "Hangi ürünleri kullandınız, kutu yanınızda mı?", "Which products have you used, and do you have the pack?"),
-      t("Eine Creme, den Namen weiß ich nicht sicher. Die Packung habe ich dabei.", "Bir krem, adından emin değilim. Kutu yanımda.", "A cream, I am not sure of the name. I have the pack with me."),
-      "neutral", t("Packung liegt vor", "Kutu mevcut", "Pack is available"), { med: "m01", why: st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q04", "application", "key", t("Wie oft und wie haben Sie die Creme wirklich benutzt?", "Kremi gerçekte ne sıklıkla ve nasıl kullandınız?", "How often and how did you actually use the cream?"),
-      t("Fast täglich, aber oft nur dünn und unregelmäßig.", "Neredeyse her gün ama çoğu zaman ince ve düzensiz.", "Almost daily, but often only thinly and irregularly."),
-      "positive", t("Anwendung nicht durchgehend gesichert", "Uygulama kesintisiz doğrulanmadı", "Use not fully confirmed"), { after: { asked: ["q03"] }, why: st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q05", "previous", "useful", t("Was wurde früher schon versucht?", "Daha önce ne denendi?", "What has been tried before?"),
-      t("Hausmittel und eine Creme vom Hausarzt.", "Ev yöntemleri ve aile hekiminden bir krem.", "Home remedies and a cream from the GP."),
-      "positive", t("Vorbehandlung ohne klaren Wirkstoff", "Etkeni net olmayan ön tedavi", "Pretreatment without a clear ingredient")),
-    q("q06", "adverse", "useful", t("Hat die bisherige Behandlung Beschwerden gemacht?", "Önceki tedavi yakınma yaptı mı?", "Did previous treatment cause complaints?"),
-      t("Manchmal Brennen oder Spannen.", "Bazen yanma veya gerginlik.", "Sometimes burning or tightness."),
-      "positive", t("Gelegentliches Brennen", "Ara sıra yanma", "Occasional burning")),
-    q("q07", "comorbid", "useful", t("Haben Sie andere Erkrankungen oder nehmen Sie Medikamente?", "Başka hastalığınız var mı, ilaç alıyor musunuz?", "Do you have other conditions or take medicines?"),
-      t("Nichts Regelmäßiges.", "Düzenli bir şey yok.", "Nothing regular."),
-      "negative", t("Keine Dauermedikation angegeben", "Sürekli ilaç bildirilmiyor", "No regular medicine reported")),
-    q("q08", "allergy", "useful", t("Gab es Unverträglichkeiten gegen Medikamente?", "İlaçlara intolerans oldu mu?", "Have there been intolerances to medicines?"),
-      t("Nicht dass ich wüsste.", "Bildiğim kadarıyla yok.", "Not that I know of."),
-      "negative", t("Keine bekannte Unverträglichkeit", "Bilinen intolerans yok", "No known intolerance")),
-    q("q09", "occupation", "useful", t("Was machen Sie beruflich, und spielt das eine Rolle?", "Mesleğiniz nedir, bunun rolü var mı?", "What is your job, and does it play a role?"),
-      t("Patient, 26 Jahre, Dachdecker", "Erkek hasta, 26 yaşında, çatı ustası", "Man, 26, roofer"),
-      "positive", t("Beruf angegeben", "Meslek bildirildi", "Occupation stated")),
-    q("q10", "psychosocial", "useful", t("Wie sehr belastet Sie das im Alltag?", "Bu günlük hayatta sizi ne kadar yüklüyor?", "How much does this burden you in daily life?"),
-      t("Es stört bei der Arbeit und im Umgang mit anderen.", "İşte ve insanlarla ilişkide rahatsız ediyor.", "It bothers me at work and with other people."),
-      "positive", t("Alltagsbelastung angegeben", "Günlük yük bildirildi", "Daily burden reported")),
-    q("q11", "expectations", "useful", t("Was erwarten Sie von der heutigen Vorstellung?", "Bugünkü başvurudan ne bekliyorsunuz?", "What do you expect from today’s visit?"),
-      t("Eine klare Einschätzung und einen Plan, der im Alltag klappt.", "Net bir değerlendirme ve günlük hayatta işleyen bir plan.", "A clear assessment and a plan that works in daily life."),
-      "positive", t("Wunsch nach klarem Plan", "Net plan isteği", "Wish for a clear plan")),
-    q("q12", "family", "background", t("Gibt es ähnliche Beschwerden in der Familie?", "Ailede benzer yakınmalar var mı?", "Are there similar complaints in the family?"),
-      t("Nicht bekannt.", "Bilinen yok.", "None known."),
-      "negative", t("Keine familiäre Angabe", "Aile öyküsü yok", "No family history given")),
+    q("q01", "onset", "key", t("Zeitlicher Verlauf?", "Zamanlama?", "Timeline?"),
+      t("Schon nach 2 Stunden auf dem Dach brannte es.", "Çatıda 2 saat sonra yanmaya başladı.", "Burning within 2 hours on the roof."), "positive", t("Brennen nach 2 Stunden Dacharbeit", "Çatıda 2 saat sonra yanmaya başladı.", "Burning within 2 hours on the roof."), { why: explain(t("Kurze Latenz spricht für direkte Lichtreaktion.", "Kısa süre doğrudan ışık reaksiyonuna uyar.", "Short latency supports direct light injury.")) }),
+    q("q02", "medication", "key", t("Was ist neu?", "Yeni ne var?", "Anything new?"),
+      t("Seit 6 Tagen Tabletten gegen Rückenakne. Die Apotheke kann nachsehen.", "6 gündür sırt aknesine hap alıyorum. Eczane bakabilir.", "Back acne tablets for 6 days. Pharmacy can check."), "positive", t("Seit 6 Tagen orale Aknetherapie, Apothekenabgleich möglich", "6 gündür sırt aknesine hap alıyorum. Eczane bakabilir.", "Back acne tablets for 6 days. Pharmacy can check."), { why: explain(t("Wirkstoff vor nächster Dosis klären.", "Sonraki dozdan önce etkeni öğrenin.", "Identify drug before next dose.")) }),
+    q("q03", "adherence", "useful", t("Wie eingenommen?", "Nasıl aldınız?", "Actual dosing?"),
+      t("Jeden Morgen eine mit Wasser, heute auch.", "Her sabah suyla bir tane, bugün de.", "One every morning with water including today."), "positive", t("Eine Tablette morgens durchgehend bis heute", "Her sabah suyla bir tane, bugün de.", "One every morning with water including today."), { after: { asked: ["q02"] } }),
+    q("q04", "previous", "useful", t("Effekt am Rücken?", "Sırtta etkisi?", "Back response?"),
+      t("Noch kaum Änderung.", "Henüz pek fark yok.", "Little change yet."), "positive", t("Bisher kaum Aknebesserung", "Henüz pek fark yok.", "Little change yet."), { after: { asked: ["q02"] } }),
+    q("q05", "environment", "useful", t("Lichtschutz?", "Güneş koruması?", "Sun protection?"),
+      t("Kurzarm, nur Nase eingecremt.", "Kısa kollu, sadece burnuma sürdüm.", "Short sleeves, sunscreen only on nose."), "positive", t("Kurze Ärmel, Lichtschutz nur nasal", "Kısa kollu, sadece burnuma sürdüm.", "Short sleeves, sunscreen only on nose.")),
+    q("q06", "occupation", "useful", t("Sonstiger Kontakt?", "Başka temas?", "Other exposure?"),
+      t("Nur Dachziegel, keine Pflanzen oder Teer.", "Sadece kiremit, bitki ve katran yok.", "Only tiles, no plants or tar."), "positive", t("Kein Pflanzen- oder Teerkontakt", "Sadece kiremit, bitki ve katran yok.", "Only tiles, no plants or tar.")),
+    q("q07", "symptoms", "safety", t("Blasen, Mund- oder Augenschmerz?", "Bül, ağız veya göz ağrısı?", "Blisters, mouth or eye pain?"),
+      t("Keine Blasen, Augen und Mund normal.", "Bül yok, göz ve ağız normal.", "No blisters, eyes and mouth normal."), "negative", t("Keine Blasen, Mund- oder Augenbeschwerden", "Bül yok, göz ve ağız normal.", "No blisters, eyes and mouth normal."), { why: explain(t("Schleimhauterosionen ändern die Dringlichkeit.", "Mukozal erozyon aciliyeti değiştirir.", "Mucosal erosions change urgency.")) }),
+    q("q08", "symptoms", "useful", t("Fieber oder Schwindel?", "Ateş veya baş dönmesi?", "Fever or dizziness?"),
+      t("Nein, trinke normal.", "Hayır, su içebiliyorum.", "No, drinking normally."), "negative", t("Kein Fieber oder Schwindel, Trinken möglich", "Hayır, su içebiliyorum.", "No, drinking normally.")),
+    q("q09", "medication", "useful", t("Weitere Aknemittel oral?", "Başka oral akne ilacı?", "Other oral acne drugs?"),
+      t("Keine Vitamin-A-Kapseln oder anderen Tabletten.", "A vitamini kapsülü veya başka hap yok.", "No vitamin A capsules or other tablets."), "negative", t("Keine zusätzlichen oralen Präparate", "A vitamini kapsülü veya başka hap yok.", "No vitamin A capsules or other tablets.")),
+    q("q10", "expectations", "useful", t("Nächste Schicht?", "Sonraki vardiya?", "Next shift?"),
+      t("Morgen wieder draußen, Lager wäre möglich.", "Yarın dışarıdayım, depo da olabilir.", "Outside tomorrow, warehouse possible."), "positive", t("Innenarbeit alternativ möglich", "Yarın dışarıdayım, depo da olabilir.", "Outside tomorrow, warehouse possible.")),
+    q("q11", "medication", "useful", t("Ist die Packung erreichbar?", "Kutuya ulaşabiliyor musunuz?", "Can you get the box?"),
+      t("Im Bauwagen, mein Kollege kann ein Foto senden.", "Şantiyede, arkadaşım fotoğraf gönderebilir.", "In the site cabin, a colleague can send a photo."), "positive", t("Zusätzlich Packungsfoto über Kollegen möglich", "Şantiyede, arkadaşım fotoğraf gönderebilir.", "In the site cabin, a colleague can send a photo."), { after: { asked: ["q02"] } })
   ],
-  meds: [
-    med("m01", t("Bisherige Creme", "Önceki krem", "Previous cream"), "interpretation", "", [
-      ["ingredient", t("Wirkstoff noch zu klären", "Etken madde henüz netleşmedi", "Ingredient still to be clarified")],
-      ["use", t("Unregelmäßig", "Düzensiz", "Irregular")],
-    ]),
-  ],
+  meds: [],
   exam: [
-    e("e01", "key", t("Betroffene Region bei gutem Licht untersuchen", "Etkilenen bölgeyi iyi ışıkta incelemek", "Examine the affected region in good light"), [
-      ["distribution", "positive", t("Scharf begrenzte Rötung und Blasen an belichteter Gesichtshaut", "Işık gören yüz derisinde keskin sınırlı kızarıklık ve bül", "Sharply bordered redness and blisters on sun-exposed facial skin")],
-      ["secondary", "positive", t("Kratzspuren oder Schuppung je nach Bild", "Tabloya göre kaşıma izi veya skuam", "Scratch marks or scale depending on the picture")],
-      ["other", "negative", t("Keine Fieberzeichen", "Ateş bulgusu yok", "No signs of fever")],
-    ], { why: st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Morphologie und Verteilung tragen die Einordnung.", "Morfoloji ve dağılım değerlendirmeyi taşır.", "Morphology and distribution carry the reading.") }),
-    e("e02", "useful", t("Angrenzende Haut und Nägel mitbeurteilen", "Komşu deri ve tırnakları da değerlendirmek", "Also assess adjacent skin and nails"), [
-      ["nails", "neutral", t("Nägel mitbeurteilt, Befund dokumentiert", "Tırnaklar değerlendirildi, bulgu kaydedildi", "Nails assessed, finding documented")],
+    e("e01", "useful", t("Kleidungslinien", "Giysi sınırları", "Clothing lines"), [
+      ["distribution", "positive", t("Beidseits scharf rote leicht ödematöse Unterarmstreckseiten, helle Uhrenkante, Nacken rot.", "İki önkol dışta keskin kırmızı hafif ödemli, saat izi açık, ense kırmızı.", "Sharply red mildly swollen extensor forearms, pale watch outline, red nape.")]
     ]),
-    e("e03", "useful", t("Allgemeinzustand kurz prüfen", "Genel durumu kısaca kontrol etmek", "Briefly check general condition"), [
-      ["general", "negative", t("Wirkt nicht akut krank", "Akut hasta görünmüyor", "Does not look acutely ill")],
+    e("e02", "useful", t("Blasen und Ablösung", "Bül ve ayrışma", "Blisters and detachment"), [
+      ["surface", "negative", t("Intakte gespannte Oberfläche, kein Ablösen.", "Gergin sağlam yüzey, ayrışma yok.", "Tense intact surface without detachment.")]
     ]),
+    e("e03", "useful", t("Mund und Augen", "Ağız ve göz", "Mouth and eyes"), [
+      ["mucosa", "negative", t("Keine Erosionen oder Konjunktivitis.", "Erozyon veya konjonktivit yok.", "No erosions or conjunctivitis.")]
+    ])
   ],
   tests: [
-    i("i01", "now", t("Gezielte Probe oder Messung je nach Fragestellung", "Soruya göre hedefli örnek veya ölçüm", "Targeted sample or measurement according to the question"), "neutral",
-      t("Heute geplant oder durchgeführt, Ergebnis je nach Test", "Bugün planlandı veya yapıldı, sonuç teste göre", "Planned or done today, result depending on the test"), "supported",
-      st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Die Untersuchung soll die Entscheidung tragen.", "İnceleme kararı taşımalıdır.", "The investigation should carry the decision.")),
-    i("i02", "later", t("Weiterführende Diagnostik mit späterem Ergebnis", "Sonucu sonra gelen ileri inceleme", "Further diagnostics with a later result"), "unknown",
-      t("Ergebnis steht aus", "Sonuç bekleniyor", "Result pending"), "conditional",
-      st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Sinnvoll, wenn der erste Schritt die Frage nicht klärt.", "İlk adım soruyu netleştirmezse yararlıdır.", "Useful if the first step does not settle the question.")),
-    i("i03", "now", t("Ungezieltes Routinelabor ohne Fragestellung", "Sorusuz hedefsiz rutin laboratuvar", "Untargeted routine labs without a question"), "neutral",
-      t("Nicht bestimmt", "Bakılmadı", "Not measured"), "unnecessary",
-      st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Ohne klinische Frage heute nicht nötig.", "Klinik soru yokken bugün gerekli değil.", "Not needed today without a clinical question.")),
+    i("i01", "now", t("Apothekenabgleich mit Einwilligung", "Onamla eczane doğrulaması", "Pharmacy check with consent"), "positive", t("Doxycyclin 100 mg Tabletten, einmal täglich für Akne verordnet.", "Akne için doksisiklin 100 mg tablet günde bir yazılmış.", "Doxycycline 100 mg tablets prescribed once daily for acne."),
+      "supported", explain(t("Bekannter Photosensibilisator mit passendem Beginn.", "Zamanlaması uyan bilinen ışık duyarlılaştırıcı.", "Known photosensitiser with compatible timing."))),
+    i("i02", "none", t("Photopatchtest akut", "Akut fotoyama", "Acute photopatch"), "unavailable", t("Keine Provokation.", "Provokasyon yapılmadı.", "No challenge done."),
+      "unnecessary", explain(t("Eher bei verzögertem ekzematösem Bild erwägen.", "Gecikmiş ekzematöz tabloda düşünün.", "Consider for delayed eczematous disease.")))
   ],
   steps: [
-    d("d01", "differential", 1, [1, 2], t("Wie ordnen Sie den Befund ein?", "Bulguyu nasıl değerlendirirsiniz?", "How do you classify the findings?"), [
-      a("a01", "supported", t("Phototoxische Reaktion unter Doxycyclin", "Doksisiklin altında fototoksik reaksiyon", "Phototoxic reaction on doxycycline"),
-        st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Morphologie und Verlauf tragen diese Einordnung.", "Morfoloji ve seyir bu değerlendirmeyi taşır.", "Morphology and course carry this reading.")),
-      a("a02", "incomplete", t("Nur unspezifische Reizung", "Yalnızca özgül olmayan tahriş ve önceki seyri kaydetmek", "Only nonspecific irritation"),
-        st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Das erklärt den typischen Befund nicht.", "Bu tipik bulguyu açıklamaz.", "This does not explain the typical finding.")),
-      a("a03", "conditional", t("Andere Ursache bei neuem Warnzeichen", "Yeni uyarıda başka neden", "Other cause if a new warning appears"),
-        st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Nur bei Fieber, rascher Ausbreitung oder Schmerz.", "Yalnızca ateş, hızlı yayılma veya ağrıda.", "Only with fever, rapid spread or pain.")),
-      a("a04", "incomplete", t("Rein kosmetisches Problem", "Yalnızca kozmetik sorun", "Purely cosmetic problem"),
-        st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Beschwerden und Befund sprechen dagegen.", "Yakınma ve bulgu buna karşıdır.", "Complaints and findings argue against this.")),
+    d("d01", "differential", 1, [1, 1], t("Mechanismus?", "Mekanizma?", "Mechanism?"), [
+      a("a01", "supported", t("Arzneiphototoxizität", "İlaç fototoksisitesi", "Drug phototoxicity"),
+        explain(t("Plötzliches Brennen mit Aussparung unter der Uhr nach neuer Medikation.", "Yeni ilaç sonrası saat altını koruyan ani yanma.", "Abrupt burning sparing watch area after new drug."))),
+      a("a02", "conditional", t("Gewöhnlicher Sonnenbrand", "Sıradan güneş yanığı", "Ordinary sunburn"),
+        explain(t("UV-Dosis relevant, ungewohnte Stärke spricht für Verstärkung.", "UV önemli, alışılmadık şiddet artışı düşündürür.", "UV matters but unusual severity suggests amplification."))),
+      a("a03", "incomplete", t("Photoallergisches Ekzem", "Fotoalerjik egzama", "Photoallergic eczema"),
+        explain(t("Eher verzögert juckend als rasch schmerzhaft.", "Daha çok gecikmiş kaşıntı beklenir.", "Usually delayed itch rather than rapid pain."))),
+      a("a04", "conditional", t("Phytophotodermatitis", "Fitofotodermatit", "Phytophotodermatitis"),
+        explain(t("Keine streifigen Spritzer oder Pflanzenexposition erinnert.", "Bitki teması veya çizgisel sıçrama yok.", "No splash streaks or recalled plant exposure.")))
     ]),
-    d("d02", "management", 1, [1, 1], t("Was ist heute der richtige Schritt?", "Bugün doğru adım nedir?", "What is the right step today?"), [
-      a("a01", "supported", t("Sonne meiden, Reaktion einordnen, Tablette und Schutz prüfen", "Güneşten kaçınmak, tepkiyi değerlendirmek, hap ve korumayı gözden geçirmek", "Avoid sun, classify the reaction, review tablet and protection"),
-        st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Die Fachinformation warnt vor phototoxischen Reaktionen und rät, Sonne und Solarium zu meiden.", "Kaynak notu bu kararı destekler.", "The source note supports this decision.")),
-      a("a02", "alternative", t("Engmaschig kontrollieren und Plan schriftlich geben", "Sık kontrol etmek ve planı yazılı vermek", "Review closely and give the plan in writing"),
-        st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Vertretbar, wenn die Diagnose noch unsicher ist.", "Tanı hâlâ belirsizse kabul edilebilir.", "Acceptable if the diagnosis is still uncertain.")),
-      a("a03", "incomplete", t("Tabletten weiter und weiter in der Sonne arbeiten", "Hapa devam edip güneşte çalışmaya devam etmek ve önceki seyri kaydetmek", "Continue tablets and keep working in the sun and note the previous course"),
-        st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Das lässt die Ursache oder das Versagen unbearbeitet.", "Bu, nedeni veya başarısızlığı işlemez bırakır.", "This leaves the cause or the failure unaddressed.")),
-      a("a04", "unsafe", t("Ohne Untersuchung sofort stark behandeln", "İncelemeden hemen güçlü tedavi etmek", "Treat strongly at once without examination"),
-        st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Ohne Befund und Gegenanzeigen ist das unsicher.", "Bulgu ve kontrendikasyon olmadan bu güvensizdir.", "Without findings and contraindications this is unsafe.")),
+    d("d02", "management", 1, [1, 1], t("Vor nächster Aknetablette?", "Sonraki akne dozu öncesi?", "Before next acne dose?"), [
+      a("a01", "supported", t("Verdächtiges Mittel pausieren, UV meiden", "Şüpheli ilaca ara ver, UV’den kaçın", "Hold suspect drug, avoid UV"),
+        explain(t("Bei Akne hier Doxycyclin beenden und Verordner informieren.", "Bu akne olgusunda doksisiklini kesip hekimi bilgilendirin.", "Stop doxycycline here for acne and notify prescriber."))),
+      a("a02", "alternative", t("Heute Verordner vor weiterer Gabe kontaktieren", "Yeni doz öncesi bugün reçeteleyenle görüş", "Contact prescriber today before further dosing"),
+        explain(t("Bis zur Klärung keine erneute Einnahme oder Sonne.", "Netleşene kadar tekrar doz ve güneş yok.", "No further doses or sun pending review."))),
+      a("a03", "unsafe", t("Weiter unter direkter Mittagssonne arbeiten", "Öğle güneşinde çalışmaya devam et", "Continue work in direct midday sun"),
+        explain(t("Weitere Exposition kann Blasen provozieren.", "Ek maruziyet bül yapabilir.", "More exposure may provoke blisters.")))
     ]),
-    d("d03", "counselling", 1, [2, 3], t("Was muss die Person heute mitnehmen?", "Kişi bugün neyi öğrenmiş olarak çıkmalı?", "What must the person take away today?"), [
-      a("a01", "supported", t("Plan und Warnzeichen erklären", "Planı ve uyarıları anlatmak", "Explain the plan and warning signs"),
-        st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Das sichert die Umsetzung.", "Bu uygulamayı güvenceye alır.", "This secures implementation.")),
-      a("a02", "supported", t("Bisherige Mittel mitbringen lassen", "Önceki ürünleri getirtmek", "Have previous products brought in"),
-        st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Ohne Wirkstoff bleibt die Beurteilung unsicher.", "Etken madde olmadan değerlendirme belirsiz kalır.", "Without the ingredient the assessment stays uncertain.")),
-      a("a03", "supported", t("Kontrolle fest vereinbaren", "Kontrolü sabitlemek", "Fix a review appointment"),
-        st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Ein festes Intervall verhindert Abbruch.", "Sabit aralık bırakmayı önler.", "A fixed interval prevents drop-out.")),
-      a("a04", "incomplete", t("Nur abwarten ohne Plan und den bisherigen Verlauf notieren", "Plansız yalnızca beklemek", "Only wait without a plan and note the previous course"),
-        st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Ohne Plan bleibt der Verlauf unklar.", "Plan olmadan seyir belirsiz kalır.", "Without a plan the course stays unclear.")),
+    d("d03", "counselling", 1, [1, 1], t("Arbeit morgen?", "Yarın iş?", "Work tomorrow?"), [
+      a("a01", "supported", t("Innendienst mit UV-Schutz planen", "İç mekân ve UV koruması", "Indoor work with UV protection"),
+        explain(t("Kleidung und hoher UVA- und UVB-Schutz.", "Giysi ve güçlü UVA ve UVB koruması.", "Clothing and high UVA and UVB protection."))),
+      a("a02", "incomplete", t("Nur Einnahme auf abends legen", "Sadece dozu akşama al", "Move dose to evening alone"),
+        explain(t("Beseitigt Photosensibilität nicht sicher.", "Duyarlılığı güvenle kaldırmaz.", "Cannot reliably remove photosensitivity.")))
     ]),
-    d("d04", "followup", 1, [1, 1], t("Welche Kontrolle vereinbaren Sie?", "Nasıl bir kontrol planlarsınız?", "What review do you arrange?"), [
-      a("a01", "supported", t("Kontrolle in wenigen Wochen", "Birkaç hafta sonra kontrol", "Review in a few weeks"),
-        st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Ein festes Intervall erlaubt die Beurteilung.", "Sabit aralık değerlendirmeye izin verir.", "A fixed interval allows judgement.")),
-      a("a02", "incomplete", t("Nur bei Bedarf wiederkommen", "Yalnızca gerekirse gelmek", "Return only if needed"),
-        st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Dann fehlt der Zeitpunkt für die nächste Stufe.", "O zaman sonraki basamağın zamanı kalmaz.", "Then the moment for the next step is missing.")),
-      a("a03", "incomplete", t("Schon nach zwei Tagen Endurteil", "Daha iki gün sonra nihai karar", "Final judgement after only two days"),
-        st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Zu früh.", "Çok erken.", "Too early.")),
-      a("a04", "alternative", t("Kontrolle nach acht Wochen", "Sekiz hafta sonra kontrol", "Review after eight weeks"),
-        st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Möglich, wenn der Verlauf stabil ist.", "Seyir sabitse mümkün.", "Possible if the course is stable.")),
+    d("d04", "followup", 1, [1, 1], t("Bei großflächigen Blasen?", "Yaygın bülde?", "Extensive blisters?"), [
+      a("a01", "supported", t("Sofort klinisch abklären", "Hemen hastanede değerlendir", "Emergency assessment"),
+        explain(t("Schleimhäute und Allgemeinzustand sofort erneut prüfen.", "Mukoza ve genel duruma hemen tekrar bakın.", "Reassess mucosa and systemic state immediately."))),
+      a("a02", "unsafe", t("Bis zum regulären Termin kühlen", "Normal randevuya dek soğut", "Cool until routine appointment"),
+        explain(t("Verzögert Versorgung schwerer Hautschäden.", "Ağır hasar tedavisini geciktirir.", "Delays care for severe injury.")))
     ]),
-    d("d05", "management", 2, [1, 1], t("Wie gehen Sie in der Kontrolle vor?", "Kontrolde nasıl ilerlersiniz?", "How do you proceed at review?"), [
-      a("a01", "supported", t("Bei unzureichendem Ansprechen Stufe anpassen", "Yanıt yetersizse basamağı uyarlamak", "Adjust the step if response is inadequate"),
-        st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Die Kontrolle prüft Wirkung und Verträglichkeit.", "Kontrol etki ve toleransı denetler.", "The review checks effect and tolerability.")),
-      a("a02", "incomplete", t("Unverändert weiter trotz fehlender Wirkung", "Etki yokken aynen sürdürmek", "Continue unchanged despite no effect"),
-        st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Fehlende Wirkung verlangt eine Neubewertung.", "Etki yokluğu yeniden değerlendirme ister.", "Lack of effect requires reassessment.")),
-      a("a03", "unsafe", t("Warnzeichen ignorieren und abwarten", "Uyarıları yok sayıp beklemek", "Ignore warning signs and wait"),
-        st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Warnzeichen ändern die Dringlichkeit.", "Uyarılar aciliyeti değiştirir.", "Warning signs change urgency.")),
-      a("a04", "alternative", t("Erhaltung nach gutem Ansprechen", "İyi yanıttan sonra idame", "Maintenance after a good response"),
-        st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Sinnvoll, wenn das Ziel erreicht ist.", "Hedef tuttuysa uygundur.", "Appropriate if the target is met.")),
-    ]),
+    d("d05", "followup", 2, [1, 1], t("Wie reagieren Sie auf diesen Verlauf?", "Bu seyirde ne yaparsınız?", "How would you act on this course?"), [
+      a("a01", "supported", t("Pflege und Akneplan", "Bakım ve akne planı", "Skin care and acne plan"),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "incomplete", nextCare[1])] }),
+      a("a02", "incomplete", t("Packung vor Neustart prüfen", "Başlamadan kutuyu doğrula", "Verify pack before restart"),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "supported", nextCare[1])] }),
+      a("a03", "incomplete", t("Akutversorgung veranlassen", "Acil bakım sağla", "Arrange emergency care"),
+        nextCare[0], { adjust: [adj(complication, "supported", nextCare[2]), adj(omission, "incomplete", nextCare[1])] })
+    ])
   ],
-  followup: { delayDays: 28, when: t("Kontrolle nach 4 Wochen", "4 hafta sonra kontrol", "Review after 4 weeks"), scenes: [
-    scene("s01", {"picked": ["d02.a03"]}, t("Die bisherige Behandlung wurde fortgesetzt. Der Befund ist kaum besser.", "Önceki tedavi sürdürüldü. Bulgu neredeyse düzelmedi.", "The previous treatment was continued. The finding is hardly better."), [
-      ["positive", t("Unzureichendes Ansprechen", "Yetersiz yanıt", "Inadequate response")],
+  followup: { delayDays: 5, when: t("Kontrolle nach 5 Tagen", "5 gün sonra kontrol", "Review after 5 days"), scenes: [
+    scene("s01", complication, t("Bei der nächsten Außenschicht erneut Sonne abbekommen.", "Sonraki açık hava vardiyasında tekrar güneşe maruz kalmış.", "Sun exposure recurred on the next outdoor shift."), [
+      ["neutral", t("Ausgedehnte Blasen, Schwindel.", "Yaygın bül, baş dönmesi.", "Extensive blisters, dizziness.")]
     ]),
-    scene("s02", null, t("Der vereinbarte Plan wurde umgesetzt. Es geht besser, ganz weg ist es nicht.", "Kararlaştırılan plan uygulandı. Daha iyi ama tamamen geçmedi.", "The agreed plan was followed. It is better but not gone."), [
-      ["positive", t("Teilweises Ansprechen", "Kısmi yanıt", "Partial response")],
+    scene("s02", omission, t("Wirkstoff blieb ungeprüft, zweite Packung besorgt.", "Etken doğrulanmadı, ikinci kutuyu almış.", "Drug unchecked, second pack collected."), [
+      ["neutral", t("Arme noch druckempfindlich.", "Kollar hâlâ hassas.", "Arms still tender.")]
     ]),
+    scene("s03", null, t("Im Lager geblieben.", "Depoda çalışmış.", "Stayed indoors."), [
+      ["neutral", t("Feine Abschuppung, Schmerz 1/10.", "İnce soyulma, ağrı 1/10.", "Fine peeling, pain 1/10.")]
+    ])
   ] },
   report: {
-    objective: t("Die leitende Entscheidung dieser Vorstellung treffen.", "Bu başvurunun yönlendirici kararını vermek.", "Make the guiding decision of this visit."),
-    second: t("Vorbehandlung, Morphologie und Sicherheit zusammenführen.", "Ön tedavi, morfoloji ve güvenliği birleştirmek.", "Bring pretreatment, morphology and safety together."),
-    takeaway: st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Die Fachinformation warnt vor phototoxischen Reaktionen und rät, Sonne und Solarium zu meiden.", "Bu olgunun ana kararı kaynak nota dayanır.", "The main decision of this case rests on the source note."),
-    summary: st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Patient, 26 Jahre, Dachdecker. Sonnenbrandartige Rötung unter Tabletten. Scharf begrenzte Rötung und Blasen an belichteter Gesichtshaut", "Erkek hasta, 26 yaşında, çatı ustası. Hap altında güneş yanığı gibi kızarıklık. Işık gören yüz derisinde keskin sınırlı kızarıklık ve bül", "Man, 26, roofer. Sunburn-like redness on tablets. Sharply bordered redness and blisters on sun-exposed facial skin"),
-    diagnosis: st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Klinische Einordnung: Phototoxische Reaktion unter Doxycyclin", "Klinik değerlendirme: Doksisiklin altında fototoksik reaksiyon", "Clinical reading: Phototoxic reaction on doxycycline"),
-    exam: st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Untersuchungsbefund: Scharf begrenzte Rötung und Blasen an belichteter Gesichtshaut", "Muayene bulgusu: Işık gören yüz derisinde keskin sınırlı kızarıklık ve bül", "Examination finding: Sharply bordered redness and blisters on sun-exposed facial skin"),
-    followup: st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Kontrolle in wenigen Wochen mit Blick auf Wirkung und Warnzeichen.", "Birkaç hafta sonra etki ve uyarı kontrolü.", "Review in a few weeks looking at effect and warning signs."),
-    changes: st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Neue Warnzeichen oder ein anderer Verlauf würden den Plan ändern.", "Yeni uyarılar veya farklı seyir planı değiştirirdi.", "New warning signs or a different course would change the plan."),
-    reconsider: st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Wer nur die Beschwerde hört, übersieht Morphologie und Vorbehandlung.", "Yalnızca yakınmayı dinleyen morfolojiyi ve ön tedaviyi kaçırır.", "Hearing only the complaint misses morphology and pretreatment."),
-    medication: st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Bisherige Mittel müssen über die Packung geklärt werden.", "Önceki ürünler kutu üzerinden netleştirilmelidir.", "Previous products must be clarified from the pack."),
+    objective: t("Lichtmuster und Arznei verknüpfen", "Işık dağılımını ilaçla ilişkilendir", "Link light pattern to medication"),
+    second: t("Kleidung und hoher UVA- und UVB-Schutz.", "Giysi ve güçlü UVA ve UVB koruması.", "Clothing and high UVA and UVB protection."),
+    takeaway: explain(t("Die helle Uhrensilhouette kartiert die Exposition.", "Açık saat izi maruziyeti gösterir.", "The pale watch outline maps exposure.")),
+    summary: explain(combine(t("Dachdecker, 26", "Çatı ustası, erkek, 26", "Male roofer, 26"), t("Brennende Arme", "Kollarda yanma", "Burning arms"), t("Arzneiphototoxizität", "İlaç fototoksisitesi", "Drug phototoxicity"))),
+    diagnosis: explain(combine(t("Arzneiphototoxizität", "İlaç fototoksisitesi", "Drug phototoxicity"), t("Plötzliches Brennen mit Aussparung unter der Uhr nach neuer Medikation.", "Yeni ilaç sonrası saat altını koruyan ani yanma.", "Abrupt burning sparing watch area after new drug."))),
+    exam: explain(t("Plötzliches Brennen mit Aussparung unter der Uhr nach neuer Medikation.", "Yeni ilaç sonrası saat altını koruyan ani yanma.", "Abrupt burning sparing watch area after new drug.")),
+    medication: explain(t("Doxycyclin absetzen, kühle feuchte Umschläge und reizfreie Pflege bei intakter Haut. Auch Nägel kontrollieren.", "Doksisiklin kesilir, sağlam deriye serin nemli kompres ve sade bakım. Tırnakları da inceleyin.", "Stop doxycycline, cool wet compresses and bland care on intact skin. Check nails too.")),
     differentials: [
-      ddx(t("Unspezifische Reizung", "Özgül olmayan tahriş", "Nonspecific irritation"), st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Dazu fehlten die typischen Primäreffloreszenzen.", "Buna tipik primer lezyonlar eşlik etmezdi.", "Typical primary lesions would be missing.")),
-      ddx(t("Andere entzündliche Dermatose", "Başka iltihaplı dermatoz", "Other inflammatory dermatosis"), st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Das bleibt möglich, wenn der Verlauf nicht passt.", "Seyir uymazsa bu mümkün kalır.", "This remains possible if the course does not fit.")),
+      ddx(t("Gewöhnlicher Sonnenbrand", "Sıradan güneş yanığı", "Ordinary sunburn"), explain(t("UV-Dosis relevant, ungewohnte Stärke spricht für Verstärkung.", "UV önemli, alışılmadık şiddet artışı düşündürür.", "UV matters but unusual severity suggests amplification."))),
+      ddx(t("Photoallergisches Ekzem", "Fotoalerjik egzama", "Photoallergic eczema"), explain(t("Eher verzögert juckend als rasch schmerzhaft.", "Daha çok gecikmiş kaşıntı beklenir.", "Usually delayed itch rather than rapid pain."))),
+      ddx(t("Phytophotodermatitis", "Fitofotodermatit", "Phytophotodermatitis"), explain(t("Keine streifigen Spritzer oder Pflanzenexposition erinnert.", "Bitki teması veya çizgisel sıçrama yok.", "No splash streaks or recalled plant exposure.")))
     ],
-    safety: [
-      st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Warnzeichen und Gegenanzeigen vor Therapie prüfen.", "Tedavi öncesi uyarıları ve kontrendikasyonları kontrol etmek.", "Check warning signs and contraindications before treatment."),
-    ],
-    detail: [
-      st("interpretation", "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin", "Die Fachinformation warnt vor phototoxischen Reaktionen und rät, Sonne und Solarium zu meiden.", "Ayrıntı hekim incelemesine bırakılmıştır.", "The detail is left to physician review."),
-    ]
+    safety: [explain(t("Doxycyclin nicht mit systemischem Isotretinoin kombinieren.", "Doksisiklin sistemik izotretinoinle birleştirilmez.", "Avoid combining doxycycline and systemic isotretinoin."))],
+    detail: [explain(t("Bei Akne hier Doxycyclin beenden und Verordner informieren.", "Bu akne olgusunda doksisiklini kesip hekimi bilgilendirin.", "Stop doxycycline here for acne and notify prescriber."))],
+    followup: explain(t("Schleimhäute und Allgemeinzustand sofort erneut prüfen.", "Mukoza ve genel duruma hemen tekrar bakın.", "Reassess mucosa and systemic state immediately.")),
+    changes: nextCare[2],
+    reconsider: nextCare[1]
   },
-  gaps: [
-    t("Einzelne Dosierungen und Intervalle sind redaktionell und brauchen ärztliche Prüfung.", "Bazı dozlar ve aralıklar editör seçimidir, hekim incelemesi gerekir.", "Some doses and intervals are editorial and need physician review."),
-  ]
+  gaps: [t("Zeitpunkt der UV-exponierten Arbeitsrückkehr?", "Güneşli işe dönüş zamanı?", "When to resume outdoor work?")]
 })
