@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "asOf": "2026-12-30",
+ "asOf": "2026-12-31",
  "notice": "AI audit. No entry is a clinical approval.",
  "counts": {
   "visits": 12,
@@ -9,21 +9,22 @@
   "openLeads": 87,
   "blockedLeads": 7,
   "shortlist": 16,
-  "sources": 27,
+  "sources": 73,
   "claims": {
-   "established": 28,
-   "conditional": 11,
-   "insufficient-information": 11,
-   "insufficient-evidence": 4,
-   "unsafe": 5
+   "established": 46,
+   "conditional": 24,
+   "insufficient-information": 24,
+   "unsafe": 14,
+   "alternative": 2,
+   "insufficient-evidence": 4
   },
   "decisions": {
-   "clinical": 8,
+   "clinical": 26,
    "rights": 3,
    "teaching": 2
   },
   "images": 69,
-  "sourceFields": 240
+  "sourceFields": 899
  },
  "items": [
   {
@@ -32,12 +33,13 @@
    "topic": "acne-rosacea",
    "evidenceType": "editorial simulation, cited concepts only",
    "sources": [
+    "fiab",
     "ac",
-    "acn"
+    "fidoxy"
    ],
    "sourceQuality": {
     "best": "awmf-ddg",
-    "fullText": 2,
+    "fullText": 3,
     "abstractOnly": 0
    },
    "guidelineCurrency": {
@@ -46,18 +48,21 @@
    },
    "clinicalConsistency": "no open contradiction",
    "translation": {
-    "de": 26,
-    "tr": 26,
-    "en": 26
+    "de": 199,
+    "tr": 199,
+    "en": 199
    },
    "safetyConcerns": [],
    "missingInformation": [
-    "sim-001-c05"
+    "sim-001-c08",
+    "sim-001-c09"
    ],
-   "contentVersion": "sha256-v1:c4d1ea571915ad7a88192c7ddce97db4c09e4a4419495a0f1295beb0d65c5608",
-   "state": "READY_FOR_PHYSICIAN_REVIEW",
-   "urgency": "low",
-   "decisions": [],
+   "contentVersion": "sha256-v1:2147cc40f0274321141e65e776af115a6e049491c2172570fdd58b66af01b1be",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "urgency": "high",
+   "decisions": [
+    "D14"
+   ],
    "reasons": []
   },
   {
@@ -66,11 +71,17 @@
    "topic": "eczema-contact",
    "evidenceType": "editorial simulation, cited concepts only",
    "sources": [
-    "ha"
+    "ha",
+    "hdres",
+    "escd",
+    "fimos",
+    "fialit",
+    "fidelgo",
+    "ivdk"
    ],
    "sourceQuality": {
     "best": "awmf-ddg",
-    "fullText": 1,
+    "fullText": 7,
     "abstractOnly": 0
    },
    "guidelineCurrency": {
@@ -79,18 +90,24 @@
    },
    "clinicalConsistency": "no open contradiction",
    "translation": {
-    "de": 26,
-    "tr": 26,
-    "en": 26
+    "de": 224,
+    "tr": 224,
+    "en": 224
    },
-   "safetyConcerns": [],
-   "missingInformation": [
+   "safetyConcerns": [
     "sim-002-c05"
    ],
-   "contentVersion": "sha256-v1:319367ffaecd3f6c56bc324c236eefdf27e5f1b1f6d1911333310b68d4ea7c29",
-   "state": "READY_FOR_PHYSICIAN_REVIEW",
-   "urgency": "low",
-   "decisions": [],
+   "missingInformation": [
+    "sim-002-c08",
+    "sim-002-c09"
+   ],
+   "contentVersion": "sha256-v1:f1e32fdb66318c48224dd0c0523af6d8b3be3a0dd17f56a14072273f649b1792",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "urgency": "high",
+   "decisions": [
+    "D15",
+    "D16"
+   ],
    "reasons": []
   },
   {
@@ -99,15 +116,22 @@
    "topic": "infections",
    "evidenceType": "editorial simulation, cited concepts only",
    "sources": [
-    "ti",
+    "tcr",
+    "fimom",
     "ts",
+    "ti",
+    "tons",
+    "cap",
+    "fitet",
+    "indo",
     "na",
-    "cap"
+    "fitec",
+    "fiitr"
    ],
    "sourceQuality": {
     "best": "awmf-ddg",
-    "fullText": 4,
-    "abstractOnly": 0
+    "fullText": 9,
+    "abstractOnly": 2
    },
    "guidelineCurrency": {
     "nextExpiry": "2030-12-15",
@@ -115,18 +139,23 @@
    },
    "clinicalConsistency": "no open contradiction",
    "translation": {
-    "de": 26,
-    "tr": 26,
-    "en": 26
+    "de": 209,
+    "tr": 209,
+    "en": 209
    },
-   "safetyConcerns": [],
-   "missingInformation": [
+   "safetyConcerns": [
     "sim-003-c05"
    ],
-   "contentVersion": "sha256-v1:4fb3401b548ec65a2b008e1293ce8c02496b020267aa10b05f196a88d507e3f7",
-   "state": "READY_FOR_PHYSICIAN_REVIEW",
-   "urgency": "low",
-   "decisions": [],
+   "missingInformation": [
+    "sim-003-c08",
+    "sim-003-c09"
+   ],
+   "contentVersion": "sha256-v1:b3a65c98e8ddbeb3e38dd12c215b7d8fefcd6c9e1a75711d8042c20f2bdf7055",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "urgency": "medium",
+   "decisions": [
+    "D30"
+   ],
    "reasons": []
   },
   {
@@ -135,14 +164,16 @@
    "topic": "psoriasis-inflammatory",
    "evidenceType": "editorial simulation, cited concepts only",
    "sources": [
-    "psde",
+    "ficalbet",
     "ps",
     "psl",
+    "fiprop",
+    "fimtx",
     "ha"
    ],
    "sourceQuality": {
     "best": "awmf-ddg",
-    "fullText": 4,
+    "fullText": 6,
     "abstractOnly": 0
    },
    "guidelineCurrency": {
@@ -151,18 +182,23 @@
    },
    "clinicalConsistency": "no open contradiction",
    "translation": {
-    "de": 26,
-    "tr": 26,
-    "en": 26
+    "de": 239,
+    "tr": 239,
+    "en": 239
    },
-   "safetyConcerns": [],
-   "missingInformation": [
-    "sim-004-c04"
+   "safetyConcerns": [
+    "sim-004-c06"
    ],
-   "contentVersion": "sha256-v1:c4859553280cb20a45b9c0fb268f9568fd3ab36a5f157f09341601045413d977",
-   "state": "READY_FOR_PHYSICIAN_REVIEW",
-   "urgency": "low",
-   "decisions": [],
+   "missingInformation": [
+    "sim-004-c08",
+    "sim-004-c09"
+   ],
+   "contentVersion": "sha256-v1:5f3585a9b66db944d35c23b15d9243c9e54153880fa4e1927e9d62c8eb37a99d",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "urgency": "high",
+   "decisions": [
+    "D17"
+   ],
    "reasons": []
   },
   {
@@ -172,13 +208,18 @@
    "evidenceType": "editorial simulation, cited concepts only",
    "sources": [
     "hair",
+    "te",
     "hair2",
-    "tricho",
-    "scar"
+    "fibio",
+    "scar",
+    "fimw5",
+    "fimw2",
+    "ficoc",
+    "tricho"
    ],
    "sourceQuality": {
     "best": "awmf-ddg",
-    "fullText": 4,
+    "fullText": 9,
     "abstractOnly": 0
    },
    "guidelineCurrency": {
@@ -187,18 +228,23 @@
    },
    "clinicalConsistency": "no open contradiction",
    "translation": {
-    "de": 26,
-    "tr": 26,
-    "en": 26
+    "de": 221,
+    "tr": 221,
+    "en": 221
    },
-   "safetyConcerns": [],
-   "missingInformation": [
-    "sim-005-c05"
+   "safetyConcerns": [
+    "sim-005-c06"
    ],
-   "contentVersion": "sha256-v1:440e4df082a7417fe8505168e9c3dfec68589df431412d1d2923edd897f6a5f3",
-   "state": "READY_FOR_PHYSICIAN_REVIEW",
-   "urgency": "low",
-   "decisions": [],
+   "missingInformation": [
+    "sim-005-c09",
+    "sim-005-c10"
+   ],
+   "contentVersion": "sha256-v1:31238319e1fa26769c6ead6949cf1583d2ef9ab58b51eb76f211da77b9fc4f05",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "urgency": "medium",
+   "decisions": [
+    "D18"
+   ],
    "reasons": []
   },
   {
@@ -207,12 +253,17 @@
    "topic": "infections",
    "evidenceType": "editorial simulation, cited concepts only",
    "sources": [
+    "sc",
     "sc2",
-    "sc"
+    "sda",
+    "sdr",
+    "fibb",
+    "fiiv",
+    "fihc"
    ],
    "sourceQuality": {
     "best": "international-consensus",
-    "fullText": 2,
+    "fullText": 7,
     "abstractOnly": 0
    },
    "guidelineCurrency": {
@@ -221,19 +272,22 @@
    },
    "clinicalConsistency": "no open contradiction",
    "translation": {
-    "de": 26,
-    "tr": 26,
-    "en": 26
+    "de": 211,
+    "tr": 211,
+    "en": 211
    },
    "safetyConcerns": [],
    "missingInformation": [
-    "sim-006-c05"
+    "sim-006-c08",
+    "sim-006-c09"
    ],
-   "contentVersion": "sha256-v1:4d43fb3bd13864b7cce6d33c28deda52e6a5850d930943b4365f6cea3ec09a97",
+   "contentVersion": "sha256-v1:a3578d8644cb8e9c29198350324e98fc8e71c64fb4df7c2e251c0fcfd2898b47",
    "state": "NEEDS_CLINICAL_DECISION",
-   "urgency": "medium",
+   "urgency": "high",
    "decisions": [
-    "D04"
+    "D04",
+    "D19",
+    "D20"
    ],
    "reasons": []
   },
@@ -244,11 +298,16 @@
    "evidenceType": "editorial simulation, cited concepts only",
    "sources": [
     "ro",
-    "eye"
+    "fimetro",
+    "fibrimo",
+    "eye",
+    "fiiver",
+    "fidoxy",
+    "fiaze"
    ],
    "sourceQuality": {
     "best": "awmf-ddg",
-    "fullText": 2,
+    "fullText": 7,
     "abstractOnly": 0
    },
    "guidelineCurrency": {
@@ -257,22 +316,25 @@
    },
    "clinicalConsistency": "no open contradiction",
    "translation": {
-    "de": 26,
-    "tr": 26,
-    "en": 26
+    "de": 214,
+    "tr": 214,
+    "en": 214
    },
    "safetyConcerns": [
-    "sim-007-c03"
-   ],
-   "missingInformation": [
+    "sim-007-c03",
     "sim-007-c04"
    ],
-   "contentVersion": "sha256-v1:63f4f16151e949e357610af0fb9d90a4454241218ff6ed159ee748d983d53e70",
+   "missingInformation": [
+    "sim-007-c08",
+    "sim-007-c09"
+   ],
+   "contentVersion": "sha256-v1:7f3bb4952ed94b12805f0ed56ee2f4b330cf931582313ee26fdbf6497c6781fe",
    "state": "NEEDS_SOURCE_VERIFICATION",
    "urgency": "high",
    "decisions": [
     "D01",
-    "D06"
+    "D06",
+    "D21"
    ],
    "reasons": [
     "DDG S2k · Rosazea · AWMF 013-065 is valid until 2026-12-31"
@@ -285,14 +347,18 @@
    "evidenceType": "editorial simulation, cited concepts only",
    "sources": [
     "ger",
-    "na",
-    "ti",
-    "ns"
+    "submel",
+    "pv",
+    "fiamo",
+    "fitet",
+    "fiitr",
+    "onysc",
+    "fitec"
    ],
    "sourceQuality": {
     "best": "awmf-ddg",
-    "fullText": 3,
-    "abstractOnly": 1
+    "fullText": 6,
+    "abstractOnly": 2
    },
    "guidelineCurrency": {
     "nextExpiry": "2027-04-30",
@@ -300,20 +366,24 @@
    },
    "clinicalConsistency": "no open contradiction",
    "translation": {
-    "de": 26,
-    "tr": 26,
-    "en": 26
+    "de": 237,
+    "tr": 237,
+    "en": 237
    },
    "safetyConcerns": [
-    "sim-008-c04"
+    "sim-008-c04",
+    "sim-008-c06"
    ],
    "missingInformation": [
-    "sim-008-c05"
+    "sim-008-c08",
+    "sim-008-c09"
    ],
-   "contentVersion": "sha256-v1:058e22e2b3f8f1e2db5b91d257f2bd89daa8c9649dd295456fcff83fde41b627",
-   "state": "READY_FOR_PHYSICIAN_REVIEW",
-   "urgency": "low",
-   "decisions": [],
+   "contentVersion": "sha256-v1:e2eca76fbe4c32749be67f372bf19239ca5aac51c85ba022ed590144687d39d2",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "urgency": "medium",
+   "decisions": [
+    "D22"
+   ],
    "reasons": []
   },
   {
@@ -323,11 +393,17 @@
    "evidenceType": "editorial simulation, cited concepts only",
    "sources": [
     "ur",
-    "uv"
+    "uv",
+    "ficet",
+    "fidim",
+    "fiibu",
+    "fiomz",
+    "fidup",
+    "firem"
    ],
    "sourceQuality": {
     "best": "international-guideline",
-    "fullText": 1,
+    "fullText": 7,
     "abstractOnly": 1
    },
    "guidelineCurrency": {
@@ -336,16 +412,24 @@
    },
    "clinicalConsistency": "no open contradiction",
    "translation": {
-    "de": 26,
-    "tr": 26,
-    "en": 26
+    "de": 232,
+    "tr": 232,
+    "en": 232
    },
-   "safetyConcerns": [],
-   "missingInformation": [],
-   "contentVersion": "sha256-v1:4ed17a6111e35ec620787cecad3e69bfe1ceefc56d5af898847240c58c06ef10",
-   "state": "READY_FOR_PHYSICIAN_REVIEW",
-   "urgency": "low",
-   "decisions": [],
+   "safetyConcerns": [
+    "sim-009-c09"
+   ],
+   "missingInformation": [
+    "sim-009-c10",
+    "sim-009-c11"
+   ],
+   "contentVersion": "sha256-v1:c091b2b1e3d58f74c51362c99ef13795548cd9be4a6977615f30562d6d6accb5",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "urgency": "high",
+   "decisions": [
+    "D23",
+    "D24"
+   ],
    "reasons": []
   },
   {
@@ -354,12 +438,15 @@
    "topic": "emergency",
    "evidenceType": "editorial simulation, cited concepts only",
    "sources": [
+    "dr",
     "en",
-    "dr"
+    "fiallo",
+    "fiamox",
+    "fiibu"
    ],
    "sourceQuality": {
     "best": "awmf-ddg",
-    "fullText": 2,
+    "fullText": 5,
     "abstractOnly": 0
    },
    "guidelineCurrency": {
@@ -368,21 +455,25 @@
    },
    "clinicalConsistency": "no open contradiction",
    "translation": {
-    "de": 26,
-    "tr": 26,
-    "en": 26
+    "de": 255,
+    "tr": 255,
+    "en": 255
    },
    "safetyConcerns": [
-    "sim-010-c04"
-   ],
-   "missingInformation": [
+    "sim-010-c04",
     "sim-010-c05"
    ],
-   "contentVersion": "sha256-v1:7e9b96e2f543d923d179b1c3eccf49343221e14756789a0bc73c9ef1a5b3a9f5",
+   "missingInformation": [
+    "sim-010-c09",
+    "sim-010-c10"
+   ],
+   "contentVersion": "sha256-v1:c55188cb8bc9ded2192c40e6565c371c55477f44060910189d1e05ba42935832",
    "state": "NEEDS_CLINICAL_DECISION",
    "urgency": "high",
    "decisions": [
-    "D02"
+    "D02",
+    "D25",
+    "D26"
    ],
    "reasons": []
   },
@@ -392,38 +483,53 @@
    "topic": "dermato-oncology",
    "evidenceType": "editorial simulation, cited concepts only",
    "sources": [
+    "me",
+    "tiny",
     "pv",
-    "mel",
-    "me"
+    "fiapix",
+    "fiibu",
+    "melde",
+    "akag",
+    "meltx",
+    "mel"
    ],
    "sourceQuality": {
     "best": "awmf-ddg",
-    "fullText": 2,
-    "abstractOnly": 1
+    "fullText": 7,
+    "abstractOnly": 2
    },
    "guidelineCurrency": {
-    "nextExpiry": "2031-10-31",
-    "status": "current"
+    "nextExpiry": "2019-10-31",
+    "status": "expired"
    },
    "clinicalConsistency": "no open contradiction",
    "translation": {
-    "de": 26,
-    "tr": 26,
-    "en": 26
+    "de": 239,
+    "tr": 239,
+    "en": 239
    },
    "safetyConcerns": [
-    "sim-011-c04"
+    "sim-011-c04",
+    "sim-011-c06"
    ],
    "missingInformation": [
-    "sim-011-c05"
+    "sim-011-c08",
+    "sim-011-c09"
    ],
-   "contentVersion": "sha256-v1:dc21ab3660421f6a2438555309119764b0d82c98c368fdb8093d2719a92e3c43",
-   "state": "NEEDS_CLINICAL_DECISION",
-   "urgency": "medium",
+   "contentVersion": "sha256-v1:b44f049911050958d2634683cbb4c8fb71eef879190c8ea543fe18186aab71f4",
+   "state": "NEEDS_SOURCE_VERIFICATION",
+   "urgency": "high",
    "decisions": [
-    "D05"
+    "D05",
+    "D27",
+    "D28",
+    "D29"
    ],
-   "reasons": []
+   "reasons": [
+    "S3 · Umgang mit Antikoagulation bei Operationen an der Haut · AWMF 013-085 is valid until 2019-10-31",
+    "S3 · Diagnostik, Therapie und Nachsorge des Melanoms · AWMF 032-024OL is valid until 2024-10-31",
+    "EADO/EDF/EORTC European melanoma guideline · Part 2, treatment · PMID 39709737 is valid until 2026-12-31"
+   ]
   },
   {
    "id": "sim-012",
@@ -432,11 +538,13 @@
    "evidenceType": "editorial simulation, cited concepts only",
    "sources": [
     "cap",
-    "ti"
+    "fiket",
+    "fiitr",
+    "na"
    ],
    "sourceQuality": {
     "best": "awmf-ddg",
-    "fullText": 2,
+    "fullText": 4,
     "abstractOnly": 0
    },
    "guidelineCurrency": {
@@ -445,21 +553,23 @@
    },
    "clinicalConsistency": "no open contradiction",
    "translation": {
-    "de": 26,
-    "tr": 26,
-    "en": 26
+    "de": 224,
+    "tr": 224,
+    "en": 224
    },
    "safetyConcerns": [
     "sim-012-c03"
    ],
    "missingInformation": [
-    "sim-012-c06"
+    "sim-012-c10",
+    "sim-012-c11"
    ],
-   "contentVersion": "sha256-v1:03020b6a8c8bb674cdd04910b949167be08aeb635f370ac8baf62983b9315d83",
+   "contentVersion": "sha256-v1:5ac7a1d3fc530df5fe54dca9ecc9d0f4464da766e543135828f96b601e22292d",
    "state": "NEEDS_CLINICAL_DECISION",
    "urgency": "high",
    "decisions": [
-    "D03"
+    "D03",
+    "D31"
    ],
    "reasons": []
   },
