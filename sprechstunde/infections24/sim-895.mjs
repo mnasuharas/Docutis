@@ -695,9 +695,9 @@ export default {
           id: "a01",
           grade: "supported",
           label: {
-            de: "Partner der letzten Monate zur Untersuchung einbestellen",
+            de: "Partner der letzten Monate zur Untersuchung rufen",
             tr: "Son ayların partnerlerini muayeneye çağırmak",
-            en: "Invite partners from recent months for examination"
+            en: "Call partners from recent months for examination"
           },
           why: {
             text: {
@@ -718,9 +718,9 @@ export default {
           id: "a02",
           grade: "incomplete",
           label: {
-            de: "Nur den letzten Partner informieren",
-            tr: "Yalnızca son partneri bilgilendirmek",
-            en: "Inform only the last partner"
+            de: "Nur den letzten Partner zur Untersuchung einbestellen",
+            tr: "Yalnızca son partneri muayeneye çağırmak",
+            en: "Invite only the last partner for examination"
           },
           why: {
             text: {
@@ -804,9 +804,9 @@ export default {
           id: "a01",
           grade: "supported",
           label: {
-            de: "Klinischen Verlauf und Serologie nach Plan kontrollieren",
-            tr: "Klinik seyri ve serolojiyi plana göre kontrol etmek",
-            en: "Review clinical course and serology on schedule"
+            de: "Verlauf und Serologie nach Plan kontrollieren",
+            tr: "Seyri ve serolojiyi plana göre kontrol etmek",
+            en: "Review course and serology on schedule"
           },
           why: {
             text: {
@@ -827,9 +827,9 @@ export default {
           id: "a02",
           grade: "incomplete",
           label: {
-            de: "Nur fragen, ob das Ulkus zu ist",
+            de: "Nur fragen, ob das Ulkus inzwischen geschlossen ist",
             tr: "Yalnızca ülserin kapanıp kapanmadığını sormak",
-            en: "Only ask whether the ulcer has closed"
+            en: "Only ask whether the ulcer has closed by now"
           },
           why: {
             text: {

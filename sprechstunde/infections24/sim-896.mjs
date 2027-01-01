@@ -554,9 +554,9 @@ export default {
           id: "a01",
           grade: "supported",
           label: {
-            de: "Noch heute augenärztlich vorstellen und antiviral behandeln",
-            tr: "Bugün göz hekimine göstermek ve antiviral tedavi",
-            en: "Same-day ophthalmology and antiviral treatment"
+            de: "Heute augenärztlich vorstellen, antiviral behandeln",
+            tr: "Bugün göz hekimine göstermek, antiviral tedavi",
+            en: "Same-day ophthalmology, antiviral treatment"
           },
           why: {
             text: {
@@ -600,9 +600,9 @@ export default {
           id: "a03",
           grade: "incomplete",
           label: {
-            de: "Nur eine antibiotische Augensalbe",
-            tr: "Yalnızca antibiyotikli göz merhemi",
-            en: "Only an antibiotic eye ointment"
+            de: "Nur eine antibiotische Augensalbe geben",
+            tr: "Yalnızca antibiyotikli göz merhemi vermek",
+            en: "Give only an antibiotic eye ointment"
           },
           why: {
             text: {
@@ -709,9 +709,9 @@ export default {
           id: "a03",
           grade: "unsafe",
           label: {
-            de: "Gar nicht, weil die Nasenspitze frei ist und den Plan danach ausrichten",
-            tr: "Burun ucu sağlam olduğu için hiç başlamamak",
-            en: "Not at all, because the nasal tip is clear and set the plan from that"
+            de: "Bei freier Nasenspitze keine antivirale Therapie beginnen",
+            tr: "Burun ucu sağlamken antiviral tedaviye başlamamak",
+            en: "Start no antiviral treatment while the nasal tip is clear"
           },
           why: {
             text: {
@@ -813,9 +813,9 @@ export default {
           id: "a03",
           grade: "unnecessary",
           label: {
-            de: "Die Tochter vorsorglich antiviral behandeln und den Plan danach ausrichten",
-            tr: "Kızı önlem olarak antiviral tedavi etmek",
-            en: "Treat the daughter with antivirals as a precaution"
+            de: "Die Tochter vorsorglich antiviral behandeln, obwohl sie selbst keine Bläschen hat",
+            tr: "Kızın kendisinde vezikül yokken onu önlem olarak antiviral tedavi etmek",
+            en: "Treat the daughter with antivirals as a precaution although she has no blisters herself"
           },
           why: {
             text: {

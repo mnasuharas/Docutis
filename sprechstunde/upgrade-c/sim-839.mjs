@@ -147,7 +147,7 @@ export default visit({
         st('interpretation', '', 'Das gehört zur Vorsorge an dieser lichtexponierten Stelle.',
           'Bu, güneş gören bu yerde korunmaya aittir.',
           'This belongs to prevention at this sun-exposed site.')),
-      a('a04', 'incomplete', t('Weiter auf der schmerzenden Seite schlafen, ohne die übrigen Befunde mitzuwerten', 'Ağrıyan yana yatmaya devam, diğer bulguları birlikte değerlendirmeden', 'Keep sleeping on the painful side, without weighing the other findings'),
+      a('a04', 'incomplete', t('Weiter auf der schmerzenden Ohrseite schlafen und das Kissen unverändert lassen', 'Ağrıyan kulak tarafına yatmaya ve yastığı değiştirmemeye devam etmek', 'Keep sleeping on the painful ear and leave the pillow unchanged'),
         st('interpretation', 'cnh: Clinical features, pressure relief and biopsy', 'Das hält den Auslöser aufrecht.',
           'Bu tetikleyiciyi sürdürür.',
           'This keeps the trigger going.'))
@@ -171,7 +171,7 @@ export default visit({
           'On the ear, failure to heal must not go unobserved.'))
     ]),
     d('d05', 'followup', 2, [1, 1], t('Nach 3 Wochen ist die Stelle unverändert. Wie gehen Sie vor?', '3 hafta sonra yer aynı. Nasıl ilerlersiniz?', 'After 3 weeks the site is unchanged. How do you proceed?'), [
-      a('a01', 'supported', t('Jetzt biopsieren und die Entlastung fortsetzen', 'Şimdi biyopsi almak ve basıyı azaltmaya devam', 'Biopsy now and continue offloading'),
+      a('a01', 'supported', t('Jetzt biopsieren, Entlastung fortsetzen', 'Şimdi biyopsi almak, basıyı azaltmak', 'Biopsy now, continue offloading'),
         st('interpretation', 'cnh: Clinical features, pressure relief and biopsy', 'Ausbleibende Heilung verlangt die histologische Klärung.',
           'İyileşme olmaması histolojik netleştirme ister.',
           'Failure to heal requires histological clarification.')),
@@ -179,7 +179,7 @@ export default visit({
         st('interpretation', 'scc: Ear lesions and biopsy', 'Am Ohr darf ein unveränderter schmerzhafter Herd nicht so lange offenbleiben.',
           'Kulakta değişmeyen ağrılı odak bu kadar uzun açık bırakılmamalıdır.',
           'On the ear an unchanged painful lesion must not stay open that long.')),
-      a('a03', 'unsafe', t('Ohne Probe weiter vereisen', 'Örnek almadan dondurmaya devam', 'Keep freezing without a sample'),
+      a('a03', 'unsafe', t('Die unveränderte Ohrstelle ohne Probe weiter vereisen', 'Değişmeyen kulak yerini örnek almadan dondurmak', 'Keep freezing the unchanged ear site without a sample'),
         st('interpretation', 'scc: Ear lesions and biopsy', 'Das kann einen Tumor verschleiern.',
           'Bu bir tümörü gizleyebilir.',
           'This can mask a tumour.')),

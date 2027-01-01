@@ -1,0 +1,220 @@
+{
+  "registeredV2": 175,
+  "note": "Descriptive coverage only. A topic is listed as a gap only if no registered visit opening, objective or diagnosis matched the search pattern. This is not a curriculum approval.",
+  "checked": [
+    {
+      "topic": "Isotretinoin-Kontrollbesuch mit Labormonitoring",
+      "existingHits": [],
+      "recommend": true
+    },
+    {
+      "topic": "Melasma und realistische Therapieerwartung",
+      "existingHits": [],
+      "recommend": true
+    },
+    {
+      "topic": "Ulcus cruris ohne Infektion, Kompression im Alltag",
+      "existingHits": [],
+      "recommend": true
+    },
+    {
+      "topic": "Varikosis und erste Kompressionsberatung",
+      "existingHits": [],
+      "recommend": true
+    },
+    {
+      "topic": "Nagelporiasis ohne Hautplaques",
+      "existingHits": [],
+      "recommend": true
+    },
+    {
+      "topic": "Lichen sclerosus genitalis, Erstberatung",
+      "existingHits": [],
+      "recommend": true
+    },
+    {
+      "topic": "Vitiligo, stabile Herde und Sonnenschutz",
+      "existingHits": [
+        "sim-709",
+        "sim-830"
+      ],
+      "recommend": false
+    },
+    {
+      "topic": "Hyperhidrose axillär, topische Ersttherapie",
+      "existingHits": [
+        "sim-801"
+      ],
+      "recommend": false
+    },
+    {
+      "topic": "Cheilitis simplex durch Lippenlecken",
+      "existingHits": [
+        "sim-862"
+      ],
+      "recommend": false
+    },
+    {
+      "topic": "Pityriasis rosea, Abgrenzung zur Lues",
+      "existingHits": [
+        "sim-741"
+      ],
+      "recommend": false
+    },
+    {
+      "topic": "Erythema nodosum, Ursachensuche",
+      "existingHits": [
+        "sim-710"
+      ],
+      "recommend": false
+    },
+    {
+      "topic": "Granuloma anulare, beruhigende Einordnung",
+      "existingHits": [
+        "sim-706"
+      ],
+      "recommend": false
+    },
+    {
+      "topic": "Keratosis pilaris, keine Übertherapie",
+      "existingHits": [
+        "sim-818"
+      ],
+      "recommend": false
+    },
+    {
+      "topic": "Postinflammatorische Hyperpigmentierung nach Akne",
+      "existingHits": [
+        "sim-711"
+      ],
+      "recommend": false
+    },
+    {
+      "topic": "Steroidinduzierte Hautatrophie nach Fehlanwendung",
+      "existingHits": [],
+      "recommend": true
+    },
+    {
+      "topic": "Photosensible Reaktion unter Doxycyclin",
+      "existingHits": [],
+      "recommend": true
+    },
+    {
+      "topic": "Arzneimittelreaktion unter Allopurinol ohne Nekrolyse",
+      "existingHits": [
+        "sim-010"
+      ],
+      "recommend": false
+    },
+    {
+      "topic": "Chronische Urtikaria länger als 6 Wochen",
+      "existingHits": [],
+      "recommend": true
+    },
+    {
+      "topic": "Prurigo nodularis, Juckreiz-Kratz-Kreis",
+      "existingHits": [
+        "sim-828"
+      ],
+      "recommend": false
+    },
+    {
+      "topic": "Dekubitus Kategorie 1 in der ambulanten Pflege",
+      "existingHits": [],
+      "recommend": true
+    },
+    {
+      "topic": "Intertrigo mit Candida bei Diabetes",
+      "existingHits": [
+        "sim-725"
+      ],
+      "recommend": false
+    },
+    {
+      "topic": "Onychomykose: wann keine orale Therapie",
+      "existingHits": [
+        "sim-008"
+      ],
+      "recommend": false
+    },
+    {
+      "topic": "Tinea capitis beim Kind, systemische Therapie",
+      "existingHits": [
+        "sim-012"
+      ],
+      "recommend": false
+    },
+    {
+      "topic": "Skabies im Haushalt ohne Scabies crustosa",
+      "existingHits": [
+        "sim-006",
+        "sim-817",
+        "sim-894"
+      ],
+      "recommend": false
+    },
+    {
+      "topic": "Begrenzte Impetigo beim wohlbefindlichen Kind",
+      "existingHits": [
+        "sim-726",
+        "sim-892",
+        "sim-901"
+      ],
+      "recommend": false
+    },
+    {
+      "topic": "Molluscum contagiosum, abwartendes Vorgehen",
+      "existingHits": [
+        "sim-731"
+      ],
+      "recommend": false
+    },
+    {
+      "topic": "Virale Warze, gemeinsame Entscheidung gegen Soforttherapie",
+      "existingHits": [
+        "sim-007",
+        "sim-702",
+        "sim-730",
+        "sim-754",
+        "sim-811",
+        "sim-829",
+        "sim-861",
+        "sim-891"
+      ],
+      "recommend": false
+    },
+    {
+      "topic": "Aktinische Keratose als Feldkanzerisierung",
+      "existingHits": [
+        "sim-732",
+        "sim-862",
+        "sim-863"
+      ],
+      "recommend": false
+    },
+    {
+      "topic": "Postoperative Wundkontrolle nach benigner Exzision",
+      "existingHits": [],
+      "recommend": true
+    },
+    {
+      "topic": "Biologika-Beratung bei Psoriasis mit Infektscreening",
+      "existingHits": [],
+      "recommend": true
+    }
+  ],
+  "recommendedNext": [
+    "Isotretinoin-Kontrollbesuch mit Labormonitoring",
+    "Melasma und realistische Therapieerwartung",
+    "Ulcus cruris ohne Infektion, Kompression im Alltag",
+    "Varikosis und erste Kompressionsberatung",
+    "Nagelporiasis ohne Hautplaques",
+    "Lichen sclerosus genitalis, Erstberatung",
+    "Steroidinduzierte Hautatrophie nach Fehlanwendung",
+    "Photosensible Reaktion unter Doxycyclin",
+    "Chronische Urtikaria länger als 6 Wochen",
+    "Dekubitus Kategorie 1 in der ambulanten Pflege",
+    "Postoperative Wundkontrolle nach benigner Exzision",
+    "Biologika-Beratung bei Psoriasis mit Infektscreening"
+  ]
+}

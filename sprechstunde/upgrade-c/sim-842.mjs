@@ -119,7 +119,7 @@ export default visit({
           'Today it is mobile. This remains a warning question.'))
     ]),
     d('d02', 'management', 1, [1, 1], t('Was empfehlen Sie heute?', 'Bugün ne önerirsiniz?', 'What do you recommend today?'), [
-      a('a01', 'supported', t('Nicht ausdrücken und die Entfernung mit Histologie besprechen', 'Sıkmamak ve histolojili alınmayı konuşmak', 'Do not squeeze and discuss removal with histology'),
+      a('a01', 'supported', t('Nicht ausdrücken, Entfernung mit Histologie besprechen', 'Sıkmamak, histolojili alınmayı konuşmak', 'Do not squeeze, discuss removal with histology'),
         st('interpretation', 'pilo: Clinical features, tent sign and excision', 'Der Knoten lässt sich nicht entleeren. Die Diagnose braucht Gewebe.',
           'Nodül boşaltılamaz. Tanı doku ister.',
           'The lump cannot be emptied. The diagnosis needs tissue.')),
@@ -127,7 +127,7 @@ export default visit({
         st('interpretation', 'cyst: Punctum and fluctuance', 'Das übersieht den harten Befund und das Zeltdachzeichen.',
           'Bu sert bulguyu ve çadır işaretini kaçırır.',
           'This misses the hard finding and the tent sign.')),
-      a('a03', 'incomplete', t('Antibiotikum geben, obwohl keine Entzündung da ist', 'İltihap yokken antibiyotik vermek', 'Give an antibiotic although there is no inflammation'),
+      a('a03', 'incomplete', t('Ein Antibiotikum ohne Entzündungszeichen geben', 'İltihap bulgusu olmadan antibiyotik vermek', 'Give an antibiotic without signs of inflammation'),
         st('interpretation', '', 'Ohne Infektionszeichen nicht begründet.',
           'Enfeksiyon bulgusu yokken gerekçesizdir.',
           'Not justified without signs of infection.')),
@@ -149,7 +149,7 @@ export default visit({
         st('interpretation', '', 'Dann ändert sich die Dringlichkeit.',
           'O zaman aciliyet değişir.',
           'Then urgency changes.')),
-      a('a04', 'incomplete', t('Abwarten, bis der Knoten von selbst aufplatzt, ohne die übrigen Befunde mitzuwerten', 'Nodül kendiliğinden patlayana kadar beklemek, diğer bulguları birlikte değerlendirmeden', 'Wait until the lump bursts by itself, without weighing the other findings'),
+      a('a04', 'incomplete', t('Abwarten, bis der harte Knoten von selbst aufplatzt', 'Sert nodül kendiliğinden patlayana kadar beklemek', 'Wait until the hard lump bursts by itself and arrange no further review'),
         st('interpretation', '', 'Das ist kein verlässlicher Verlauf.',
           'Bu güvenilir bir seyir değildir.',
           'This is not a reliable course.'))
@@ -163,7 +163,7 @@ export default visit({
         st('interpretation', '', 'Sinnvoll, wenn die Eltern noch unsicher sind oder der Tastbefund unklar bleibt.',
           'Aile hâlâ kararsızsa veya palpasyon belirsiz kalırsa anlamlıdır.',
           'Useful if the parents remain unsure or palpation stays unclear.')),
-      a('a03', 'incomplete', t('Keine Kontrolle und Freigabe zum Ausdrücken', 'Kontrol yok, sıkmaya izin', 'No review and permission to squeeze'),
+      a('a03', 'incomplete', t('Keine Kontrolle und Erlaubnis zum Ausdrücken', 'Kontrol yok, sıkmaya izin vermek', 'No review and permission to squeeze the lump'),
         st('interpretation', '', 'Das lässt den gefährlichen Weg offen.',
           'Bu tehlikeli yolu açık bırakır.',
           'This leaves the dangerous route open.')),
@@ -173,11 +173,11 @@ export default visit({
           'There is no reason for this with a mobile typical finding.'))
     ]),
     d('d05', 'followup', 2, [1, 1], t('Der Knoten ist inzwischen gerötet. Wie gehen Sie vor?', 'Nodül bu arada kızarmış. Nasıl ilerlersiniz?', 'The lump has become red in the meantime. How do you proceed?'), [
-      a('a01', 'supported', t('Entzündung behandeln und die Entfernung nach Abklingen planen', 'İltihabı tedavi etmek, yatışınca alınmayı planlamak', 'Treat the inflammation and plan removal after it settles'),
+      a('a01', 'supported', t('Entzündung behandeln, Entfernung nach Abklingen', 'İltihabı tedavi etmek, yatışınca almak', 'Treat inflammation, remove after it settles'),
         st('interpretation', 'pilo: Clinical features, tent sign and excision', 'Im entzündeten Zustand ist die Entfernung schwieriger.',
           'İltihaplıyken alınma daha zordur.',
           'Removal is harder while inflamed.')),
-      a('a02', 'incomplete', t('Weiter nur beobachten, weil es früher eine Zyste war', 'Önceden kist olduğu için yalnızca izlemeye devam', 'Keep observing only because it was previously called a cyst'),
+      a('a02', 'incomplete', t('Den geröteten Knoten weiter nur beobachten', 'Kızarmış nodülü yalnızca izlemeye devam', 'Keep observing only the reddened lump'),
         st('interpretation', '', 'Die frühere Fehleinordnung darf den Plan nicht festschreiben.',
           'Önceki yanlış değerlendirme planı kilitlememelidir.',
           'The earlier misreading must not lock the plan.')),

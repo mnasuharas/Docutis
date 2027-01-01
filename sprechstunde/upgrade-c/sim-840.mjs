@@ -122,11 +122,11 @@ export default visit({
           'This would need pus, warmth or fever.'))
     ]),
     d('d02', 'management', 1, [1, 1], t('Was empfehlen Sie heute?', 'Bugün ne önerirsiniz?', 'What do you recommend today?'), [
-      a('a01', 'supported', t('Reibung mindern, Socken wechseln und rückfetten', 'Sürtünmeyi azaltmak, çorap değiştirmek ve nemlendirmek', 'Reduce friction, change socks and use emollient'),
+      a('a01', 'supported', t('Reibung mindern, Socken wechseln, rückfetten', 'Sürtünmeyi azaltmak, çorap değiştirmek, nemlendirmek', 'Reduce friction, change socks, use emollient'),
         st('interpretation', 'jpd: Distribution, footwear and treatment', 'Das trifft den Auslöser und schützt die Fissuren.',
           'Bu tetikleyiciyi hedefler ve çatlakları korur.',
           'This addresses the trigger and protects the fissures.')),
-      a('a02', 'incomplete', t('Wegen der feuchten Schuhe lokal antimykotisch behandeln', 'Nemli ayakkabı nedeniyle topikal antifungal vermek', 'Start a topical antifungal because of damp footwear'),
+      a('a02', 'incomplete', t('Lokal antimykotisch behandeln bei feuchten Schuhen', 'Nemli ayakkabıda topikal antifungal vermek', 'Start a topical antifungal for damp footwear'),
         st('interpretation', 'tinea: Microscopy, culture, deep infection and systemic treatment', 'Ohne Zwischenraumbefall und ohne Probe ist das nicht begründet.',
           'Aralık tutulumu ve örnek yokken bu gerekçesizdir.',
           'Without web involvement and without a sample this is not justified.')),
@@ -134,7 +134,7 @@ export default visit({
         st('interpretation', '', 'Das lässt Feuchtigkeit und Reibung bestehen.',
           'Bu nem ve sürtünmeyi bırakır.',
           'This leaves moisture and friction in place.')),
-      a('a04', 'unnecessary', t('Sofort orales Antibiotikum geben', 'Hemen ağızdan antibiyotik vermek', 'Give an oral antibiotic at once'),
+      a('a04', 'unnecessary', t('Sofort ein orales Antibiotikum gegen die Fußbeschwerden geben', 'Ayak yakınması için hemen ağızdan antibiyotik vermek', 'Give an oral antibiotic at once for the foot symptoms'),
         st('interpretation', '', 'Ohne Infektionszeichen nicht begründet.',
           'Enfeksiyon bulgusu yokken gerekçesizdir.',
           'Not justified without signs of infection.'))
@@ -152,13 +152,13 @@ export default visit({
         st('interpretation', 'tinea: Microscopy, culture, deep infection and systemic treatment', 'Dann gehört eine mykologische Probe dazu.',
           'O zaman mikolojik örnek gerekir.',
           'Then a mycological sample belongs in the plan.')),
-      a('a04', 'incomplete', t('Weiter in denselben nassen Turnschuhen bleiben, ohne die übrigen Befunde mitzuwerten', 'Aynı ıslak spor ayakkabıda kalmaya devam, diğer bulguları birlikte değerlendirmeden', 'Keep wearing the same wet trainers, without weighing the other findings'),
+      a('a04', 'incomplete', t('Dieselben nassen Turnschuhe nach dem Sport weitertragen', 'Spordan sonra aynı ıslak spor ayakkabıyı giymeye devam etmek', 'Keep wearing the same wet trainers after sport'),
         st('interpretation', 'jpd: Distribution, footwear and treatment', 'Das hält den Auslöser aufrecht.',
           'Bu tetikleyiciyi sürdürür.',
           'This keeps the trigger going.'))
     ]),
     d('d04', 'followup', 1, [1, 1], t('Welche Kontrolle vereinbaren Sie?', 'Nasıl bir kontrol planlarsınız?', 'What review do you arrange?'), [
-      a('a01', 'supported', t('Kontrolle in 3 Wochen oder früher bei Verschlechterung', '3 hafta sonra veya kötüleşmede daha erken kontrol', 'Review in 3 weeks or earlier if it worsens'),
+      a('a01', 'supported', t('Kontrolle in 3 Wochen, früher bei Verschlechterung', '3 hafta sonra kontrol, kötüleşmede daha erken', 'Review in 3 weeks, earlier if it worsens'),
         st('interpretation', '', 'Dann zeigt sich, ob Pflege und Schuhwechsel reichen.',
           'O zaman bakım ve ayakkabı değişiminin yetip yetmediği görülür.',
           'Then it becomes clear whether care and shoe change are enough.')),
@@ -166,11 +166,11 @@ export default visit({
         st('interpretation', '', 'Möglich bei typischem Bild und guter Mitarbeit.',
           'Tipik tablo ve iyi uyumda mümkündür.',
           'Possible with a typical picture and good cooperation.')),
-      a('a03', 'incomplete', t('Keine Kontrolle und weiter Antimykotikum auf Verdacht', 'Kontrol yok, şüpheyle antifungale devam, diğer bulguları birlikte değerlendirmeden', 'No review and continue antifungal on suspicion'),
+      a('a03', 'incomplete', t('Keine Kontrolle und weiter Antimykotikum auf Verdacht', 'Kontrol yok, şüpheyle antifungale devam', 'No review and continue antifungal on suspicion'),
         st('interpretation', '', 'Das behandelt den falschen Auslöser weiter.',
           'Bu yanlış tetikleyiciyi tedavi etmeye devam eder.',
           'This keeps treating the wrong trigger.')),
-      a('a04', 'unnecessary', t('Sofortige Überweisung in die Kinderchirurgie', 'Hemen çocuk cerrahisine sevk, bugün bunun için gerekçe yokken', 'Immediate referral to paediatric surgery'),
+      a('a04', 'unnecessary', t('Sofortige Überweisung in die Kinderchirurgie', 'Hemen çocuk cerrahisine sevk', 'Immediate referral to paediatric surgery'),
         st('interpretation', '', 'Ohne Trauma und bei möglicher Belastung nicht begründet.',
           'Travma yokken ve basabiliyorken gerekçesizdir.',
           'Not justified without trauma and with possible weight bearing.'))

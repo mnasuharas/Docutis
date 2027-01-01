@@ -576,9 +576,9 @@ export default {
           id: "a02",
           grade: "unsafe",
           label: {
-            de: "Nur eine Pflegecreme geben und zurückschicken",
-            tr: "Yalnızca nemlendirici verip geri göndermek",
-            en: "Give only a care cream and send her back"
+            de: "Nur eine Pflegecreme geben und die Patientin ohne Kontaktklärung zurückschicken",
+            tr: "Yalnızca nemlendirici verip temaslıları netleştirmeden hastayı geri göndermek",
+            en: "Give only a care cream and send her back without clarifying contacts"
           },
           why: {
             text: {
@@ -600,7 +600,7 @@ export default {
           grade: "incomplete",
           label: {
             de: "Nur die Mutter behandeln, Kontakte abwarten",
-            tr: "Yalnızca anneyi tedavi edip temaslıları beklemek ve planı buna göre kurmak",
+            tr: "Yalnızca anneyi tedavi edip temaslıları beklemek",
             en: "Treat only the mother and wait on contacts"
           },
           why: {
@@ -657,8 +657,8 @@ export default {
           id: "a01",
           grade: "supported",
           label: {
-            de: "Therapie nach aktuellem Ratgeber, Nägel und Kopf einbeziehen",
-            tr: "Güncel rehbere göre tedavi, tırnak ve başı dahil etmek",
+            de: "Nach aktuellem Ratgeber behandeln, Nägel und Kopf einbeziehen",
+            tr: "Güncel rehbere göre tedavi etmek, tırnak ve başı katmak",
             en: "Treat by current guidance, include nails and scalp"
           },
           why: {
@@ -680,9 +680,9 @@ export default {
           id: "a02",
           grade: "incomplete",
           label: {
-            de: "Nur die juckenden Stellen eincremen",
-            tr: "Yalnızca kaşınan yerleri kremlemek",
-            en: "Cream only the itching areas"
+            de: "Nur die juckenden Stellen mit Pflegecreme behandeln",
+            tr: "Yalnızca kaşınan yerleri bakım kremiyle tedavi etmek",
+            en: "Treat only the itching areas with a care cream"
           },
           why: {
             text: {
@@ -703,9 +703,9 @@ export default {
           id: "a03",
           grade: "unsafe",
           label: {
-            de: "Kortisoncreme weitergeben, weil es wie Ekzem aussieht",
-            tr: "Egzamaya benzediği için kortizon kreme devam etmek",
-            en: "Continue corticosteroid cream because it looks like eczema"
+            de: "Die Kortisoncreme wie bei einem Ekzem weitergeben",
+            tr: "Egzamadaki gibi kortizon kreme devam etmek",
+            en: "Continue corticosteroid cream as for eczema"
           },
           why: {
             text: {
@@ -789,9 +789,9 @@ export default {
           id: "a02",
           grade: "incomplete",
           label: {
-            de: "Nur die Bettdecke wechseln",
-            tr: "Yalnızca yorganı değiştirmek",
-            en: "Change only the duvet"
+            de: "Nur die Bettdecke wechseln und Kontakte abwarten",
+            tr: "Yalnızca yorganı değiştirip temaslıları beklemek",
+            en: "Change only the duvet and wait on contacts"
           },
           why: {
             text: {
@@ -812,9 +812,9 @@ export default {
           id: "a03",
           grade: "unsafe",
           label: {
-            de: "Kontakte erst behandeln, wenn sie selbst Juckreiz haben",
-            tr: "Temaslıları ancak kendileri kaşınınca tedavi etmek",
-            en: "Treat contacts only once they itch themselves and set the plan from that"
+            de: "Kontaktpersonen erst behandeln, wenn sie selbst Juckreiz entwickeln",
+            tr: "Temaslıları ancak kendilerinde kaşıntı başlayınca tedavi etmek",
+            en: "Treat contacts only after they themselves develop itch"
           },
           why: {
             text: {

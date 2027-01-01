@@ -572,9 +572,9 @@ export default {
           id: "a02",
           grade: "incomplete",
           label: {
-            de: "Ein drittes Antibiotikum für zwei Wochen geben",
-            tr: "İki hafta üçüncü bir antibiyotik vermek",
-            en: "Give a third antibiotic for two weeks and set the plan from that"
+            de: "Nach zwei erfolglosen Kuren ein drittes gleiches Antibiotikum für zwei Wochen geben",
+            tr: "İki başarısız kürden sonra iki hafta üçüncü kez aynı antibiyotiği vermek",
+            en: "After two failed courses, give a third similar antibiotic for two weeks"
           },
           why: {
             text: {
@@ -694,9 +694,9 @@ export default {
           id: "a03",
           grade: "incomplete",
           label: {
-            de: "Nur ein Kortisonpräparat auf den Rand geben",
-            tr: "Kenara yalnızca kortizon sürmek",
-            en: "Apply only a corticosteroid to the rim"
+            de: "Nur ein Kortisonpräparat auf den Wundrand geben und sonst abwarten",
+            tr: "Yara kenarına yalnızca kortizon sürüp gerisini beklemek",
+            en: "Apply only a corticosteroid to the wound rim and otherwise wait"
           },
           why: {
             text: {

@@ -572,9 +572,9 @@ export default {
           id: "a01",
           grade: "supported",
           label: {
-            de: "Örtliche blasige Hautinfektion, Geschwister mitbeurteilen",
-            tr: "Yerel büllü deri enfeksiyonu, kardeşi de değerlendirmek",
-            en: "Local blistering skin infection, assess the sibling too"
+            de: "Örtliche blasige Hautinfektion, Geschwister mitsehen",
+            tr: "Yerel büllü deri enfeksiyonu, kardeşi de görmek",
+            en: "Local blistering skin infection, see the sibling too"
           },
           why: {
             text: {
@@ -636,9 +636,9 @@ export default {
           id: "a04",
           grade: "incomplete",
           label: {
-            de: "Windpocken, weil Blasen da sind",
-            tr: "Bül olduğu için suçiçeği",
-            en: "Chickenpox, because there are blisters"
+            de: "Windpocken als Einordnung der Blasen",
+            tr: "Bülleri suçiçeği olarak değerlendirmek",
+            en: "Chickenpox as the reading of the blisters"
           },
           why: {
             text: {
@@ -698,9 +698,9 @@ export default {
           id: "a02",
           grade: "incomplete",
           label: {
-            de: "Nur abwarten, weil kein Fieber besteht",
-            tr: "Ateş olmadığı için yalnızca beklemek",
-            en: "Just wait because there is no fever"
+            de: "Ohne Fieber nur abwarten und keine lokale Therapie beginnen",
+            tr: "Ateş yokken yalnızca bekleyip lokal tedavi başlamamak",
+            en: "Just wait while there is no fever and start no local treatment"
           },
           why: {
             text: {
@@ -721,9 +721,9 @@ export default {
           id: "a03",
           grade: "unsafe",
           label: {
-            de: "Ein starkes Kortison auf die offenen Stellen geben",
-            tr: "Açık yerlere güçlü kortizon sürmek",
-            en: "Apply a potent corticosteroid to the open areas and set the plan from that"
+            de: "Ein starkes Kortison auf die offenen Blasen und Erosionen geben",
+            tr: "Açık bül ve erozyonlara güçlü kortizon sürmek",
+            en: "Apply a potent corticosteroid to the open blisters and erosions"
           },
           why: {
             text: {
@@ -784,9 +784,9 @@ export default {
           id: "a01",
           grade: "supported",
           label: {
-            de: "Kita informieren und Rückkehr nach ärztlichem Urteil",
-            tr: "Kreşi bilgilendirmek ve dönüşü hekim kararına bırakmak",
-            en: "Inform the nursery and return after medical judgement"
+            de: "Kita informieren, Rückkehr nach ärztlichem Urteil",
+            tr: "Kreşi bilgilendirmek, dönüşü hekim kararına bırakmak",
+            en: "Inform the nursery, return after medical judgement"
           },
           why: {
             text: {
@@ -811,9 +811,9 @@ export default {
           id: "a02",
           grade: "incomplete",
           label: {
-            de: "Morgen wieder hin, weil sie kein Fieber hat",
-            tr: "Ateşi olmadığı için yarın göndermek",
-            en: "Send her back tomorrow because she has no fever"
+            de: "Das Kind morgen wieder in die Einrichtung schicken",
+            tr: "Çocuğu yarın yeniden kreşe veya kuruma göndermek",
+            en: "Send the child back to the setting tomorrow"
           },
           why: {
             text: {
@@ -835,7 +835,7 @@ export default {
           grade: "unnecessary",
           label: {
             de: "Die Erzieherinnen vorsorglich behandeln",
-            tr: "Bakıcıları önlem olarak tedavi etmek ve planı buna göre kurmak",
+            tr: "Bakıcıları önlem olarak tedavi etmek",
             en: "Treat the nursery staff as a precaution"
           },
           why: {

@@ -591,9 +591,9 @@ export default {
           id: "a02",
           grade: "unsafe",
           label: {
-            de: "Mit einer Pflegecreme nach Hause schicken",
-            tr: "Bakım kremiyle eve göndermek",
-            en: "Send home with a care cream"
+            de: "Mit einer Pflegecreme nach Hause schicken und ambulant belassen",
+            tr: "Bakım kremiyle eve gönderip ayaktan izlemek",
+            en: "Send home with a care cream and keep outpatient"
           },
           why: {
             text: {
@@ -677,9 +677,9 @@ export default {
           id: "a01",
           grade: "supported",
           label: {
-            de: "Systemische antibiotische Therapie nach Klinikstandard beginnen",
-            tr: "Klinik standardına göre sistemik antibiyotik başlamak",
-            en: "Start systemic antibiotic treatment by hospital standard"
+            de: "Systemische Antibiotika nach Klinikstandard beginnen",
+            tr: "Klinik standardına göre sistemik antibiyotik",
+            en: "Start systemic antibiotics by hospital standard"
           },
           why: {
             text: {
@@ -700,9 +700,9 @@ export default {
           id: "a02",
           grade: "incomplete",
           label: {
-            de: "Nur lokal antiseptisch behandeln",
-            tr: "Yalnızca lokal antiseptik uygulamak",
-            en: "Treat only with a local antiseptic"
+            de: "Nur lokal antiseptisch behandeln und systemisch abwarten",
+            tr: "Yalnızca lokal antiseptik uygulayıp sistemiği beklemek",
+            en: "Treat only with a local antiseptic and wait on systemic care"
           },
           why: {
             text: {
@@ -723,9 +723,9 @@ export default {
           id: "a03",
           grade: "unsafe",
           label: {
-            de: "Auf ein Ergebnis der Kultur warten, bevor irgendetwas beginnt",
-            tr: "Hiçbir şey başlamadan kültür sonucunu beklemek",
-            en: "Wait for a culture result before anything starts"
+            de: "Die Kultur abwarten und bis dahin keine Therapie beginnen",
+            tr: "Kültür sonucunu bekleyip o zamana dek tedavi başlamamak",
+            en: "Wait for the culture and start no treatment until then"
           },
           why: {
             text: {
@@ -781,9 +781,9 @@ export default {
           id: "a01",
           grade: "supported",
           label: {
-            de: "Einrichtung informieren und Rückkehr erst nach ärztlichem Urteil",
-            tr: "Kurumu bilgilendirmek ve dönüşü hekim kararına bırakmak",
-            en: "Inform the facility and allow return only after a medical judgement"
+            de: "Einrichtung informieren, Rückkehr nach ärztlichem Urteil",
+            tr: "Kurumu bilgilendirmek, dönüşü hekim kararına bırakmak",
+            en: "Inform the facility, return after medical judgement"
           },
           why: {
             text: {
@@ -854,9 +854,9 @@ export default {
           id: "a04",
           grade: "incomplete",
           label: {
-            de: "Nichts mitteilen, weil das Kind schon im Krankenhaus ist",
-            tr: "Çocuk hastanede olduğu için kimseye haber vermemek",
-            en: "Tell nobody because the child is already in hospital"
+            de: "Der Einrichtung und den anderen Familien nichts mitteilen",
+            tr: "Kuruma ve diğer ailelere haber vermemek",
+            en: "Tell the facility and the other families nothing"
           },
           why: {
             text: {

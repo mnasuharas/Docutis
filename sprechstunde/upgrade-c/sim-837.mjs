@@ -127,11 +127,11 @@ export default visit({
         st('conditional', 'sebh: Clinical features', 'Möglich, wenn die Diagnose klinisch klar ist und der Wunsch bleibt.',
           'Tanı klinik olarak netse ve istek sürerse mümkündür.',
           'Possible if the diagnosis is clinically clear and the wish remains.')),
-      a('a03', 'unnecessary', t('Die größte Papel wegen ihrer Gefäße biopsieren', 'Damarları nedeniyle en büyük papülden biyopsi almak', 'Biopsy the largest papule because of its vessels'),
+      a('a03', 'unnecessary', t('Die größte Papel mit Gefäßen biopsieren', 'Damarlı en büyük papülden biyopsi almak', 'Biopsy the largest papule with vessels'),
         st('interpretation', 'sebh: Clinical features, dermoscopy and differential diagnosis', 'Die Gefäße gehören zum typischen Muster.',
           'Damarlar tipik paterne aittir.',
           'The vessels belong to the typical pattern.')),
-      a('a04', 'incomplete', t('Alle Papeln ohne weitere Erklärung vereisen', 'Açıklama yapmadan tüm papülleri dondurmak', 'Freeze all papules without further explanation'),
+      a('a04', 'incomplete', t('Alle typischen Stirnpapeln in einer Sitzung vereisen', 'Tüm tipik alın papüllerini tek seansta dondurmak', 'Freeze all typical forehead papules in one sitting'),
         st('interpretation', '', 'Ohne Aufklärung und ohne abweichenden Befund ist das nicht der erste Schritt.',
           'Bilgilendirme ve farklı bulgu yokken bu ilk adım değildir.',
           'Without counselling and without an outlier finding this is not the first step.'))
@@ -149,13 +149,13 @@ export default visit({
         st('interpretation', '', 'Das gehört zur allgemeinen Hautkrebsvorsorge, unabhängig von diesen Papeln.',
           'Bu papüllerden bağımsız olarak genel deri kanseri korunmasına aittir.',
           'This belongs to general skin-cancer prevention, independent of these papules.')),
-      a('a04', 'incomplete', t('Alle Papeln selbst ausdrücken, ohne die übrigen Befunde mitzuwerten', 'Tüm papülleri kendi sıkmak, diğer bulguları birlikte değerlendirmeden', 'Squeeze all papules yourself, without weighing the other findings'),
+      a('a04', 'incomplete', t('Die Stirnpapeln zu Hause selbst ausdrücken und den Verlauf abwarten', 'Alın papüllerini evde kendi sıkıp seyri beklemek', 'Squeeze the forehead papules yourself at home and wait for the course'),
         st('interpretation', '', 'Das verletzt die Haut und ändert die Einordnung nicht.',
           'Bu deriyi zedeler ve yorumu değiştirmez.',
           'This injures the skin and does not change the reading.'))
     ]),
     d('d04', 'followup', 1, [1, 1], t('Welche Kontrolle vereinbaren Sie?', 'Nasıl bir kontrol planlarsınız?', 'What review do you arrange?'), [
-      a('a01', 'supported', t('Wiedervorstellung bei Veränderung einer einzelnen Papel', 'Tek bir papül değişirse kontrol', 'Review if a single papule changes'),
+      a('a01', 'supported', t('Kontrolle bei Veränderung einer einzelnen Papel', 'Tek bir papül değişirse kontrol', 'Review if a single papule changes'),
         st('interpretation', 'sebh: Clinical features', 'Bei stabilem typischem Muster reicht ein Sicherheitsnetz.',
           'Stabil tipik paternde güvenlik ağı yeter.',
           'With a stable typical pattern a safety net is enough.')),
@@ -173,11 +173,11 @@ export default visit({
           'This is medically wrong and unnecessarily alarming.'))
     ]),
     d('d05', 'followup', 2, [1, 1], t('Bei der Kontrolle ist eine Papel anders. Wie gehen Sie vor?', 'Kontrolde bir papül farklı. Nasıl ilerlersiniz?', 'At review one papule is different. How do you proceed?'), [
-      a('a01', 'supported', t('Die abweichende Papel gesondert untersuchen und bei Zweifel biopsieren', 'Farklı papülü ayrıca incelemek, şüphede biyopsi almak', 'Examine the outlier separately and biopsy if in doubt'),
+      a('a01', 'supported', t('Abweichende Papel untersuchen, bei Zweifel biopsieren', 'Farklı papülü incelemek, şüphede biyopsi', 'Examine the outlier, biopsy if in doubt'),
         st('interpretation', 'bcc: Arborising vessels and ulceration', 'Jetzt zählt der Ausreißer, nicht die unveränderte Gruppe.',
           'Şimdi önemli olan sapma, değişmeyen grup değil.',
           'Now the outlier counts, not the unchanged group.')),
-      a('a02', 'incomplete', t('Weiter nur beobachten, weil die anderen Papeln gleich sind', 'Diğer papüller aynı diye yalnızca izlemeye devam', 'Keep observing only because the other papules are the same'),
+      a('a02', 'incomplete', t('Weiter nur die unveränderte Papelgruppe beobachten', 'Yalnızca değişmeyen papül grubunu izlemek', 'Keep observing only the unchanged papule group'),
         st('interpretation', '', 'Die unveränderte Gruppe schützt den Ausreißer nicht.',
           'Değişmeyen grup sapmayı korumaz.',
           'The unchanged group does not protect the outlier.')),

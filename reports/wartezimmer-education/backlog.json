@@ -1,0 +1,442 @@
+[
+  {
+    "caseId": "sim-012",
+    "score": 260,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 13,
+      "P3": 0
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-009",
+    "score": 250,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 12,
+      "P3": 1
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-811",
+    "score": 250,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 12,
+      "P3": 1
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-714",
+    "score": 240,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 12,
+      "P3": 0
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-816",
+    "score": 240,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 11,
+      "P3": 2
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-834",
+    "score": 200,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 8,
+      "P3": 4
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-873",
+    "score": 200,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 10,
+      "P3": 0
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-713",
+    "score": 180,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 9,
+      "P3": 0
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-804",
+    "score": 180,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 9,
+      "P3": 0
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-806",
+    "score": 180,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 9,
+      "P3": 0
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-706",
+    "score": 170,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 7,
+      "P3": 3
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-860",
+    "score": 170,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 7,
+      "P3": 3
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-002",
+    "score": 160,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 8,
+      "P3": 0
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-004",
+    "score": 160,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 7,
+      "P3": 2
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-717",
+    "score": 160,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 6,
+      "P3": 4
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-808",
+    "score": 160,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 8,
+      "P3": 0
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-866",
+    "score": 160,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 5,
+      "P3": 6
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-876",
+    "score": 160,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 8,
+      "P3": 0
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-702",
+    "score": 150,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 7,
+      "P3": 1
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-710",
+    "score": 150,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 5,
+      "P3": 5
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-759",
+    "score": 150,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 7,
+      "P3": 1
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-815",
+    "score": 150,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 7,
+      "P3": 1
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-841",
+    "score": 150,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 7,
+      "P3": 1
+    },
+    "owned": true
+  },
+  {
+    "caseId": "sim-851",
+    "score": 150,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 6,
+      "P3": 3
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-005",
+    "score": 140,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 7,
+      "P3": 0
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-007",
+    "score": 140,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 7,
+      "P3": 0
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-011",
+    "score": 140,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 7,
+      "P3": 0
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-709",
+    "score": 140,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 7,
+      "P3": 0
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-716",
+    "score": 140,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 7,
+      "P3": 0
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-756",
+    "score": 140,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 7,
+      "P3": 0
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-781",
+    "score": 140,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 7,
+      "P3": 0
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-887",
+    "score": 140,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 4,
+      "P3": 6
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-001",
+    "score": 130,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 6,
+      "P3": 1
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-711",
+    "score": 130,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 6,
+      "P3": 1
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-715",
+    "score": 130,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 5,
+      "P3": 3
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-836",
+    "score": 130,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 6,
+      "P3": 1
+    },
+    "owned": true
+  },
+  {
+    "caseId": "sim-870",
+    "score": 130,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 5,
+      "P3": 3
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-006",
+    "score": 120,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 6,
+      "P3": 0
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-708",
+    "score": 120,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 5,
+      "P3": 2
+    },
+    "owned": false
+  },
+  {
+    "caseId": "sim-718",
+    "score": 120,
+    "counts": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 6,
+      "P3": 0
+    },
+    "owned": false
+  }
+]

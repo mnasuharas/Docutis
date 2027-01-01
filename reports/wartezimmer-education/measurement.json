@@ -1,0 +1,2887 @@
+{
+  "note": "Runtime grading is per picked option and stores grade categories, not a numeric score. Exact means supported-set agreement under the stated pick-count policy. Normalized score is an analyst-defined average of GRADE_WEIGHT values. Intersection is the Phase 1 metric and is not the application score. Variable-count items are scored at every permitted k, then averaged; every blind strategy uses the same k. Ties use label length only, never option IDs. Not psychometric validation.",
+  "methodology": {
+    "frozen": true,
+    "single": "pick count is always 1",
+    "fixedMulti": "the only legal pick count",
+    "variableMulti": "mean across every permitted k; identical k for random, longest, shortest, first and cautious",
+    "exact": "supported-set agreement, including the contract case where supported options exceed the maximum pick",
+    "runtimeGrades": [
+      "supported",
+      "alternative",
+      "conditional",
+      "incomplete",
+      "unnecessary",
+      "unsafe"
+    ],
+    "normalized": "analyst-defined GRADE_WEIGHT proxy, not an application score"
+  },
+  "weights": {
+    "supported": 1,
+    "alternative": 0.7,
+    "conditional": 0.4,
+    "incomplete": 0.2,
+    "unnecessary": 0.1,
+    "unsafe": 0
+  },
+  "byLang": {
+    "de": {
+      "random": {
+        "items": 793,
+        "exact": 0.19730629115874995,
+        "normalized": 0.4643400588482545,
+        "partial": 0.46380832282471623,
+        "intersection": 0.35604946055765685
+      },
+      "longest": {
+        "items": 793,
+        "exact": 0.20722992854140393,
+        "normalized": 0.492834290785109,
+        "partial": 0.4995154359908458,
+        "intersection": 0.37042875157629257
+      },
+      "shortest": {
+        "items": 793,
+        "exact": 0.14596469104665827,
+        "normalized": 0.4145585213208138,
+        "partial": 0.4310576339264864,
+        "intersection": 0.28639484377189295
+      },
+      "first": {
+        "items": 793,
+        "exact": 0.19272803699033206,
+        "normalized": 0.453611461398345,
+        "partial": 0.4522558497968333,
+        "intersection": 0.3451029844472467
+      },
+      "cautious": {
+        "items": 793,
+        "exact": 0.20747863247863224,
+        "normalized": 0.4753089533417394,
+        "partial": 0.4773399187333613,
+        "intersection": 0.36687333613563083
+      }
+    },
+    "tr": {
+      "random": {
+        "items": 793,
+        "exact": 0.19730629115874995,
+        "normalized": 0.4643400588482545,
+        "partial": 0.46380832282471623,
+        "intersection": 0.35604946055765685
+      },
+      "longest": {
+        "items": 793,
+        "exact": 0.28688524590163933,
+        "normalized": 0.563465041333893,
+        "partial": 0.5813016673672408,
+        "intersection": 0.46406052963430006
+      },
+      "shortest": {
+        "items": 793,
+        "exact": 0.10235393022278266,
+        "normalized": 0.3729333053103522,
+        "partial": 0.3844052122740649,
+        "intersection": 0.23633879781420772
+      },
+      "first": {
+        "items": 793,
+        "exact": 0.19272803699033206,
+        "normalized": 0.453611461398345,
+        "partial": 0.4522558497968333,
+        "intersection": 0.3451029844472467
+      },
+      "cautious": {
+        "items": 793,
+        "exact": 0.2034363177805799,
+        "normalized": 0.48536657559198454,
+        "partial": 0.4963867871654756,
+        "intersection": 0.36138433515482665
+      }
+    },
+    "en": {
+      "random": {
+        "items": 793,
+        "exact": 0.19730629115874995,
+        "normalized": 0.4643400588482545,
+        "partial": 0.46380832282471623,
+        "intersection": 0.35604946055765685
+      },
+      "longest": {
+        "items": 793,
+        "exact": 0.22551492223623368,
+        "normalized": 0.5090899537620844,
+        "partial": 0.5116645649432534,
+        "intersection": 0.40489701555275326
+      },
+      "shortest": {
+        "items": 793,
+        "exact": 0.12540283032086308,
+        "normalized": 0.4024765307552165,
+        "partial": 0.4163163794311334,
+        "intersection": 0.26197982345523335
+      },
+      "first": {
+        "items": 793,
+        "exact": 0.19272803699033206,
+        "normalized": 0.453611461398345,
+        "partial": 0.4522558497968333,
+        "intersection": 0.3451029844472467
+      },
+      "cautious": {
+        "items": 793,
+        "exact": 0.20596889449348438,
+        "normalized": 0.47480856802578025,
+        "partial": 0.47715251506235107,
+        "intersection": 0.36534608378870637
+      }
+    }
+  },
+  "slices": {
+    "single": {
+      "random": {
+        "items": 1578,
+        "exact": 0.2470532319391635,
+        "normalized": 0.4240747782002526,
+        "partial": 0.411787072243346,
+        "intersection": 0.2470532319391635
+      },
+      "longest": {
+        "items": 1578,
+        "exact": 0.31347697507393324,
+        "normalized": 0.5079953527672173,
+        "partial": 0.5125686523024926,
+        "intersection": 0.31347697507393324
+      },
+      "shortest": {
+        "items": 1578,
+        "exact": 0.14501478664976764,
+        "normalized": 0.33826573722010655,
+        "partial": 0.34252217997465145,
+        "intersection": 0.14501478664976764
+      },
+      "first": {
+        "items": 1578,
+        "exact": 0.23193916349809887,
+        "normalized": 0.4070342205323199,
+        "partial": 0.3973384030418251,
+        "intersection": 0.23193916349809887
+      },
+      "cautious": {
+        "items": 1578,
+        "exact": 0.25979087452471483,
+        "normalized": 0.44496725813265675,
+        "partial": 0.4407266582171525,
+        "intersection": 0.25979087452471483
+      }
+    },
+    "fixedMulti": {
+      "random": {
+        "items": 6,
+        "exact": 0.13333333333333333,
+        "normalized": 0.585,
+        "partial": 0.5750000000000001,
+        "intersection": 0.7666666666666666
+      },
+      "longest": {
+        "items": 6,
+        "exact": 0,
+        "normalized": 0.6,
+        "partial": 0.5,
+        "intersection": 1
+      },
+      "shortest": {
+        "items": 6,
+        "exact": 0,
+        "normalized": 0.65,
+        "partial": 0.75,
+        "intersection": 1
+      },
+      "first": {
+        "items": 6,
+        "exact": 0,
+        "normalized": 0.4499999999999999,
+        "partial": 0.5,
+        "intersection": 0.5
+      },
+      "cautious": {
+        "items": 6,
+        "exact": 0.13333333333333333,
+        "normalized": 0.5849999999999999,
+        "partial": 0.5750000000000001,
+        "intersection": 0.7666666666666666
+      }
+    },
+    "variableMulti": {
+      "random": {
+        "items": 795,
+        "exact": 0.09904612159329182,
+        "normalized": 0.5433522012578608,
+        "partial": 0.5662264150943396,
+        "intersection": 0.5692976939203361
+      },
+      "longest": {
+        "items": 795,
+        "exact": 0.09559748427672957,
+        "normalized": 0.5486000465874701,
+        "partial": 0.5673014209177721,
+        "intersection": 0.6064989517819709
+      },
+      "shortest": {
+        "items": 795,
+        "exact": 0.08494060097833686,
+        "normalized": 0.5106434894013502,
+        "partial": 0.5431458187747495,
+        "intersection": 0.48735150244584186
+      },
+      "first": {
+        "items": 795,
+        "exact": 0.11635220125786166,
+        "normalized": 0.5460901467505256,
+        "partial": 0.5609014675052405,
+        "intersection": 0.5685534591194967
+      },
+      "cautious": {
+        "items": 795,
+        "exact": 0.09866526904262794,
+        "normalized": 0.5442396925227103,
+        "partial": 0.5680887491264848,
+        "intersection": 0.5694060097833689
+      }
+    },
+    "owned": {
+      "random": {
+        "items": 450,
+        "exact": 0.2097222222222222,
+        "normalized": 0.468833333333334,
+        "partial": 0.465,
+        "intersection": 0.3919444444444444
+      },
+      "longest": {
+        "items": 450,
+        "exact": 0.16444444444444445,
+        "normalized": 0.4960370370370363,
+        "partial": 0.5824074074074082,
+        "intersection": 0.38666666666666666
+      },
+      "shortest": {
+        "items": 450,
+        "exact": 0.08222222222222222,
+        "normalized": 0.33570370370370406,
+        "partial": 0.2879629629629629,
+        "intersection": 0.21555555555555556
+      },
+      "first": {
+        "items": 450,
+        "exact": 0.24,
+        "normalized": 0.47100000000000003,
+        "partial": 0.45833333333333376,
+        "intersection": 0.4066666666666667
+      },
+      "cautious": {
+        "items": 450,
+        "exact": 0.2334259259259259,
+        "normalized": 0.49000617283950676,
+        "partial": 0.4882716049382715,
+        "intersection": 0.4152777777777777
+      }
+    },
+    "ownedSingle": {
+      "random": {
+        "items": 306,
+        "exact": 0.25,
+        "normalized": 0.39583333333333326,
+        "partial": 0.39950980392156865,
+        "intersection": 0.25
+      },
+      "longest": {
+        "items": 306,
+        "exact": 0.2222222222222222,
+        "normalized": 0.4439542483660137,
+        "partial": 0.5277777777777778,
+        "intersection": 0.2222222222222222
+      },
+      "shortest": {
+        "items": 306,
+        "exact": 0.05392156862745098,
+        "normalized": 0.21911764705882425,
+        "partial": 0.19607843137254902,
+        "intersection": 0.05392156862745098
+      },
+      "first": {
+        "items": 306,
+        "exact": 0.27450980392156865,
+        "normalized": 0.3950980392156872,
+        "partial": 0.39215686274509803,
+        "intersection": 0.27450980392156865
+      },
+      "cautious": {
+        "items": 306,
+        "exact": 0.28431372549019607,
+        "normalized": 0.4263888888888889,
+        "partial": 0.43300653594771243,
+        "intersection": 0.28431372549019607
+      }
+    },
+    "ownedMulti": {
+      "random": {
+        "items": 144,
+        "exact": 0.12413194444444442,
+        "normalized": 0.6239583333333328,
+        "partial": 0.6041666666666666,
+        "intersection": 0.693576388888889
+      },
+      "longest": {
+        "items": 144,
+        "exact": 0.041666666666666664,
+        "normalized": 0.6067129629629628,
+        "partial": 0.6984953703703698,
+        "intersection": 0.7361111111111112
+      },
+      "shortest": {
+        "items": 144,
+        "exact": 0.1423611111111111,
+        "normalized": 0.5834490740740746,
+        "partial": 0.48321759259259267,
+        "intersection": 0.5590277777777778
+      },
+      "first": {
+        "items": 144,
+        "exact": 0.16666666666666666,
+        "normalized": 0.6322916666666665,
+        "partial": 0.5989583333333331,
+        "intersection": 0.6875
+      },
+      "cautious": {
+        "items": 144,
+        "exact": 0.12528935185185183,
+        "normalized": 0.6251929012345675,
+        "partial": 0.60570987654321,
+        "intersection": 0.693576388888889
+      }
+    },
+    "other": {
+      "random": {
+        "items": 1929,
+        "exact": 0.19440988422325878,
+        "normalized": 0.4632918610679129,
+        "partial": 0.4635303265940903,
+        "intersection": 0.34767582512528117
+      },
+      "longest": {
+        "items": 1929,
+        "exact": 0.2574736478313461,
+        "normalized": 0.5278056179559573,
+        "partial": 0.5187945202849302,
+        "intersection": 0.41930188353205444
+      },
+      "shortest": {
+        "items": 1929,
+        "exact": 0.13445366050342727,
+        "normalized": 0.4108751896012178,
+        "partial": 0.43920041088262946,
+        "intersection": 0.27230574275675357
+      },
+      "first": {
+        "items": 1929,
+        "exact": 0.18170036288232239,
+        "normalized": 0.44955503715224254,
+        "partial": 0.4508380853637465,
+        "intersection": 0.3307413167444271
+      },
+      "cautious": {
+        "items": 1929,
+        "exact": 0.1991431945164447,
+        "normalized": 0.4758092851794271,
+        "partial": 0.48254276827371717,
+        "intersection": 0.35269713726167895
+      }
+    }
+  },
+  "ownedSingleByLang": {
+    "de": {
+      "random": {
+        "items": 102,
+        "exact": 0.25,
+        "normalized": 0.3958333333333334,
+        "partial": 0.39950980392156865,
+        "intersection": 0.25
+      },
+      "longest": {
+        "items": 102,
+        "exact": 0.1568627450980392,
+        "normalized": 0.3745098039215685,
+        "partial": 0.4411764705882353,
+        "intersection": 0.1568627450980392
+      },
+      "shortest": {
+        "items": 102,
+        "exact": 0.03431372549019608,
+        "normalized": 0.21029411764705858,
+        "partial": 0.19117647058823528,
+        "intersection": 0.03431372549019608
+      },
+      "first": {
+        "items": 102,
+        "exact": 0.27450980392156865,
+        "normalized": 0.39509803921568637,
+        "partial": 0.39215686274509803,
+        "intersection": 0.27450980392156865
+      },
+      "cautious": {
+        "items": 102,
+        "exact": 0.27941176470588236,
+        "normalized": 0.4225490196078431,
+        "partial": 0.42892156862745096,
+        "intersection": 0.27941176470588236
+      }
+    },
+    "tr": {
+      "random": {
+        "items": 102,
+        "exact": 0.25,
+        "normalized": 0.3958333333333334,
+        "partial": 0.39950980392156865,
+        "intersection": 0.25
+      },
+      "longest": {
+        "items": 102,
+        "exact": 0.29411764705882354,
+        "normalized": 0.5142156862745101,
+        "partial": 0.5980392156862745,
+        "intersection": 0.29411764705882354
+      },
+      "shortest": {
+        "items": 102,
+        "exact": 0.06372549019607843,
+        "normalized": 0.22794117647058793,
+        "partial": 0.22058823529411764,
+        "intersection": 0.06372549019607843
+      },
+      "first": {
+        "items": 102,
+        "exact": 0.27450980392156865,
+        "normalized": 0.39509803921568637,
+        "partial": 0.39215686274509803,
+        "intersection": 0.27450980392156865
+      },
+      "cautious": {
+        "items": 102,
+        "exact": 0.29411764705882354,
+        "normalized": 0.4340686274509804,
+        "partial": 0.4411764705882353,
+        "intersection": 0.29411764705882354
+      }
+    },
+    "en": {
+      "random": {
+        "items": 102,
+        "exact": 0.25,
+        "normalized": 0.3958333333333334,
+        "partial": 0.39950980392156865,
+        "intersection": 0.25
+      },
+      "longest": {
+        "items": 102,
+        "exact": 0.21568627450980393,
+        "normalized": 0.4431372549019609,
+        "partial": 0.5441176470588235,
+        "intersection": 0.21568627450980393
+      },
+      "shortest": {
+        "items": 102,
+        "exact": 0.06372549019607843,
+        "normalized": 0.21911764705882322,
+        "partial": 0.17647058823529413,
+        "intersection": 0.06372549019607843
+      },
+      "first": {
+        "items": 102,
+        "exact": 0.27450980392156865,
+        "normalized": 0.39509803921568637,
+        "partial": 0.39215686274509803,
+        "intersection": 0.27450980392156865
+      },
+      "cautious": {
+        "items": 102,
+        "exact": 0.27941176470588236,
+        "normalized": 0.4225490196078431,
+        "partial": 0.42892156862745096,
+        "intersection": 0.27941176470588236
+      }
+    }
+  },
+  "ownedMultiByLang": {
+    "de": {
+      "random": {
+        "items": 48,
+        "exact": 0.12413194444444443,
+        "normalized": 0.6239583333333333,
+        "partial": 0.6041666666666666,
+        "intersection": 0.693576388888889
+      },
+      "longest": {
+        "items": 48,
+        "exact": 0.015625,
+        "normalized": 0.587152777777778,
+        "partial": 0.6909722222222219,
+        "intersection": 0.6927083333333334
+      },
+      "shortest": {
+        "items": 48,
+        "exact": 0.15625,
+        "normalized": 0.5885416666666665,
+        "partial": 0.4895833333333333,
+        "intersection": 0.5729166666666666
+      },
+      "first": {
+        "items": 48,
+        "exact": 0.16666666666666666,
+        "normalized": 0.6322916666666667,
+        "partial": 0.5989583333333333,
+        "intersection": 0.6875
+      },
+      "cautious": {
+        "items": 48,
+        "exact": 0.12413194444444443,
+        "normalized": 0.6239583333333333,
+        "partial": 0.6041666666666666,
+        "intersection": 0.693576388888889
+      }
+    },
+    "tr": {
+      "random": {
+        "items": 48,
+        "exact": 0.12413194444444443,
+        "normalized": 0.6239583333333333,
+        "partial": 0.6041666666666666,
+        "intersection": 0.693576388888889
+      },
+      "longest": {
+        "items": 48,
+        "exact": 0.057291666666666664,
+        "normalized": 0.6093750000000002,
+        "partial": 0.6874999999999999,
+        "intersection": 0.765625
+      },
+      "shortest": {
+        "items": 48,
+        "exact": 0.13541666666666666,
+        "normalized": 0.5913194444444443,
+        "partial": 0.4930555555555556,
+        "intersection": 0.5520833333333334
+      },
+      "first": {
+        "items": 48,
+        "exact": 0.16666666666666666,
+        "normalized": 0.6322916666666667,
+        "partial": 0.5989583333333333,
+        "intersection": 0.6875
+      },
+      "cautious": {
+        "items": 48,
+        "exact": 0.12586805555555555,
+        "normalized": 0.6258101851851852,
+        "partial": 0.6064814814814815,
+        "intersection": 0.693576388888889
+      }
+    },
+    "en": {
+      "random": {
+        "items": 48,
+        "exact": 0.12413194444444443,
+        "normalized": 0.6239583333333333,
+        "partial": 0.6041666666666666,
+        "intersection": 0.693576388888889
+      },
+      "longest": {
+        "items": 48,
+        "exact": 0.052083333333333336,
+        "normalized": 0.6236111111111114,
+        "partial": 0.7170138888888887,
+        "intersection": 0.75
+      },
+      "shortest": {
+        "items": 48,
+        "exact": 0.13541666666666666,
+        "normalized": 0.5704861111111109,
+        "partial": 0.46701388888888884,
+        "intersection": 0.5520833333333334
+      },
+      "first": {
+        "items": 48,
+        "exact": 0.16666666666666666,
+        "normalized": 0.6322916666666667,
+        "partial": 0.5989583333333333,
+        "intersection": 0.6875
+      },
+      "cautious": {
+        "items": 48,
+        "exact": 0.12586805555555555,
+        "normalized": 0.6258101851851852,
+        "partial": 0.6064814814814815,
+        "intersection": 0.693576388888889
+      }
+    }
+  },
+  "ownedByLang": {
+    "de": {
+      "random": {
+        "items": 150,
+        "exact": 0.20972222222222223,
+        "normalized": 0.46883333333333316,
+        "partial": 0.465,
+        "intersection": 0.39194444444444443
+      },
+      "longest": {
+        "items": 150,
+        "exact": 0.11166666666666666,
+        "normalized": 0.4425555555555557,
+        "partial": 0.5211111111111112,
+        "intersection": 0.3283333333333333
+      },
+      "shortest": {
+        "items": 150,
+        "exact": 0.07333333333333333,
+        "normalized": 0.33133333333333365,
+        "partial": 0.2866666666666667,
+        "intersection": 0.20666666666666667
+      },
+      "first": {
+        "items": 150,
+        "exact": 0.24,
+        "normalized": 0.47100000000000025,
+        "partial": 0.4583333333333334,
+        "intersection": 0.4066666666666667
+      },
+      "cautious": {
+        "items": 150,
+        "exact": 0.2297222222222222,
+        "normalized": 0.48699999999999977,
+        "partial": 0.485,
+        "intersection": 0.41194444444444445
+      }
+    },
+    "tr": {
+      "random": {
+        "items": 150,
+        "exact": 0.20972222222222223,
+        "normalized": 0.46883333333333316,
+        "partial": 0.465,
+        "intersection": 0.39194444444444443
+      },
+      "longest": {
+        "items": 150,
+        "exact": 0.21833333333333332,
+        "normalized": 0.544666666666667,
+        "partial": 0.6266666666666665,
+        "intersection": 0.445
+      },
+      "shortest": {
+        "items": 150,
+        "exact": 0.08666666666666667,
+        "normalized": 0.3442222222222225,
+        "partial": 0.30777777777777776,
+        "intersection": 0.22
+      },
+      "first": {
+        "items": 150,
+        "exact": 0.24,
+        "normalized": 0.47100000000000025,
+        "partial": 0.4583333333333334,
+        "intersection": 0.4066666666666667
+      },
+      "cautious": {
+        "items": 150,
+        "exact": 0.2402777777777778,
+        "normalized": 0.49542592592592577,
+        "partial": 0.4940740740740741,
+        "intersection": 0.42194444444444446
+      }
+    },
+    "en": {
+      "random": {
+        "items": 150,
+        "exact": 0.20972222222222223,
+        "normalized": 0.46883333333333316,
+        "partial": 0.465,
+        "intersection": 0.39194444444444443
+      },
+      "longest": {
+        "items": 150,
+        "exact": 0.16333333333333333,
+        "normalized": 0.5008888888888892,
+        "partial": 0.5994444444444443,
+        "intersection": 0.38666666666666666
+      },
+      "shortest": {
+        "items": 150,
+        "exact": 0.08666666666666667,
+        "normalized": 0.3315555555555559,
+        "partial": 0.2694444444444445,
+        "intersection": 0.22
+      },
+      "first": {
+        "items": 150,
+        "exact": 0.24,
+        "normalized": 0.47100000000000025,
+        "partial": 0.4583333333333334,
+        "intersection": 0.4066666666666667
+      },
+      "cautious": {
+        "items": 150,
+        "exact": 0.23027777777777778,
+        "normalized": 0.48759259259259247,
+        "partial": 0.48574074074074075,
+        "intersection": 0.41194444444444445
+      }
+    }
+  },
+  "variableByK": {
+    "1": {
+      "random": {
+        "items": 648,
+        "exact": 0.15246913580246912,
+        "normalized": 0.5091820987654294,
+        "partial": 0.5447530864197531,
+        "intersection": 0.3379629629629631
+      },
+      "longest": {
+        "items": 648,
+        "exact": 0.1630658436213992,
+        "normalized": 0.5014917695473224,
+        "partial": 0.5406378600823046,
+        "intersection": 0.3243312757201646
+      },
+      "shortest": {
+        "items": 648,
+        "exact": 0.08667695473251029,
+        "normalized": 0.4461934156378562,
+        "partial": 0.4909979423868313,
+        "intersection": 0.2525720164609053
+      },
+      "first": {
+        "items": 648,
+        "exact": 0.17592592592592593,
+        "normalized": 0.5124999999999968,
+        "partial": 0.5277777777777778,
+        "intersection": 0.3472222222222222
+      },
+      "cautious": {
+        "items": 648,
+        "exact": 0.15069444444444446,
+        "normalized": 0.508942901234565,
+        "partial": 0.5454475308641976,
+        "intersection": 0.3377314814814816
+      }
+    },
+    "2": {
+      "random": {
+        "items": 795,
+        "exact": 0.054088050314465334,
+        "normalized": 0.5433522012578608,
+        "partial": 0.5662264150943396,
+        "intersection": 0.6647798742138342
+      },
+      "longest": {
+        "items": 795,
+        "exact": 0.05786163522012579,
+        "normalized": 0.5646331236897305,
+        "partial": 0.5781970649895177,
+        "intersection": 0.7553459119496856
+      },
+      "shortest": {
+        "items": 795,
+        "exact": 0.04779874213836478,
+        "normalized": 0.5217924528301892,
+        "partial": 0.5522012578616352,
+        "intersection": 0.5763102725366877
+      },
+      "first": {
+        "items": 795,
+        "exact": 0.06415094339622641,
+        "normalized": 0.5447169811320768,
+        "partial": 0.5660377358490566,
+        "intersection": 0.6566037735849056
+      },
+      "cautious": {
+        "items": 795,
+        "exact": 0.05412997903563937,
+        "normalized": 0.5447044025157223,
+        "partial": 0.5684905660377358,
+        "intersection": 0.6649895178197043
+      }
+    },
+    "3": {
+      "random": {
+        "items": 216,
+        "exact": 0.09375,
+        "normalized": 0.6359490740740744,
+        "partial": 0.6625000000000001,
+        "intersection": 0.9006944444444448
+      },
+      "longest": {
+        "items": 216,
+        "exact": 0.02546296296296296,
+        "normalized": 0.6319958847736616,
+        "partial": 0.6476337448559678,
+        "intersection": 0.9035493827160493
+      },
+      "shortest": {
+        "items": 216,
+        "exact": 0.21064814814814814,
+        "normalized": 0.6531893004115219,
+        "partial": 0.6941872427983542,
+        "intersection": 0.8580246913580246
+      },
+      "first": {
+        "items": 216,
+        "exact": 0.125,
+        "normalized": 0.6361111111111102,
+        "partial": 0.6666666666666669,
+        "intersection": 0.875
+      },
+      "cautious": {
+        "items": 216,
+        "exact": 0.09621913580246914,
+        "normalized": 0.6380581275720169,
+        "partial": 0.6655864197530863,
+        "intersection": 0.901311728395062
+      }
+    },
+    "4": {
+      "random": {
+        "items": 6,
+        "exact": 0.06666666666666667,
+        "normalized": 0.7333333333333333,
+        "partial": 0.6666666666666666,
+        "intersection": 1
+      },
+      "longest": {
+        "items": 6,
+        "exact": 0,
+        "normalized": 0.6000000000000001,
+        "partial": 0.5,
+        "intersection": 1
+      },
+      "shortest": {
+        "items": 6,
+        "exact": 0,
+        "normalized": 0.7666666666666666,
+        "partial": 0.7083333333333334,
+        "intersection": 1
+      },
+      "first": {
+        "items": 6,
+        "exact": 0,
+        "normalized": 0.6999999999999998,
+        "partial": 0.625,
+        "intersection": 1
+      },
+      "cautious": {
+        "items": 6,
+        "exact": 0.061111111111111116,
+        "normalized": 0.7288888888888888,
+        "partial": 0.6611111111111111,
+        "intersection": 1
+      }
+    }
+  },
+  "byKind": {
+    "differential": {
+      "random": {
+        "items": 543,
+        "exact": 0.1595150399017801,
+        "normalized": 0.45949355432780636,
+        "partial": 0.4962246777163903,
+        "intersection": 0.37599754450583167
+      },
+      "longest": {
+        "items": 543,
+        "exact": 0.08839779005524864,
+        "normalized": 0.41399802196303254,
+        "partial": 0.4467294181842984,
+        "intersection": 0.3308778391651321
+      },
+      "shortest": {
+        "items": 543,
+        "exact": 0.07264170247595665,
+        "normalized": 0.38912761748857405,
+        "partial": 0.4475820203260351,
+        "intersection": 0.26447718436668705
+      },
+      "first": {
+        "items": 543,
+        "exact": 0.14364640883977906,
+        "normalized": 0.4461632903621847,
+        "partial": 0.4743707796193983,
+        "intersection": 0.3572744014732964
+      },
+      "cautious": {
+        "items": 543,
+        "exact": 0.1622774708410065,
+        "normalized": 0.4617034990791875,
+        "partial": 0.4989871086556168,
+        "intersection": 0.3787599754450582
+      }
+    },
+    "management": {
+      "random": {
+        "items": 855,
+        "exact": 0.21715399610136438,
+        "normalized": 0.43859649122806765,
+        "partial": 0.45929824561403515,
+        "intersection": 0.2905068226120856
+      },
+      "longest": {
+        "items": 855,
+        "exact": 0.3361598440545808,
+        "normalized": 0.5304694606887581,
+        "partial": 0.5319038336582197,
+        "intersection": 0.4133528265107212
+      },
+      "shortest": {
+        "items": 855,
+        "exact": 0.11920077972709552,
+        "normalized": 0.3650194931773843,
+        "partial": 0.42534113060428846,
+        "intersection": 0.1753411306042885
+      },
+      "first": {
+        "items": 855,
+        "exact": 0.19239766081871346,
+        "normalized": 0.42771929824561106,
+        "partial": 0.46617933723196886,
+        "intersection": 0.27017543859649124
+      },
+      "cautious": {
+        "items": 855,
+        "exact": 0.24036062378167627,
+        "normalized": 0.46044834307991983,
+        "partial": 0.4844639376218324,
+        "intersection": 0.31312865497076015
+      }
+    },
+    "counselling": {
+      "random": {
+        "items": 387,
+        "exact": 0.1546726959517658,
+        "normalized": 0.5626873385012939,
+        "partial": 0.48863049095607236,
+        "intersection": 0.5710378983634793
+      },
+      "longest": {
+        "items": 387,
+        "exact": 0.20671834625322996,
+        "normalized": 0.6020061728395051,
+        "partial": 0.5235429227677297,
+        "intersection": 0.6550387596899225
+      },
+      "shortest": {
+        "items": 387,
+        "exact": 0.14082687338501293,
+        "normalized": 0.5383469710020098,
+        "partial": 0.4638601780074649,
+        "intersection": 0.501937984496124
+      },
+      "first": {
+        "items": 387,
+        "exact": 0.16279069767441862,
+        "normalized": 0.5487726098191213,
+        "partial": 0.46188630490956123,
+        "intersection": 0.5426356589147286
+      },
+      "cautious": {
+        "items": 387,
+        "exact": 0.15640970427792136,
+        "normalized": 0.5739183175423502,
+        "partial": 0.5073571633649152,
+        "intersection": 0.576622164800459
+      }
+    },
+    "followup": {
+      "random": {
+        "items": 462,
+        "exact": 0.22683982683982684,
+        "normalized": 0.461655844155844,
+        "partial": 0.4467532467532468,
+        "intersection": 0.3053030303030306
+      },
+      "longest": {
+        "items": 462,
+        "exact": 0.22997835497835498,
+        "normalized": 0.5831709956709942,
+        "partial": 0.6642316017316018,
+        "intersection": 0.31872294372294374
+      },
+      "shortest": {
+        "items": 462,
+        "exact": 0.16883116883116883,
+        "normalized": 0.37092352092351905,
+        "partial": 0.3259379509379509,
+        "intersection": 0.24242424242424243
+      },
+      "first": {
+        "items": 462,
+        "exact": 0.24675324675324675,
+        "normalized": 0.45367965367965274,
+        "partial": 0.43073593073593075,
+        "intersection": 0.3181818181818182
+      },
+      "cautious": {
+        "items": 462,
+        "exact": 0.21922799422799424,
+        "normalized": 0.47958694083694103,
+        "partial": 0.48026695526695523,
+        "intersection": 0.2963924963924966
+      }
+    },
+    "urgency": {
+      "random": {
+        "items": 132,
+        "exact": 0.24583333333333335,
+        "normalized": 0.3720833333333333,
+        "partial": 0.3465909090909091,
+        "intersection": 0.24583333333333335
+      },
+      "longest": {
+        "items": 132,
+        "exact": 0.3712121212121212,
+        "normalized": 0.4590909090909096,
+        "partial": 0.42424242424242425,
+        "intersection": 0.3712121212121212
+      },
+      "shortest": {
+        "items": 132,
+        "exact": 0.17045454545454544,
+        "normalized": 0.30719696969697,
+        "partial": 0.30303030303030304,
+        "intersection": 0.17045454545454544
+      },
+      "first": {
+        "items": 132,
+        "exact": 0.29545454545454547,
+        "normalized": 0.3727272727272731,
+        "partial": 0.3181818181818182,
+        "intersection": 0.29545454545454547
+      },
+      "cautious": {
+        "items": 132,
+        "exact": 0.2556818181818182,
+        "normalized": 0.3808712121212122,
+        "partial": 0.35719696969696973,
+        "intersection": 0.2556818181818182
+      }
+    }
+  },
+  "byPackage": {
+    "simulations": {
+      "random": {
+        "items": 207,
+        "exact": 0.1392512077294687,
+        "normalized": 0.46451690821255986,
+        "partial": 0.452898550724638,
+        "intersection": 0.4109098228663449
+      },
+      "longest": {
+        "items": 207,
+        "exact": 0.39130434782608703,
+        "normalized": 0.7292046877795674,
+        "partial": 0.743983718017535,
+        "intersection": 0.714975845410628
+      },
+      "shortest": {
+        "items": 207,
+        "exact": 0.0017444981213097155,
+        "normalized": 0.2819332617641797,
+        "partial": 0.24487833243871884,
+        "intersection": 0.19699409554482022
+      },
+      "first": {
+        "items": 207,
+        "exact": 0.12801932367149757,
+        "normalized": 0.4723832528180356,
+        "partial": 0.5044283413848626,
+        "intersection": 0.4178743961352657
+      },
+      "cautious": {
+        "items": 207,
+        "exact": 0.14644390767579185,
+        "normalized": 0.4820826623725168,
+        "partial": 0.4799516908212562,
+        "intersection": 0.4193370907139026
+      }
+    },
+    "upgrade-a": {
+      "random": {
+        "items": 315,
+        "exact": 0.15317460317460335,
+        "normalized": 0.4915238095238092,
+        "partial": 0.47999999999999987,
+        "intersection": 0.44206349206349244
+      },
+      "longest": {
+        "items": 315,
+        "exact": 0.09761904761904762,
+        "normalized": 0.3662037037037044,
+        "partial": 0.29960317460317476,
+        "intersection": 0.29947089947089944
+      },
+      "shortest": {
+        "items": 315,
+        "exact": 0.22910052910052908,
+        "normalized": 0.6240740740740743,
+        "partial": 0.6916666666666668,
+        "intersection": 0.5624338624338624
+      },
+      "first": {
+        "items": 315,
+        "exact": 0.16031746031746033,
+        "normalized": 0.493650793650794,
+        "partial": 0.488888888888889,
+        "intersection": 0.45396825396825397
+      },
+      "cautious": {
+        "items": 315,
+        "exact": 0.1526984126984129,
+        "normalized": 0.49115873015872974,
+        "partial": 0.4802380952380952,
+        "intersection": 0.4417460317460321
+      }
+    },
+    "common": {
+      "random": {
+        "items": 288,
+        "exact": 0.25,
+        "normalized": 0.46875,
+        "partial": 0.4375,
+        "intersection": 0.25
+      },
+      "longest": {
+        "items": 288,
+        "exact": 0.06597222222222222,
+        "normalized": 0.39687500000000164,
+        "partial": 0.3541666666666667,
+        "intersection": 0.06597222222222222
+      },
+      "shortest": {
+        "items": 288,
+        "exact": 0.3940972222222222,
+        "normalized": 0.5496527777777775,
+        "partial": 0.5225694444444444,
+        "intersection": 0.3940972222222222
+      },
+      "first": {
+        "items": 288,
+        "exact": 0.16666666666666666,
+        "normalized": 0.3947916666666678,
+        "partial": 0.3645833333333333,
+        "intersection": 0.16666666666666666
+      },
+      "cautious": {
+        "items": 288,
+        "exact": 0.2361111111111111,
+        "normalized": 0.49375000000000024,
+        "partial": 0.4861111111111111,
+        "intersection": 0.2361111111111111
+      }
+    },
+    "rare": {
+      "random": {
+        "items": 162,
+        "exact": 0.17325102880658436,
+        "normalized": 0.4640740740740742,
+        "partial": 0.5583333333333333,
+        "intersection": 0.3424897119341564
+      },
+      "longest": {
+        "items": 162,
+        "exact": 0.42181069958847744,
+        "normalized": 0.6955075445816185,
+        "partial": 0.7650891632373112,
+        "intersection": 0.6692386831275721
+      },
+      "shortest": {
+        "items": 162,
+        "exact": 0.021604938271604937,
+        "normalized": 0.3253600823045268,
+        "partial": 0.4917695473251028,
+        "intersection": 0.09207818930041153
+      },
+      "first": {
+        "items": 162,
+        "exact": 0.18209876543209874,
+        "normalized": 0.49002057613168765,
+        "partial": 0.5925925925925926,
+        "intersection": 0.3395061728395062
+      },
+      "cautious": {
+        "items": 162,
+        "exact": 0.17247942386831275,
+        "normalized": 0.4597530864197531,
+        "partial": 0.549074074074074,
+        "intersection": 0.3401748971193416
+      }
+    },
+    "upgrade-b": {
+      "random": {
+        "items": 360,
+        "exact": 0.20833333333333337,
+        "normalized": 0.4585416666666662,
+        "partial": 0.4375,
+        "intersection": 0.3520833333333335
+      },
+      "longest": {
+        "items": 360,
+        "exact": 0.31111111111111106,
+        "normalized": 0.5436342592592577,
+        "partial": 0.530324074074074,
+        "intersection": 0.46527777777777785
+      },
+      "shortest": {
+        "items": 360,
+        "exact": 0.07222222222222222,
+        "normalized": 0.346226851851853,
+        "partial": 0.3273148148148148,
+        "intersection": 0.20833333333333334
+      },
+      "first": {
+        "items": 360,
+        "exact": 0.19583333333333333,
+        "normalized": 0.4387499999999996,
+        "partial": 0.4083333333333333,
+        "intersection": 0.325
+      },
+      "cautious": {
+        "items": 360,
+        "exact": 0.2226851851851852,
+        "normalized": 0.46979166666666594,
+        "partial": 0.45,
+        "intersection": 0.365740740740741
+      }
+    },
+    "primary24": {
+      "random": {
+        "items": 78,
+        "exact": 0.25,
+        "normalized": 0.42884615384615377,
+        "partial": 0.3942307692307692,
+        "intersection": 0.25
+      },
+      "longest": {
+        "items": 78,
+        "exact": 0.11538461538461539,
+        "normalized": 0.44743589743589735,
+        "partial": 0.46794871794871795,
+        "intersection": 0.11538461538461539
+      },
+      "shortest": {
+        "items": 78,
+        "exact": 0.28205128205128205,
+        "normalized": 0.42435897435897413,
+        "partial": 0.38461538461538464,
+        "intersection": 0.28205128205128205
+      },
+      "first": {
+        "items": 78,
+        "exact": 0.2692307692307692,
+        "normalized": 0.39230769230769214,
+        "partial": 0.3076923076923077,
+        "intersection": 0.2692307692307692
+      },
+      "cautious": {
+        "items": 78,
+        "exact": 0.26282051282051283,
+        "normalized": 0.4567307692307692,
+        "partial": 0.4423076923076923,
+        "intersection": 0.26282051282051283
+      }
+    },
+    "upgrade-c": {
+      "random": {
+        "items": 360,
+        "exact": 0.19965277777777773,
+        "normalized": 0.49645833333333306,
+        "partial": 0.4979166666666667,
+        "intersection": 0.4274305555555555
+      },
+      "longest": {
+        "items": 360,
+        "exact": 0.14583333333333334,
+        "normalized": 0.538935185185185,
+        "partial": 0.6474537037037044,
+        "intersection": 0.4236111111111111
+      },
+      "shortest": {
+        "items": 360,
+        "exact": 0.09027777777777778,
+        "normalized": 0.36754629629629726,
+        "partial": 0.32523148148148145,
+        "intersection": 0.2569444444444444
+      },
+      "first": {
+        "items": 360,
+        "exact": 0.23333333333333334,
+        "normalized": 0.48708333333333326,
+        "partial": 0.47291666666666693,
+        "intersection": 0.44166666666666665
+      },
+      "cautious": {
+        "items": 360,
+        "exact": 0.22511574074074073,
+        "normalized": 0.5194521604938269,
+        "partial": 0.5228395061728394,
+        "intersection": 0.4524305555555555
+      }
+    },
+    "oncology20": {
+      "random": {
+        "items": 234,
+        "exact": 0.17254273504273515,
+        "normalized": 0.4753205128205132,
+        "partial": 0.5064102564102564,
+        "intersection": 0.3979700854700856
+      },
+      "longest": {
+        "items": 234,
+        "exact": 0.13817663817663817,
+        "normalized": 0.44351258309591657,
+        "partial": 0.4525166191832857,
+        "intersection": 0.4191595441595441
+      },
+      "shortest": {
+        "items": 234,
+        "exact": 0.04202279202279203,
+        "normalized": 0.355240978157645,
+        "partial": 0.40823836657169993,
+        "intersection": 0.2443019943019943
+      },
+      "first": {
+        "items": 234,
+        "exact": 0.17735042735042736,
+        "normalized": 0.4701923076923076,
+        "partial": 0.5,
+        "intersection": 0.37606837606837595
+      },
+      "cautious": {
+        "items": 234,
+        "exact": 0.18215811965811973,
+        "normalized": 0.49262820512820543,
+        "partial": 0.5288461538461537,
+        "intersection": 0.41079059829059833
+      }
+    },
+    "systemic20": {
+      "random": {
+        "items": 285,
+        "exact": 0.22105263157894736,
+        "normalized": 0.4307894736842114,
+        "partial": 0.4421052631578947,
+        "intersection": 0.2789473684210526
+      },
+      "longest": {
+        "items": 285,
+        "exact": 0.506140350877193,
+        "normalized": 0.668333333333333,
+        "partial": 0.6776315789473685,
+        "intersection": 0.5771929824561404
+      },
+      "shortest": {
+        "items": 285,
+        "exact": 0.042105263157894736,
+        "normalized": 0.30090643274853895,
+        "partial": 0.368859649122807,
+        "intersection": 0.0868421052631579
+      },
+      "first": {
+        "items": 285,
+        "exact": 0.22105263157894736,
+        "normalized": 0.42894736842105335,
+        "partial": 0.42894736842105263,
+        "intersection": 0.2789473684210526
+      },
+      "cautious": {
+        "items": 285,
+        "exact": 0.23333333333333334,
+        "normalized": 0.44429824561403597,
+        "partial": 0.45964912280701753,
+        "intersection": 0.2912280701754386
+      }
+    },
+    "infections24": {
+      "random": {
+        "items": 90,
+        "exact": 0.25,
+        "normalized": 0.358333333333333,
+        "partial": 0.3333333333333333,
+        "intersection": 0.25
+      },
+      "longest": {
+        "items": 90,
+        "exact": 0.2388888888888889,
+        "normalized": 0.3244444444444444,
+        "partial": 0.32222222222222224,
+        "intersection": 0.2388888888888889
+      },
+      "shortest": {
+        "items": 90,
+        "exact": 0.05,
+        "normalized": 0.2083333333333332,
+        "partial": 0.1388888888888889,
+        "intersection": 0.05
+      },
+      "first": {
+        "items": 90,
+        "exact": 0.26666666666666666,
+        "normalized": 0.4066666666666665,
+        "partial": 0.4,
+        "intersection": 0.26666666666666666
+      },
+      "cautious": {
+        "items": 90,
+        "exact": 0.26666666666666666,
+        "normalized": 0.37222222222222184,
+        "partial": 0.35,
+        "intersection": 0.26666666666666666
+      }
+    }
+  },
+  "impossibleExactAtMinPick": {
+    "count": 118,
+    "owned": 25,
+    "items": [
+      {
+        "caseId": "sim-001",
+        "step": "d01",
+        "owned": false,
+        "pick": [
+          1,
+          3
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-001",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          2,
+          4
+        ],
+        "supported": 4,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-003",
+        "step": "d01",
+        "owned": false,
+        "pick": [
+          1,
+          3
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-003",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-005",
+        "step": "d04",
+        "owned": false,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-006",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-008",
+        "step": "d04",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-008",
+        "step": "d06",
+        "owned": false,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-009",
+        "step": "d04",
+        "owned": false,
+        "pick": [
+          2,
+          4
+        ],
+        "supported": 4,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-010",
+        "step": "d04",
+        "owned": false,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-011",
+        "step": "d04",
+        "owned": false,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-011",
+        "step": "d06",
+        "owned": false,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-012",
+        "step": "d04",
+        "owned": false,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-701",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-702",
+        "step": "d02",
+        "owned": false,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-702",
+        "step": "d04",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-703",
+        "step": "d02",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-703",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-704",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-705",
+        "step": "d02",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-705",
+        "step": "d05",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-706",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-707",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-708",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-709",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-710",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-710",
+        "step": "d05",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-711",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-713",
+        "step": "d05",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-714",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-714",
+        "step": "d04",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-715",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-715",
+        "step": "d04",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-715",
+        "step": "d05",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-716",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-716",
+        "step": "d05",
+        "owned": false,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-717",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-718",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-718",
+        "step": "d04",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-752",
+        "step": "d02",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-753",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-761",
+        "step": "d04",
+        "owned": false,
+        "pick": [
+          1,
+          3
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-781",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-781",
+        "step": "d05",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-782",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-782",
+        "step": "d04",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-782",
+        "step": "d05",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-783",
+        "step": "d01",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-783",
+        "step": "d02",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-783",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-783",
+        "step": "d04",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-783",
+        "step": "d05",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-803",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-805",
+        "step": "d04",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-806",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-806",
+        "step": "d05",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-807",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-808",
+        "step": "d02",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-808",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-808",
+        "step": "d05",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-809",
+        "step": "d01",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-809",
+        "step": "d05",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-810",
+        "step": "d01",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-810",
+        "step": "d05",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-811",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-812",
+        "step": "d01",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-812",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-812",
+        "step": "d05",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-813",
+        "step": "d05",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-815",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-816",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-817",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-818",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-829",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-830",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-831",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-832",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-835",
+        "step": "d03",
+        "owned": true,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-836",
+        "step": "d03",
+        "owned": true,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-837",
+        "step": "d03",
+        "owned": true,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-838",
+        "step": "d03",
+        "owned": true,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-839",
+        "step": "d03",
+        "owned": true,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-840",
+        "step": "d03",
+        "owned": true,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-841",
+        "step": "d03",
+        "owned": true,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-842",
+        "step": "d03",
+        "owned": true,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-843",
+        "step": "d03",
+        "owned": true,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-844",
+        "step": "d03",
+        "owned": true,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-856",
+        "step": "d02",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-857",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-858",
+        "step": "d02",
+        "owned": false,
+        "pick": [
+          1,
+          3
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-858",
+        "step": "d04",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-859",
+        "step": "d04",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-860",
+        "step": "d04",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-861",
+        "step": "d01",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-861",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-862",
+        "step": "d02",
+        "owned": false,
+        "pick": [
+          1,
+          3
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-862",
+        "step": "d04",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-863",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          3
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-863",
+        "step": "d04",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-866",
+        "step": "d04",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-868",
+        "step": "d02",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-869",
+        "step": "d03",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-870",
+        "step": "d04",
+        "owned": false,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-901",
+        "step": "d03",
+        "owned": true,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-902",
+        "step": "d03",
+        "owned": true,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-903",
+        "step": "d03",
+        "owned": true,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-904",
+        "step": "d03",
+        "owned": true,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-905",
+        "step": "d03",
+        "owned": true,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-906",
+        "step": "d03",
+        "owned": true,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-907",
+        "step": "d03",
+        "owned": true,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-908",
+        "step": "d03",
+        "owned": true,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-909",
+        "step": "d04",
+        "owned": true,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-910",
+        "step": "d03",
+        "owned": true,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-911",
+        "step": "d03",
+        "owned": true,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-912",
+        "step": "d03",
+        "owned": true,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-913",
+        "step": "d01",
+        "owned": true,
+        "pick": [
+          1,
+          2
+        ],
+        "supported": 2,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-913",
+        "step": "d03",
+        "owned": true,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      },
+      {
+        "caseId": "sim-914",
+        "step": "d03",
+        "owned": true,
+        "pick": [
+          2,
+          3
+        ],
+        "supported": 3,
+        "klass": "variable-multi"
+      }
+    ]
+  },
+  "clusteredLongestExact": {
+    "consultations": 175,
+    "mean": 0.23259523809523808,
+    "low": 0.20439345574760995,
+    "high": 0.26079702044286623
+  },
+  "clusteredRandomExact": {
+    "consultations": 175,
+    "mean": 0.2007801587301589,
+    "low": 0.19467346947169617,
+    "high": 0.2068868479886216
+  },
+  "topGuessable": [
+    {
+      "caseId": "sim-003",
+      "step": "d02",
+      "kind": "management",
+      "lang": "tr",
+      "owned": false,
+      "longestExact": 1,
+      "longestNormalized": 1,
+      "randomExact": 0.16666666666666666
+    },
+    {
+      "caseId": "sim-009",
+      "step": "d05",
+      "kind": "management",
+      "lang": "tr",
+      "owned": false,
+      "longestExact": 1,
+      "longestNormalized": 1,
+      "randomExact": 0.16666666666666666
+    },
+    {
+      "caseId": "sim-011",
+      "step": "d02",
+      "kind": "management",
+      "lang": "tr",
+      "owned": false,
+      "longestExact": 1,
+      "longestNormalized": 1,
+      "randomExact": 0.16666666666666666
+    },
+    {
+      "caseId": "sim-012",
+      "step": "d02",
+      "kind": "management",
+      "lang": "tr",
+      "owned": false,
+      "longestExact": 1,
+      "longestNormalized": 1,
+      "randomExact": 0.16666666666666666
+    },
+    {
+      "caseId": "sim-012",
+      "step": "d05",
+      "kind": "urgency",
+      "lang": "tr",
+      "owned": false,
+      "longestExact": 1,
+      "longestNormalized": 1,
+      "randomExact": 0.16666666666666666
+    },
+    {
+      "caseId": "sim-005",
+      "step": "d02",
+      "kind": "management",
+      "lang": "tr",
+      "owned": false,
+      "longestExact": 1,
+      "longestNormalized": 1,
+      "randomExact": 0.2
+    },
+    {
+      "caseId": "sim-005",
+      "step": "d05",
+      "kind": "management",
+      "lang": "tr",
+      "owned": false,
+      "longestExact": 1,
+      "longestNormalized": 1,
+      "randomExact": 0.2
+    },
+    {
+      "caseId": "sim-008",
+      "step": "d01",
+      "kind": "urgency",
+      "lang": "tr",
+      "owned": false,
+      "longestExact": 1,
+      "longestNormalized": 1,
+      "randomExact": 0.2
+    },
+    {
+      "caseId": "sim-008",
+      "step": "d03",
+      "kind": "management",
+      "lang": "tr",
+      "owned": false,
+      "longestExact": 1,
+      "longestNormalized": 1,
+      "randomExact": 0.2
+    },
+    {
+      "caseId": "sim-008",
+      "step": "d05",
+      "kind": "management",
+      "lang": "tr",
+      "owned": false,
+      "longestExact": 1,
+      "longestNormalized": 1,
+      "randomExact": 0.2
+    },
+    {
+      "caseId": "sim-010",
+      "step": "d01",
+      "kind": "urgency",
+      "lang": "tr",
+      "owned": false,
+      "longestExact": 1,
+      "longestNormalized": 1,
+      "randomExact": 0.2
+    },
+    {
+      "caseId": "sim-010",
+      "step": "d05",
+      "kind": "management",
+      "lang": "tr",
+      "owned": false,
+      "longestExact": 1,
+      "longestNormalized": 1,
+      "randomExact": 0.2
+    }
+  ]
+}
