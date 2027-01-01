@@ -149,7 +149,7 @@ export default visit({
         st('interpretation', 'tag: Clinical features and treatment', 'Dann muss vor jeder Entfernung neu untersucht werden.',
           'O zaman her alınmadan önce yeniden muayene gerekir.',
           'Then a new examination is needed before any removal.')),
-      a('a04', 'incomplete', t('Warzenmittel sind am Hals ungefährlich (Weicher hautfarbener gestielter Befund)', 'Siğil ilaçları boyunda zararsızdır (Yumuşak ten rengi saplı lezyon)', 'Wart removers are harmless on the neck'),
+      a('a04', 'incomplete', t('Ein Warzenmittel am Hals für ungefährlich halten und selbst auftragen', 'Boyundaki lezyon için siğil ilacını zararsız sayıp kendi sürmek', 'Treat a wart remover as harmless on the neck and apply it yourself'),
         st('interpretation', 'wart: Filiform warts', 'Das ist falsch.',
           'Bu yanlıştır.',
           'This is wrong.'))

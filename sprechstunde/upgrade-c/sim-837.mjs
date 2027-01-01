@@ -149,7 +149,7 @@ export default visit({
         st('interpretation', '', 'Das gehört zur allgemeinen Hautkrebsvorsorge, unabhängig von diesen Papeln.',
           'Bu papüllerden bağımsız olarak genel deri kanseri korunmasına aittir.',
           'This belongs to general skin-cancer prevention, independent of these papules.')),
-      a('a04', 'incomplete', t('Alle Papeln selbst ausdrücken (Mehrere Papeln auf der Stirn)', 'Tüm papülleri kendi sıkmak (Alında birkaç papül)', 'Squeeze all papules yourself (Several papules on the forehead)'),
+      a('a04', 'incomplete', t('Die Stirnpapeln selbst ausdrücken, damit sie rascher verschwinden', 'Alın papüllerini daha çabuk geçsin diye kendi sıkmak', 'Squeeze the forehead papules yourself so they clear faster'),
         st('interpretation', '', 'Das verletzt die Haut und ändert die Einordnung nicht.',
           'Bu deriyi zedeler ve yorumu değiştirmez.',
           'This injures the skin and does not change the reading.'))

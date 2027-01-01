@@ -709,9 +709,9 @@ export default {
           id: "a03",
           grade: "unsafe",
           label: {
-            de: "Gar nicht, weil die Nasenspitze frei ist (Linkes Auge gerötet)",
-            tr: "Burun ucu sağlam olduğu için hiç başlamamak",
-            en: "Not at all, because the nasal tip is clear (Left eye red)"
+            de: "Keine antivirale Therapie beginnen, weil die Nasenspitze frei ist",
+            tr: "Burun ucu sağlam olduğu için antiviral tedaviye hiç başlamamak",
+            en: "Start no antiviral treatment because the nasal tip is clear"
           },
           why: {
             text: {
@@ -813,9 +813,9 @@ export default {
           id: "a03",
           grade: "unnecessary",
           label: {
-            de: "Die Tochter vorsorglich antiviral behandeln (Linkes Auge gerötet)",
-            tr: "Kızı önlem olarak antiviral tedavi etmek",
-            en: "Treat the daughter with antivirals as a precaution"
+            de: "Die Tochter vorsorglich antiviral behandeln, obwohl sie selbst keine Bläschen hat",
+            tr: "Kızın kendisinde vezikül yokken onu önlem olarak antiviral tedavi etmek",
+            en: "Treat the daughter with antivirals as a precaution although she has no blisters herself"
           },
           why: {
             text: {

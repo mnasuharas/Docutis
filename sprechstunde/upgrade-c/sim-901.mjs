@@ -116,7 +116,7 @@ export default visit({
         st('interpretation', '', 'Dazu würden venöse Zeichen gehören. Der Beginn als Pustel spricht dagegen.',
           'Bunun için venöz işaretler gerekirdi. Püstül olarak başlangıç buna karşıdır.',
           'This would need venous signs. Onset as a pustule argues against it.')),
-      a('a03', 'conditional', t('Vaskulitis, falls mehrere gleiche Ulzera dazukommen', 'Birkaç aynı ülser eklenirse vaskülit (zımba deliği ülser)', 'Vasculitis if several similar ulcers appear'),
+      a('a03', 'conditional', t('Vaskulitis annehmen, falls später mehrere gleiche Ulzera dazukommen', 'Sonradan birkaç aynı ülser eklenirse vaskülit düşünmek', 'Assume vasculitis if several similar ulcers appear later'),
         st('interpretation', '', 'Heute ist nur ein Ulkus da.',
           'Bugün yalnızca bir ülser var.',
           'Today there is only one ulcer.')),
@@ -159,7 +159,7 @@ export default visit({
         st('interpretation', 'ficef: 4.1–4.3 skin and soft tissue, adult dose, penicillin cross-allergy', 'Die unklare Kindheitsreaktion darf nicht übergangen werden.',
           'Belirsiz çocukluk tepkisi atlanmamalıdır.',
           'The unclear childhood reaction must not be skipped.')),
-      a('a04', 'incomplete', t('Die Kruste täglich abreißen (großes ausgestanztes Ulkus mit festhaftender Kruste)', 'Kabuğu her gün koparmak (zımba deliği ülser ve krut)', 'Tear the crust off daily (punched-out ulcer with adherent crust)'),
+      a('a04', 'incomplete', t('Die festhaftende Kruste täglich abreißen, damit die Wunde sauber wirkt', 'Yara temiz görünsün diye yapışık kabuğu her gün koparmak', 'Tear the adherent crust off daily so the wound looks clean'),
         st('interpretation', '', 'Das verletzt den Ulkusgrund unnötig.',
           'Bu ülser tabanını gereksiz yere zedeler.',
           'This injures the ulcer base unnecessarily.'))

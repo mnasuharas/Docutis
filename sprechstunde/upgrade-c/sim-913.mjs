@@ -133,7 +133,7 @@ export default visit({
         st('guideline', 'syph: Primary syphilis and ulcer work-up', 'Ein einzelnes derbes Ulkus muss auf Syphilis untersucht werden.',
           'Tek sert ülser sifiliz için incelenmelidir.',
           'A single firm ulcer must be tested for syphilis.')),
-      a('a03', 'incomplete', t('Nur eine Reizung durch die Pflegecreme (Gruppierte flache Erosionen auf gerötetem Grund)', 'Yalnızca bakım kreminin tahrişi (Kızarık zeminde gruplu yüzeyel erozyonlar)', 'Only irritation from the care cream (Grouped shallow erosions on a red base)'),
+      a('a03', 'incomplete', t('Nur eine Reizung durch die Pflegecreme annehmen, trotz wiederkehrender gruppierter Erosionen', 'Tekrarlayan gruplu erozyonlara rağmen yalnızca bakım kreminin tahrişini düşünmek', 'Assume only irritation from the care cream despite recurrent grouped erosions'),
         st('interpretation', '', 'Wiederkehr an derselben Stelle und Kribbeln sprechen dagegen.',
           'Aynı yerde nüks ve karıncalanma buna karşıdır.',
           'Recurrence at the same site and tingling argue against this.')),
@@ -173,7 +173,7 @@ export default visit({
         st('guideline', 'hsv: Laboratory confirmation, recurrent disease, counselling', 'Die Leitlinie rät von topischen Virustatika ab.',
           'Kılavuz topikal antivirallerden kaçınılmasını söyler.',
           'The guideline advises against topical antivirals.')),
-      a('a04', 'incomplete', t('Das Thema Partnerschaft heute ganz auslassen (Gruppierte flache Erosionen auf gerötetem Grund)', 'Partnerlik konusunu bugün tamamen atlamak (Kızarık zeminde gruplu yüzeyel erozyonlar)', 'Leave the partnership topic out completely today (Grouped shallow erosions on a red base)'),
+      a('a04', 'incomplete', t('Das Thema Partnerschaft heute ganz auslassen, um die Patientin nicht zu belasten', 'Hastayı zorlamamak için partnerlik konusunu bugün tamamen atlamak', 'Leave the partnership topic out completely today so as not to burden the patient'),
         st('interpretation', '', 'Ohne Partnerberatung bleibt die Weitergabe unbesprochen.',
           'Partner danışması olmadan bulaş konuşulmamış kalır.',
           'Without partner counselling transmission stays undiscussed.'))
@@ -209,7 +209,7 @@ export default visit({
         st('conditional', 'syph: Primary syphilis and ulcer work-up', 'Nur nach vorliegendem Befund.',
           'Yalnızca sonuç geldikten sonra.',
           'Only after the result is available.')),
-      a('a04', 'unsafe', t('Den Partner ohne Gespräch der Patientin benachrichtigen (Gruppierte flache Erosionen auf gerötetem Grund)', 'Hastayla konuşmadan partneri haberdar etmek (Kızarık zeminde gruplu yüzeyel erozyonlar)', 'Notify the partner without talking to the patient (Grouped shallow erosions on a red base)'),
+      a('a04', 'unsafe', t('Den Partner benachrichtigen, ohne zuvor mit der Patientin zu sprechen', 'Önce hastayla konuşmadan ve onayını almadan partneri haberdar etmek', 'Notify the partner without first talking to the patient or asking her agreement'),
         st('interpretation', '', 'Die Offenlegung wird mit der Patientin besprochen, nicht über ihren Kopf hinweg.',
           'Açıklama hastayla konuşulur, onun haberi olmadan yapılmaz.',
           'Disclosure is discussed with the patient, not done over her head.'))

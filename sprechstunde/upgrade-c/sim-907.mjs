@@ -119,7 +119,7 @@ export default visit({
         st('interpretation', '', 'Dazu würden oft beide Hände oder andere Herde gehören.',
           'Bunun için çoğu zaman iki el veya başka odaklar gerekirdi.',
           'This would often need both hands or other lesions.')),
-      a('a04', 'incomplete', t('Kontaktdermatitis (Feine mehlige Schuppung in den Hautlinien)', 'Kontakt dermatit (Deri çizgilerinde ince unsu kepek)', 'Contact dermatitis (Fine floury scale in the skin lines)'),
+      a('a04', 'incomplete', t('Kontaktdermatitis annehmen, obwohl die Schuppung den Hautlinien folgt', 'Kepek deri çizgilerini izlese de kontakt dermatit düşünmek', 'Assume contact dermatitis although the scale follows the skin lines'),
         st('interpretation', '', 'Dazu würde eher Juckreiz und eine andere Verteilung gehören.',
           'Bunun için daha çok kaşıntı ve başka dağılım gerekirdi.',
           'This would need more itch and a different distribution.'))
@@ -155,7 +155,7 @@ export default visit({
         st('interpretation', '', 'Das senkt die Weitergabe.',
           'Bu yayılmayı azaltır.',
           'This lowers spread.')),
-      a('a04', 'incomplete', t('Nur die Hand weiter eincremen (Feine mehlige Schuppung in den Hautlinien)', 'Yalnızca eli kremlemeye devam (Deri çizgilerinde ince unsu kepek)', 'Keep creaming only the hand (Fine floury scale in the skin lines)'),
+      a('a04', 'incomplete', t('Nur die Hand weiter eincremen und Füße sowie Nägel unbeachtet lassen', 'Yalnızca eli kremlemeye devam edip ayak ve tırnakları bırakmak', 'Keep creaming only the hand and leave feet and nails unexamined'),
         st('interpretation', '', 'Das lässt Füße und Nägel unbeachtet.',
           'Bu ayakları ve tırnakları göz ardı eder.',
           'This ignores feet and nails.'))
@@ -187,7 +187,7 @@ export default visit({
         st('interpretation', '', 'Das lässt Füße und Nägel unbehandelt.',
           'Bu ayakları ve tırnakları tedavisiz bırakır.',
           'This leaves feet and nails untreated.')),
-      a('a03', 'conditional', t('Bei negativem Befund die Einordnung ändern (Feine mehlige Schuppung in den Hautlinien)', 'Sonuç negatifse değerlendirmeyi değiştirmek (Deri çizgilerinde ince unsu kepek)', 'Change the reading if the result is negative (Fine floury scale in the skin lines)'),
+      a('a03', 'conditional', t('Bei negativem Probenbefund die bisherige Einordnung ändern', 'Örnek sonucu negatifse önceki değerlendirmeyi değiştirmek', 'Change the previous reading if the sample result is negative'),
         st('conditional', 'tinea: Microscopy, culture, deep infection and systemic treatment', 'Nur wenn die Proben negativ bleiben.',
           'Yalnızca örnekler negatif kalırsa.',
           'Only if the samples stay negative.')),

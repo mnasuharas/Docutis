@@ -144,7 +144,7 @@ export default visit({
         st('guideline', 'hpv: Diagnosis, atypical lesions and partner assessment', 'Es gibt keine einzelne beste Therapie. Die Wahl hängt von Ort, Form und Wunsch ab.',
           'Tek bir en iyi tedavi yoktur. Seçim yer, biçim ve isteğe bağlıdır.',
           'There is no single best treatment. Choice depends on site, form and wish.')),
-      a('a02', 'unsafe', t('Trotz fehlender Warnzeichen sofort eine große Operation planen', 'Uyarı işareti yokken hemen büyük ameliyat planlamak (Birkaç yumuşak ten rengi)', 'Plan major surgery at once although warning signs are absent'),
+      a('a02', 'unsafe', t('Trotz fehlender Warnzeichen sofort eine große Operation planen', 'Uyarı işareti yokken hemen büyük bir ameliyat planlamak', 'Plan major surgery at once although warning signs are absent'),
         st('interpretation', '', 'Bei typischen weichen Papeln ist das nicht der erste Schritt.',
           'Tipik yumuşak papüllerde bu ilk adım değildir.',
           'With typical soft papules this is not the first step.')),
@@ -170,7 +170,7 @@ export default visit({
         st('guideline', 'hpv: Diagnosis, atypical lesions and partner assessment', 'Dann ist eine Gewebeprobe nötig.',
           'O zaman doku örneği gerekir.',
           'Then a tissue sample is needed.')),
-      a('a04', 'incomplete', t('Sagen, die Partnerin müsse nichts wissen (Mehrere weiche hautfarbene)', 'Partnerin hiçbir şey bilmesi gerekmediğini söylemek', 'Say the partner does not need to know anything (Several soft skin-coloured)'),
+      a('a04', 'incomplete', t('Sagen, die Partnerin müsse von dem Befund nichts wissen und keine Untersuchung brauchen', 'Partnerin bu bulguyu bilmesi gerekmediğini söylemek', 'Say the partner does not need to know about the finding'),
         st('interpretation', '', 'Ohne Partnerberatung bleibt die Weitergabe unbesprochen.',
           'Partner danışması olmadan bulaş konuşulmamış kalır.',
           'Without partner counselling transmission stays undiscussed.'))

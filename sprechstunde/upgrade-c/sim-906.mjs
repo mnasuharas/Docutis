@@ -134,7 +134,7 @@ export default visit({
         st('interpretation', 'cap: Zoophilic species, sampling and species-directed systemic treatment', 'Kortison verschleiert das Bild.',
           'Kortizon tabloyu gizler.',
           'Corticosteroid masks the picture.')),
-      a('a04', 'incomplete', t('Die Knoten ohne Probe eröffnen (Gerötete infiltrierte Plaques mit Pusteln im Bart)', 'Nodülleri örnek almadan açmak (Sakalda püstüllü kızarık infiltre plaklar)', 'Open the lumps without a sample (Red infiltrated plaques with pustules in the beard)'),
+      a('a04', 'incomplete', t('Die Bartknoten ohne Probe eröffnen, den Inhalt verwerfen und keine weitere Diagnostik veranlassen', 'Sakal nodüllerini örnek almadan açıp içeriği atmak ve başka inceleme istememek', 'Open the beard lumps without a sample, discard the contents and arrange no further tests'),
         st('interpretation', '', 'Das klärt den Erreger nicht.',
           'Bu etkeni açıklamaz.',
           'This does not clarify the organism.'))
@@ -152,7 +152,7 @@ export default visit({
         st('interpretation', '', 'Das sind Warnzeichen.',
           'Bunlar uyarı işaretleridir.',
           'These are warning signs.')),
-      a('a04', 'incomplete', t('Weiter rasieren und nur die Salbe nutzen (Gerötete infiltrierte Plaques mit Pusteln)', 'Tıraşa devam edip yalnızca merhem kullanmak (Püstüllü kızarık infiltre plaklar)', 'Keep shaving and use only the ointment (Red infiltrated plaques with pustules)'),
+      a('a04', 'incomplete', t('Weiter nass rasieren und nur die bisherige Salbe verwenden', 'Islak tıraşa devam edip yalnızca önceki merhemi kullanmak', 'Keep wet-shaving and use only the previous ointment'),
         st('interpretation', '', 'Das lässt Reizung und unzureichende Therapie bestehen.',
           'Bu tahrişi ve yetersiz tedaviyi bırakır.',
           'This leaves irritation and insufficient treatment in place.'))
@@ -180,7 +180,7 @@ export default visit({
         st('guideline', 'cap: Zoophilic species, sampling and species-directed systemic treatment | fiterb: 4.1–4.4 adult dose, liver disease, children not recommended', 'Bei Erwachsenen ist Terbinafin oft Mittel der ersten Wahl, die Art entscheidet mit. Leber vor Therapie beachten.',
           'Erişkinde terbinafin çoğu zaman ilk seçenektir, tür de karar verir. Tedavi öncesi karaciğer dikkate alınır.',
           'In adults terbinafine is often first choice, the species also decides. Watch the liver before treatment.')),
-      a('a02', 'incomplete', t('Weiter nur Salbe, auch bei positivem Befund (Gerötete infiltrierte Plaques mit Pusteln)', 'Sonuç pozitif olsa da yalnızca merheme devam (Püstüllü kızarık infiltre plaklar)', 'Continue ointment only even with a positive result'),
+      a('a02', 'incomplete', t('Auch bei positivem Pilzbefund nur die Salbe fortsetzen', 'Mantar sonucu pozitif olsa da yalnızca merheme devam etmek', 'Continue the ointment only even when the fungal result is positive'),
         st('interpretation', '', 'Das reicht bei tiefer Form oft nicht.',
           'Derin biçimde bu çoğu zaman yetmez.',
           'This is often not enough in a deep form.')),

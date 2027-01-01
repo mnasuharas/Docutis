@@ -152,7 +152,7 @@ export default visit({
         st('interpretation', 'tinea: Microscopy, culture, deep infection and systemic treatment', 'Dann gehört eine mykologische Probe dazu.',
           'O zaman mikolojik örnek gerekir.',
           'Then a mycological sample belongs in the plan.')),
-      a('a04', 'incomplete', t('Weiter in denselben nassen Turnschuhen bleiben (Symmetrisch glänzend rote trockene Vorfüße)', 'Aynı ıslak spor ayakkabıda kalmaya devam (Simetrik parlak kırmızı kuru ön ayaklar)', 'Keep wearing the same wet trainers (Symmetric shiny red dry forefeet)'),
+      a('a04', 'incomplete', t('Dieselben nassen Turnschuhe weitertragen, weil die Zehenzwischenräume frei sind', 'Parmak araları sağlam diye aynı ıslak spor ayakkabıyı giymeye devam etmek', 'Keep wearing the same wet trainers because the toe webs are clear'),
         st('interpretation', 'jpd: Distribution, footwear and treatment', 'Das hält den Auslöser aufrecht.',
           'Bu tetikleyiciyi sürdürür.',
           'This keeps the trigger going.'))

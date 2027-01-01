@@ -721,9 +721,9 @@ export default {
           id: "a03",
           grade: "unsafe",
           label: {
-            de: "Ein starkes Kortison auf die offenen Stellen geben",
-            tr: "Açık yerlere güçlü kortizon sürmek (Karında iki gevşek bül ve kabuk kenarlı yüzeyel erozyon)",
-            en: "Apply a potent corticosteroid to the open areas (Two flaccid blisters and one shallow erosion with a crusted rim on the belly)"
+            de: "Ein starkes Kortison auf die offenen Blasen und Erosionen geben",
+            tr: "Açık bül ve erozyonlara güçlü kortizon sürmek",
+            en: "Apply a potent corticosteroid to the open blisters and erosions"
           },
           why: {
             text: {
@@ -811,9 +811,9 @@ export default {
           id: "a02",
           grade: "incomplete",
           label: {
-            de: "Morgen wieder hin, weil sie kein Fieber hat",
-            tr: "Ateşi olmadığı için yarın göndermek (Karında iki gevşek bül ve kabuk kenarlı yüzeyel erozyon)",
-            en: "Send her back tomorrow because she has no fever"
+            de: "Das Kind morgen wieder in die Einrichtung schicken, weil kein Fieber besteht",
+            tr: "Ateş yok diye çocuğu yarın yeniden kuruma göndermek",
+            en: "Send the child back to the setting tomorrow because there is no fever"
           },
           why: {
             text: {

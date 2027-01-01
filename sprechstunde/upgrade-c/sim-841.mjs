@@ -147,7 +147,7 @@ export default visit({
         st('interpretation', 'morph: Linear morphoea and complications', 'Dann muss die Einordnung geändert werden.',
           'O zaman değerlendirme değişmelidir.',
           'Then the reading must change.')),
-      a('a04', 'incomplete', t('Den Streifen täglich kräftig einreiben, damit er verschwindet', 'Kaybolsun diye şeridi her gün kuvvetle ovmak (Bilekten dirseğe tek taraflı dar şerit)', 'Rub the line hard every day so it disappears (Unilateral narrow band from wrist to elbow)'),
+      a('a04', 'incomplete', t('Den Streifen täglich kräftig einreiben, damit er schneller verschwindet', 'Şerit daha çabuk kaybolsun diye her gün kuvvetle ovmak', 'Rub the line hard every day so it disappears faster'),
         st('interpretation', '', 'Das reizt die Haut und beschleunigt die Rückbildung nicht.',
           'Bu deriyi tahriş eder ve gerilemeyi hızlandırmaz.',
           'This irritates the skin and does not speed clearing.'))
@@ -179,7 +179,7 @@ export default visit({
         st('interpretation', '', 'Verblassen schützt nicht vor neuer Verhärtung.',
           'Solma yeni sertleşmeden korumaz.',
           'Fading does not protect against new hardening.')),
-      a('a03', 'conditional', t('Bei weiter weicher Haut und freier Bewegung weiter beobachten (Einseitiges schmales Band vom Handgelenk zum Ellenbogen)', 'Deri hâlâ yumuşak ve hareket serbestse izlemeye devam (Bilekten dirseğe tek taraflı dar şerit)', 'Keep observing if the skin stays soft and movement stays free'),
+      a('a03', 'conditional', t('Weiter nur beobachten, solange die Haut weich bleibt und die Bewegung frei ist', 'Deri yumuşak kaldığı ve hareket serbest olduğu sürece yalnızca izlemek', 'Keep observing only while the skin stays soft and movement stays free'),
         st('conditional', 'lst: Clinical features, course and differential diagnosis', 'Nur wenn keine Warnzeichen dazugekommen sind.',
           'Yalnızca uyarı işareti eklenmediyse.',
           'Only if no warning signs have appeared.')),

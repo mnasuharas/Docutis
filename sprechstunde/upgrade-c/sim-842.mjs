@@ -149,7 +149,7 @@ export default visit({
         st('interpretation', '', 'Dann ändert sich die Dringlichkeit.',
           'O zaman aciliyet değişir.',
           'Then urgency changes.')),
-      a('a04', 'incomplete', t('Abwarten, bis der Knoten von selbst aufplatzt (Steinharter oberflächlicher Knoten)', 'Nodül kendiliğinden patlayana kadar beklemek (Taş sertliğinde yüzeyel nodül)', 'Wait until the lump bursts by itself (Rock-hard superficial nodule)'),
+      a('a04', 'incomplete', t('Abwarten, bis der harte Knoten von selbst aufplatzt', 'Sert nodül kendiliğinden patlayana kadar beklemek', 'Wait until the hard lump bursts by itself and arrange no further review'),
         st('interpretation', '', 'Das ist kein verlässlicher Verlauf.',
           'Bu güvenilir bir seyir değildir.',
           'This is not a reliable course.'))

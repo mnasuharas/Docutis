@@ -136,7 +136,7 @@ export default visit({
         st('interpretation', '', 'Das klärt die Ursache nicht.',
           'Bu nedeni açıklamaz.',
           'This does not clarify the cause.')),
-      a('a04', 'unsafe', t('Eine genetische Diagnose heute schon festlegen (Weißliche abstreifbare Beläge an Wangenschleimhaut und Zunge)', 'Bugün genetik tanıyı kesinleştirmek (Yanak mukozası ve dilde silinebilen beyazımsı tabakalar)', 'Fix a genetic diagnosis already today (Whitish coatings that wipe off on buccal mucosa and tongue)'),
+      a('a04', 'unsafe', t('Heute schon eine genetische Diagnose festlegen, bevor die Abklärung erfolgt ist', 'İnceleme bitmeden bugün genetik tanıyı kesinleştirmek', 'Fix a genetic diagnosis today, before the work-up is done'),
         st('interpretation', 'cmc: Diagnostic approach to CMC', 'Eine genetische oder immunologische Diagnose wird in diesem Lehrfall nicht erfunden.',
           'Bu eğitim vakasında genetik veya immünolojik tanı uydurulmaz.',
           'No genetic or immune diagnosis is invented in this teaching case.'))
@@ -154,7 +154,7 @@ export default visit({
         st('interpretation', '', 'Das sind Warnzeichen.',
           'Bunlar uyarı işaretleridir.',
           'These are warning signs.')),
-      a('a04', 'incomplete', t('Einfach weiter lokale Mittel nehmen (Weißliche abstreifbare Beläge an Wangenschleimhaut und Zunge)', 'Yalnızca lokal ilaçlara devam (Yanak mukozası ve dilde silinebilen beyazımsı tabakalar)', 'Just keep taking local medicines (Whitish coatings that wipe off on buccal mucosa and tongue)'),
+      a('a04', 'incomplete', t('Einfach weiter lokale Mittel nehmen und die Ursache offenlassen', 'Yalnızca lokal ilaçlara devam edip nedeni açık bırakmak', 'Just keep taking local medicines and leave the cause open'),
         st('interpretation', '', 'Das lässt die Ursache offen.',
           'Bu nedeni açık bırakır.',
           'This leaves the cause open.'))

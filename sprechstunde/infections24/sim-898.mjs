@@ -708,9 +708,9 @@ export default {
           id: "a03",
           grade: "unsafe",
           label: {
-            de: "Kontakte nicht erwähnen, um niemanden zu beunruhigen (Einzelne derbe Papeln mit zentraler Delle an Stamm und Genitale)",
-            tr: "Kimseyi kaygılandırmamak için temaslılardan söz etmemek (Gövde ve genitalde ortası çökük tek tek sert papüller)",
-            en: "Not mention contacts, so as not to worry anyone (Single firm papules with central dell on trunk and genitals)"
+            de: "Kontaktpersonen nicht erwähnen, um niemanden zu beunruhigen und die Beratung kurz zu halten",
+            tr: "Kimseyi kaygılandırmamak için temaslılardan hiç söz etmemek",
+            en: "Do not mention contacts, so that nobody is worried"
           },
           why: {
             text: {

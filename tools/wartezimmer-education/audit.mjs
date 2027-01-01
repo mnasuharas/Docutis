@@ -5,6 +5,8 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { shuffled } from '../../sprechstunde/shared/contract.mjs'
+import { measureVisits } from './measure.mjs'
+import { buildProposalSets } from './proposals.mjs'
 import { beforeDiscussion, loadRegistered, paths } from './load.mjs'
 import {
   ABSOLUTE, CAUTIOUS, LANGS, NEGATION, URGENT, digits, finding, hasDummy,
@@ -315,7 +317,7 @@ export function auditTranslation(visit, owned) {
     }
     const clinicalField = /^(opening|history\.\w+\.answer|steps\.\w+\.options\.\w+\.label|followup\.|report\.(safety|medication|diagnosis))/.test(path)
     const neg = LANGS.map(l => NEGATION[l].test(value[l]))
-    // Turkish verb negation is morphological, so a DE/EN disagreement is the reliable screen.
+    // Flag only when German and English disagree. Turkish morphology is reviewed separately.
     if (clinicalField && neg[0] !== neg[2]) {
       const short = LANGS.every(l => value[l].split(/\s+/).length <= 5)
       if (!short) out.push(finding({
@@ -391,6 +393,7 @@ export function runAudit(visits = loadRegistered().visits, ctx = loadRegistered(
     counts,
     baselines,
     backlog: rankBacklog(findings),
+    measurement: measureVisits(visits, ctx.owned),
     findings
   }
 }
@@ -408,9 +411,16 @@ function markdown(report) {
     '| --- | ---: | ---: | ---: | ---: | ---: | ---: |'
   ]
   for (const lang of LANGS) {
-    const b = report.baselines.byLang[lang]
+    const b = report.measurement.byLang[lang]
     const pct = x => (x * 100).toFixed(1) + '%'
-    lines.push(`| ${lang} | ${b.items} | ${pct(b.random)} | ${pct(b.longest)} | ${pct(b.shortest)} | ${pct(b.firstAfterShuffle)} | ${pct(b.cautious)} |`)
+    lines.push(`| ${lang} | ${b.longest.items} | ${pct(b.random.exact)} | ${pct(b.longest.exact)} | ${pct(b.shortest.exact)} | ${pct(b.first.exact)} | ${pct(b.cautious.exact)} |`)
+  }
+  lines.push('', 'Exact match uses the minimum required picks. Intersection is no longer the headline metric.', '')
+  lines.push('| Language | Random normalized | Longest normalized | Shortest normalized |', '| --- | ---: | ---: | ---: |')
+  for (const lang of LANGS) {
+    const b = report.measurement.byLang[lang]
+    const pct = x => (x * 100).toFixed(1) + '%'
+    lines.push(`| ${lang} | ${pct(b.random.normalized)} | ${pct(b.longest.normalized)} | ${pct(b.shortest.normalized)} |`)
   }
   lines.push('', report.baselines.note, '', '## Ranked backlog (top 30)', '')
   for (const row of report.backlog.slice(0, 30)) {
@@ -432,23 +442,14 @@ function perCase(report) {
 
 export function writeReports(report, dir) {
   mkdirSync(dir, { recursive: true })
-  writeFileSync(resolve(dir, 'findings.json'), JSON.stringify(report, null, 2))
+  const ctx = loadRegistered()
+  const sets = buildProposalSets(ctx.visits, report.findings, ctx.owned)
   writeFileSync(resolve(dir, 'summary.md'), markdown(report))
-  writeFileSync(resolve(dir, 'per-case.json'), JSON.stringify(perCase(report), null, 2))
-  writeFileSync(resolve(dir, 'backlog.json'), JSON.stringify(report.backlog, null, 2))
-  const proposals = report.findings.filter(f => !f.owned).map(f => ({
-    caseId: f.caseId,
-    language: f.language,
-    fieldPath: f.fieldPath,
-    severity: f.severity,
-    status: f.status,
-    code: f.code,
-    existing: f.existing,
-    proposed: f.proposed || null,
-    rationale: f.rationale,
-    clinicalReview: true
-  }))
-  writeFileSync(resolve(dir, 'proposals-other-owners.json'), JSON.stringify(proposals, null, 2))
+  writeFileSync(resolve(dir, 'measurement.json'), JSON.stringify(report.measurement, null, 2))
+  writeFileSync(resolve(dir, 'actionable-proposals.json'), JSON.stringify(sets.actionable, null, 2))
+  writeFileSync(resolve(dir, 'unresolved-review.json'), JSON.stringify(sets.unresolved, null, 2))
+  writeFileSync(resolve(dir, 'dismissed-false-positives.json'), JSON.stringify(sets.dismissed, null, 2))
+  writeFileSync(resolve(dir, 'backlog.json'), JSON.stringify(report.backlog.slice(0, 40), null, 2))
 }
 
 const self = fileURLToPath(import.meta.url)

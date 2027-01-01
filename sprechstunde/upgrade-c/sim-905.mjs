@@ -112,7 +112,7 @@ export default visit({
         st('interpretation', 'tinea: Microscopy, culture, deep infection and systemic treatment', 'Ring, Kortison und neue Knoten passen dazu.',
           'Halka, kortizon ve yeni nodüller buna uyar.',
           'Ring, corticosteroid and new lumps fit this.')),
-      a('a02', 'incomplete', t('Bakterielle Follikulitis (Mehrere gerötete Knoten und Pusteln)', 'Bakteriyel folikülit (Birkaç kızarık nodül ve püstül)', 'Bacterial folliculitis (Several red nodules and pustules)'),
+      a('a02', 'incomplete', t('Bakterielle Follikulitis annehmen, weil Knoten und Pusteln gerötet sind', 'Nodül ve püstüller kızarık diye bakteriyel folikülit düşünmek', 'Assume bacterial folliculitis because the nodules and pustules are red'),
         st('interpretation', '', 'Der frühere Ring und die Schuppung sprechen dagegen.',
           'Önceki halka ve kepek buna karşıdır.',
           'The earlier ring and the scale argue against this.')),
@@ -138,7 +138,7 @@ export default visit({
         st('interpretation', '', 'Das behandelt die wahrscheinliche Ursache nicht.',
           'Bu olası nedeni tedavi etmez.',
           'This does not treat the likely cause.')),
-      a('a04', 'unsafe', t('Orales Terbinafin ohne Leberanamnese und ohne Probe beginnen (Mehrere gerötete Knoten und Pusteln)', 'Karaciğer öyküsü ve örnek olmadan ağızdan terbinafin başlamak (Birkaç kızarık nodül ve püstül)', 'Start oral terbinafine without liver history and without a sample'),
+      a('a04', 'unsafe', t('Orales Terbinafin ohne Leberanamnese und ohne Probe sofort beginnen', 'Karaciğer öyküsü ve örnek olmadan ağızdan terbinafini hemen başlamak', 'Start oral terbinafine at once without liver history and without a sample'),
         st('guideline', 'fiterb: 4.1–4.4 adult dose, liver disease, children not recommended', 'Vor Terbinafin gehören Leberanamnese und möglichst ein Erregernachweis dazu.',
           'Terbinafin öncesi karaciğer öyküsü ve mümkünse etken tanısı gerekir.',
           'Before terbinafine, liver history and preferably organism detection belong in the plan.'))
@@ -192,7 +192,7 @@ export default visit({
         st('conditional', 'tinea: Microscopy, culture, deep infection and systemic treatment', 'Nur wenn die Probe negativ bleibt.',
           'Yalnızca örnek negatif kalırsa.',
           'Only if the sample stays negative.')),
-      a('a04', 'unsafe', t('Terbinafin trotz bekannter Lebererkrankung geben (Mehrere gerötete Knoten und Pusteln)', 'Bilinen karaciğer hastalığına rağmen terbinafin vermek (Birkaç kızarık nodül ve püstül)', 'Give terbinafine despite known liver disease (Several red nodules and pustules)'),
+      a('a04', 'unsafe', t('Terbinafin trotz bekannter Lebererkrankung unverändert geben', 'Bilinen karaciğer hastalığına rağmen terbinafini değiştirmeden vermek', 'Give terbinafine unchanged despite known liver disease'),
         st('guideline', 'fiterb: 4.1–4.4 adult dose, liver disease, children not recommended', 'Bei chronischer oder akuter Lebererkrankung nicht empfohlen.',
           'Kronik veya akut karaciğer hastalığında önerilmez.',
           'Not recommended in chronic or acute liver disease.'))

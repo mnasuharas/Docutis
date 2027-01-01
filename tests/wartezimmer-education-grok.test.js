@@ -142,6 +142,38 @@ test('guessing baselines report random and heuristic rates without claiming vali
   assert.match(report.note, /not psychometric validation/)
 })
 
+test('corrected measurement scores exact sets and does not break length ties by option id', async () => {
+  const { measureVisits, scoreSelection, selectionsFor } = await import('../tools/wartezimmer-education/measure.mjs')
+  const v = visit()
+  const step = v.steps[0]
+  const exact = scoreSelection(step, [step.options[0]])
+  assert.equal(exact.exact, true)
+  assert.equal(exact.normalized, 1)
+  const miss = scoreSelection(step, [step.options[1]])
+  assert.equal(miss.exact, false)
+  assert.equal(miss.intersection, false)
+  step.options[1].label = label('Die Punkte mit einer Nadel öffnen')
+  step.options[2].label = label('Die Punkte mit einer Nadel öffnen')
+  const tied = selectionsFor(v, step, 'de', 'longest')
+  assert.ok(tied.length >= 1)
+  assert.equal(tied.every(picks => picks.length === 1), true)
+  const report = measureVisits([v])
+  assert.match(report.note, /Not psychometric validation/)
+  assert.ok(report.byLang.de.random.exact > 0)
+})
+
+test('actionable proposals never carry a null replacement', async () => {
+  const { readFileSync, existsSync } = require('node:fs')
+  const path = require('node:path').resolve('reports/wartezimmer-education/actionable-proposals.json')
+  if (!existsSync(path)) return
+  const rows = JSON.parse(readFileSync(path, 'utf8'))
+  assert.ok(rows.length > 0)
+  for (const row of rows) {
+    assert.ok(row.proposedReplacement && row.proposedReplacement.de && row.proposedReplacement.tr && row.proposedReplacement.en)
+    assert.ok(row.originalTextFingerprint)
+  }
+})
+
 test('auditor CLI modules stay isolated from shared runtime files', async () => {
   const { readFileSync } = require('node:fs')
   const src = readFileSync(require.resolve('../tools/wartezimmer-education/audit.mjs'), 'utf8')

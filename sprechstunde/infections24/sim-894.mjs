@@ -576,9 +576,9 @@ export default {
           id: "a02",
           grade: "unsafe",
           label: {
-            de: "Nur eine Pflegecreme geben und zurückschicken",
-            tr: "Yalnızca nemlendirici verip geri göndermek (Avuç içi ve ayak tabanı)",
-            en: "Give only a care cream and send her back"
+            de: "Nur eine Pflegecreme geben und die Patientin ohne Kontaktklärung zurückschicken",
+            tr: "Yalnızca nemlendirici verip temaslıları netleştirmeden hastayı geri göndermek",
+            en: "Give only a care cream and send her back without clarifying contacts"
           },
           why: {
             text: {
@@ -812,9 +812,9 @@ export default {
           id: "a03",
           grade: "unsafe",
           label: {
-            de: "Kontakte erst behandeln, wenn sie selbst Juckreiz haben",
-            tr: "Temaslıları ancak kendileri kaşınınca tedavi etmek",
-            en: "Treat contacts only once they itch themselves (Thick yellowish scale on palms)"
+            de: "Kontaktpersonen erst behandeln, wenn sie selbst Juckreiz entwickeln",
+            tr: "Temaslıları ancak kendilerinde kaşıntı başlayınca tedavi etmek",
+            en: "Treat contacts only after they themselves develop itch"
           },
           why: {
             text: {

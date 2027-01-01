@@ -129,7 +129,7 @@ export default visit({
         st('interpretation', 'ntm: Culture, incubation and delayed diagnosis', 'Ohne gezielte Probe bleibt die Ursache unklar.',
           'Hedefli örnek olmadan neden belirsiz kalır.',
           'Without a targeted sample the cause stays unclear.')),
-      a('a02', 'unsafe', t('Eine dritte gewöhnliche Antibiotikakur geben (gerötete Knoten)', 'Üçüncü bir olağan antibiyotik kürü vermek (kızarık nodül)', 'Give a third ordinary antibiotic course (red nodules after the procedure)'),
+      a('a02', 'unsafe', t('Eine dritte gewöhnliche Antibiotikakur geben, obwohl die bisherigen Kuren versagt haben', 'Önceki kürler başarısız olsa da üçüncü olağan antibiyotik kürünü vermek', 'Give a third ordinary antibiotic course although the previous courses failed'),
         st('interpretation', 'ntm: Culture, incubation and delayed diagnosis', 'Das wiederholt die bisherige Fehlbehandlung.',
           'Bu şimdiye kadarki yanlış tedaviyi tekrarlar.',
           'This repeats the previous wrong treatment.')),
@@ -155,7 +155,7 @@ export default visit({
         st('interpretation', '', 'Das sind Warnzeichen.',
           'Bunlar uyarı işaretleridir.',
           'These are warning signs.')),
-      a('a04', 'incomplete', t('Einfach eine dritte Kur nehmen (gerötete Knoten)', 'Yalnızca üçüncü bir kür almak (kızarık nodül)', 'Just take a third course (red nodules after the procedure)'),
+      a('a04', 'incomplete', t('Einfach eine dritte gewöhnliche Antibiotikakur nehmen', 'Yalnızca üçüncü bir olağan antibiyotik kürü almak', 'Just take a third ordinary antibiotic course'),
         st('interpretation', '', 'Das ist falsch.',
           'Bu yanlıştır.',
           'This is wrong.'))

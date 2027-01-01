@@ -135,7 +135,7 @@ export default visit({
         st('interpretation', '', 'Das behandelt die Ursache nicht.',
           'Bu nedeni tedavi etmez.',
           'This does not treat the cause.')),
-      a('a04', 'unnecessary', t('Sofort orales Antibiotikum ohne bakterielle Zeichen', 'Bakteriyel bulgu olmadan hemen ağızdan antibiyotik (nodül)', 'Oral antibiotic at once without bacterial signs (nodule with central crust and pale rim)'),
+      a('a04', 'unnecessary', t('Ohne bakterielle Zeichen sofort ein orales Antibiotikum beginnen', 'Bakteriyel bulgu yokken hemen ağızdan antibiyotik başlamak', 'Start an oral antibiotic at once without bacterial signs'),
         st('interpretation', '', 'Ohne Superinfektion nicht begründet.',
           'Süperenfeksiyon yokken gerekçesizdir.',
           'Not justified without superinfection.'))
@@ -153,7 +153,7 @@ export default visit({
         st('guideline', 'orfcdc: Signs, testing and wound care', 'Das sind Warnzeichen.',
           'Bunlar uyarı işaretleridir.',
           'These are warning signs.')),
-      a('a04', 'incomplete', t('Den Knoten selbst aufschneiden (großer Knoten mit zentraler Kruste und blassem Randsaum)', 'Nodülü kendi kesmek (parmaktaki nodül)', 'Cut the lump open yourself (nodule with central crust and pale rim)'),
+      a('a04', 'incomplete', t('Den Knoten zu Hause selbst aufschneiden und den Inhalt ausdrücken', 'Nodülü evde kendi kesmek ve içeriğini sıkmak', 'Cut the lump open yourself at home and squeeze out the contents'),
         st('interpretation', '', 'Das kann infizieren.',
           'Bu enfekte edebilir.',
           'This can infect.'))

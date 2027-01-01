@@ -149,7 +149,7 @@ export default visit({
         st('interpretation', 'mastc: Mastocytoma and Darier testing in young children', 'Dann muss die Abklärung erweitert werden.',
           'O zaman inceleme genişletilmelidir.',
           'Then the work-up must be widened.')),
-      a('a04', 'incomplete', t('Den Fleck täglich reiben, damit er sich gewöhnt', 'Alışsın diye lekeyi her gün ovmak (Tek sarı kahverengi hafif kabarık kösele yüzeyli plak)', 'Rub the patch daily so it gets used to it (Single tan slightly raised plaque with a leathery surface)'),
+      a('a04', 'incomplete', t('Den Fleck täglich reiben, damit sich die Haut daran gewöhnt', 'Deri alışsın ve ataklar azalsın diye lekeyi her gün ovmak', 'Rub the patch daily so the skin gets used to it'),
         st('interpretation', '', 'Das löst Schübe aus und kann gefährlich sein.',
           'Bu alevlenme başlatır ve tehlikeli olabilir.',
           'This triggers flares and can be dangerous.'))

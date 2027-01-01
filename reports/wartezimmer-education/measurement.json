@@ -1,0 +1,955 @@
+{
+  "note": "Runtime grading is per picked option, not a stored numeric score. Normalized score averages grade weights of the minimum required picks. Intersection is the Phase 1 metric and is not the application score. Ties use label length only, never option IDs. Not psychometric validation.",
+  "weights": {
+    "supported": 1,
+    "alternative": 0.7,
+    "conditional": 0.4,
+    "incomplete": 0.2,
+    "unnecessary": 0.1,
+    "unsafe": 0
+  },
+  "byLang": {
+    "de": {
+      "random": {
+        "items": 793,
+        "exact": 0.20733501471206392,
+        "normalized": 0.4643400588482545,
+        "partial": 0.46380832282471623,
+        "intersection": 0.31237915090374113
+      },
+      "longest": {
+        "items": 793,
+        "exact": 0.2538881883144178,
+        "normalized": 0.5083018074821333,
+        "partial": 0.51786464901219,
+        "intersection": 0.34089953762084907
+      },
+      "shortest": {
+        "items": 793,
+        "exact": 0.13703236654056325,
+        "normalized": 0.4087221521647711,
+        "partial": 0.4169819251786465,
+        "intersection": 0.24043715846994534
+      },
+      "first": {
+        "items": 793,
+        "exact": 0.201765447667087,
+        "normalized": 0.4524590163934396,
+        "partial": 0.44829760403530894,
+        "intersection": 0.30390920554854983
+      },
+      "cautious": {
+        "items": 793,
+        "exact": 0.2172971836906263,
+        "normalized": 0.47561370323665314,
+        "partial": 0.4777427490542245,
+        "intersection": 0.3236023539302228
+      }
+    },
+    "tr": {
+      "random": {
+        "items": 793,
+        "exact": 0.20733501471206392,
+        "normalized": 0.4643400588482545,
+        "partial": 0.46380832282471623,
+        "intersection": 0.31237915090374113
+      },
+      "longest": {
+        "items": 793,
+        "exact": 0.32492643968053797,
+        "normalized": 0.5753678015973077,
+        "partial": 0.5940521227406473,
+        "intersection": 0.4295922656578395
+      },
+      "shortest": {
+        "items": 793,
+        "exact": 0.10025220680958385,
+        "normalized": 0.3648802017654449,
+        "partial": 0.36790668348045397,
+        "intersection": 0.18915510718789408
+      },
+      "first": {
+        "items": 793,
+        "exact": 0.201765447667087,
+        "normalized": 0.4524590163934396,
+        "partial": 0.44829760403530894,
+        "intersection": 0.30390920554854983
+      },
+      "cautious": {
+        "items": 793,
+        "exact": 0.21290458175704077,
+        "normalized": 0.4850609499789818,
+        "partial": 0.49613282891971416,
+        "intersection": 0.31740226986128633
+      }
+    },
+    "en": {
+      "random": {
+        "items": 793,
+        "exact": 0.20733501471206392,
+        "normalized": 0.4643400588482545,
+        "partial": 0.46380832282471623,
+        "intersection": 0.31237915090374113
+      },
+      "longest": {
+        "items": 793,
+        "exact": 0.2646069777217318,
+        "normalized": 0.5182639764606962,
+        "partial": 0.5181799075241698,
+        "intersection": 0.36612021857923505
+      },
+      "shortest": {
+        "items": 793,
+        "exact": 0.11958806221101302,
+        "normalized": 0.3987389659520768,
+        "partial": 0.40668348045397223,
+        "intersection": 0.2173182009247583
+      },
+      "first": {
+        "items": 793,
+        "exact": 0.201765447667087,
+        "normalized": 0.4524590163934396,
+        "partial": 0.44829760403530894,
+        "intersection": 0.30390920554854983
+      },
+      "cautious": {
+        "items": 793,
+        "exact": 0.2153215636822194,
+        "normalized": 0.4751176965111383,
+        "partial": 0.47772173182009237,
+        "intersection": 0.3220891130727197
+      }
+    }
+  },
+  "slices": {
+    "single": {
+      "random": {
+        "items": 1578,
+        "exact": 0.2470532319391635,
+        "normalized": 0.4240747782002526,
+        "partial": 0.411787072243346,
+        "intersection": 0.2470532319391635
+      },
+      "longest": {
+        "items": 1578,
+        "exact": 0.3518166455428813,
+        "normalized": 0.5388572032108164,
+        "partial": 0.5429869032530629,
+        "intersection": 0.3518166455428813
+      },
+      "shortest": {
+        "items": 1578,
+        "exact": 0.14121250528094637,
+        "normalized": 0.3332910857625651,
+        "partial": 0.32509505703422054,
+        "intersection": 0.14121250528094637
+      },
+      "first": {
+        "items": 1578,
+        "exact": 0.23193916349809887,
+        "normalized": 0.4070342205323199,
+        "partial": 0.3973384030418251,
+        "intersection": 0.23193916349809887
+      },
+      "cautious": {
+        "items": 1578,
+        "exact": 0.25979087452471483,
+        "normalized": 0.44496725813265675,
+        "partial": 0.4407266582171525,
+        "intersection": 0.25979087452471483
+      }
+    },
+    "multi": {
+      "random": {
+        "items": 801,
+        "exact": 0.12908863920099875,
+        "normalized": 0.5436641697877644,
+        "partial": 0.5662921348314607,
+        "intersection": 0.4410736579275906
+      },
+      "longest": {
+        "items": 801,
+        "exact": 0.14190595089471492,
+        "normalized": 0.5243653766125662,
+        "partial": 0.5441115272575946,
+        "intersection": 0.43216812317935915
+      },
+      "shortest": {
+        "items": 801,
+        "exact": 0.0751144402829796,
+        "normalized": 0.5040366208905493,
+        "partial": 0.5392218060757387,
+        "intersection": 0.36225551394090716
+      },
+      "first": {
+        "items": 801,
+        "exact": 0.14232209737827714,
+        "normalized": 0.5419475655430683,
+        "partial": 0.548689138576779,
+        "intersection": 0.44569288389513106
+      },
+      "cautious": {
+        "items": 801,
+        "exact": 0.12727840199750312,
+        "normalized": 0.5448501872659165,
+        "partial": 0.5688514357053681,
+        "intersection": 0.44167707032875575
+      }
+    },
+    "owned": {
+      "random": {
+        "items": 450,
+        "exact": 0.20833333333333334,
+        "normalized": 0.468833333333334,
+        "partial": 0.465,
+        "intersection": 0.37166666666666665
+      },
+      "longest": {
+        "items": 450,
+        "exact": 0.3055555555555556,
+        "normalized": 0.578555555555554,
+        "partial": 0.6727777777777778,
+        "intersection": 0.46555555555555556
+      },
+      "shortest": {
+        "items": 450,
+        "exact": 0.023333333333333334,
+        "normalized": 0.3195555555555561,
+        "partial": 0.22722222222222221,
+        "intersection": 0.18333333333333332
+      },
+      "first": {
+        "items": 450,
+        "exact": 0.23333333333333334,
+        "normalized": 0.47266666666666596,
+        "partial": 0.45666666666666667,
+        "intersection": 0.3933333333333333
+      },
+      "cautious": {
+        "items": 450,
+        "exact": 0.23166666666666666,
+        "normalized": 0.4902037037037045,
+        "partial": 0.48851851851851863,
+        "intersection": 0.395
+      }
+    },
+    "other": {
+      "random": {
+        "items": 1929,
+        "exact": 0.20710212545360293,
+        "normalized": 0.4632918610679129,
+        "partial": 0.4635303265940903,
+        "intersection": 0.2985484707102124
+      },
+      "longest": {
+        "items": 1929,
+        "exact": 0.2754449628477622,
+        "normalized": 0.5235787109037546,
+        "partial": 0.5131760843269396,
+        "intersection": 0.3586486953516502
+      },
+      "shortest": {
+        "items": 1929,
+        "exact": 0.14126490409538622,
+        "normalized": 0.40739588733368454,
+        "partial": 0.43684119578365305,
+        "intersection": 0.22317262830482112
+      },
+      "first": {
+        "items": 1929,
+        "exact": 0.19440124416796267,
+        "normalized": 0.4477449455676575,
+        "partial": 0.4463452566096423,
+        "intersection": 0.28304821150855364
+      },
+      "cautious": {
+        "items": 1929,
+        "exact": 0.21132711249352,
+        "normalized": 0.4758899256955264,
+        "partial": 0.4827803697943668,
+        "intersection": 0.3037757041645065
+      }
+    }
+  },
+  "byKind": {
+    "differential": {
+      "random": {
+        "items": 543,
+        "exact": 0.2241252302025783,
+        "normalized": 0.45949355432780636,
+        "partial": 0.4962246777163903,
+        "intersection": 0.2843462246777164
+      },
+      "longest": {
+        "items": 543,
+        "exact": 0.13535911602209943,
+        "normalized": 0.39088397790055296,
+        "partial": 0.43278084714548803,
+        "intersection": 0.1887661141804788
+      },
+      "shortest": {
+        "items": 543,
+        "exact": 0.1227747084100675,
+        "normalized": 0.3822897483118465,
+        "partial": 0.4441375076734193,
+        "intersection": 0.17618170656844692
+      },
+      "first": {
+        "items": 543,
+        "exact": 0.20994475138121546,
+        "normalized": 0.4497237569060764,
+        "partial": 0.4723756906077348,
+        "intersection": 0.27624309392265195
+      },
+      "cautious": {
+        "items": 543,
+        "exact": 0.2268876611418048,
+        "normalized": 0.4617034990791875,
+        "partial": 0.4989871086556168,
+        "intersection": 0.28710865561694293
+      }
+    },
+    "management": {
+      "random": {
+        "items": 855,
+        "exact": 0.22625730994152046,
+        "normalized": 0.43859649122806765,
+        "partial": 0.45929824561403515,
+        "intersection": 0.2641520467836258
+      },
+      "longest": {
+        "items": 855,
+        "exact": 0.39454191033138397,
+        "normalized": 0.5611500974658854,
+        "partial": 0.5651072124756336,
+        "intersection": 0.41968810916179333
+      },
+      "shortest": {
+        "items": 855,
+        "exact": 0.11325536062378166,
+        "normalized": 0.36187134502923496,
+        "partial": 0.4114035087719298,
+        "intersection": 0.15243664717348926
+      },
+      "first": {
+        "items": 855,
+        "exact": 0.2,
+        "normalized": 0.42736842105262784,
+        "partial": 0.4631578947368421,
+        "intersection": 0.24561403508771928
+      },
+      "cautious": {
+        "items": 855,
+        "exact": 0.24912280701754383,
+        "normalized": 0.4597758284600368,
+        "partial": 0.48358674463937623,
+        "intersection": 0.28643274853801176
+      }
+    },
+    "counselling": {
+      "random": {
+        "items": 387,
+        "exact": 0.11046511627906977,
+        "normalized": 0.5626873385012938,
+        "partial": 0.48863049095607236,
+        "intersection": 0.512015503875969
+      },
+      "longest": {
+        "items": 387,
+        "exact": 0.18733850129198967,
+        "normalized": 0.58346253229974,
+        "partial": 0.49806201550387597,
+        "intersection": 0.5852713178294574
+      },
+      "shortest": {
+        "items": 387,
+        "exact": 0.0710594315245478,
+        "normalized": 0.5425925925925915,
+        "partial": 0.46770025839793283,
+        "intersection": 0.43410852713178294
+      },
+      "first": {
+        "items": 387,
+        "exact": 0.11627906976744186,
+        "normalized": 0.5410852713178285,
+        "partial": 0.45348837209302323,
+        "intersection": 0.4806201550387597
+      },
+      "cautious": {
+        "items": 387,
+        "exact": 0.1103359173126615,
+        "normalized": 0.576175710594317,
+        "partial": 0.5103359173126616,
+        "intersection": 0.5199827734711455
+      }
+    },
+    "followup": {
+      "random": {
+        "items": 462,
+        "exact": 0.22272727272727275,
+        "normalized": 0.461655844155844,
+        "partial": 0.4467532467532468,
+        "intersection": 0.2863636363636364
+      },
+      "longest": {
+        "items": 462,
+        "exact": 0.2878787878787879,
+        "normalized": 0.6242424242424227,
+        "partial": 0.6975108225108225,
+        "intersection": 0.3484848484848485
+      },
+      "shortest": {
+        "items": 462,
+        "exact": 0.15043290043290045,
+        "normalized": 0.35010822510822265,
+        "partial": 0.28354978354978355,
+        "intersection": 0.20887445887445888
+      },
+      "first": {
+        "items": 462,
+        "exact": 0.24025974025974026,
+        "normalized": 0.4506493506493495,
+        "partial": 0.4253246753246753,
+        "intersection": 0.2987012987012987
+      },
+      "cautious": {
+        "items": 462,
+        "exact": 0.21482683982683984,
+        "normalized": 0.4794696969696971,
+        "partial": 0.4806277056277056,
+        "intersection": 0.27694805194805194
+      }
+    },
+    "urgency": {
+      "random": {
+        "items": 132,
+        "exact": 0.24583333333333335,
+        "normalized": 0.3720833333333333,
+        "partial": 0.3465909090909091,
+        "intersection": 0.24583333333333335
+      },
+      "longest": {
+        "items": 132,
+        "exact": 0.3977272727272727,
+        "normalized": 0.4856060606060611,
+        "partial": 0.45075757575757575,
+        "intersection": 0.3977272727272727
+      },
+      "shortest": {
+        "items": 132,
+        "exact": 0.17045454545454544,
+        "normalized": 0.3102272727272731,
+        "partial": 0.30303030303030304,
+        "intersection": 0.17045454545454544
+      },
+      "first": {
+        "items": 132,
+        "exact": 0.29545454545454547,
+        "normalized": 0.3727272727272731,
+        "partial": 0.3181818181818182,
+        "intersection": 0.29545454545454547
+      },
+      "cautious": {
+        "items": 132,
+        "exact": 0.2556818181818182,
+        "normalized": 0.3808712121212122,
+        "partial": 0.35719696969696973,
+        "intersection": 0.2556818181818182
+      }
+    }
+  },
+  "byPackage": {
+    "simulations": {
+      "random": {
+        "items": 207,
+        "exact": 0.15169082125603867,
+        "normalized": 0.46451690821255986,
+        "partial": 0.452898550724638,
+        "intersection": 0.3647342995169088
+      },
+      "longest": {
+        "items": 207,
+        "exact": 0.4235104669887278,
+        "normalized": 0.7370370370370372,
+        "partial": 0.7491948470209339,
+        "intersection": 0.6698872785829308
+      },
+      "shortest": {
+        "items": 207,
+        "exact": 0.001610305958132045,
+        "normalized": 0.2695652173913048,
+        "partial": 0.22584541062801936,
+        "intersection": 0.1537842190016103
+      },
+      "first": {
+        "items": 207,
+        "exact": 0.15942028985507245,
+        "normalized": 0.4782608695652175,
+        "partial": 0.5072463768115942,
+        "intersection": 0.391304347826087
+      },
+      "cautious": {
+        "items": 207,
+        "exact": 0.1572463768115942,
+        "normalized": 0.48343800322061126,
+        "partial": 0.4827697262479874,
+        "intersection": 0.3733494363929152
+      }
+    },
+    "upgrade-a": {
+      "random": {
+        "items": 315,
+        "exact": 0.1558730158730159,
+        "normalized": 0.4915238095238092,
+        "partial": 0.47999999999999987,
+        "intersection": 0.3546031746031751
+      },
+      "longest": {
+        "items": 315,
+        "exact": 0.08412698412698413,
+        "normalized": 0.3365079365079375,
+        "partial": 0.2619047619047619,
+        "intersection": 0.19206349206349208
+      },
+      "shortest": {
+        "items": 315,
+        "exact": 0.23809523809523808,
+        "normalized": 0.641746031746031,
+        "partial": 0.7103174603174603,
+        "intersection": 0.49047619047619045
+      },
+      "first": {
+        "items": 315,
+        "exact": 0.1523809523809524,
+        "normalized": 0.4876190476190476,
+        "partial": 0.4857142857142857,
+        "intersection": 0.3619047619047619
+      },
+      "cautious": {
+        "items": 315,
+        "exact": 0.15507936507936512,
+        "normalized": 0.49131746031745993,
+        "partial": 0.4806349206349206,
+        "intersection": 0.3547619047619051
+      }
+    },
+    "common": {
+      "random": {
+        "items": 288,
+        "exact": 0.25,
+        "normalized": 0.46875,
+        "partial": 0.4375,
+        "intersection": 0.25
+      },
+      "longest": {
+        "items": 288,
+        "exact": 0.06597222222222222,
+        "normalized": 0.39687500000000164,
+        "partial": 0.3541666666666667,
+        "intersection": 0.06597222222222222
+      },
+      "shortest": {
+        "items": 288,
+        "exact": 0.3940972222222222,
+        "normalized": 0.5496527777777775,
+        "partial": 0.5225694444444444,
+        "intersection": 0.3940972222222222
+      },
+      "first": {
+        "items": 288,
+        "exact": 0.16666666666666666,
+        "normalized": 0.3947916666666678,
+        "partial": 0.3645833333333333,
+        "intersection": 0.16666666666666666
+      },
+      "cautious": {
+        "items": 288,
+        "exact": 0.2361111111111111,
+        "normalized": 0.49375000000000024,
+        "partial": 0.4861111111111111,
+        "intersection": 0.2361111111111111
+      }
+    },
+    "rare": {
+      "random": {
+        "items": 162,
+        "exact": 0.2361111111111111,
+        "normalized": 0.4640740740740742,
+        "partial": 0.5583333333333333,
+        "intersection": 0.26203703703703707
+      },
+      "longest": {
+        "items": 162,
+        "exact": 0.5277777777777778,
+        "normalized": 0.7206790123456798,
+        "partial": 0.8024691358024691,
+        "intersection": 0.5833333333333334
+      },
+      "shortest": {
+        "items": 162,
+        "exact": 0.037037037037037035,
+        "normalized": 0.3160493827160495,
+        "partial": 0.4845679012345679,
+        "intersection": 0.043209876543209874
+      },
+      "first": {
+        "items": 162,
+        "exact": 0.2037037037037037,
+        "normalized": 0.47037037037037116,
+        "partial": 0.5555555555555556,
+        "intersection": 0.24074074074074073
+      },
+      "cautious": {
+        "items": 162,
+        "exact": 0.2330246913580247,
+        "normalized": 0.45712962962962966,
+        "partial": 0.5459876543209877,
+        "intersection": 0.25895061728395063
+      }
+    },
+    "upgrade-b": {
+      "random": {
+        "items": 360,
+        "exact": 0.19930555555555557,
+        "normalized": 0.4585416666666662,
+        "partial": 0.4375,
+        "intersection": 0.30902777777777773
+      },
+      "longest": {
+        "items": 360,
+        "exact": 0.30185185185185187,
+        "normalized": 0.5400462962962946,
+        "partial": 0.5259259259259259,
+        "intersection": 0.4143518518518518
+      },
+      "shortest": {
+        "items": 360,
+        "exact": 0.0712962962962963,
+        "normalized": 0.33773148148148285,
+        "partial": 0.3199074074074074,
+        "intersection": 0.15046296296296297
+      },
+      "first": {
+        "items": 360,
+        "exact": 0.18333333333333332,
+        "normalized": 0.4333333333333332,
+        "partial": 0.4041666666666667,
+        "intersection": 0.275
+      },
+      "cautious": {
+        "items": 360,
+        "exact": 0.21388888888888888,
+        "normalized": 0.46937499999999927,
+        "partial": 0.44930555555555557,
+        "intersection": 0.3222222222222222
+      }
+    },
+    "primary24": {
+      "random": {
+        "items": 78,
+        "exact": 0.25,
+        "normalized": 0.42884615384615377,
+        "partial": 0.3942307692307692,
+        "intersection": 0.25
+      },
+      "longest": {
+        "items": 78,
+        "exact": 0.11538461538461539,
+        "normalized": 0.44743589743589735,
+        "partial": 0.46794871794871795,
+        "intersection": 0.11538461538461539
+      },
+      "shortest": {
+        "items": 78,
+        "exact": 0.28205128205128205,
+        "normalized": 0.42435897435897413,
+        "partial": 0.38461538461538464,
+        "intersection": 0.28205128205128205
+      },
+      "first": {
+        "items": 78,
+        "exact": 0.2692307692307692,
+        "normalized": 0.39230769230769214,
+        "partial": 0.3076923076923077,
+        "intersection": 0.2692307692307692
+      },
+      "cautious": {
+        "items": 78,
+        "exact": 0.26282051282051283,
+        "normalized": 0.4567307692307692,
+        "partial": 0.4423076923076923,
+        "intersection": 0.26282051282051283
+      }
+    },
+    "upgrade-c": {
+      "random": {
+        "items": 360,
+        "exact": 0.19791666666666666,
+        "normalized": 0.49645833333333306,
+        "partial": 0.4979166666666667,
+        "intersection": 0.40208333333333335
+      },
+      "longest": {
+        "items": 360,
+        "exact": 0.2638888888888889,
+        "normalized": 0.5915277777777768,
+        "partial": 0.70625,
+        "intersection": 0.4638888888888889
+      },
+      "shortest": {
+        "items": 360,
+        "exact": 0.019444444444444445,
+        "normalized": 0.3481944444444455,
+        "partial": 0.2590277777777778,
+        "intersection": 0.21944444444444444
+      },
+      "first": {
+        "items": 360,
+        "exact": 0.225,
+        "normalized": 0.4891666666666662,
+        "partial": 0.4708333333333333,
+        "intersection": 0.425
+      },
+      "cautious": {
+        "items": 360,
+        "exact": 0.22291666666666668,
+        "normalized": 0.5196990740740741,
+        "partial": 0.5231481481481483,
+        "intersection": 0.4270833333333333
+      }
+    },
+    "oncology20": {
+      "random": {
+        "items": 234,
+        "exact": 0.19764957264957264,
+        "normalized": 0.4753205128205132,
+        "partial": 0.5064102564102564,
+        "intersection": 0.3087606837606838
+      },
+      "longest": {
+        "items": 234,
+        "exact": 0.16666666666666666,
+        "normalized": 0.42542735042735097,
+        "partial": 0.4337606837606838,
+        "intersection": 0.2777777777777778
+      },
+      "shortest": {
+        "items": 234,
+        "exact": 0.0641025641025641,
+        "normalized": 0.34316239316239355,
+        "partial": 0.4017094017094017,
+        "intersection": 0.1388888888888889
+      },
+      "first": {
+        "items": 234,
+        "exact": 0.21794871794871795,
+        "normalized": 0.47051282051282134,
+        "partial": 0.4935897435897436,
+        "intersection": 0.2948717948717949
+      },
+      "cautious": {
+        "items": 234,
+        "exact": 0.20619658119658119,
+        "normalized": 0.49433760683760725,
+        "partial": 0.530982905982906,
+        "intersection": 0.32371794871794873
+      }
+    },
+    "systemic20": {
+      "random": {
+        "items": 285,
+        "exact": 0.25,
+        "normalized": 0.4307894736842114,
+        "partial": 0.4421052631578947,
+        "intersection": 0.25
+      },
+      "longest": {
+        "items": 285,
+        "exact": 0.5473684210526316,
+        "normalized": 0.6719298245614032,
+        "partial": 0.6771929824561403,
+        "intersection": 0.5473684210526316
+      },
+      "shortest": {
+        "items": 285,
+        "exact": 0.05263157894736842,
+        "normalized": 0.29274853801169687,
+        "partial": 0.3649122807017544,
+        "intersection": 0.05263157894736842
+      },
+      "first": {
+        "items": 285,
+        "exact": 0.2631578947368421,
+        "normalized": 0.43684210526315936,
+        "partial": 0.43157894736842106,
+        "intersection": 0.2631578947368421
+      },
+      "cautious": {
+        "items": 285,
+        "exact": 0.26228070175438595,
+        "normalized": 0.44429824561403597,
+        "partial": 0.45964912280701753,
+        "intersection": 0.26228070175438595
+      }
+    },
+    "infections24": {
+      "random": {
+        "items": 90,
+        "exact": 0.25,
+        "normalized": 0.358333333333333,
+        "partial": 0.3333333333333333,
+        "intersection": 0.25
+      },
+      "longest": {
+        "items": 90,
+        "exact": 0.4722222222222222,
+        "normalized": 0.5266666666666666,
+        "partial": 0.5388888888888889,
+        "intersection": 0.4722222222222222
+      },
+      "shortest": {
+        "items": 90,
+        "exact": 0.03888888888888889,
+        "normalized": 0.2049999999999998,
+        "partial": 0.1,
+        "intersection": 0.03888888888888889
+      },
+      "first": {
+        "items": 90,
+        "exact": 0.26666666666666666,
+        "normalized": 0.4066666666666665,
+        "partial": 0.4,
+        "intersection": 0.26666666666666666
+      },
+      "cautious": {
+        "items": 90,
+        "exact": 0.26666666666666666,
+        "normalized": 0.37222222222222184,
+        "partial": 0.35,
+        "intersection": 0.26666666666666666
+      }
+    }
+  },
+  "clusteredLongestExact": {
+    "consultations": 175,
+    "mean": 0.2760052910052907,
+    "low": 0.24283530235514558,
+    "high": 0.3091752796554358
+  },
+  "clusteredRandomExact": {
+    "consultations": 175,
+    "mean": 0.2106222222222224,
+    "low": 0.20348655135454274,
+    "high": 0.21775789308990207
+  },
+  "topGuessable": [
+    {
+      "caseId": "sim-004",
+      "step": "d04",
+      "kind": "counselling",
+      "lang": "tr",
+      "longestExact": 1,
+      "longestNormalized": 1,
+      "randomExact": 0.06666666666666667
+    },
+    {
+      "caseId": "sim-005",
+      "step": "d01",
+      "kind": "differential",
+      "lang": "tr",
+      "longestExact": 1,
+      "longestNormalized": 1,
+      "randomExact": 0.06666666666666667
+    },
+    {
+      "caseId": "sim-007",
+      "step": "d04",
+      "kind": "counselling",
+      "lang": "tr",
+      "longestExact": 1,
+      "longestNormalized": 1,
+      "randomExact": 0.1
+    },
+    {
+      "caseId": "sim-003",
+      "step": "d02",
+      "kind": "management",
+      "lang": "tr",
+      "longestExact": 1,
+      "longestNormalized": 1,
+      "randomExact": 0.16666666666666666
+    },
+    {
+      "caseId": "sim-009",
+      "step": "d05",
+      "kind": "management",
+      "lang": "tr",
+      "longestExact": 1,
+      "longestNormalized": 1,
+      "randomExact": 0.16666666666666666
+    },
+    {
+      "caseId": "sim-010",
+      "step": "d03",
+      "kind": "differential",
+      "lang": "tr",
+      "longestExact": 1,
+      "longestNormalized": 1,
+      "randomExact": 0.16666666666666666
+    },
+    {
+      "caseId": "sim-011",
+      "step": "d02",
+      "kind": "management",
+      "lang": "tr",
+      "longestExact": 1,
+      "longestNormalized": 1,
+      "randomExact": 0.16666666666666666
+    },
+    {
+      "caseId": "sim-012",
+      "step": "d02",
+      "kind": "management",
+      "lang": "tr",
+      "longestExact": 1,
+      "longestNormalized": 1,
+      "randomExact": 0.16666666666666666
+    },
+    {
+      "caseId": "sim-012",
+      "step": "d05",
+      "kind": "urgency",
+      "lang": "tr",
+      "longestExact": 1,
+      "longestNormalized": 1,
+      "randomExact": 0.16666666666666666
+    },
+    {
+      "caseId": "sim-005",
+      "step": "d02",
+      "kind": "management",
+      "lang": "tr",
+      "longestExact": 1,
+      "longestNormalized": 1,
+      "randomExact": 0.2
+    },
+    {
+      "caseId": "sim-005",
+      "step": "d05",
+      "kind": "management",
+      "lang": "tr",
+      "longestExact": 1,
+      "longestNormalized": 1,
+      "randomExact": 0.2
+    },
+    {
+      "caseId": "sim-007",
+      "step": "d02",
+      "kind": "differential",
+      "lang": "tr",
+      "longestExact": 1,
+      "longestNormalized": 1,
+      "randomExact": 0.2
+    }
+  ]
+}

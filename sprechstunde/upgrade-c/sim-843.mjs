@@ -148,7 +148,7 @@ export default visit({
         st('interpretation', '', 'Ein pauschales Verbot ohne Warnzeichen ist hier nicht begründet.',
           'Uyarı işareti yokken toptan yasak burada gerekçesizdir.',
           'A blanket ban without warning signs is not justified here.')),
-      a('a04', 'incomplete', t('Den ganzen Haushalt vorsorglich mitbehandeln (Symmetrische gleichartige rote Papeln an Wangen)', 'Tüm ev halkını önlem olarak tedavi etmek (Yanak)', 'Treat the whole household as a precaution (Symmetric uniform red papules on cheeks)'),
+      a('a04', 'incomplete', t('Den ganzen Haushalt vorsorglich mitbehandeln, obwohl kein Milbenhinweis besteht', 'Akar ipucu yokken tüm ev halkını önlem olarak tedavi etmek', 'Treat the whole household as a precaution although there is no mite clue'),
         st('interpretation', 'scab: Klinik, Juckreiz und Übertragung', 'Ohne Hinweis auf Milben nicht begründet.',
           'Akar işareti yokken gerekçesizdir.',
           'Not justified without signs of mites.'))

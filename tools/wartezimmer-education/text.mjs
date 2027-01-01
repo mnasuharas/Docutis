@@ -37,15 +37,21 @@ export const CAUTIOUS = {
 }
 
 export const NEGATION = {
-  de: /\b(nicht|kein\w*|ohne|weder|nie)\b/i,
-  tr: /(değil|yok|olmadan|hiç|asla|m[ıiuü]yor|bilmiyorum|kullanmad|sürmedi)/i,
-  en: /\b(not|no|neither|nor|without|never)\b|n't\b/i
+  de: /\b(nicht|kein\w*|ohne|weder|nie|niemals)\b/i,
+  tr: /(değil|yok|olmadan|olmaksızın|hiç|asla|m[ıiuü]yor|m[ae]d[ıi]|m[ae]z|mamak|memek|madan|meden|bilmiyorum|kullanmad|sürmedi|yapmamak|etmemek)/i,
+  en: /\b(not|no|neither|nor|without|never|none)\b|n't\b/i
 }
 
 export const URGENT = {
-  de: /\b(sofort|notfall|unverzüglich|stationär)\b/i,
-  tr: /\b(hemen|acil|derhal|yatış)\b/i,
-  en: /\b(immediately|emergency|at once|admit)\b/i
+  de: /\b(sofort|notfall|unverzüglich|noch heute|stationär|notaufnahme)\b/i,
+  tr: /\b(hemen|acil|derhal|bugün yatır|acil servis)\b/i,
+  en: /\b(immediately|emergency|at once|same day|admit|emergency department)\b/i
+}
+
+export function fingerprint(text) {
+  let h = 2166136261
+  for (const c of String(text)) h = Math.imul(h ^ c.charCodeAt(0), 16777619)
+  return (h >>> 0).toString(16).padStart(8, '0')
 }
 
 export function tokens(text) {

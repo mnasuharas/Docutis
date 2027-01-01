@@ -111,7 +111,7 @@ export default visit({
         st('interpretation', 'ac: Antibiotic duration and combination therapy', 'Dazu würden Komedonen gehören, Juckreiz wäre untypisch.',
           'Bunun için komedon gerekirdi, kaşıntı atipik olurdu.',
           'This would need comedones, itch would be atypical.')),
-      a('a03', 'incomplete', t('Bakterielle Follikulitis (Zahlreiche gleichförmige follikuläre Papeln und Pusteln)', 'Bakteriyel folikülit (Çok sayıda birbirinin aynı foliküler papül ve püstül)', 'Bacterial folliculitis (Numerous uniform follicular papules and pustules)'),
+      a('a03', 'incomplete', t('Bakterielle Follikulitis annehmen, obwohl die Papeln gleichförmig jucken', 'Papüller birbirinin aynı ve kaşıntılı olsa da bakteriyel folikülit düşünmek', 'Assume bacterial folliculitis although the papules are uniform and itchy'),
         st('interpretation', '', 'Dazu würde eher Schmerz gehören, und Antibiotika hätten eher geholfen.',
           'Bunun için daha çok ağrı gerekirdi ve antibiyotikler daha çok işe yarardı.',
           'This would need more pain, and antibiotics would more often have helped.')),
@@ -133,7 +133,7 @@ export default visit({
         st('interpretation', '', 'Das allein reicht nicht.',
           'Bu tek başına yetmez.',
           'This alone is not enough.')),
-      a('a04', 'incomplete', t('Eine Aknecreme mit Retinoid geben (Zahlreiche gleichförmige follikuläre Papeln und Pusteln)', 'Retinoidli akne kremi vermek (Çok sayıda birbirinin aynı foliküler papül ve püstül)', 'Give an acne cream with retinoid (Numerous uniform follicular papules and pustules)'),
+      a('a04', 'incomplete', t('Eine Aknecreme mit Retinoid geben, obwohl keine Komedonen im Vordergrund stehen', 'Komedon ön planda değilken ve kaşıntı varken retinoidli akne kremi vermek', 'Give an acne cream with retinoid although comedones are not the main finding'),
         st('interpretation', 'ac: Antibiotic duration and combination therapy', 'Ohne Komedonen und bei Juckreiz nicht der erste Schritt.',
           'Komedon yokken ve kaşıntı varken ilk adım değildir.',
           'Without comedones and with itch this is not the first step.'))
@@ -151,7 +151,7 @@ export default visit({
         st('interpretation', 'mf: Case and diagnosis', 'Rückfälle sind häufig.',
           'Nüksler sıktır.',
           'Relapses are common.')),
-      a('a04', 'incomplete', t('Ein stärkeres Antibiotikum sei die Lösung (Zahlreiche gleichförmige follikuläre Papeln und Pusteln)', 'Daha güçlü antibiyotiğin çözüm olduğunu söylemek', 'Say a stronger antibiotic is the solution (Numerous uniform follicular papules and pustules)'),
+      a('a04', 'incomplete', t('Sagen, ein stärkeres Antibiotikum sei jetzt die Lösung', 'Daha güçlü bir antibiyotiğin şimdi çözüm olduğunu söylemek', 'Say that a stronger antibiotic is now the solution'),
         st('interpretation', '', 'Das ist falsch.',
           'Bu yanlıştır.',
           'This is wrong.'))

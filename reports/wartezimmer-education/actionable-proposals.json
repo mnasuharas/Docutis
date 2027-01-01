@@ -1,0 +1,1442 @@
+[
+  {
+    "caseId": "sim-721",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
+    "proposedReplacement": {
+      "de": "Die Angabe „Ich kratze mich nachts blutig. Selbst die neue Creme hilft nicht“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
+      "tr": "„Gece kaşımaktan kanatıyorum. Yeni krem de işe yaramıyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
+      "en": "Dismiss “I scratch until I bleed at night. Even the new cream fails” as nonspecific irritation without a working diagnosis"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Atopische Dermatitis, Pflanzenkontaktallergie and Skabies.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bbc59bfa"
+  },
+  {
+    "caseId": "sim-721",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d03.options.a03.label",
+    "originalText": "Die bisherige Anwendung reicht als Erklärung. Wir entscheiden über weitere Maßnahmen beim nächsten Termin. | Önceki uygulama durumu açıklıyor. Bundan sonraki adımları bir sonraki görüşmede kararlaştıralım. | Your previous treatment explains the situation. We can decide on further measures at your next appointment.",
+    "proposedReplacement": {
+      "de": "Die nächsten Schritte auf den nächsten Routinetermin verschieben und heute keine Warnzeichen festlegen",
+      "tr": "Sonraki adımları bir sonraki rutin kontrole bırakmak ve bugün uyarı işareti belirlememek",
+      "en": "Defer the next steps to the next routine appointment and set no warning signs today"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "This closing option is shared across several common visits. The replacement remains incomplete because it postpones decisions and omits a safety net.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "0fd662ad"
+  },
+  {
+    "caseId": "sim-721",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d02.options.a04.label",
+    "originalText": "Nur den bisherigen Versuch verlängern und auf spontane Besserung warten | Yalnızca önceki uygulamayı uzatıp kendiliğinden düzelmesini bekle | Continue the previous approach alone while awaiting spontaneous improvement",
+    "proposedReplacement": {
+      "de": "Die bisherige Anwendung unverändert fortsetzen und erst bei ausbleibender Besserung neu entscheiden",
+      "tr": "Önceki uygulamayı değiştirmeden sürdürmek ve ancak düzelme olmazsa yeniden karar vermek",
+      "en": "Continue the previous application unchanged and decide again only if improvement fails"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared delay option is recycled across unrelated diseases. The replacement remains an incomplete plan: it continues the previous application without checking amount, adherence or warning signs.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "cd7d8db5"
+  },
+  {
+    "caseId": "sim-722",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
+    "proposedReplacement": {
+      "de": "Die Angabe „Kaum trage ich etwas Dunkles, sind die Schultern wieder weiß“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
+      "tr": "„Koyu renk giyince omuzlarım hemen bembeyaz oluyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
+      "en": "Dismiss “My shoulders turn white whenever I wear dark clothes” as nonspecific irritation without a working diagnosis"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Seborrhoisches Ekzem, Kopfhautpsoriasis and Tinea capitis.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bbc59bfa"
+  },
+  {
+    "caseId": "sim-722",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d03.options.a03.label",
+    "originalText": "Die bisherige Anwendung reicht als Erklärung. Wir entscheiden über weitere Maßnahmen beim nächsten Termin. | Önceki uygulama durumu açıklıyor. Bundan sonraki adımları bir sonraki görüşmede kararlaştıralım. | Your previous treatment explains the situation. We can decide on further measures at your next appointment.",
+    "proposedReplacement": {
+      "de": "Die nächsten Schritte auf den nächsten Routinetermin verschieben und heute keine Warnzeichen festlegen",
+      "tr": "Sonraki adımları bir sonraki rutin kontrole bırakmak ve bugün uyarı işareti belirlememek",
+      "en": "Defer the next steps to the next routine appointment and set no warning signs today"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "This closing option is shared across several common visits. The replacement remains incomplete because it postpones decisions and omits a safety net.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "0fd662ad"
+  },
+  {
+    "caseId": "sim-722",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d02.options.a04.label",
+    "originalText": "Nur den bisherigen Versuch verlängern und auf spontane Besserung warten | Yalnızca önceki uygulamayı uzatıp kendiliğinden düzelmesini bekle | Continue the previous approach alone while awaiting spontaneous improvement",
+    "proposedReplacement": {
+      "de": "Die bisherige Anwendung unverändert fortsetzen und erst bei ausbleibender Besserung neu entscheiden",
+      "tr": "Önceki uygulamayı değiştirmeden sürdürmek ve ancak düzelme olmazsa yeniden karar vermek",
+      "en": "Continue the previous application unchanged and decide again only if improvement fails"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared delay option is recycled across unrelated diseases. The replacement remains an incomplete plan: it continues the previous application without checking amount, adherence or warning signs.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "cd7d8db5"
+  },
+  {
+    "caseId": "sim-723",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
+    "proposedReplacement": {
+      "de": "Die Angabe „Seit Wochen brennt die Haut um meinen Mund, vor allem nach dem Schminken“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
+      "tr": "„Haftalardır ağzımın çevresi yanıyor, özellikle makyajdan sonra“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
+      "en": "Dismiss “The skin around my mouth has burned for weeks, especially after makeup” as nonspecific irritation without a working diagnosis"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Periorale Dermatitis, Acne vulgaris and Rosazea.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bbc59bfa"
+  },
+  {
+    "caseId": "sim-723",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d03.options.a03.label",
+    "originalText": "Die bisherige Anwendung reicht als Erklärung. Wir entscheiden über weitere Maßnahmen beim nächsten Termin. | Önceki uygulama durumu açıklıyor. Bundan sonraki adımları bir sonraki görüşmede kararlaştıralım. | Your previous treatment explains the situation. We can decide on further measures at your next appointment.",
+    "proposedReplacement": {
+      "de": "Die nächsten Schritte auf den nächsten Routinetermin verschieben und heute keine Warnzeichen festlegen",
+      "tr": "Sonraki adımları bir sonraki rutin kontrole bırakmak ve bugün uyarı işareti belirlememek",
+      "en": "Defer the next steps to the next routine appointment and set no warning signs today"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "This closing option is shared across several common visits. The replacement remains incomplete because it postpones decisions and omits a safety net.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "0fd662ad"
+  },
+  {
+    "caseId": "sim-723",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d02.options.a04.label",
+    "originalText": "Nur den bisherigen Versuch verlängern und auf spontane Besserung warten | Yalnızca önceki uygulamayı uzatıp kendiliğinden düzelmesini bekle | Continue the previous approach alone while awaiting spontaneous improvement",
+    "proposedReplacement": {
+      "de": "Die bisherige Anwendung unverändert fortsetzen und erst bei ausbleibender Besserung neu entscheiden",
+      "tr": "Önceki uygulamayı değiştirmeden sürdürmek ve ancak düzelme olmazsa yeniden karar vermek",
+      "en": "Continue the previous application unchanged and decide again only if improvement fails"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared delay option is recycled across unrelated diseases. The replacement remains an incomplete plan: it continues the previous application without checking amount, adherence or warning signs.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "cd7d8db5"
+  },
+  {
+    "caseId": "sim-724",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
+    "proposedReplacement": {
+      "de": "Die Angabe „Unter den Armen platzt immer wieder etwas auf. Das Hemd ist dann nass“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
+      "tr": "„Koltuk altımda sürekli bir şey patlıyor, gömleğim ıslanıyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
+      "en": "Dismiss “Lumps keep bursting under my arms and soaking my shirt” as nonspecific irritation without a working diagnosis"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Hidradenitis suppurativa, Rezidivierende Furunkulose and Entzündete Epidermoidzyste.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bbc59bfa"
+  },
+  {
+    "caseId": "sim-724",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d03.options.a03.label",
+    "originalText": "Befunde per Brief senden, nächste Schritte beim Routinetermin klären | Sonuçları postayla gönder, sonraki adımları rutin görüşmeye bırak | Mail results and defer further decisions to the next routine appointment",
+    "proposedReplacement": {
+      "de": "Die nächsten Schritte auf den nächsten Routinetermin verschieben und heute keine Warnzeichen festlegen",
+      "tr": "Sonraki adımları bir sonraki rutin kontrole bırakmak ve bugün uyarı işareti belirlememek",
+      "en": "Defer the next steps to the next routine appointment and set no warning signs today"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "This closing option is shared across several common visits. The replacement remains incomplete because it postpones decisions and omits a safety net.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "a30e3cda"
+  },
+  {
+    "caseId": "sim-724",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d02.options.a04.label",
+    "originalText": "Nur den bisherigen Versuch verlängern und auf spontane Besserung warten | Yalnızca önceki uygulamayı uzatıp kendiliğinden düzelmesini bekle | Continue the previous approach alone while awaiting spontaneous improvement",
+    "proposedReplacement": {
+      "de": "Die bisherige Anwendung unverändert fortsetzen und erst bei ausbleibender Besserung neu entscheiden",
+      "tr": "Önceki uygulamayı değiştirmeden sürdürmek ve ancak düzelme olmazsa yeniden karar vermek",
+      "en": "Continue the previous application unchanged and decide again only if improvement fails"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared delay option is recycled across unrelated diseases. The replacement remains an incomplete plan: it continues the previous application without checking amount, adherence or warning signs.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "cd7d8db5"
+  },
+  {
+    "caseId": "sim-725",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
+    "proposedReplacement": {
+      "de": "Die Angabe „Unter der Bauchfalte brennt es nach jeder Schicht“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
+      "tr": "„Her vardiya sonrası karın kıvrımım yanıyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
+      "en": "Dismiss “The fold under my belly burns after every shift” as nonspecific irritation without a working diagnosis"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Candida-Intertrigo, Inverse Psoriasis and Erythrasma.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bbc59bfa"
+  },
+  {
+    "caseId": "sim-725",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d03.options.a03.label",
+    "originalText": "Befunde per Brief senden, nächste Schritte beim Routinetermin klären | Sonuçları postayla gönder, sonraki adımları rutin görüşmeye bırak | Mail results and defer further decisions to the next routine appointment",
+    "proposedReplacement": {
+      "de": "Die nächsten Schritte auf den nächsten Routinetermin verschieben und heute keine Warnzeichen festlegen",
+      "tr": "Sonraki adımları bir sonraki rutin kontrole bırakmak ve bugün uyarı işareti belirlememek",
+      "en": "Defer the next steps to the next routine appointment and set no warning signs today"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "This closing option is shared across several common visits. The replacement remains incomplete because it postpones decisions and omits a safety net.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "a30e3cda"
+  },
+  {
+    "caseId": "sim-725",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d02.options.a04.label",
+    "originalText": "Nur den bisherigen Versuch verlängern und auf spontane Besserung warten | Yalnızca önceki uygulamayı uzatıp kendiliğinden düzelmesini bekle | Continue the previous approach alone while awaiting spontaneous improvement",
+    "proposedReplacement": {
+      "de": "Die bisherige Anwendung unverändert fortsetzen und erst bei ausbleibender Besserung neu entscheiden",
+      "tr": "Önceki uygulamayı değiştirmeden sürdürmek ve ancak düzelme olmazsa yeniden karar vermek",
+      "en": "Continue the previous application unchanged and decide again only if improvement fails"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared delay option is recycled across unrelated diseases. The replacement remains an incomplete plan: it continues the previous application without checking amount, adherence or warning signs.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "cd7d8db5"
+  },
+  {
+    "caseId": "sim-726",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
+    "proposedReplacement": {
+      "de": "Die Angabe „Die wunden Stellen am Arm kleben am Ärmel. Darf ich morgen in die Kita“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
+      "tr": "„Kolumdaki yaralar yenime yapışıyor. Yarın kreşe gidebilir miyim“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
+      "en": "Dismiss “Sores stick to my sleeve. Can I go back to nursery tomorrow” as nonspecific irritation without a working diagnosis"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Nichtbullöse Impetigo, Herpes simplex and Kontaktekzem.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bbc59bfa"
+  },
+  {
+    "caseId": "sim-726",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d03.options.a03.label",
+    "originalText": "Die bisherige Anwendung reicht als Erklärung. Wir entscheiden über weitere Maßnahmen beim nächsten Termin. | Önceki uygulama durumu açıklıyor. Bundan sonraki adımları bir sonraki görüşmede kararlaştıralım. | Your previous treatment explains the situation. We can decide on further measures at your next appointment.",
+    "proposedReplacement": {
+      "de": "Die nächsten Schritte auf den nächsten Routinetermin verschieben und heute keine Warnzeichen festlegen",
+      "tr": "Sonraki adımları bir sonraki rutin kontrole bırakmak ve bugün uyarı işareti belirlememek",
+      "en": "Defer the next steps to the next routine appointment and set no warning signs today"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "This closing option is shared across several common visits. The replacement remains incomplete because it postpones decisions and omits a safety net.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "0fd662ad"
+  },
+  {
+    "caseId": "sim-726",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d02.options.a04.label",
+    "originalText": "Nur den bisherigen Versuch verlängern und auf spontane Besserung warten | Yalnızca önceki uygulamayı uzatıp kendiliğinden düzelmesini bekle | Continue the previous approach alone while awaiting spontaneous improvement",
+    "proposedReplacement": {
+      "de": "Die bisherige Anwendung unverändert fortsetzen und erst bei ausbleibender Besserung neu entscheiden",
+      "tr": "Önceki uygulamayı değiştirmeden sürdürmek ve ancak düzelme olmazsa yeniden karar vermek",
+      "en": "Continue the previous application unchanged and decide again only if improvement fails"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared delay option is recycled across unrelated diseases. The replacement remains an incomplete plan: it continues the previous application without checking amount, adherence or warning signs.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "cd7d8db5"
+  },
+  {
+    "caseId": "sim-727",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
+    "proposedReplacement": {
+      "de": "Die Angabe „An den Oberschenkeln kommen immer mehr kleine Eiterpickel“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
+      "tr": "„Uyluklarımda iltihaplı sivilceler çoğalıyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
+      "en": "Dismiss “I keep getting little pus spots on my thighs” as nonspecific irritation without a working diagnosis"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Oberflächliche bakterielle Follikulitis, Pseudofollikulitis and Furunkel.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bbc59bfa"
+  },
+  {
+    "caseId": "sim-727",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d03.options.a03.label",
+    "originalText": "Befunde per Brief senden, nächste Schritte beim Routinetermin klären | Sonuçları postayla gönder, sonraki adımları rutin görüşmeye bırak | Mail results and defer further decisions to the next routine appointment",
+    "proposedReplacement": {
+      "de": "Die nächsten Schritte auf den nächsten Routinetermin verschieben und heute keine Warnzeichen festlegen",
+      "tr": "Sonraki adımları bir sonraki rutin kontrole bırakmak ve bugün uyarı işareti belirlememek",
+      "en": "Defer the next steps to the next routine appointment and set no warning signs today"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "This closing option is shared across several common visits. The replacement remains incomplete because it postpones decisions and omits a safety net.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "a30e3cda"
+  },
+  {
+    "caseId": "sim-727",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d02.options.a04.label",
+    "originalText": "Nur den bisherigen Versuch verlängern und auf spontane Besserung warten | Yalnızca önceki uygulamayı uzatıp kendiliğinden düzelmesini bekle | Continue the previous approach alone while awaiting spontaneous improvement",
+    "proposedReplacement": {
+      "de": "Die bisherige Anwendung unverändert fortsetzen und erst bei ausbleibender Besserung neu entscheiden",
+      "tr": "Önceki uygulamayı değiştirmeden sürdürmek ve ancak düzelme olmazsa yeniden karar vermek",
+      "en": "Continue the previous application unchanged and decide again only if improvement fails"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared delay option is recycled across unrelated diseases. The replacement remains an incomplete plan: it continues the previous application without checking amount, adherence or warning signs.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "cd7d8db5"
+  },
+  {
+    "caseId": "sim-728",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
+    "proposedReplacement": {
+      "de": "Die Angabe „Der Stoff tut schon weh. Jetzt kommen da auch Bläschen“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
+      "tr": "„Kumaşın değmesi bile acıtıyor. Şimdi su da topladı“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
+      "en": "Dismiss “Even fabric hurts. Now blisters are coming up” as nonspecific irritation without a working diagnosis"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Lokalisierter Herpes zoster, Zosteriformer Herpes simplex and Kontaktdermatitis.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bbc59bfa"
+  },
+  {
+    "caseId": "sim-728",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d03.options.a03.label",
+    "originalText": "Befunde per Brief senden, nächste Schritte beim Routinetermin klären | Sonuçları postayla gönder, sonraki adımları rutin görüşmeye bırak | Mail results and defer further decisions to the next routine appointment",
+    "proposedReplacement": {
+      "de": "Die nächsten Schritte auf den nächsten Routinetermin verschieben und heute keine Warnzeichen festlegen",
+      "tr": "Sonraki adımları bir sonraki rutin kontrole bırakmak ve bugün uyarı işareti belirlememek",
+      "en": "Defer the next steps to the next routine appointment and set no warning signs today"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "This closing option is shared across several common visits. The replacement remains incomplete because it postpones decisions and omits a safety net.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "a30e3cda"
+  },
+  {
+    "caseId": "sim-728",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d02.options.a04.label",
+    "originalText": "Nur den bisherigen Versuch verlängern und auf spontane Besserung warten | Yalnızca önceki uygulamayı uzatıp kendiliğinden düzelmesini bekle | Continue the previous approach alone while awaiting spontaneous improvement",
+    "proposedReplacement": {
+      "de": "Die bisherige Anwendung unverändert fortsetzen und erst bei ausbleibender Besserung neu entscheiden",
+      "tr": "Önceki uygulamayı değiştirmeden sürdürmek ve ancak düzelme olmazsa yeniden karar vermek",
+      "en": "Continue the previous application unchanged and decide again only if improvement fails"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared delay option is recycled across unrelated diseases. The replacement remains an incomplete plan: it continues the previous application without checking amount, adherence or warning signs.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "cd7d8db5"
+  },
+  {
+    "caseId": "sim-729",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
+    "proposedReplacement": {
+      "de": "Die Angabe „Am Finger pocht es wieder. Muss das aufgeschnitten werden“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
+      "tr": "„Parmağım yine zonkluyor. Kesmek gerekir mi“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
+      "en": "Dismiss “My finger throbs again. Does it need cutting open” as nonspecific irritation without a working diagnosis"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Herpetisches Panaritium, Bakterielles Panaritium and Vesikuläres Handekzem.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bbc59bfa"
+  },
+  {
+    "caseId": "sim-729",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d03.options.a03.label",
+    "originalText": "Die bisherige Anwendung reicht als Erklärung. Wir entscheiden über weitere Maßnahmen beim nächsten Termin. | Önceki uygulama durumu açıklıyor. Bundan sonraki adımları bir sonraki görüşmede kararlaştıralım. | Your previous treatment explains the situation. We can decide on further measures at your next appointment.",
+    "proposedReplacement": {
+      "de": "Die nächsten Schritte auf den nächsten Routinetermin verschieben und heute keine Warnzeichen festlegen",
+      "tr": "Sonraki adımları bir sonraki rutin kontrole bırakmak ve bugün uyarı işareti belirlememek",
+      "en": "Defer the next steps to the next routine appointment and set no warning signs today"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "This closing option is shared across several common visits. The replacement remains incomplete because it postpones decisions and omits a safety net.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "0fd662ad"
+  },
+  {
+    "caseId": "sim-729",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d02.options.a04.label",
+    "originalText": "Nur den bisherigen Versuch verlängern und auf spontane Besserung warten | Yalnızca önceki uygulamayı uzatıp kendiliğinden düzelmesini bekle | Continue the previous approach alone while awaiting spontaneous improvement",
+    "proposedReplacement": {
+      "de": "Die bisherige Anwendung unverändert fortsetzen und erst bei ausbleibender Besserung neu entscheiden",
+      "tr": "Önceki uygulamayı değiştirmeden sürdürmek ve ancak düzelme olmazsa yeniden karar vermek",
+      "en": "Continue the previous application unchanged and decide again only if improvement fails"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared delay option is recycled across unrelated diseases. The replacement remains an incomplete plan: it continues the previous application without checking amount, adherence or warning signs.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "cd7d8db5"
+  },
+  {
+    "caseId": "sim-730",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
+    "proposedReplacement": {
+      "de": "Die Angabe „Beim Stehen fühlt es sich an wie ein Stein im Schuh“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
+      "tr": "„Ayakta durunca ayakkabımda taş var gibi“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
+      "en": "Dismiss “Standing feels like a pebble in my shoe” as nonspecific irritation without a working diagnosis"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Verrucae plantares, Clavus and Akrales Melanom.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bbc59bfa"
+  },
+  {
+    "caseId": "sim-730",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d03.options.a03.label",
+    "originalText": "Befunde per Brief senden, nächste Schritte beim Routinetermin klären | Sonuçları postayla gönder, sonraki adımları rutin görüşmeye bırak | Mail results and defer further decisions to the next routine appointment",
+    "proposedReplacement": {
+      "de": "Die nächsten Schritte auf den nächsten Routinetermin verschieben und heute keine Warnzeichen festlegen",
+      "tr": "Sonraki adımları bir sonraki rutin kontrole bırakmak ve bugün uyarı işareti belirlememek",
+      "en": "Defer the next steps to the next routine appointment and set no warning signs today"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "This closing option is shared across several common visits. The replacement remains incomplete because it postpones decisions and omits a safety net.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "a30e3cda"
+  },
+  {
+    "caseId": "sim-730",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d02.options.a04.label",
+    "originalText": "Nur den bisherigen Versuch verlängern und auf spontane Besserung warten | Yalnızca önceki uygulamayı uzatıp kendiliğinden düzelmesini bekle | Continue the previous approach alone while awaiting spontaneous improvement",
+    "proposedReplacement": {
+      "de": "Die bisherige Anwendung unverändert fortsetzen und erst bei ausbleibender Besserung neu entscheiden",
+      "tr": "Önceki uygulamayı değiştirmeden sürdürmek ve ancak düzelme olmazsa yeniden karar vermek",
+      "en": "Continue the previous application unchanged and decide again only if improvement fails"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared delay option is recycled across unrelated diseases. The replacement remains an incomplete plan: it continues the previous application without checking amount, adherence or warning signs.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "cd7d8db5"
+  },
+  {
+    "caseId": "sim-731",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
+    "proposedReplacement": {
+      "de": "Die Angabe „Die Knubbel in der Armbeuge werden mehr. Muss ich das Training absagen“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
+      "tr": "„Dirsek içimdeki kabarıklıklar artıyor. Antrenmanı iptal mi edeyim“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
+      "en": "Dismiss “More bumps in my elbow crease. Must I cancel training” as nonspecific irritation without a working diagnosis"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Molluscum contagiosum, Flachwarzen and Follikulitis.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bbc59bfa"
+  },
+  {
+    "caseId": "sim-731",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d03.options.a03.label",
+    "originalText": "Die bisherige Anwendung reicht als Erklärung. Wir entscheiden über weitere Maßnahmen beim nächsten Termin. | Önceki uygulama durumu açıklıyor. Bundan sonraki adımları bir sonraki görüşmede kararlaştıralım. | Your previous treatment explains the situation. We can decide on further measures at your next appointment.",
+    "proposedReplacement": {
+      "de": "Die nächsten Schritte auf den nächsten Routinetermin verschieben und heute keine Warnzeichen festlegen",
+      "tr": "Sonraki adımları bir sonraki rutin kontrole bırakmak ve bugün uyarı işareti belirlememek",
+      "en": "Defer the next steps to the next routine appointment and set no warning signs today"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "This closing option is shared across several common visits. The replacement remains incomplete because it postpones decisions and omits a safety net.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "0fd662ad"
+  },
+  {
+    "caseId": "sim-731",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d02.options.a04.label",
+    "originalText": "Nur den bisherigen Versuch verlängern und auf spontane Besserung warten | Yalnızca önceki uygulamayı uzatıp kendiliğinden düzelmesini bekle | Continue the previous approach alone while awaiting spontaneous improvement",
+    "proposedReplacement": {
+      "de": "Die bisherige Anwendung unverändert fortsetzen und erst bei ausbleibender Besserung neu entscheiden",
+      "tr": "Önceki uygulamayı değiştirmeden sürdürmek ve ancak düzelme olmazsa yeniden karar vermek",
+      "en": "Continue the previous application unchanged and decide again only if improvement fails"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared delay option is recycled across unrelated diseases. The replacement remains an incomplete plan: it continues the previous application without checking amount, adherence or warning signs.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "cd7d8db5"
+  },
+  {
+    "caseId": "sim-732",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
+    "proposedReplacement": {
+      "de": "Die Angabe „An beiden Händen kratzt es wie Sandpapier. Eine Stelle tut jetzt weh“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
+      "tr": "„Ellerimin üstü zımpara gibi. Bir yer artık acıyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
+      "en": "Dismiss “Both hands feel like sandpaper. One spot hurts now” as nonspecific irritation without a working diagnosis"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Aktinische Keratosen bei Feldkanzerisierung, Invasives Plattenepithelkarzinom and Handekzem.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bbc59bfa"
+  },
+  {
+    "caseId": "sim-732",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d03.options.a03.label",
+    "originalText": "Befunde per Brief senden, nächste Schritte beim Routinetermin klären | Sonuçları postayla gönder, sonraki adımları rutin görüşmeye bırak | Mail results and defer further decisions to the next routine appointment",
+    "proposedReplacement": {
+      "de": "Die nächsten Schritte auf den nächsten Routinetermin verschieben und heute keine Warnzeichen festlegen",
+      "tr": "Sonraki adımları bir sonraki rutin kontrole bırakmak ve bugün uyarı işareti belirlememek",
+      "en": "Defer the next steps to the next routine appointment and set no warning signs today"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "This closing option is shared across several common visits. The replacement remains incomplete because it postpones decisions and omits a safety net.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "a30e3cda"
+  },
+  {
+    "caseId": "sim-732",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d02.options.a04.label",
+    "originalText": "Nur den bisherigen Versuch verlängern und auf spontane Besserung warten | Yalnızca önceki uygulamayı uzatıp kendiliğinden düzelmesini bekle | Continue the previous approach alone while awaiting spontaneous improvement",
+    "proposedReplacement": {
+      "de": "Die bisherige Anwendung unverändert fortsetzen und erst bei ausbleibender Besserung neu entscheiden",
+      "tr": "Önceki uygulamayı değiştirmeden sürdürmek ve ancak düzelme olmazsa yeniden karar vermek",
+      "en": "Continue the previous application unchanged and decide again only if improvement fails"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared delay option is recycled across unrelated diseases. The replacement remains an incomplete plan: it continues the previous application without checking amount, adherence or warning signs.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "cd7d8db5"
+  },
+  {
+    "caseId": "sim-733",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
+    "proposedReplacement": {
+      "de": "Die Angabe „Am Nasenflügel geht immer dieselbe Kruste ab“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
+      "tr": "„Burun kanadımdaki kabuk hep aynı yerden kalkıyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
+      "en": "Dismiss “The same scab keeps falling off my nose” as nonspecific irritation without a working diagnosis"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Verdacht auf pigmentiertes Basalzellkarzinom, Melanom and Fibröse Nasenpapel.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bbc59bfa"
+  },
+  {
+    "caseId": "sim-733",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d03.options.a03.label",
+    "originalText": "Befunde per Brief senden, nächste Schritte beim Routinetermin klären | Sonuçları postayla gönder, sonraki adımları rutin görüşmeye bırak | Mail results and defer further decisions to the next routine appointment",
+    "proposedReplacement": {
+      "de": "Die nächsten Schritte auf den nächsten Routinetermin verschieben und heute keine Warnzeichen festlegen",
+      "tr": "Sonraki adımları bir sonraki rutin kontrole bırakmak ve bugün uyarı işareti belirlememek",
+      "en": "Defer the next steps to the next routine appointment and set no warning signs today"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "This closing option is shared across several common visits. The replacement remains incomplete because it postpones decisions and omits a safety net.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "a30e3cda"
+  },
+  {
+    "caseId": "sim-733",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d02.options.a04.label",
+    "originalText": "Nur den bisherigen Versuch verlängern und auf spontane Besserung warten | Yalnızca önceki uygulamayı uzatıp kendiliğinden düzelmesini bekle | Continue the previous approach alone while awaiting spontaneous improvement",
+    "proposedReplacement": {
+      "de": "Die bisherige Anwendung unverändert fortsetzen und erst bei ausbleibender Besserung neu entscheiden",
+      "tr": "Önceki uygulamayı değiştirmeden sürdürmek ve ancak düzelme olmazsa yeniden karar vermek",
+      "en": "Continue the previous application unchanged and decide again only if improvement fails"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared delay option is recycled across unrelated diseases. The replacement remains an incomplete plan: it continues the previous application without checking amount, adherence or warning signs.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "cd7d8db5"
+  },
+  {
+    "caseId": "sim-734",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
+    "proposedReplacement": {
+      "de": "Die Angabe „Die Wunde am Handgelenk wächst trotz Verband“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
+      "tr": "„Pansumana rağmen bileğimdeki yara büyüyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
+      "en": "Dismiss “The sore on my wrist grows despite dressings” as nonspecific irritation without a working diagnosis"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Verdacht auf kutanes Plattenepithelkarzinom, Keratoakanthom and Tiefe Infektion.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bbc59bfa"
+  },
+  {
+    "caseId": "sim-734",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d03.options.a03.label",
+    "originalText": "Befunde per Brief senden, nächste Schritte beim Routinetermin klären | Sonuçları postayla gönder, sonraki adımları rutin görüşmeye bırak | Mail results and defer further decisions to the next routine appointment",
+    "proposedReplacement": {
+      "de": "Die nächsten Schritte auf den nächsten Routinetermin verschieben und heute keine Warnzeichen festlegen",
+      "tr": "Sonraki adımları bir sonraki rutin kontrole bırakmak ve bugün uyarı işareti belirlememek",
+      "en": "Defer the next steps to the next routine appointment and set no warning signs today"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "This closing option is shared across several common visits. The replacement remains incomplete because it postpones decisions and omits a safety net.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "a30e3cda"
+  },
+  {
+    "caseId": "sim-734",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d02.options.a04.label",
+    "originalText": "Nur den bisherigen Versuch verlängern und auf spontane Besserung warten | Yalnızca önceki uygulamayı uzatıp kendiliğinden düzelmesini bekle | Continue the previous approach alone while awaiting spontaneous improvement",
+    "proposedReplacement": {
+      "de": "Die bisherige Anwendung unverändert fortsetzen und erst bei ausbleibender Besserung neu entscheiden",
+      "tr": "Önceki uygulamayı değiştirmeden sürdürmek ve ancak düzelme olmazsa yeniden karar vermek",
+      "en": "Continue the previous application unchanged and decide again only if improvement fails"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared delay option is recycled across unrelated diseases. The replacement remains an incomplete plan: it continues the previous application without checking amount, adherence or warning signs.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "cd7d8db5"
+  },
+  {
+    "caseId": "sim-735",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
+    "proposedReplacement": {
+      "de": "Die Angabe „Am Unterarm bekomme ich nach der Arbeit immer wieder Bläschen“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
+      "tr": "„İşten sonra önkolumda tekrar tekrar su kabarcıkları çıkıyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
+      "en": "Dismiss “I keep getting forearm blisters after work” as nonspecific irritation without a working diagnosis"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Verdacht auf allergisches Kontaktekzem, Irritatives Kontaktekzem and Kontakturtikaria.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bbc59bfa"
+  },
+  {
+    "caseId": "sim-735",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d03.options.a03.label",
+    "originalText": "Die bisherige Anwendung reicht als Erklärung. Wir entscheiden über weitere Maßnahmen beim nächsten Termin. | Önceki uygulama durumu açıklıyor. Bundan sonraki adımları bir sonraki görüşmede kararlaştıralım. | Your previous treatment explains the situation. We can decide on further measures at your next appointment.",
+    "proposedReplacement": {
+      "de": "Die nächsten Schritte auf den nächsten Routinetermin verschieben und heute keine Warnzeichen festlegen",
+      "tr": "Sonraki adımları bir sonraki rutin kontrole bırakmak ve bugün uyarı işareti belirlememek",
+      "en": "Defer the next steps to the next routine appointment and set no warning signs today"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "This closing option is shared across several common visits. The replacement remains incomplete because it postpones decisions and omits a safety net.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "0fd662ad"
+  },
+  {
+    "caseId": "sim-735",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d02.options.a04.label",
+    "originalText": "Nur den bisherigen Versuch verlängern und auf spontane Besserung warten | Yalnızca önceki uygulamayı uzatıp kendiliğinden düzelmesini bekle | Continue the previous approach alone while awaiting spontaneous improvement",
+    "proposedReplacement": {
+      "de": "Die bisherige Anwendung unverändert fortsetzen und erst bei ausbleibender Besserung neu entscheiden",
+      "tr": "Önceki uygulamayı değiştirmeden sürdürmek ve ancak düzelme olmazsa yeniden karar vermek",
+      "en": "Continue the previous application unchanged and decide again only if improvement fails"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared delay option is recycled across unrelated diseases. The replacement remains an incomplete plan: it continues the previous application without checking amount, adherence or warning signs.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "cd7d8db5"
+  },
+  {
+    "caseId": "sim-736",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
+    "proposedReplacement": {
+      "de": "Die Angabe „Die winzigen Bläschen jucken so, dass ich kaum üben kann“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
+      "tr": "„Minik kabarcıklar öyle kaşınıyor ki prova yapamıyorum“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
+      "en": "Dismiss “Tiny blisters itch so much I can hardly practise” as nonspecific irritation without a working diagnosis"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Dyshidrotisches Ekzem, Tinea manuum and Palmoplantare Pustulose.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bbc59bfa"
+  },
+  {
+    "caseId": "sim-736",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d03.options.a03.label",
+    "originalText": "Befunde per Brief senden, nächste Schritte beim Routinetermin klären | Sonuçları postayla gönder, sonraki adımları rutin görüşmeye bırak | Mail results and defer further decisions to the next routine appointment",
+    "proposedReplacement": {
+      "de": "Die nächsten Schritte auf den nächsten Routinetermin verschieben und heute keine Warnzeichen festlegen",
+      "tr": "Sonraki adımları bir sonraki rutin kontrole bırakmak ve bugün uyarı işareti belirlememek",
+      "en": "Defer the next steps to the next routine appointment and set no warning signs today"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "This closing option is shared across several common visits. The replacement remains incomplete because it postpones decisions and omits a safety net.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "a30e3cda"
+  },
+  {
+    "caseId": "sim-736",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d02.options.a04.label",
+    "originalText": "Nur den bisherigen Versuch verlängern und auf spontane Besserung warten | Yalnızca önceki uygulamayı uzatıp kendiliğinden düzelmesini bekle | Continue the previous approach alone while awaiting spontaneous improvement",
+    "proposedReplacement": {
+      "de": "Die bisherige Anwendung unverändert fortsetzen und erst bei ausbleibender Besserung neu entscheiden",
+      "tr": "Önceki uygulamayı değiştirmeden sürdürmek ve ancak düzelme olmazsa yeniden karar vermek",
+      "en": "Continue the previous application unchanged and decide again only if improvement fails"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared delay option is recycled across unrelated diseases. The replacement remains an incomplete plan: it continues the previous application without checking amount, adherence or warning signs.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "cd7d8db5"
+  },
+  {
+    "caseId": "sim-737",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
+    "proposedReplacement": {
+      "de": "Die Angabe „Die runden Flecken an den Beinen jucken nach dem Duschen besonders“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
+      "tr": "„Bacaklarımdaki yuvarlak lekeler duştan sonra çok kaşınıyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
+      "en": "Dismiss “Round patches on my legs itch most after showers” as nonspecific irritation without a working diagnosis"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Nummuläres Ekzem, Tinea corporis and Plaque-Psoriasis.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bbc59bfa"
+  },
+  {
+    "caseId": "sim-737",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d03.options.a03.label",
+    "originalText": "Befunde per Brief senden, nächste Schritte beim Routinetermin klären | Sonuçları postayla gönder, sonraki adımları rutin görüşmeye bırak | Mail results and defer further decisions to the next routine appointment",
+    "proposedReplacement": {
+      "de": "Die nächsten Schritte auf den nächsten Routinetermin verschieben und heute keine Warnzeichen festlegen",
+      "tr": "Sonraki adımları bir sonraki rutin kontrole bırakmak ve bugün uyarı işareti belirlememek",
+      "en": "Defer the next steps to the next routine appointment and set no warning signs today"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "This closing option is shared across several common visits. The replacement remains incomplete because it postpones decisions and omits a safety net.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "a30e3cda"
+  },
+  {
+    "caseId": "sim-737",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d02.options.a04.label",
+    "originalText": "Nur den bisherigen Versuch verlängern und auf spontane Besserung warten | Yalnızca önceki uygulamayı uzatıp kendiliğinden düzelmesini bekle | Continue the previous approach alone while awaiting spontaneous improvement",
+    "proposedReplacement": {
+      "de": "Die bisherige Anwendung unverändert fortsetzen und erst bei ausbleibender Besserung neu entscheiden",
+      "tr": "Önceki uygulamayı değiştirmeden sürdürmek ve ancak düzelme olmazsa yeniden karar vermek",
+      "en": "Continue the previous application unchanged and decide again only if improvement fails"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared delay option is recycled across unrelated diseases. The replacement remains an incomplete plan: it continues the previous application without checking amount, adherence or warning signs.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "cd7d8db5"
+  },
+  {
+    "caseId": "sim-738",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
+    "proposedReplacement": {
+      "de": "Die Angabe „Abends passen die Schuhe kaum noch“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
+      "tr": "„Akşamları ayakkabım neredeyse olmuyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
+      "en": "Dismiss “My shoes barely fit by evening” as nonspecific irritation without a working diagnosis"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Chronische venöse Insuffizienz mit Ödem, Tiefe Venenthrombose and Herzinsuffizienz.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bbc59bfa"
+  },
+  {
+    "caseId": "sim-738",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d03.options.a03.label",
+    "originalText": "Befunde per Brief senden, nächste Schritte beim Routinetermin klären | Sonuçları postayla gönder, sonraki adımları rutin görüşmeye bırak | Mail results and defer further decisions to the next routine appointment",
+    "proposedReplacement": {
+      "de": "Die nächsten Schritte auf den nächsten Routinetermin verschieben und heute keine Warnzeichen festlegen",
+      "tr": "Sonraki adımları bir sonraki rutin kontrole bırakmak ve bugün uyarı işareti belirlememek",
+      "en": "Defer the next steps to the next routine appointment and set no warning signs today"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "This closing option is shared across several common visits. The replacement remains incomplete because it postpones decisions and omits a safety net.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "a30e3cda"
+  },
+  {
+    "caseId": "sim-738",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d02.options.a04.label",
+    "originalText": "Nur den bisherigen Versuch verlängern und auf spontane Besserung warten | Yalnızca önceki uygulamayı uzatıp kendiliğinden düzelmesini bekle | Continue the previous approach alone while awaiting spontaneous improvement",
+    "proposedReplacement": {
+      "de": "Die bisherige Anwendung unverändert fortsetzen und erst bei ausbleibender Besserung neu entscheiden",
+      "tr": "Önceki uygulamayı değiştirmeden sürdürmek ve ancak düzelme olmazsa yeniden karar vermek",
+      "en": "Continue the previous application unchanged and decide again only if improvement fails"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared delay option is recycled across unrelated diseases. The replacement remains an incomplete plan: it continues the previous application without checking amount, adherence or warning signs.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "cd7d8db5"
+  },
+  {
+    "caseId": "sim-739",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
+    "proposedReplacement": {
+      "de": "Die Angabe „Beide Unterschenkel nässen. Brauche ich wieder Antibiotika“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
+      "tr": "„İki bacağım da sulanıyor. Yine antibiyotik gerekir mi“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
+      "en": "Dismiss “Both legs are weeping. Do I need antibiotics again” as nonspecific irritation without a working diagnosis"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Stauungsdermatitis, Erysipel and Allergisches Kontaktekzem.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bbc59bfa"
+  },
+  {
+    "caseId": "sim-739",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d03.options.a03.label",
+    "originalText": "Befunde per Brief senden, nächste Schritte beim Routinetermin klären | Sonuçları postayla gönder, sonraki adımları rutin görüşmeye bırak | Mail results and defer further decisions to the next routine appointment",
+    "proposedReplacement": {
+      "de": "Die nächsten Schritte auf den nächsten Routinetermin verschieben und heute keine Warnzeichen festlegen",
+      "tr": "Sonraki adımları bir sonraki rutin kontrole bırakmak ve bugün uyarı işareti belirlememek",
+      "en": "Defer the next steps to the next routine appointment and set no warning signs today"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "This closing option is shared across several common visits. The replacement remains incomplete because it postpones decisions and omits a safety net.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "a30e3cda"
+  },
+  {
+    "caseId": "sim-739",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d02.options.a04.label",
+    "originalText": "Nur den bisherigen Versuch verlängern und auf spontane Besserung warten | Yalnızca önceki uygulamayı uzatıp kendiliğinden düzelmesini bekle | Continue the previous approach alone while awaiting spontaneous improvement",
+    "proposedReplacement": {
+      "de": "Die bisherige Anwendung unverändert fortsetzen und erst bei ausbleibender Besserung neu entscheiden",
+      "tr": "Önceki uygulamayı değiştirmeden sürdürmek ve ancak düzelme olmazsa yeniden karar vermek",
+      "en": "Continue the previous application unchanged and decide again only if improvement fails"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared delay option is recycled across unrelated diseases. The replacement remains an incomplete plan: it continues the previous application without checking amount, adherence or warning signs.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "cd7d8db5"
+  },
+  {
+    "caseId": "sim-740",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
+    "proposedReplacement": {
+      "de": "Die Angabe „Die kleinen dunklen Knötchen an den Knöcheln jucken vor allem abends“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
+      "tr": "„Ayak bileğimdeki koyu kabarıklıklar özellikle akşam kaşınıyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
+      "en": "Dismiss “Dark little bumps around my ankles itch most in the evening” as nonspecific irritation without a working diagnosis"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Kutaner Lichen planus, Lichenoides Arzneiexanthem and Skabies.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bbc59bfa"
+  },
+  {
+    "caseId": "sim-740",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d03.options.a03.label",
+    "originalText": "Befunde per Brief senden, nächste Schritte beim Routinetermin klären | Sonuçları postayla gönder, sonraki adımları rutin görüşmeye bırak | Mail results and defer further decisions to the next routine appointment",
+    "proposedReplacement": {
+      "de": "Die nächsten Schritte auf den nächsten Routinetermin verschieben und heute keine Warnzeichen festlegen",
+      "tr": "Sonraki adımları bir sonraki rutin kontrole bırakmak ve bugün uyarı işareti belirlememek",
+      "en": "Defer the next steps to the next routine appointment and set no warning signs today"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "This closing option is shared across several common visits. The replacement remains incomplete because it postpones decisions and omits a safety net.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "a30e3cda"
+  },
+  {
+    "caseId": "sim-740",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d02.options.a04.label",
+    "originalText": "Nur den bisherigen Versuch verlängern und auf spontane Besserung warten | Yalnızca önceki uygulamayı uzatıp kendiliğinden düzelmesini bekle | Continue the previous approach alone while awaiting spontaneous improvement",
+    "proposedReplacement": {
+      "de": "Die bisherige Anwendung unverändert fortsetzen und erst bei ausbleibender Besserung neu entscheiden",
+      "tr": "Önceki uygulamayı değiştirmeden sürdürmek ve ancak düzelme olmazsa yeniden karar vermek",
+      "en": "Continue the previous application unchanged and decide again only if improvement fails"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared delay option is recycled across unrelated diseases. The replacement remains an incomplete plan: it continues the previous application without checking amount, adherence or warning signs.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "cd7d8db5"
+  },
+  {
+    "caseId": "sim-741",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
+    "proposedReplacement": {
+      "de": "Die Angabe „Erst war da ein großer Fleck, jetzt ist der ganze Rücken voll“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
+      "tr": "„Önce büyük bir leke vardı, şimdi sırtım doldu“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
+      "en": "Dismiss “One big patch came first, now my back is covered” as nonspecific irritation without a working diagnosis"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Pityriasis rosea, Sekundäre Syphilis and Tinea corporis.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bbc59bfa"
+  },
+  {
+    "caseId": "sim-741",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d03.options.a03.label",
+    "originalText": "Befunde per Brief senden, nächste Schritte beim Routinetermin klären | Sonuçları postayla gönder, sonraki adımları rutin görüşmeye bırak | Mail results and defer further decisions to the next routine appointment",
+    "proposedReplacement": {
+      "de": "Die nächsten Schritte auf den nächsten Routinetermin verschieben und heute keine Warnzeichen festlegen",
+      "tr": "Sonraki adımları bir sonraki rutin kontrole bırakmak ve bugün uyarı işareti belirlememek",
+      "en": "Defer the next steps to the next routine appointment and set no warning signs today"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "This closing option is shared across several common visits. The replacement remains incomplete because it postpones decisions and omits a safety net.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "a30e3cda"
+  },
+  {
+    "caseId": "sim-741",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d02.options.a04.label",
+    "originalText": "Nur den bisherigen Versuch verlängern und auf spontane Besserung warten | Yalnızca önceki uygulamayı uzatıp kendiliğinden düzelmesini bekle | Continue the previous approach alone while awaiting spontaneous improvement",
+    "proposedReplacement": {
+      "de": "Die bisherige Anwendung unverändert fortsetzen und erst bei ausbleibender Besserung neu entscheiden",
+      "tr": "Önceki uygulamayı değiştirmeden sürdürmek ve ancak düzelme olmazsa yeniden karar vermek",
+      "en": "Continue the previous application unchanged and decide again only if improvement fails"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared delay option is recycled across unrelated diseases. The replacement remains an incomplete plan: it continues the previous application without checking amount, adherence or warning signs.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "cd7d8db5"
+  },
+  {
+    "caseId": "sim-742",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
+    "proposedReplacement": {
+      "de": "Die Angabe „Auf Fotos sehe ich am Hinterkopf immer mehr Haut“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
+      "tr": "„Fotoğraflarda tepemde gittikçe daha çok deri görünüyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
+      "en": "Dismiss “I see more scalp at the crown in photos” as nonspecific irritation without a working diagnosis"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Androgenetische Alopezie, Telogenes Effluvium and Vernarbende Alopezie.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bbc59bfa"
+  },
+  {
+    "caseId": "sim-742",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d03.options.a03.label",
+    "originalText": "Die bisherige Anwendung reicht als Erklärung. Wir entscheiden über weitere Maßnahmen beim nächsten Termin. | Önceki uygulama durumu açıklıyor. Bundan sonraki adımları bir sonraki görüşmede kararlaştıralım. | Your previous treatment explains the situation. We can decide on further measures at your next appointment.",
+    "proposedReplacement": {
+      "de": "Die nächsten Schritte auf den nächsten Routinetermin verschieben und heute keine Warnzeichen festlegen",
+      "tr": "Sonraki adımları bir sonraki rutin kontrole bırakmak ve bugün uyarı işareti belirlememek",
+      "en": "Defer the next steps to the next routine appointment and set no warning signs today"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "This closing option is shared across several common visits. The replacement remains incomplete because it postpones decisions and omits a safety net.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "0fd662ad"
+  },
+  {
+    "caseId": "sim-742",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d02.options.a04.label",
+    "originalText": "Nur den bisherigen Versuch verlängern und auf spontane Besserung warten | Yalnızca önceki uygulamayı uzatıp kendiliğinden düzelmesini bekle | Continue the previous approach alone while awaiting spontaneous improvement",
+    "proposedReplacement": {
+      "de": "Die bisherige Anwendung unverändert fortsetzen und erst bei ausbleibender Besserung neu entscheiden",
+      "tr": "Önceki uygulamayı değiştirmeden sürdürmek ve ancak düzelme olmazsa yeniden karar vermek",
+      "en": "Continue the previous application unchanged and decide again only if improvement fails"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared delay option is recycled across unrelated diseases. The replacement remains an incomplete plan: it continues the previous application without checking amount, adherence or warning signs.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "cd7d8db5"
+  },
+  {
+    "caseId": "sim-743",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
+    "proposedReplacement": {
+      "de": "Die Angabe „Genau derselbe Fleck am Rücken brennt wieder“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
+      "tr": "„Sırtımda yine aynı leke yanıyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
+      "en": "Dismiss “The very same patch on my back burns again” as nonspecific irritation without a working diagnosis"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Verdacht auf fixes Arzneiexanthem, Herpes simplex and Erythema multiforme.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bbc59bfa"
+  },
+  {
+    "caseId": "sim-743",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d03.options.a03.label",
+    "originalText": "Die bisherige Anwendung reicht als Erklärung. Wir entscheiden über weitere Maßnahmen beim nächsten Termin. | Önceki uygulama durumu açıklıyor. Bundan sonraki adımları bir sonraki görüşmede kararlaştıralım. | Your previous treatment explains the situation. We can decide on further measures at your next appointment.",
+    "proposedReplacement": {
+      "de": "Die nächsten Schritte auf den nächsten Routinetermin verschieben und heute keine Warnzeichen festlegen",
+      "tr": "Sonraki adımları bir sonraki rutin kontrole bırakmak ve bugün uyarı işareti belirlememek",
+      "en": "Defer the next steps to the next routine appointment and set no warning signs today"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "This closing option is shared across several common visits. The replacement remains incomplete because it postpones decisions and omits a safety net.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "0fd662ad"
+  },
+  {
+    "caseId": "sim-743",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d02.options.a04.label",
+    "originalText": "Nur den bisherigen Versuch verlängern und auf spontane Besserung warten | Yalnızca önceki uygulamayı uzatıp kendiliğinden düzelmesini bekle | Continue the previous approach alone while awaiting spontaneous improvement",
+    "proposedReplacement": {
+      "de": "Die bisherige Anwendung unverändert fortsetzen und erst bei ausbleibender Besserung neu entscheiden",
+      "tr": "Önceki uygulamayı değiştirmeden sürdürmek ve ancak düzelme olmazsa yeniden karar vermek",
+      "en": "Continue the previous application unchanged and decide again only if improvement fails"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared delay option is recycled across unrelated diseases. The replacement remains an incomplete plan: it continues the previous application without checking amount, adherence or warning signs.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "cd7d8db5"
+  },
+  {
+    "caseId": "sim-744",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
+    "proposedReplacement": {
+      "de": "Die Angabe „Der braune Fleck am Schienbein sieht plötzlich anders aus“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
+      "tr": "„Kavalımdaki kahverengi leke birden değişti“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
+      "en": "Dismiss “The brown spot on my shin suddenly looks different” as nonspecific irritation without a working diagnosis"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Mögliche seborrhoische Keratose, Melanom and Pigmentiertes Basalzellkarzinom.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bbc59bfa"
+  },
+  {
+    "caseId": "sim-744",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d03.options.a03.label",
+    "originalText": "Befunde per Brief senden, nächste Schritte beim Routinetermin klären | Sonuçları postayla gönder, sonraki adımları rutin görüşmeye bırak | Mail results and defer further decisions to the next routine appointment",
+    "proposedReplacement": {
+      "de": "Die nächsten Schritte auf den nächsten Routinetermin verschieben und heute keine Warnzeichen festlegen",
+      "tr": "Sonraki adımları bir sonraki rutin kontrole bırakmak ve bugün uyarı işareti belirlememek",
+      "en": "Defer the next steps to the next routine appointment and set no warning signs today"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "This closing option is shared across several common visits. The replacement remains incomplete because it postpones decisions and omits a safety net.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "a30e3cda"
+  },
+  {
+    "caseId": "sim-744",
+    "sourceFile": "sprechstunde/common/adapter.mjs",
+    "fieldPath": "steps.d02.options.a04.label",
+    "originalText": "Nur den bisherigen Versuch verlängern und auf spontane Besserung warten | Yalnızca önceki uygulamayı uzatıp kendiliğinden düzelmesini bekle | Continue the previous approach alone while awaiting spontaneous improvement",
+    "proposedReplacement": {
+      "de": "Die bisherige Anwendung unverändert fortsetzen und erst bei ausbleibender Besserung neu entscheiden",
+      "tr": "Önceki uygulamayı değiştirmeden sürdürmek ve ancak düzelme olmazsa yeniden karar vermek",
+      "en": "Continue the previous application unchanged and decide again only if improvement fails"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The shared delay option is recycled across unrelated diseases. The replacement remains an incomplete plan: it continues the previous application without checking amount, adherence or warning signs.",
+    "severity": "P2",
+    "confidence": "high",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "cd7d8db5"
+  },
+  {
+    "caseId": "sim-821",
+    "sourceFile": "sprechstunde/primary24/detailed.mjs",
+    "fieldPath": "steps.d02.options.a04.label",
+    "originalText": "Befund vorerst offenlassen und Verlauf abwarten | Tanıyı açık bırakıp seyri beklemek | Defer a working diagnosis until review",
+    "proposedReplacement": {
+      "de": "Noch keine Arbeitshypothese festlegen und die Familie ohne Einordnung nach Hause schicken",
+      "tr": "Henüz çalışma tanısı koymamak ve aileyi değerlendirme olmadan eve göndermek",
+      "en": "Set no working diagnosis yet and send the family home without an assessment"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The same deferral option appears across the primary detailed visits. The replacement keeps the incomplete decision but states the unsafe consequence of leaving without a working assessment.",
+    "severity": "P2",
+    "confidence": "medium",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bfeba4bf"
+  },
+  {
+    "caseId": "sim-822",
+    "sourceFile": "sprechstunde/primary24/detailed.mjs",
+    "fieldPath": "steps.d02.options.a04.label",
+    "originalText": "Befund vorerst offenlassen und Verlauf abwarten | Tanıyı açık bırakıp seyri beklemek | Defer a working diagnosis until review",
+    "proposedReplacement": {
+      "de": "Noch keine Arbeitshypothese festlegen und die Familie ohne Einordnung nach Hause schicken",
+      "tr": "Henüz çalışma tanısı koymamak ve aileyi değerlendirme olmadan eve göndermek",
+      "en": "Set no working diagnosis yet and send the family home without an assessment"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The same deferral option appears across the primary detailed visits. The replacement keeps the incomplete decision but states the unsafe consequence of leaving without a working assessment.",
+    "severity": "P2",
+    "confidence": "medium",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bfeba4bf"
+  },
+  {
+    "caseId": "sim-823",
+    "sourceFile": "sprechstunde/primary24/detailed.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Befund vorerst offenlassen und Verlauf abwarten | Tanıyı açık bırakıp seyri beklemek | Defer a working diagnosis until review",
+    "proposedReplacement": {
+      "de": "Noch keine Arbeitshypothese festlegen und die Familie ohne Einordnung nach Hause schicken",
+      "tr": "Henüz çalışma tanısı koymamak ve aileyi değerlendirme olmadan eve göndermek",
+      "en": "Set no working diagnosis yet and send the family home without an assessment"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The same deferral option appears across the primary detailed visits. The replacement keeps the incomplete decision but states the unsafe consequence of leaving without a working assessment.",
+    "severity": "P2",
+    "confidence": "medium",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bfeba4bf"
+  },
+  {
+    "caseId": "sim-824",
+    "sourceFile": "sprechstunde/primary24/detailed.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Befund vorerst offenlassen und Verlauf abwarten | Tanıyı açık bırakıp seyri beklemek | Defer a working diagnosis until review",
+    "proposedReplacement": {
+      "de": "Noch keine Arbeitshypothese festlegen und die Familie ohne Einordnung nach Hause schicken",
+      "tr": "Henüz çalışma tanısı koymamak ve aileyi değerlendirme olmadan eve göndermek",
+      "en": "Set no working diagnosis yet and send the family home without an assessment"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The same deferral option appears across the primary detailed visits. The replacement keeps the incomplete decision but states the unsafe consequence of leaving without a working assessment.",
+    "severity": "P2",
+    "confidence": "medium",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bfeba4bf"
+  },
+  {
+    "caseId": "sim-825",
+    "sourceFile": "sprechstunde/primary24/detailed.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Befund vorerst offenlassen und Verlauf abwarten | Tanıyı açık bırakıp seyri beklemek | Defer a working diagnosis until review",
+    "proposedReplacement": {
+      "de": "Noch keine Arbeitshypothese festlegen und die Familie ohne Einordnung nach Hause schicken",
+      "tr": "Henüz çalışma tanısı koymamak ve aileyi değerlendirme olmadan eve göndermek",
+      "en": "Set no working diagnosis yet and send the family home without an assessment"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The same deferral option appears across the primary detailed visits. The replacement keeps the incomplete decision but states the unsafe consequence of leaving without a working assessment.",
+    "severity": "P2",
+    "confidence": "medium",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bfeba4bf"
+  },
+  {
+    "caseId": "sim-826",
+    "sourceFile": "sprechstunde/primary24/detailed.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Befund vorerst offenlassen und Verlauf abwarten | Tanıyı açık bırakıp seyri beklemek | Defer a working diagnosis until review",
+    "proposedReplacement": {
+      "de": "Noch keine Arbeitshypothese festlegen und die Familie ohne Einordnung nach Hause schicken",
+      "tr": "Henüz çalışma tanısı koymamak ve aileyi değerlendirme olmadan eve göndermek",
+      "en": "Set no working diagnosis yet and send the family home without an assessment"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The same deferral option appears across the primary detailed visits. The replacement keeps the incomplete decision but states the unsafe consequence of leaving without a working assessment.",
+    "severity": "P2",
+    "confidence": "medium",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bfeba4bf"
+  },
+  {
+    "caseId": "sim-827",
+    "sourceFile": "sprechstunde/primary24/detailed.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Befund vorerst offenlassen und Verlauf abwarten | Tanıyı açık bırakıp seyri beklemek | Defer a working diagnosis until review",
+    "proposedReplacement": {
+      "de": "Noch keine Arbeitshypothese festlegen und die Familie ohne Einordnung nach Hause schicken",
+      "tr": "Henüz çalışma tanısı koymamak ve aileyi değerlendirme olmadan eve göndermek",
+      "en": "Set no working diagnosis yet and send the family home without an assessment"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The same deferral option appears across the primary detailed visits. The replacement keeps the incomplete decision but states the unsafe consequence of leaving without a working assessment.",
+    "severity": "P2",
+    "confidence": "medium",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bfeba4bf"
+  },
+  {
+    "caseId": "sim-828",
+    "sourceFile": "sprechstunde/primary24/detailed.mjs",
+    "fieldPath": "steps.d01.options.a04.label",
+    "originalText": "Befund vorerst offenlassen und Verlauf abwarten | Tanıyı açık bırakıp seyri beklemek | Defer a working diagnosis until review",
+    "proposedReplacement": {
+      "de": "Noch keine Arbeitshypothese festlegen und die Familie ohne Einordnung nach Hause schicken",
+      "tr": "Henüz çalışma tanısı koymamak ve aileyi değerlendirme olmadan eve göndermek",
+      "en": "Set no working diagnosis yet and send the family home without an assessment"
+    },
+    "language": "de/tr/en",
+    "educationalRationale": "The same deferral option appears across the primary detailed visits. The replacement keeps the incomplete decision but states the unsafe consequence of leaving without a working assessment.",
+    "severity": "P2",
+    "confidence": "medium",
+    "clinicalReviewRequired": true,
+    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "originalTextFingerprint": "bfeba4bf"
+  }
+]

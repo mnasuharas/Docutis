@@ -189,7 +189,7 @@ export default visit({
         st('interpretation', '', 'Vor einem Lideingriff muss der Befund aktuell sein.',
           'Kapak işleminden önce bulgu güncel olmalıdır.',
           'Before a lid procedure the findings must be current.')),
-      a('a04', 'unsafe', t('Die Papeln ohne Betäubung in der Sprechstunde ausdrücken', 'Muayenede anestezisiz papülleri sıkmak (Her iki alt kapak)', 'Squeeze the papules in clinic without anaesthetic (Both lower lids)'),
+      a('a04', 'unsafe', t('Die Lidpapeln ohne Betäubung in der Sprechstunde ausdrücken', 'Kapak papüllerini muayenede anestezi vermeden sıkmak', 'Squeeze the lid papules in clinic without anaesthetic'),
         st('interpretation', 'syr: Clinical features', 'Das bleibt wirkungslos und verletzt das Lid.',
           'Bu yine etkisiz kalır ve kapağı zedeler.',
           'This remains ineffective and injures the lid.'))
