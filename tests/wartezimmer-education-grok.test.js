@@ -162,6 +162,29 @@ test('corrected measurement scores exact sets and does not break length ties by 
   assert.ok(report.byLang.de.random.exact > 0)
 })
 
+test('variable pick counts are scored at every legal k and exact match is impossible at the minimum when the supported set is larger', async () => {
+  const { measureVisits, selectionsFor, exactImpossibleAtMin, exactPossibleAt, selectionClass } = await import('../tools/wartezimmer-education/measure.mjs')
+  const v = visit()
+  v.steps[0].pick = [2, 3]
+  v.steps[0].options[1].grade = 'supported'
+  v.steps[0].options[2].grade = 'supported'
+  assert.equal(selectionClass(v.steps[0]), 'variable-multi')
+  assert.equal(exactImpossibleAtMin(v.steps[0]), true)
+  assert.equal(exactPossibleAt(v.steps[0], 2), false)
+  assert.equal(exactPossibleAt(v.steps[0], 3), true)
+  for (const how of ['random', 'longest', 'shortest', 'first', 'cautious']) {
+    assert.equal(selectionsFor(v, v.steps[0], 'tr', how, 2).every(picks => picks.length === 2), true)
+    assert.equal(selectionsFor(v, v.steps[0], 'tr', how, 3).every(picks => picks.length === 3), true)
+  }
+  const report = measureVisits([v])
+  assert.equal(report.impossibleExactAtMinPick.count, 1)
+  assert.ok(report.variableByK['2'])
+  assert.ok(report.variableByK['3'])
+  assert.equal(report.variableByK['2'].longest.exact, 0)
+  assert.match(report.methodology.variableMulti, /every permitted k/)
+  assert.match(report.note, /analyst-defined/)
+})
+
 test('actionable proposals never carry a null replacement', async () => {
   const { readFileSync, existsSync } = require('node:fs')
   const path = require('node:path').resolve('reports/wartezimmer-education/actionable-proposals.json')
@@ -179,4 +202,51 @@ test('auditor CLI modules stay isolated from shared runtime files', async () => 
   const src = readFileSync(require.resolve('../tools/wartezimmer-education/audit.mjs'), 'utf8')
   assert.equal(src.includes('consultations.html'), false)
   assert.equal(src.includes('serviceWorker'), false)
+})
+
+test('owned visits keep option ids, grades, translations and essential digits', async () => {
+  const { loadRegistered } = await loader()
+  const { hasDummy } = await import('../tools/wartezimmer-education/text.mjs')
+  const { visits, owned } = loadRegistered()
+  const expected = {
+    'sim-835': { d02: ['a01:supported', 'a02:unsafe', 'a03:incomplete', 'a04:unnecessary'] },
+    'sim-891': { d01: ['a01:supported', 'a02:unsafe', 'a03:incomplete', 'a04:unsafe'] },
+    'sim-906': { d02: ['a01:supported', 'a02:incomplete', 'a03:unsafe', 'a04:incomplete'] }
+  }
+  for (const visit of visits.filter(v => owned.has(v.id))) {
+    for (const step of visit.steps) {
+      assert.equal(step.options.length >= 4, true, visit.id + ' ' + step.id)
+      for (const option of step.options) {
+        assert.match(option.id, /^a0[1-9]$/)
+        assert.ok(option.grade)
+        for (const lang of ['de', 'tr', 'en']) {
+          assert.ok(option.label[lang] && option.label[lang].trim(), visit.id + ' ' + step.id + ' ' + option.id + ' ' + lang)
+          assert.equal(hasDummy(option.label[lang]), false, option.label[lang])
+        }
+        const digits = lang => (option.label[lang].match(/\d+/g) ?? []).sort().join()
+        assert.equal(digits('tr'), digits('de'))
+        assert.equal(digits('en'), digits('de'))
+      }
+    }
+  }
+  for (const [id, steps] of Object.entries(expected)) {
+    const visit = visits.find(v => v.id === id)
+    for (const [stepId, rows] of Object.entries(steps)) {
+      const step = visit.steps.find(s => s.id === stepId)
+      assert.deepEqual(step.options.map(o => o.id + ':' + o.grade), rows)
+    }
+  }
+})
+
+test('actionable proposals avoid tell-tale wrong-answer wording and patient-quote padding', async () => {
+  const { readFileSync, existsSync } = require('node:fs')
+  const path = require('node:path').resolve('reports/wartezimmer-education/actionable-proposals.json')
+  if (!existsSync(path)) return
+  const rows = JSON.parse(readFileSync(path, 'utf8'))
+  const tell = /vorschnell|geçiştir|ungeprüft|sorgulamadan|aceleyle|einfach ignorieren/i
+  for (const row of rows) {
+    const text = [row.proposedReplacement.de, row.proposedReplacement.tr, row.proposedReplacement.en].join(' ')
+    assert.equal(tell.test(text), false, text)
+    assert.equal(/[„“"]/.test(text), false, text)
+  }
 })

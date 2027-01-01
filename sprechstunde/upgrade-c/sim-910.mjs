@@ -123,15 +123,15 @@ export default visit({
           'Here the contact was with lambs, not cows.'))
     ]),
     d('d02', 'management', 1, [1, 1], t('Was empfehlen Sie heute?', 'Bugün ne önerirsiniz?', 'What do you recommend today?'), [
-      a('a01', 'supported', t('Tierkontakt einordnen, Wunde schützen und Verlauf kontrollieren', 'Hayvan temasını değerlendirmek, yarayı korumak ve seyri izlemek', 'Assess animal contact, protect the wound and review the course'),
+      a('a01', 'supported', t('Tierkontakt einordnen, Wunde schützen, Verlauf prüfen', 'Hayvan temasını değerlendirmek, yarayı korumak, seyri izlemek', 'Assess animal contact, protect the wound, review the course'),
         st('guideline', 'orfcdc: Signs, testing and wound care', 'Es gibt keine spezifische Heiltherapie. Wichtig ist, die Wunde vor weiteren Keimen zu schützen.',
           'Özgül iyileştirici tedavi yoktur. Önemli olan yarayı başka mikroplardan korumaktır.',
           'There is no specific curative treatment. The important point is to protect the wound from further germs.')),
-      a('a02', 'unsafe', t('Den Knoten sofort herausschneiden', 'Nodülü hemen kesip çıkarmak', 'Cut the lump out at once'),
+      a('a02', 'unsafe', t('Den Knoten sofort chirurgisch herausschneiden', 'Nodülü hemen cerrahi olarak kesip çıkarmak', 'Cut the lump out surgically at once'),
         st('interpretation', 'orfcdc: Signs, testing and wound care', 'Operation ist nicht der erste Schritt.',
           'Ameliyat ilk adım değildir.',
           'Surgery is not the first step.')),
-      a('a03', 'incomplete', t('Nur die Antibiotikasalbe fortsetzen', 'Yalnızca antibiyotik merheme devam', 'Continue the antibiotic ointment only'),
+      a('a03', 'incomplete', t('Nur die bisherige Antibiotikasalbe fortsetzen', 'Yalnızca önceki antibiyotik merheme devam etmek', 'Continue only the previous antibiotic ointment'),
         st('interpretation', '', 'Das behandelt die Ursache nicht.',
           'Bu nedeni tedavi etmez.',
           'This does not treat the cause.')),
@@ -177,11 +177,11 @@ export default visit({
           'Fever or spread must not go unnoticed.'))
     ]),
     d('d05', 'followup', 2, [1, 1], t('Nach 7 Tagen ist der Knoten unverändert. Wie gehen Sie vor?', '7 gün sonra nodül aynı. Nasıl ilerlersiniz?', 'After 7 days the nodule is unchanged. How do you proceed?'), [
-      a('a01', 'supported', t('Weiter schützen und bei unklarer Diagnose eine Probe erwägen', 'Korumaya devam etmek, tanı belirsizse örnek düşünmek', 'Keep protecting and consider a sample if the diagnosis is unclear'),
+      a('a01', 'supported', t('Weiter schützen und bei unklarer Diagnose eine Probe erwägen', 'Korumaya devam etmek ve tanı belirsizse örnek düşünmek', 'Keep protecting and consider a sample if the diagnosis is unclear'),
         st('interpretation', 'orfcdc: Signs, testing and wound care', 'Unveränderter Verlauf kann noch zum natürlichen Ablauf gehören. Bei Zweifel Probe.',
           'Değişmeyen seyir hâlâ doğal gidişe ait olabilir. Şüphede örnek.',
           'An unchanged course can still belong to the natural course. Sample if in doubt.')),
-      a('a02', 'incomplete', t('Jetzt doch sofort operieren', 'Şimdi yine de hemen ameliyat etmek', 'Operate at once after all'),
+      a('a02', 'incomplete', t('Den unveränderten Knoten jetzt sofort operieren', 'Değişmeyen nodülü şimdi hemen ameliyat etmek', 'Operate at once on the unchanged nodule'),
         st('interpretation', '', 'Ohne Komplikation nicht der erste Schritt.',
           'Komplikasyon yokken ilk adım değildir.',
           'Not the first step without complication.')),
@@ -189,7 +189,7 @@ export default visit({
         st('conditional', 'orfcdc: Signs, testing and wound care', 'Nur wenn Superinfektion dazukommt.',
           'Yalnızca süperenfeksiyon eklenirse.',
           'Only if superinfection appears.')),
-      a('a04', 'unsafe', t('Keine weitere Kontrolle mehr', 'Artık kontrol yok', 'No further review'),
+      a('a04', 'unsafe', t('Keine weitere Kontrolle des unveränderten Knotens', 'Değişmeyen nodül için artık kontrol yok', 'No further review of the unchanged nodule'),
         st('interpretation', '', 'Bei unverändertem Knoten zu unsicher.',
           'Değişmeyen nodülde fazla güvensiz.',
           'Too uncertain with an unchanged nodule.'))

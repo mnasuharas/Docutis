@@ -572,9 +572,9 @@ export default {
           id: "a01",
           grade: "supported",
           label: {
-            de: "Gewebe teilen, Kultur nicht in Formalin geben",
-            tr: "Dokuyu ayırmak, kültürü formaline koymamak",
-            en: "Split the tissue, do not put culture material in formalin"
+            de: "Gewebe teilen, Kulturprobe nicht in Formalin",
+            tr: "Dokuyu ayırmak, kültür örneğini formaline koymamak",
+            en: "Split the tissue, keep culture material out of formalin"
           },
           why: {
             text: {
@@ -595,9 +595,9 @@ export default {
           id: "a02",
           grade: "unsafe",
           label: {
-            de: "Alles Gewebe in Formalin geben",
-            tr: "Bütün dokuyu formaline koymak",
-            en: "Put all tissue into formalin"
+            de: "Das gesamte entnommene Gewebe in Formalin geben",
+            tr: "Alınan dokunun tamamını formaline koymak",
+            en: "Put all of the removed tissue into formalin"
           },
           why: {
             text: {
@@ -775,9 +775,9 @@ export default {
           id: "a01",
           grade: "supported",
           label: {
-            de: "Therapie und Meldung mit der Fachstelle und dem Gesundheitsamt abstimmen",
-            tr: "Tedavi ve bildirimi ilgili birim ve sağlık müdürlüğüyle eşleştirmek",
-            en: "Align treatment and notification with the specialist service and the health office"
+            de: "Therapie und Meldung mit Fachstelle und Gesundheitsamt abstimmen",
+            tr: "Tedavi ve bildirimi birim ve sağlık müdürlüğüyle eşlemek",
+            en: "Align treatment and notification with specialists and the health office"
           },
           why: {
             text: {

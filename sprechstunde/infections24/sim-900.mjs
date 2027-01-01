@@ -690,9 +690,9 @@ export default {
           id: "a02",
           grade: "incomplete",
           label: {
-            de: "Weitere sieben Tage, weil die erste Woche schon lief",
-            tr: "İlk hafta geçtiği için yedi gün daha",
-            en: "Another seven days, because the first week already ran"
+            de: "Weitere sieben Tage Antibiotikum geben",
+            tr: "Yedi gün daha antibiyotik vermek",
+            en: "Give another seven days of antibiotic"
           },
           why: {
             text: {
@@ -713,9 +713,9 @@ export default {
           id: "a03",
           grade: "unsafe",
           label: {
-            de: "Therapie beenden, weil der erste Test schon positiv war",
-            tr: "İlk test pozitif olduğu için tedaviyi bitirmek",
-            en: "Stop treatment because the first test was already positive"
+            de: "Die Therapie nach dem ersten positiven Test beenden",
+            tr: "İlk pozitif testten sonra tedaviyi bitirmek",
+            en: "Stop treatment after the first positive test"
           },
           why: {
             text: {
@@ -771,9 +771,9 @@ export default {
           id: "a01",
           grade: "supported",
           label: {
-            de: "Partner untersuchen und nach Leitlinie behandeln",
-            tr: "Partnerleri muayene etmek ve kılavuza göre tedavi etmek",
-            en: "Examine partners and treat them according to the guideline"
+            de: "Partner untersuchen und leitliniengerecht behandeln",
+            tr: "Partnerleri muayene etmek ve kılavuza göre tedavi",
+            en: "Examine partners and treat by the guideline"
           },
           why: {
             text: {
@@ -817,9 +817,9 @@ export default {
           id: "a03",
           grade: "unsafe",
           label: {
-            de: "Partner nicht informieren",
-            tr: "Partnerleri bilgilendirmemek",
-            en: "Not informing partners"
+            de: "Die Partner nicht zur Untersuchung rufen",
+            tr: "Partnerleri muayeneye çağırmamak",
+            en: "Do not call the partners for examination"
           },
           why: {
             text: {

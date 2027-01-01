@@ -123,7 +123,7 @@ export default visit({
           'This would need yellowish flat plaques, not firm skin-coloured papules.'))
     ]),
     d('d02', 'management', 1, [1, 1], t('Was empfehlen Sie heute?', 'Bugün ne önerirsiniz?', 'What do you recommend today?'), [
-      a('a01', 'supported', t('Gutartigen Verlauf erklären und keinen Soforteingriff erzwingen', 'İyi huylu seyri anlatmak ve hemen işlem dayatmamak', 'Explain the benign course and do not force immediate treatment'),
+      a('a01', 'supported', t('Gutartigen Verlauf erklären, keinen Soforteingriff', 'İyi huylu seyri anlatmak, hemen işlem yok', 'Explain the benign course, no immediate procedure'),
         st('interpretation', 'syr: Treatment', 'Beobachten ist möglich. Ein Eingriff ist kosmetisch, nicht medizinisch zwingend.',
           'İzlem mümkündür. İşlem kozmetiktir, tıbben zorunlu değildir.',
           'Observation is possible. A procedure is cosmetic, not medically mandatory.')),
@@ -135,7 +135,7 @@ export default visit({
         st('interpretation', 'syr: Clinical features', 'Solide Papeln haben keinen entleerbaren Inhalt. Der Versuch verletzt das Lid.',
           'Solid papüllerin boşaltılacak içeriği yoktur. Deneme kapağı zedeler.',
           'Solid papules have no contents to empty. The attempt injures the lid.')),
-      a('a04', 'incomplete', t('Kortisoncreme auf die Unterlider geben', 'Alt kapaklara kortizon krem vermek', 'Give corticosteroid cream for the lower lids'),
+      a('a04', 'incomplete', t('Eine Kortisoncreme auf die Unterlider geben', 'Alt kapaklara bir kortizon krem vermek', 'Give a corticosteroid cream for the lower lids'),
         st('interpretation', '', 'Es liegt keine Ekzemkrankheit vor. Kortison am Lid birgt eigene Risiken.',
           'Egzama hastalığı yok. Kapakta kortizonun kendi riskleri vardır.',
           'There is no eczema. Corticosteroid on the lid carries its own risks.'))
@@ -177,7 +177,7 @@ export default visit({
           'There is no reason for this with these findings.'))
     ]),
     d('d05', 'management', 2, [1, 1], t('Die Patientin kommt zur geplanten Besprechung. Wie gehen Sie vor?', 'Hasta planlanan görüşmeye geliyor. Nasıl ilerlersiniz?', 'The patient returns for the planned discussion. How do you proceed?'), [
-      a('a01', 'supported', t('Befund vergleichen und nur bei stabilem Wunsch den Eingriff planen', 'Bulguyu karşılaştırmak ve istek sürerse işlemi planlamak', 'Compare the findings and plan a procedure only if the wish remains'),
+      a('a01', 'supported', t('Befund vergleichen, Eingriff nur bei bleibendem Wunsch', 'Bulguyu karşılaştırmak, istek sürerse işlem', 'Compare findings, procedure only if the wish remains'),
         st('interpretation', 'syr: Treatment', 'Nach Bedenkzeit kann der kosmetische Wunsch bleiben oder entfallen.',
           'Düşünme süresinden sonra kozmetik istek sürebilir veya kalkabilir.',
           'After time to think, the cosmetic wish may remain or fade.')),
@@ -185,7 +185,7 @@ export default visit({
         st('interpretation', '', 'Nur wenn eine Stelle inzwischen anders aussieht.',
           'Yalnızca bir yer artık farklı görünüyorsa.',
           'Only if one site now looks different.')),
-      a('a03', 'incomplete', t('Ohne erneute Untersuchung sofort behandeln', 'Yeniden muayene etmeden hemen tedavi etmek', 'Treat at once without re-examining'),
+      a('a03', 'incomplete', t('Ohne erneute Untersuchung den Eingriff sofort beginnen', 'Yeniden muayene etmeden işlemi hemen başlatmak', 'Start the procedure at once without re-examining'),
         st('interpretation', '', 'Vor einem Lideingriff muss der Befund aktuell sein.',
           'Kapak işleminden önce bulgu güncel olmalıdır.',
           'Before a lid procedure the findings must be current.')),

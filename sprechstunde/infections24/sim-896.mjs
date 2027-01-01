@@ -554,9 +554,9 @@ export default {
           id: "a01",
           grade: "supported",
           label: {
-            de: "Noch heute augenärztlich vorstellen und antiviral behandeln",
-            tr: "Bugün göz hekimine göstermek ve antiviral tedavi",
-            en: "Same-day ophthalmology and antiviral treatment"
+            de: "Heute augenärztlich vorstellen, antiviral behandeln",
+            tr: "Bugün göz hekimine göstermek, antiviral tedavi",
+            en: "Same-day ophthalmology, antiviral treatment"
           },
           why: {
             text: {
@@ -600,9 +600,9 @@ export default {
           id: "a03",
           grade: "incomplete",
           label: {
-            de: "Nur eine antibiotische Augensalbe",
-            tr: "Yalnızca antibiyotikli göz merhemi",
-            en: "Only an antibiotic eye ointment"
+            de: "Nur eine antibiotische Augensalbe geben",
+            tr: "Yalnızca antibiyotikli göz merhemi vermek",
+            en: "Give only an antibiotic eye ointment"
           },
           why: {
             text: {
@@ -709,9 +709,9 @@ export default {
           id: "a03",
           grade: "unsafe",
           label: {
-            de: "Keine antivirale Therapie beginnen, weil die Nasenspitze frei ist",
-            tr: "Burun ucu sağlam olduğu için antiviral tedaviye hiç başlamamak",
-            en: "Start no antiviral treatment because the nasal tip is clear"
+            de: "Bei freier Nasenspitze keine antivirale Therapie beginnen",
+            tr: "Burun ucu sağlamken antiviral tedaviye başlamamak",
+            en: "Start no antiviral treatment while the nasal tip is clear"
           },
           why: {
             text: {

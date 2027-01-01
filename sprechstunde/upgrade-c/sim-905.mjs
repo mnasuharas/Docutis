@@ -112,7 +112,7 @@ export default visit({
         st('interpretation', 'tinea: Microscopy, culture, deep infection and systemic treatment', 'Ring, Kortison und neue Knoten passen dazu.',
           'Halka, kortizon ve yeni nodüller buna uyar.',
           'Ring, corticosteroid and new lumps fit this.')),
-      a('a02', 'incomplete', t('Bakterielle Follikulitis annehmen, weil Knoten und Pusteln gerötet sind', 'Nodül ve püstüller kızarık diye bakteriyel folikülit düşünmek', 'Assume bacterial folliculitis because the nodules and pustules are red'),
+      a('a02', 'incomplete', t('Bakterielle Follikulitis bei geröteten Knoten und Pusteln annehmen', 'Kızarık nodül ve püstüllerde bakteriyel folikülit düşünmek', 'Assume bacterial folliculitis with red nodules and pustules'),
         st('interpretation', '', 'Der frühere Ring und die Schuppung sprechen dagegen.',
           'Önceki halka ve kepek buna karşıdır.',
           'The earlier ring and the scale argue against this.')),
@@ -126,15 +126,15 @@ export default visit({
           'This would need tender lumps without a ring and without pustules.'))
     ]),
     d('d02', 'management', 1, [1, 1], t('Was empfehlen Sie heute?', 'Bugün ne önerirsiniz?', 'What do you recommend today?'), [
-      a('a01', 'supported', t('Schuppen untersuchen, Kortison stoppen und systemische Therapie nach Probe planen', 'Skuamı incelemek, kortizonu kesmek ve örnek sonrası sistemik tedaviyi planlamak', 'Examine scale, stop corticosteroid and plan systemic treatment after the sample'),
+      a('a01', 'supported', t('Schuppen untersuchen, Kortison stoppen und Therapie nach der Probe planen', 'Skuamı incelemek, kortizonu kesmek ve tedaviyi örnek sonrası planlamak', 'Examine scale, stop corticosteroid and plan treatment after the sample'),
         st('guideline', 'tinea: Microscopy, culture, deep infection and systemic treatment | fiterb: 4.1–4.4 adult dose, liver disease, children not recommended', 'Bei tiefer Beteiligung reicht Lokaltherapie oft nicht. Terbinafin 250 mg täglich ist bei Erwachsenen die übliche Dosis, die Dauer hängt von der Indikation ab.',
           'Derin tutulumda lokal tedavi çoğu zaman yetmez. Erişkinde terbinafin günde 250 mg olağan dozdur, süre endikasyona bağlıdır.',
           'With deep involvement local treatment is often not enough. Terbinafine 250 mg daily is the usual adult dose, duration depends on the indication.')),
-      a('a02', 'unsafe', t('Nur die Kortisoncreme fortsetzen', 'Yalnızca kortizon kreme devam etmek', 'Continue corticosteroid cream only'),
+      a('a02', 'unsafe', t('Nur die Kortisoncreme auf den Knoten fortsetzen', 'Yalnızca nodüllere kortizon kreme devam etmek', 'Continue only the corticosteroid cream on the nodules'),
         st('interpretation', 'tinea: Microscopy, culture, deep infection and systemic treatment', 'Das kann die Infektion weiter in die Tiefe treiben.',
           'Bu enfeksiyonu daha da derine itebilir.',
           'This can drive the infection further into the depth.')),
-      a('a03', 'incomplete', t('Nur eine antibakterielle Creme geben', 'Yalnızca antibakteriyel krem vermek', 'Give only an antibacterial cream'),
+      a('a03', 'incomplete', t('Nur eine antibakterielle Creme auf die Knoten geben', 'Nodüllere yalnızca antibakteriyel krem vermek', 'Give only an antibacterial cream on the nodules'),
         st('interpretation', '', 'Das behandelt die wahrscheinliche Ursache nicht.',
           'Bu olası nedeni tedavi etmez.',
           'This does not treat the likely cause.')),
@@ -156,7 +156,7 @@ export default visit({
         st('interpretation', '', 'Das sind Warnzeichen.',
           'Bunlar uyarı işaretleridir.',
           'These are warning signs.')),
-      a('a04', 'incomplete', t('Die Kortisoncreme weiternehmen, weil der Juckreiz weg ist', 'Kaşıntı geçtiği için kortizon kreme devam', 'Keep the corticosteroid cream because the itch has gone'),
+      a('a04', 'incomplete', t('Die Kortisoncreme nach nachlassendem Juckreiz weiternehmen', 'Kaşıntı azalınca kortizon kreme devam etmek', 'Keep the corticosteroid cream after the itch eases'),
         st('interpretation', '', 'Weniger Juckreiz heißt nicht Heilung.',
           'Kaşıntının azalması iyileşme demek değildir.',
           'Less itch does not mean healing.'))
@@ -180,7 +180,7 @@ export default visit({
           'Fever must not go unnoticed.'))
     ]),
     d('d05', 'management', 2, [1, 1], t('Der Probenbefund liegt vor. Wie gehen Sie weiter?', 'Örnek sonucu geldi. Nasıl devam edersiniz?', 'The sample result is back. How do you proceed?'), [
-      a('a01', 'supported', t('Bei nachgewiesenem Dermatophyten systemisch behandeln und Leber beachten', 'Dermatofit saptanırsa sistemik tedavi etmek ve karaciğeri dikkate almak', 'Treat systemically if a dermatophyte is found and watch the liver'),
+      a('a01', 'supported', t('Bei Dermatophyten systemisch behandeln, Leber beachten', 'Dermatofitte sistemik tedavi, karaciğeri dikkate almak', 'Treat dermatophytes systemically, watch the liver'),
         st('guideline', 'fiterb: 4.1–4.4 adult dose, liver disease, children not recommended | tinea: Microscopy, culture, deep infection and systemic treatment', 'Erwachsene erhalten 250 mg Terbinafin täglich. Vorher Leberfunktion prüfen, bei Lebererkrankung nicht empfohlen. CYP2D6 Substrate brauchen eine eigene Wechselwirkungsprüfung.',
           'Erişkinler günde 250 mg terbinafin alır. Önce karaciğer bakılır, karaciğer hastalığında önerilmez. CYP2D6 substratları ayrı etkileşim kontrolü ister.',
           'Adults receive terbinafine 250 mg daily. Check liver function first, not recommended in liver disease. CYP2D6 substrates need a separate interaction check.')),

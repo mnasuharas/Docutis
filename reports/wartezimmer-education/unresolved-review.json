@@ -9,7 +9,7 @@
     "code": "weak-choice-no-branch",
     "reason": "No weak first-visit management choice changes the follow-up scene conditions.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-004",
@@ -21,7 +21,7 @@
     "code": "option-length-parity",
     "reason": "The same option differs sharply in length across languages, often because padding is missing in one language.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-004",
@@ -33,7 +33,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-004",
@@ -45,7 +45,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-004",
@@ -57,7 +57,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-004",
@@ -69,7 +69,7 @@
     "code": "weak-choice-no-branch",
     "reason": "No weak first-visit management choice changes the follow-up scene conditions.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-009",
@@ -81,7 +81,7 @@
     "code": "option-length-parity",
     "reason": "The same option differs sharply in length across languages, often because padding is missing in one language.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-010",
@@ -93,7 +93,7 @@
     "code": "weak-choice-no-branch",
     "reason": "No weak first-visit management choice changes the follow-up scene conditions.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-011",
@@ -105,7 +105,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-702",
@@ -117,7 +117,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-706",
@@ -129,7 +129,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-706",
@@ -141,7 +141,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-706",
@@ -153,7 +153,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-708",
@@ -165,7 +165,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-708",
@@ -177,7 +177,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-710",
@@ -189,7 +189,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-710",
@@ -201,7 +201,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-710",
@@ -213,7 +213,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-710",
@@ -225,7 +225,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-710",
@@ -237,7 +237,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-711",
@@ -249,7 +249,7 @@
     "code": "option-length-parity",
     "reason": "The same option differs sharply in length across languages, often because padding is missing in one language.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-715",
@@ -261,7 +261,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-715",
@@ -273,7 +273,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-715",
@@ -285,7 +285,7 @@
     "code": "option-length-parity",
     "reason": "The same option differs sharply in length across languages, often because padding is missing in one language.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-717",
@@ -297,7 +297,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-717",
@@ -309,7 +309,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-717",
@@ -321,7 +321,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-717",
@@ -333,7 +333,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-724",
@@ -345,7 +345,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-743",
@@ -357,7 +357,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-743",
@@ -369,7 +369,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-753",
@@ -381,7 +381,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-758",
@@ -393,7 +393,7 @@
     "code": "option-length-parity",
     "reason": "The same option differs sharply in length across languages, often because padding is missing in one language.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-759",
@@ -405,7 +405,7 @@
     "code": "weak-choice-no-branch",
     "reason": "No weak first-visit management choice changes the follow-up scene conditions.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-762",
@@ -417,7 +417,7 @@
     "code": "option-length-parity",
     "reason": "The same option differs sharply in length across languages, often because padding is missing in one language.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-762",
@@ -429,7 +429,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-801",
@@ -441,7 +441,7 @@
     "code": "weak-choice-no-branch",
     "reason": "No weak first-visit management choice changes the follow-up scene conditions.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-804",
@@ -453,7 +453,7 @@
     "code": "multiple-defensible",
     "reason": "2 supported options exist but only one can be chosen.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-809",
@@ -465,7 +465,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-811",
@@ -477,7 +477,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-811",
@@ -489,7 +489,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-811",
@@ -501,7 +501,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-815",
@@ -513,7 +513,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-815",
@@ -525,7 +525,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-816",
@@ -537,7 +537,7 @@
     "code": "option-length-parity",
     "reason": "The same option differs sharply in length across languages, often because padding is missing in one language.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-816",
@@ -549,7 +549,7 @@
     "code": "weak-choice-no-branch",
     "reason": "No weak first-visit management choice changes the follow-up scene conditions.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-818",
@@ -561,7 +561,7 @@
     "code": "option-length-parity",
     "reason": "The same option differs sharply in length across languages, often because padding is missing in one language.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-823",
@@ -573,7 +573,7 @@
     "code": "weak-choice-no-branch",
     "reason": "No weak first-visit management choice changes the follow-up scene conditions.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-824",
@@ -585,7 +585,7 @@
     "code": "weak-choice-no-branch",
     "reason": "No weak first-visit management choice changes the follow-up scene conditions.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-825",
@@ -597,7 +597,7 @@
     "code": "weak-choice-no-branch",
     "reason": "No weak first-visit management choice changes the follow-up scene conditions.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-826",
@@ -609,7 +609,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-826",
@@ -621,7 +621,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-826",
@@ -633,7 +633,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-826",
@@ -645,7 +645,7 @@
     "code": "weak-choice-no-branch",
     "reason": "No weak first-visit management choice changes the follow-up scene conditions.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-827",
@@ -657,7 +657,7 @@
     "code": "weak-choice-no-branch",
     "reason": "No weak first-visit management choice changes the follow-up scene conditions.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-828",
@@ -669,7 +669,7 @@
     "code": "weak-choice-no-branch",
     "reason": "No weak first-visit management choice changes the follow-up scene conditions.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-829",
@@ -681,7 +681,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-829",
@@ -693,7 +693,7 @@
     "code": "weak-choice-no-branch",
     "reason": "No weak first-visit management choice changes the follow-up scene conditions.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-833",
@@ -705,7 +705,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-833",
@@ -717,7 +717,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-833",
@@ -729,7 +729,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-833",
@@ -741,7 +741,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-833",
@@ -753,7 +753,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-834",
@@ -765,7 +765,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-834",
@@ -777,7 +777,7 @@
     "code": "option-length-parity",
     "reason": "The same option differs sharply in length across languages, often because padding is missing in one language.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-834",
@@ -789,7 +789,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-834",
@@ -801,7 +801,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-834",
@@ -813,7 +813,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-851",
@@ -824,7 +824,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-851",
@@ -835,7 +835,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-851",
@@ -847,7 +847,7 @@
     "code": "option-length-parity",
     "reason": "The same option differs sharply in length across languages, often because padding is missing in one language.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-854",
@@ -859,7 +859,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-858",
@@ -870,7 +870,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-858",
@@ -881,7 +881,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-858",
@@ -892,7 +892,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-859",
@@ -903,7 +903,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-859",
@@ -914,7 +914,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-859",
@@ -925,7 +925,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-860",
@@ -936,7 +936,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-860",
@@ -947,7 +947,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-860",
@@ -958,7 +958,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-860",
@@ -970,7 +970,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-860",
@@ -982,7 +982,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-860",
@@ -994,7 +994,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-861",
@@ -1005,7 +1005,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-861",
@@ -1016,7 +1016,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-861",
@@ -1027,7 +1027,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-862",
@@ -1038,7 +1038,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-862",
@@ -1049,7 +1049,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-862",
@@ -1060,7 +1060,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-864",
@@ -1071,7 +1071,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-864",
@@ -1082,7 +1082,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-864",
@@ -1093,7 +1093,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-864",
@@ -1105,7 +1105,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-864",
@@ -1117,7 +1117,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-866",
@@ -1128,7 +1128,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-866",
@@ -1139,7 +1139,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-866",
@@ -1150,7 +1150,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-866",
@@ -1161,7 +1161,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-866",
@@ -1172,7 +1172,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-866",
@@ -1183,7 +1183,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-869",
@@ -1194,7 +1194,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-869",
@@ -1205,7 +1205,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-869",
@@ -1216,7 +1216,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-870",
@@ -1227,7 +1227,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-870",
@@ -1238,7 +1238,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-870",
@@ -1249,7 +1249,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-876",
@@ -1261,7 +1261,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-876",
@@ -1273,7 +1273,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-876",
@@ -1285,7 +1285,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-878",
@@ -1297,7 +1297,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-878",
@@ -1309,7 +1309,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-878",
@@ -1321,7 +1321,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-878",
@@ -1333,7 +1333,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-880",
@@ -1345,7 +1345,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-880",
@@ -1357,7 +1357,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-880",
@@ -1369,7 +1369,7 @@
     "code": "absolute-distractor",
     "reason": "A weak option uses absolute wording that makes elimination easy.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-887",
@@ -1380,7 +1380,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-887",
@@ -1391,7 +1391,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-887",
@@ -1402,7 +1402,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-887",
@@ -1413,7 +1413,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-887",
@@ -1424,7 +1424,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-887",
@@ -1435,7 +1435,7 @@
     "severity": "P3",
     "reason": "A later prompt names a diagnosis after work-up. Confirm whether the learner has already received that result before this decision.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-887",
@@ -1447,7 +1447,7 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   },
   {
     "caseId": "sim-890",
@@ -1459,6 +1459,6 @@
     "code": "cautious-key",
     "reason": "Only the supported option uses unusually cautious or professional wording.",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d"
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc"
   }
 ]

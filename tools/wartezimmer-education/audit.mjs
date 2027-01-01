@@ -415,7 +415,7 @@ function markdown(report) {
     const pct = x => (x * 100).toFixed(1) + '%'
     lines.push(`| ${lang} | ${b.longest.items} | ${pct(b.random.exact)} | ${pct(b.longest.exact)} | ${pct(b.shortest.exact)} | ${pct(b.first.exact)} | ${pct(b.cautious.exact)} |`)
   }
-  lines.push('', 'Exact match uses the minimum required picks. Intersection is no longer the headline metric.', '')
+  lines.push('', 'Exact match is supported-set agreement. Variable-count items are averaged across every permitted pick count. Intersection is no longer the headline metric.', '')
   lines.push('| Language | Random normalized | Longest normalized | Shortest normalized |', '| --- | ---: | ---: | ---: |')
   for (const lang of LANGS) {
     const b = report.measurement.byLang[lang]

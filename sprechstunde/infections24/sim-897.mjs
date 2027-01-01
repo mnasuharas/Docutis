@@ -572,9 +572,9 @@ export default {
           id: "a01",
           grade: "supported",
           label: {
-            de: "Probe vom Rand nehmen und Art bestimmen lassen",
-            tr: "Kenardan örnek alıp tür tayini istemek",
-            en: "Sample the edge and ask for species identification"
+            de: "Probe vom Rand nehmen, Art bestimmen lassen",
+            tr: "Kenardan örnek almak, tür tayini istemek",
+            en: "Sample the edge, ask for species identification"
           },
           why: {
             text: {
@@ -595,9 +595,9 @@ export default {
           id: "a02",
           grade: "incomplete",
           label: {
-            de: "Terbinafin einfach sechs weitere Wochen geben",
-            tr: "Terbinafini altı hafta daha vermek",
-            en: "Simply give terbinafine for six more weeks"
+            de: "Terbinafin sechs weitere Wochen unverändert geben",
+            tr: "Terbinafini altı hafta daha aynı şekilde vermek",
+            en: "Give terbinafine unchanged for six more weeks"
           },
           why: {
             text: {
@@ -618,9 +618,9 @@ export default {
           id: "a03",
           grade: "unsafe",
           label: {
-            de: "Nur Kortisoncreme, weil es juckt",
+            de: "Nur eine Kortisoncreme gegen den Juckreiz",
             tr: "Kaşıntı için yalnızca kortizon kremi",
-            en: "Only corticosteroid cream, because it itches"
+            en: "Only a corticosteroid cream for the itch"
           },
           why: {
             text: {
@@ -671,9 +671,9 @@ export default {
           id: "a01",
           grade: "supported",
           label: {
-            de: "Kortison stoppen, Partner einbestellen, Alltagshygiene erklären",
-            tr: "Kortizonu kesmek, partneri çağırmak, günlük hijyeni anlatmak",
-            en: "Stop corticosteroid, invite the partner, explain daily hygiene"
+            de: "Kortison stoppen, Partner einbestellen und Alltagshygiene erklären",
+            tr: "Kortizonu kesmek, partneri çağırmak ve günlük hijyeni anlatmak",
+            en: "Stop corticosteroid, invite the partner and explain daily hygiene"
           },
           why: {
             text: {
@@ -694,9 +694,9 @@ export default {
           id: "a02",
           grade: "incomplete",
           label: {
-            de: "Nur abwarten, ohne den Partner anzusprechen",
-            tr: "Partneri konuşmadan yalnızca beklemek",
-            en: "Just wait, without mentioning the partner"
+            de: "Nur abwarten und den Partner nicht zur Untersuchung einbestellen",
+            tr: "Yalnızca bekleyip partneri muayeneye çağırmamak",
+            en: "Just wait and do not invite the partner for examination"
           },
           why: {
             text: {
@@ -712,9 +712,9 @@ export default {
           id: "a03",
           grade: "unsafe",
           label: {
-            de: "Dieselbe Creme und dieselbe Tablette unverändert lassen",
-            tr: "Aynı krem ve aynı tableti değiştirmeden bırakmak",
-            en: "Leave the same cream and the same tablet unchanged"
+            de: "Dieselbe Creme und dieselbe Tablette bis zum Befund unverändert lassen",
+            tr: "Aynı krem ve aynı tableti sonuca dek değiştirmeden bırakmak",
+            en: "Leave the same cream and the same tablet unchanged until the result"
           },
           why: {
             text: {
@@ -775,9 +775,9 @@ export default {
           id: "a01",
           grade: "supported",
           label: {
-            de: "Therapie nach Art und Verträglichkeit neu festlegen",
-            tr: "Tedaviyi tür ve toleransa göre yeniden belirlemek",
-            en: "Reset treatment by species and tolerance"
+            de: "Therapie nach Art und Verträglichkeit festlegen",
+            tr: "Tedaviyi tür ve toleransa göre belirlemek",
+            en: "Set treatment by species and tolerance"
           },
           why: {
             text: {
@@ -821,9 +821,9 @@ export default {
           id: "a03",
           grade: "unsafe",
           label: {
-            de: "Behandlung beenden, weil die Kultur gewachsen ist",
-            tr: "Kültür ürediği için tedaviyi bitirmek",
-            en: "Stop treatment because the culture grew"
+            de: "Die Behandlung nach gewachsener Kultur beenden",
+            tr: "Kültür üredikten sonra tedaviyi bitirmek",
+            en: "Stop treatment after the culture has grown"
           },
           why: {
             text: {

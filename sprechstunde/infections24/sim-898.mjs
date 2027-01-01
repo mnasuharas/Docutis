@@ -581,8 +581,8 @@ export default {
           id: "a02",
           grade: "unsafe",
           label: {
-            de: "Nur eine Salbe geben und nach Hause schicken",
-            tr: "Yalnızca merhem verip eve göndermek",
+            de: "Nur eine Salbe geben und die Person nach Hause schicken",
+            tr: "Yalnızca merhem verip kişiyi eve göndermek",
             en: "Give only an ointment and send the person home"
           },
           why: {
@@ -627,9 +627,9 @@ export default {
           id: "a04",
           grade: "incomplete",
           label: {
-            de: "Nur einen Syphilistest machen",
-            tr: "Yalnızca sifiliz testi yapmak",
-            en: "Do only a syphilis test"
+            de: "Nur einen Syphilistest machen und sonst nichts veranlassen",
+            tr: "Yalnızca sifiliz testi yapmak ve başka bir şey istememek",
+            en: "Do only a syphilis test and arrange nothing else"
           },
           why: {
             text: {
@@ -662,9 +662,9 @@ export default {
           id: "a01",
           grade: "supported",
           label: {
-            de: "Enge Kontakte benennen und das Gesundheitsamt die Maßnahmen festlegen lassen",
-            tr: "Yakın temaslıları bildirmek ve önlemleri sağlık müdürlüğüne bıraktırmak",
-            en: "Name close contacts and let the health office set the measures"
+            de: "Enge Kontakte benennen, Maßnahmen dem Gesundheitsamt lassen",
+            tr: "Yakın temaslıları bildirmek, önlemleri sağlık müdürlüğüne bırakmak",
+            en: "Name close contacts, leave measures to the health office"
           },
           why: {
             text: {
@@ -685,9 +685,9 @@ export default {
           id: "a02",
           grade: "incomplete",
           label: {
-            de: "Nur den letzten Sexualkontakt informieren",
-            tr: "Yalnızca son cinsel teması bilgilendirmek",
-            en: "Inform only the last sexual contact"
+            de: "Nur den letzten Sexualkontakt über die Diagnose informieren",
+            tr: "Yalnızca son cinsel teması tanı hakkında bilgilendirmek",
+            en: "Inform only the last sexual contact about the diagnosis"
           },
           why: {
             text: {
@@ -708,9 +708,9 @@ export default {
           id: "a03",
           grade: "unsafe",
           label: {
-            de: "Kontaktpersonen nicht erwähnen, um niemanden zu beunruhigen und die Beratung kurz zu halten",
-            tr: "Kimseyi kaygılandırmamak için temaslılardan hiç söz etmemek",
-            en: "Do not mention contacts, so that nobody is worried"
+            de: "Kontaktpersonen in der Beratung nicht erwähnen und keine Liste führen",
+            tr: "Danışmada temaslılardan söz etmemek ve liste tutmamak",
+            en: "Do not mention contacts in counselling and keep no list"
           },
           why: {
             text: {
@@ -771,9 +771,9 @@ export default {
           id: "a01",
           grade: "supported",
           label: {
-            de: "Erst wenn alle Stellen verkrustet und abgefallen sind, nach Rücksprache",
-            tr: "Ancak tüm lezyonlar kabuklanıp dökülünce, danışarak",
-            en: "Only when all lesions have crusted and fallen off, after consultation"
+            de: "Nach Abfallen aller Krusten und nach Rücksprache",
+            tr: "Tüm kabuklar dökülünce ve danıştıktan sonra",
+            en: "After all crusts have fallen off and after consultation"
           },
           why: {
             text: {
@@ -817,9 +817,9 @@ export default {
           id: "a03",
           grade: "unsafe",
           label: {
-            de: "Morgen wieder zur Arbeit, die Stellen sind wenige",
-            tr: "Lezyonlar az olduğu için yarın işe dönmek",
-            en: "Back to work tomorrow because the spots are few"
+            de: "Morgen wieder zur Arbeit gehen",
+            tr: "Yarın yeniden işe dönmek",
+            en: "Go back to work tomorrow"
           },
           why: {
             text: {

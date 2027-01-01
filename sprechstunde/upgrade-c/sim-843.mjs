@@ -118,7 +118,7 @@ export default visit({
           'This would need itch and a different distribution.'))
     ]),
     d('d02', 'management', 1, [1, 1], t('Was empfehlen Sie heute?', 'Bugün ne önerirsiniz?', 'What do you recommend today?'), [
-      a('a01', 'supported', t('Verlauf erklären und bei Beschwerden pflegen', 'Seyri anlatmak, yakınma olursa bakım vermek', 'Explain the course and give comfort care if needed'),
+      a('a01', 'supported', t('Verlauf erklären, bei Beschwerden pflegen', 'Seyri anlatmak, yakınmada bakım vermek', 'Explain the course, comfort care if needed'),
         st('interpretation', 'gc: Distribution, course and investigations', 'Bei gutem Allgemeinzustand reicht Beobachtung und Pflege.',
           'Genel durum iyiyken izlem ve bakım yeter.',
           'With a good general condition, observation and care are enough.')),
@@ -126,7 +126,7 @@ export default visit({
         st('interpretation', 'scab: Klinik, Juckreiz und Übertragung', 'Ohne Juckreiz und Gänge ist das nicht begründet.',
           'Kaşıntı ve tünel yokken bu gerekçesizdir.',
           'Without itch and burrows this is not justified.')),
-      a('a03', 'incomplete', t('Sofort Antibiotikum geben', 'Hemen antibiyotik vermek', 'Give an antibiotic at once'),
+      a('a03', 'incomplete', t('Sofort ein Antibiotikum gegen die Knubbel geben', 'Kabarıklıklar için hemen antibiyotik vermek', 'Give an antibiotic at once for the bumps'),
         st('interpretation', '', 'Ohne bakterielle Zeichen nicht begründet.',
           'Bakteriyel bulgu yokken gerekçesizdir.',
           'Not justified without bacterial signs.')),
@@ -172,11 +172,11 @@ export default visit({
           'Not justified without warning signs.'))
     ]),
     d('d05', 'followup', 2, [1, 1], t('Nach 2 Wochen kratzt das Kind nachts stark. Wie gehen Sie vor?', '2 hafta sonra çocuk gece çok kaşınıyor. Nasıl ilerlersiniz?', 'After 2 weeks the child scratches hard at night. How do you proceed?'), [
-      a('a01', 'supported', t('Jetzt gezielt nach Gängen und betroffenen Kontaktpersonen suchen', 'Şimdi özellikle tünel ve etkilenen temaslı aramak', 'Now look specifically for burrows and affected contacts'),
+      a('a01', 'supported', t('Jetzt Gänge und betroffene Kontakte suchen', 'Şimdi tünel ve etkilenen temaslı aramak', 'Now look for burrows and affected contacts'),
         st('interpretation', 'scab: Klinik, Juckreiz und Übertragung', 'Neuer starker Juckreiz ändert die Einordnung.',
           'Yeni şiddetli kaşıntı yorumu değiştirir.',
           'New severe itch changes the reading.')),
-      a('a02', 'incomplete', t('Weiter nur pflegen, der Juckreiz sei egal', 'Yalnızca bakıma devam, kaşıntı önemsiz demek', 'Keep caring only and ignore the itch'),
+      a('a02', 'incomplete', t('Trotz nächtlichem Juckreiz weiter nur pflegen', 'Gece kaşıntısına rağmen yalnızca bakıma devam', 'Keep caring only despite night itch'),
         st('interpretation', '', 'Das übersieht den neuen Befund.',
           'Bu yeni bulguyu kaçırır.',
           'This misses the new finding.')),

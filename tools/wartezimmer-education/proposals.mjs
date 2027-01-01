@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs'
 import { fingerprint } from './text.mjs'
 
-const BASELINE = 'a4b2fa39ffefc7fc3e19966d297f66124150229d'
+const BASELINE = '73e63d309e02ee4075dc3ad4a5523bc94d5388fc'
 
 function sourceFor(caseId) {
   const n = Number(caseId.slice(4))
@@ -66,12 +66,12 @@ export function buildProposalSets(visits, findings, owned) {
           fieldPath: 'steps.d01.options.a04.label',
           originalText: `${a04.label.de} | ${a04.label.tr} | ${a04.label.en}`,
           proposedReplacement: {
-            de: `Die Angabe „${c.opening.de.replace(/[.!?]$/, '')}“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen`,
-            tr: `„${c.opening.tr.replace(/[.!?]$/, '')}“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek`,
-            en: `Dismiss “${c.opening.en.replace(/[.!?]$/, '')}” as nonspecific irritation without a working diagnosis`
+            de: `${c.mimic.de} als alleinige Einordnung und die übrigen Angaben zurückstellen`,
+            tr: `${c.mimic.tr} değerlendirmesini tek başına almak ve diğer bilgileri ertelemek`,
+            en: `${c.mimic.en} as the only reading and set the other details aside`
           },
           language: 'de/tr/en',
-          educationalRationale: `The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name ${c.diagnosis.de}, ${c.mimic.de} and ${c.other?.de || 'the second mimic'}.`,
+          educationalRationale: `The shared fourth differential is identical across the common pack. The replacement is a case-specific incomplete reading: it picks ${c.mimic.de} alone and leaves the working diagnosis open. Existing options already name ${c.diagnosis.de}, ${c.mimic.de} and ${c.other?.de || 'the second mimic'}.`,
           severity: 'P2',
           confidence: 'high'
         }))

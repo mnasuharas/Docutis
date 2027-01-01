@@ -5,16 +5,16 @@
     "fieldPath": "steps.d01.options.a04.label",
     "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
     "proposedReplacement": {
-      "de": "Die Angabe „Ich kratze mich nachts blutig. Selbst die neue Creme hilft nicht“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
-      "tr": "„Gece kaşımaktan kanatıyorum. Yeni krem de işe yaramıyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
-      "en": "Dismiss “I scratch until I bleed at night. Even the new cream fails” as nonspecific irritation without a working diagnosis"
+      "de": "Pflanzenkontaktallergie als alleinige Einordnung und die übrigen Angaben zurückstellen",
+      "tr": "Bitki temas alerjisi değerlendirmesini tek başına almak ve diğer bilgileri ertelemek",
+      "en": "Plant contact allergy as the only reading and set the other details aside"
     },
     "language": "de/tr/en",
-    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Atopische Dermatitis, Pflanzenkontaktallergie and Skabies.",
+    "educationalRationale": "The shared fourth differential is identical across the common pack. The replacement is a case-specific incomplete reading: it picks Pflanzenkontaktallergie alone and leaves the working diagnosis open. Existing options already name Atopische Dermatitis, Pflanzenkontaktallergie and Skabies.",
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bbc59bfa"
   },
   {
@@ -32,7 +32,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "0fd662ad"
   },
   {
@@ -50,7 +50,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "cd7d8db5"
   },
   {
@@ -59,16 +59,16 @@
     "fieldPath": "steps.d01.options.a04.label",
     "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
     "proposedReplacement": {
-      "de": "Die Angabe „Kaum trage ich etwas Dunkles, sind die Schultern wieder weiß“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
-      "tr": "„Koyu renk giyince omuzlarım hemen bembeyaz oluyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
-      "en": "Dismiss “My shoulders turn white whenever I wear dark clothes” as nonspecific irritation without a working diagnosis"
+      "de": "Kopfhautpsoriasis als alleinige Einordnung und die übrigen Angaben zurückstellen",
+      "tr": "Saçlı deri psoriazisi değerlendirmesini tek başına almak ve diğer bilgileri ertelemek",
+      "en": "Scalp psoriasis as the only reading and set the other details aside"
     },
     "language": "de/tr/en",
-    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Seborrhoisches Ekzem, Kopfhautpsoriasis and Tinea capitis.",
+    "educationalRationale": "The shared fourth differential is identical across the common pack. The replacement is a case-specific incomplete reading: it picks Kopfhautpsoriasis alone and leaves the working diagnosis open. Existing options already name Seborrhoisches Ekzem, Kopfhautpsoriasis and Tinea capitis.",
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bbc59bfa"
   },
   {
@@ -86,7 +86,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "0fd662ad"
   },
   {
@@ -104,7 +104,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "cd7d8db5"
   },
   {
@@ -113,16 +113,16 @@
     "fieldPath": "steps.d01.options.a04.label",
     "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
     "proposedReplacement": {
-      "de": "Die Angabe „Seit Wochen brennt die Haut um meinen Mund, vor allem nach dem Schminken“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
-      "tr": "„Haftalardır ağzımın çevresi yanıyor, özellikle makyajdan sonra“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
-      "en": "Dismiss “The skin around my mouth has burned for weeks, especially after makeup” as nonspecific irritation without a working diagnosis"
+      "de": "Acne vulgaris als alleinige Einordnung und die übrigen Angaben zurückstellen",
+      "tr": "Akne vulgaris değerlendirmesini tek başına almak ve diğer bilgileri ertelemek",
+      "en": "Acne vulgaris as the only reading and set the other details aside"
     },
     "language": "de/tr/en",
-    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Periorale Dermatitis, Acne vulgaris and Rosazea.",
+    "educationalRationale": "The shared fourth differential is identical across the common pack. The replacement is a case-specific incomplete reading: it picks Acne vulgaris alone and leaves the working diagnosis open. Existing options already name Periorale Dermatitis, Acne vulgaris and Rosazea.",
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bbc59bfa"
   },
   {
@@ -140,7 +140,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "0fd662ad"
   },
   {
@@ -158,7 +158,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "cd7d8db5"
   },
   {
@@ -167,16 +167,16 @@
     "fieldPath": "steps.d01.options.a04.label",
     "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
     "proposedReplacement": {
-      "de": "Die Angabe „Unter den Armen platzt immer wieder etwas auf. Das Hemd ist dann nass“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
-      "tr": "„Koltuk altımda sürekli bir şey patlıyor, gömleğim ıslanıyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
-      "en": "Dismiss “Lumps keep bursting under my arms and soaking my shirt” as nonspecific irritation without a working diagnosis"
+      "de": "Rezidivierende Furunkulose als alleinige Einordnung und die übrigen Angaben zurückstellen",
+      "tr": "Tekrarlayan fronküloz değerlendirmesini tek başına almak ve diğer bilgileri ertelemek",
+      "en": "Recurrent furunculosis as the only reading and set the other details aside"
     },
     "language": "de/tr/en",
-    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Hidradenitis suppurativa, Rezidivierende Furunkulose and Entzündete Epidermoidzyste.",
+    "educationalRationale": "The shared fourth differential is identical across the common pack. The replacement is a case-specific incomplete reading: it picks Rezidivierende Furunkulose alone and leaves the working diagnosis open. Existing options already name Hidradenitis suppurativa, Rezidivierende Furunkulose and Entzündete Epidermoidzyste.",
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bbc59bfa"
   },
   {
@@ -194,7 +194,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "a30e3cda"
   },
   {
@@ -212,7 +212,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "cd7d8db5"
   },
   {
@@ -221,16 +221,16 @@
     "fieldPath": "steps.d01.options.a04.label",
     "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
     "proposedReplacement": {
-      "de": "Die Angabe „Unter der Bauchfalte brennt es nach jeder Schicht“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
-      "tr": "„Her vardiya sonrası karın kıvrımım yanıyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
-      "en": "Dismiss “The fold under my belly burns after every shift” as nonspecific irritation without a working diagnosis"
+      "de": "Inverse Psoriasis als alleinige Einordnung und die übrigen Angaben zurückstellen",
+      "tr": "İnvers psoriazis değerlendirmesini tek başına almak ve diğer bilgileri ertelemek",
+      "en": "Inverse psoriasis as the only reading and set the other details aside"
     },
     "language": "de/tr/en",
-    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Candida-Intertrigo, Inverse Psoriasis and Erythrasma.",
+    "educationalRationale": "The shared fourth differential is identical across the common pack. The replacement is a case-specific incomplete reading: it picks Inverse Psoriasis alone and leaves the working diagnosis open. Existing options already name Candida-Intertrigo, Inverse Psoriasis and Erythrasma.",
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bbc59bfa"
   },
   {
@@ -248,7 +248,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "a30e3cda"
   },
   {
@@ -266,7 +266,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "cd7d8db5"
   },
   {
@@ -275,16 +275,16 @@
     "fieldPath": "steps.d01.options.a04.label",
     "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
     "proposedReplacement": {
-      "de": "Die Angabe „Die wunden Stellen am Arm kleben am Ärmel. Darf ich morgen in die Kita“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
-      "tr": "„Kolumdaki yaralar yenime yapışıyor. Yarın kreşe gidebilir miyim“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
-      "en": "Dismiss “Sores stick to my sleeve. Can I go back to nursery tomorrow” as nonspecific irritation without a working diagnosis"
+      "de": "Herpes simplex als alleinige Einordnung und die übrigen Angaben zurückstellen",
+      "tr": "Herpes simpleks değerlendirmesini tek başına almak ve diğer bilgileri ertelemek",
+      "en": "Herpes simplex as the only reading and set the other details aside"
     },
     "language": "de/tr/en",
-    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Nichtbullöse Impetigo, Herpes simplex and Kontaktekzem.",
+    "educationalRationale": "The shared fourth differential is identical across the common pack. The replacement is a case-specific incomplete reading: it picks Herpes simplex alone and leaves the working diagnosis open. Existing options already name Nichtbullöse Impetigo, Herpes simplex and Kontaktekzem.",
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bbc59bfa"
   },
   {
@@ -302,7 +302,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "0fd662ad"
   },
   {
@@ -320,7 +320,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "cd7d8db5"
   },
   {
@@ -329,16 +329,16 @@
     "fieldPath": "steps.d01.options.a04.label",
     "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
     "proposedReplacement": {
-      "de": "Die Angabe „An den Oberschenkeln kommen immer mehr kleine Eiterpickel“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
-      "tr": "„Uyluklarımda iltihaplı sivilceler çoğalıyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
-      "en": "Dismiss “I keep getting little pus spots on my thighs” as nonspecific irritation without a working diagnosis"
+      "de": "Pseudofollikulitis als alleinige Einordnung und die übrigen Angaben zurückstellen",
+      "tr": "Psödofolikülit değerlendirmesini tek başına almak ve diğer bilgileri ertelemek",
+      "en": "Pseudofolliculitis as the only reading and set the other details aside"
     },
     "language": "de/tr/en",
-    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Oberflächliche bakterielle Follikulitis, Pseudofollikulitis and Furunkel.",
+    "educationalRationale": "The shared fourth differential is identical across the common pack. The replacement is a case-specific incomplete reading: it picks Pseudofollikulitis alone and leaves the working diagnosis open. Existing options already name Oberflächliche bakterielle Follikulitis, Pseudofollikulitis and Furunkel.",
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bbc59bfa"
   },
   {
@@ -356,7 +356,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "a30e3cda"
   },
   {
@@ -374,7 +374,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "cd7d8db5"
   },
   {
@@ -383,16 +383,16 @@
     "fieldPath": "steps.d01.options.a04.label",
     "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
     "proposedReplacement": {
-      "de": "Die Angabe „Der Stoff tut schon weh. Jetzt kommen da auch Bläschen“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
-      "tr": "„Kumaşın değmesi bile acıtıyor. Şimdi su da topladı“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
-      "en": "Dismiss “Even fabric hurts. Now blisters are coming up” as nonspecific irritation without a working diagnosis"
+      "de": "Zosteriformer Herpes simplex als alleinige Einordnung und die übrigen Angaben zurückstellen",
+      "tr": "Zosteriform herpes simpleks değerlendirmesini tek başına almak ve diğer bilgileri ertelemek",
+      "en": "Zosteriform herpes simplex as the only reading and set the other details aside"
     },
     "language": "de/tr/en",
-    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Lokalisierter Herpes zoster, Zosteriformer Herpes simplex and Kontaktdermatitis.",
+    "educationalRationale": "The shared fourth differential is identical across the common pack. The replacement is a case-specific incomplete reading: it picks Zosteriformer Herpes simplex alone and leaves the working diagnosis open. Existing options already name Lokalisierter Herpes zoster, Zosteriformer Herpes simplex and Kontaktdermatitis.",
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bbc59bfa"
   },
   {
@@ -410,7 +410,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "a30e3cda"
   },
   {
@@ -428,7 +428,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "cd7d8db5"
   },
   {
@@ -437,16 +437,16 @@
     "fieldPath": "steps.d01.options.a04.label",
     "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
     "proposedReplacement": {
-      "de": "Die Angabe „Am Finger pocht es wieder. Muss das aufgeschnitten werden“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
-      "tr": "„Parmağım yine zonkluyor. Kesmek gerekir mi“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
-      "en": "Dismiss “My finger throbs again. Does it need cutting open” as nonspecific irritation without a working diagnosis"
+      "de": "Bakterielles Panaritium als alleinige Einordnung und die übrigen Angaben zurückstellen",
+      "tr": "Bakteriyel dolama değerlendirmesini tek başına almak ve diğer bilgileri ertelemek",
+      "en": "Bacterial felon as the only reading and set the other details aside"
     },
     "language": "de/tr/en",
-    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Herpetisches Panaritium, Bakterielles Panaritium and Vesikuläres Handekzem.",
+    "educationalRationale": "The shared fourth differential is identical across the common pack. The replacement is a case-specific incomplete reading: it picks Bakterielles Panaritium alone and leaves the working diagnosis open. Existing options already name Herpetisches Panaritium, Bakterielles Panaritium and Vesikuläres Handekzem.",
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bbc59bfa"
   },
   {
@@ -464,7 +464,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "0fd662ad"
   },
   {
@@ -482,7 +482,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "cd7d8db5"
   },
   {
@@ -491,16 +491,16 @@
     "fieldPath": "steps.d01.options.a04.label",
     "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
     "proposedReplacement": {
-      "de": "Die Angabe „Beim Stehen fühlt es sich an wie ein Stein im Schuh“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
-      "tr": "„Ayakta durunca ayakkabımda taş var gibi“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
-      "en": "Dismiss “Standing feels like a pebble in my shoe” as nonspecific irritation without a working diagnosis"
+      "de": "Clavus als alleinige Einordnung und die übrigen Angaben zurückstellen",
+      "tr": "Nasır değerlendirmesini tek başına almak ve diğer bilgileri ertelemek",
+      "en": "Corn as the only reading and set the other details aside"
     },
     "language": "de/tr/en",
-    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Verrucae plantares, Clavus and Akrales Melanom.",
+    "educationalRationale": "The shared fourth differential is identical across the common pack. The replacement is a case-specific incomplete reading: it picks Clavus alone and leaves the working diagnosis open. Existing options already name Verrucae plantares, Clavus and Akrales Melanom.",
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bbc59bfa"
   },
   {
@@ -518,7 +518,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "a30e3cda"
   },
   {
@@ -536,7 +536,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "cd7d8db5"
   },
   {
@@ -545,16 +545,16 @@
     "fieldPath": "steps.d01.options.a04.label",
     "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
     "proposedReplacement": {
-      "de": "Die Angabe „Die Knubbel in der Armbeuge werden mehr. Muss ich das Training absagen“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
-      "tr": "„Dirsek içimdeki kabarıklıklar artıyor. Antrenmanı iptal mi edeyim“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
-      "en": "Dismiss “More bumps in my elbow crease. Must I cancel training” as nonspecific irritation without a working diagnosis"
+      "de": "Flachwarzen als alleinige Einordnung und die übrigen Angaben zurückstellen",
+      "tr": "Düz siğiller değerlendirmesini tek başına almak ve diğer bilgileri ertelemek",
+      "en": "Flat warts as the only reading and set the other details aside"
     },
     "language": "de/tr/en",
-    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Molluscum contagiosum, Flachwarzen and Follikulitis.",
+    "educationalRationale": "The shared fourth differential is identical across the common pack. The replacement is a case-specific incomplete reading: it picks Flachwarzen alone and leaves the working diagnosis open. Existing options already name Molluscum contagiosum, Flachwarzen and Follikulitis.",
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bbc59bfa"
   },
   {
@@ -572,7 +572,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "0fd662ad"
   },
   {
@@ -590,7 +590,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "cd7d8db5"
   },
   {
@@ -599,16 +599,16 @@
     "fieldPath": "steps.d01.options.a04.label",
     "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
     "proposedReplacement": {
-      "de": "Die Angabe „An beiden Händen kratzt es wie Sandpapier. Eine Stelle tut jetzt weh“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
-      "tr": "„Ellerimin üstü zımpara gibi. Bir yer artık acıyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
-      "en": "Dismiss “Both hands feel like sandpaper. One spot hurts now” as nonspecific irritation without a working diagnosis"
+      "de": "Invasives Plattenepithelkarzinom als alleinige Einordnung und die übrigen Angaben zurückstellen",
+      "tr": "İnvaziv skuamöz hücreli karsinom değerlendirmesini tek başına almak ve diğer bilgileri ertelemek",
+      "en": "Invasive squamous cell carcinoma as the only reading and set the other details aside"
     },
     "language": "de/tr/en",
-    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Aktinische Keratosen bei Feldkanzerisierung, Invasives Plattenepithelkarzinom and Handekzem.",
+    "educationalRationale": "The shared fourth differential is identical across the common pack. The replacement is a case-specific incomplete reading: it picks Invasives Plattenepithelkarzinom alone and leaves the working diagnosis open. Existing options already name Aktinische Keratosen bei Feldkanzerisierung, Invasives Plattenepithelkarzinom and Handekzem.",
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bbc59bfa"
   },
   {
@@ -626,7 +626,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "a30e3cda"
   },
   {
@@ -644,7 +644,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "cd7d8db5"
   },
   {
@@ -653,16 +653,16 @@
     "fieldPath": "steps.d01.options.a04.label",
     "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
     "proposedReplacement": {
-      "de": "Die Angabe „Am Nasenflügel geht immer dieselbe Kruste ab“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
-      "tr": "„Burun kanadımdaki kabuk hep aynı yerden kalkıyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
-      "en": "Dismiss “The same scab keeps falling off my nose” as nonspecific irritation without a working diagnosis"
+      "de": "Melanom als alleinige Einordnung und die übrigen Angaben zurückstellen",
+      "tr": "Melanom değerlendirmesini tek başına almak ve diğer bilgileri ertelemek",
+      "en": "Melanoma as the only reading and set the other details aside"
     },
     "language": "de/tr/en",
-    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Verdacht auf pigmentiertes Basalzellkarzinom, Melanom and Fibröse Nasenpapel.",
+    "educationalRationale": "The shared fourth differential is identical across the common pack. The replacement is a case-specific incomplete reading: it picks Melanom alone and leaves the working diagnosis open. Existing options already name Verdacht auf pigmentiertes Basalzellkarzinom, Melanom and Fibröse Nasenpapel.",
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bbc59bfa"
   },
   {
@@ -680,7 +680,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "a30e3cda"
   },
   {
@@ -698,7 +698,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "cd7d8db5"
   },
   {
@@ -707,16 +707,16 @@
     "fieldPath": "steps.d01.options.a04.label",
     "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
     "proposedReplacement": {
-      "de": "Die Angabe „Die Wunde am Handgelenk wächst trotz Verband“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
-      "tr": "„Pansumana rağmen bileğimdeki yara büyüyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
-      "en": "Dismiss “The sore on my wrist grows despite dressings” as nonspecific irritation without a working diagnosis"
+      "de": "Keratoakanthom als alleinige Einordnung und die übrigen Angaben zurückstellen",
+      "tr": "Keratoakantom değerlendirmesini tek başına almak ve diğer bilgileri ertelemek",
+      "en": "Keratoacanthoma as the only reading and set the other details aside"
     },
     "language": "de/tr/en",
-    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Verdacht auf kutanes Plattenepithelkarzinom, Keratoakanthom and Tiefe Infektion.",
+    "educationalRationale": "The shared fourth differential is identical across the common pack. The replacement is a case-specific incomplete reading: it picks Keratoakanthom alone and leaves the working diagnosis open. Existing options already name Verdacht auf kutanes Plattenepithelkarzinom, Keratoakanthom and Tiefe Infektion.",
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bbc59bfa"
   },
   {
@@ -734,7 +734,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "a30e3cda"
   },
   {
@@ -752,7 +752,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "cd7d8db5"
   },
   {
@@ -761,16 +761,16 @@
     "fieldPath": "steps.d01.options.a04.label",
     "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
     "proposedReplacement": {
-      "de": "Die Angabe „Am Unterarm bekomme ich nach der Arbeit immer wieder Bläschen“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
-      "tr": "„İşten sonra önkolumda tekrar tekrar su kabarcıkları çıkıyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
-      "en": "Dismiss “I keep getting forearm blisters after work” as nonspecific irritation without a working diagnosis"
+      "de": "Irritatives Kontaktekzem als alleinige Einordnung und die übrigen Angaben zurückstellen",
+      "tr": "İrritan kontakt dermatit değerlendirmesini tek başına almak ve diğer bilgileri ertelemek",
+      "en": "Irritant contact dermatitis as the only reading and set the other details aside"
     },
     "language": "de/tr/en",
-    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Verdacht auf allergisches Kontaktekzem, Irritatives Kontaktekzem and Kontakturtikaria.",
+    "educationalRationale": "The shared fourth differential is identical across the common pack. The replacement is a case-specific incomplete reading: it picks Irritatives Kontaktekzem alone and leaves the working diagnosis open. Existing options already name Verdacht auf allergisches Kontaktekzem, Irritatives Kontaktekzem and Kontakturtikaria.",
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bbc59bfa"
   },
   {
@@ -788,7 +788,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "0fd662ad"
   },
   {
@@ -806,7 +806,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "cd7d8db5"
   },
   {
@@ -815,16 +815,16 @@
     "fieldPath": "steps.d01.options.a04.label",
     "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
     "proposedReplacement": {
-      "de": "Die Angabe „Die winzigen Bläschen jucken so, dass ich kaum üben kann“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
-      "tr": "„Minik kabarcıklar öyle kaşınıyor ki prova yapamıyorum“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
-      "en": "Dismiss “Tiny blisters itch so much I can hardly practise” as nonspecific irritation without a working diagnosis"
+      "de": "Tinea manuum als alleinige Einordnung und die übrigen Angaben zurückstellen",
+      "tr": "Tinea manuum değerlendirmesini tek başına almak ve diğer bilgileri ertelemek",
+      "en": "Tinea manuum as the only reading and set the other details aside"
     },
     "language": "de/tr/en",
-    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Dyshidrotisches Ekzem, Tinea manuum and Palmoplantare Pustulose.",
+    "educationalRationale": "The shared fourth differential is identical across the common pack. The replacement is a case-specific incomplete reading: it picks Tinea manuum alone and leaves the working diagnosis open. Existing options already name Dyshidrotisches Ekzem, Tinea manuum and Palmoplantare Pustulose.",
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bbc59bfa"
   },
   {
@@ -842,7 +842,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "a30e3cda"
   },
   {
@@ -860,7 +860,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "cd7d8db5"
   },
   {
@@ -869,16 +869,16 @@
     "fieldPath": "steps.d01.options.a04.label",
     "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
     "proposedReplacement": {
-      "de": "Die Angabe „Die runden Flecken an den Beinen jucken nach dem Duschen besonders“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
-      "tr": "„Bacaklarımdaki yuvarlak lekeler duştan sonra çok kaşınıyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
-      "en": "Dismiss “Round patches on my legs itch most after showers” as nonspecific irritation without a working diagnosis"
+      "de": "Tinea corporis als alleinige Einordnung und die übrigen Angaben zurückstellen",
+      "tr": "Tinea korporis değerlendirmesini tek başına almak ve diğer bilgileri ertelemek",
+      "en": "Tinea corporis as the only reading and set the other details aside"
     },
     "language": "de/tr/en",
-    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Nummuläres Ekzem, Tinea corporis and Plaque-Psoriasis.",
+    "educationalRationale": "The shared fourth differential is identical across the common pack. The replacement is a case-specific incomplete reading: it picks Tinea corporis alone and leaves the working diagnosis open. Existing options already name Nummuläres Ekzem, Tinea corporis and Plaque-Psoriasis.",
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bbc59bfa"
   },
   {
@@ -896,7 +896,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "a30e3cda"
   },
   {
@@ -914,7 +914,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "cd7d8db5"
   },
   {
@@ -923,16 +923,16 @@
     "fieldPath": "steps.d01.options.a04.label",
     "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
     "proposedReplacement": {
-      "de": "Die Angabe „Abends passen die Schuhe kaum noch“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
-      "tr": "„Akşamları ayakkabım neredeyse olmuyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
-      "en": "Dismiss “My shoes barely fit by evening” as nonspecific irritation without a working diagnosis"
+      "de": "Tiefe Venenthrombose als alleinige Einordnung und die übrigen Angaben zurückstellen",
+      "tr": "Derin ven trombozu değerlendirmesini tek başına almak ve diğer bilgileri ertelemek",
+      "en": "Deep vein thrombosis as the only reading and set the other details aside"
     },
     "language": "de/tr/en",
-    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Chronische venöse Insuffizienz mit Ödem, Tiefe Venenthrombose and Herzinsuffizienz.",
+    "educationalRationale": "The shared fourth differential is identical across the common pack. The replacement is a case-specific incomplete reading: it picks Tiefe Venenthrombose alone and leaves the working diagnosis open. Existing options already name Chronische venöse Insuffizienz mit Ödem, Tiefe Venenthrombose and Herzinsuffizienz.",
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bbc59bfa"
   },
   {
@@ -950,7 +950,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "a30e3cda"
   },
   {
@@ -968,7 +968,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "cd7d8db5"
   },
   {
@@ -977,16 +977,16 @@
     "fieldPath": "steps.d01.options.a04.label",
     "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
     "proposedReplacement": {
-      "de": "Die Angabe „Beide Unterschenkel nässen. Brauche ich wieder Antibiotika“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
-      "tr": "„İki bacağım da sulanıyor. Yine antibiyotik gerekir mi“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
-      "en": "Dismiss “Both legs are weeping. Do I need antibiotics again” as nonspecific irritation without a working diagnosis"
+      "de": "Erysipel als alleinige Einordnung und die übrigen Angaben zurückstellen",
+      "tr": "Erizipel değerlendirmesini tek başına almak ve diğer bilgileri ertelemek",
+      "en": "Erysipelas as the only reading and set the other details aside"
     },
     "language": "de/tr/en",
-    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Stauungsdermatitis, Erysipel and Allergisches Kontaktekzem.",
+    "educationalRationale": "The shared fourth differential is identical across the common pack. The replacement is a case-specific incomplete reading: it picks Erysipel alone and leaves the working diagnosis open. Existing options already name Stauungsdermatitis, Erysipel and Allergisches Kontaktekzem.",
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bbc59bfa"
   },
   {
@@ -1004,7 +1004,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "a30e3cda"
   },
   {
@@ -1022,7 +1022,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "cd7d8db5"
   },
   {
@@ -1031,16 +1031,16 @@
     "fieldPath": "steps.d01.options.a04.label",
     "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
     "proposedReplacement": {
-      "de": "Die Angabe „Die kleinen dunklen Knötchen an den Knöcheln jucken vor allem abends“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
-      "tr": "„Ayak bileğimdeki koyu kabarıklıklar özellikle akşam kaşınıyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
-      "en": "Dismiss “Dark little bumps around my ankles itch most in the evening” as nonspecific irritation without a working diagnosis"
+      "de": "Lichenoides Arzneiexanthem als alleinige Einordnung und die übrigen Angaben zurückstellen",
+      "tr": "Likenoid ilaç erüpsiyonu değerlendirmesini tek başına almak ve diğer bilgileri ertelemek",
+      "en": "Lichenoid drug eruption as the only reading and set the other details aside"
     },
     "language": "de/tr/en",
-    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Kutaner Lichen planus, Lichenoides Arzneiexanthem and Skabies.",
+    "educationalRationale": "The shared fourth differential is identical across the common pack. The replacement is a case-specific incomplete reading: it picks Lichenoides Arzneiexanthem alone and leaves the working diagnosis open. Existing options already name Kutaner Lichen planus, Lichenoides Arzneiexanthem and Skabies.",
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bbc59bfa"
   },
   {
@@ -1058,7 +1058,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "a30e3cda"
   },
   {
@@ -1076,7 +1076,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "cd7d8db5"
   },
   {
@@ -1085,16 +1085,16 @@
     "fieldPath": "steps.d01.options.a04.label",
     "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
     "proposedReplacement": {
-      "de": "Die Angabe „Erst war da ein großer Fleck, jetzt ist der ganze Rücken voll“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
-      "tr": "„Önce büyük bir leke vardı, şimdi sırtım doldu“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
-      "en": "Dismiss “One big patch came first, now my back is covered” as nonspecific irritation without a working diagnosis"
+      "de": "Sekundäre Syphilis als alleinige Einordnung und die übrigen Angaben zurückstellen",
+      "tr": "Sekonder sifiliz değerlendirmesini tek başına almak ve diğer bilgileri ertelemek",
+      "en": "Secondary syphilis as the only reading and set the other details aside"
     },
     "language": "de/tr/en",
-    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Pityriasis rosea, Sekundäre Syphilis and Tinea corporis.",
+    "educationalRationale": "The shared fourth differential is identical across the common pack. The replacement is a case-specific incomplete reading: it picks Sekundäre Syphilis alone and leaves the working diagnosis open. Existing options already name Pityriasis rosea, Sekundäre Syphilis and Tinea corporis.",
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bbc59bfa"
   },
   {
@@ -1112,7 +1112,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "a30e3cda"
   },
   {
@@ -1130,7 +1130,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "cd7d8db5"
   },
   {
@@ -1139,16 +1139,16 @@
     "fieldPath": "steps.d01.options.a04.label",
     "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
     "proposedReplacement": {
-      "de": "Die Angabe „Auf Fotos sehe ich am Hinterkopf immer mehr Haut“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
-      "tr": "„Fotoğraflarda tepemde gittikçe daha çok deri görünüyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
-      "en": "Dismiss “I see more scalp at the crown in photos” as nonspecific irritation without a working diagnosis"
+      "de": "Telogenes Effluvium als alleinige Einordnung und die übrigen Angaben zurückstellen",
+      "tr": "Telojen efluviyum değerlendirmesini tek başına almak ve diğer bilgileri ertelemek",
+      "en": "Telogen effluvium as the only reading and set the other details aside"
     },
     "language": "de/tr/en",
-    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Androgenetische Alopezie, Telogenes Effluvium and Vernarbende Alopezie.",
+    "educationalRationale": "The shared fourth differential is identical across the common pack. The replacement is a case-specific incomplete reading: it picks Telogenes Effluvium alone and leaves the working diagnosis open. Existing options already name Androgenetische Alopezie, Telogenes Effluvium and Vernarbende Alopezie.",
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bbc59bfa"
   },
   {
@@ -1166,7 +1166,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "0fd662ad"
   },
   {
@@ -1184,7 +1184,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "cd7d8db5"
   },
   {
@@ -1193,16 +1193,16 @@
     "fieldPath": "steps.d01.options.a04.label",
     "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
     "proposedReplacement": {
-      "de": "Die Angabe „Genau derselbe Fleck am Rücken brennt wieder“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
-      "tr": "„Sırtımda yine aynı leke yanıyor“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
-      "en": "Dismiss “The very same patch on my back burns again” as nonspecific irritation without a working diagnosis"
+      "de": "Herpes simplex als alleinige Einordnung und die übrigen Angaben zurückstellen",
+      "tr": "Herpes simpleks değerlendirmesini tek başına almak ve diğer bilgileri ertelemek",
+      "en": "Herpes simplex as the only reading and set the other details aside"
     },
     "language": "de/tr/en",
-    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Verdacht auf fixes Arzneiexanthem, Herpes simplex and Erythema multiforme.",
+    "educationalRationale": "The shared fourth differential is identical across the common pack. The replacement is a case-specific incomplete reading: it picks Herpes simplex alone and leaves the working diagnosis open. Existing options already name Verdacht auf fixes Arzneiexanthem, Herpes simplex and Erythema multiforme.",
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bbc59bfa"
   },
   {
@@ -1220,7 +1220,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "0fd662ad"
   },
   {
@@ -1238,7 +1238,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "cd7d8db5"
   },
   {
@@ -1247,16 +1247,16 @@
     "fieldPath": "steps.d01.options.a04.label",
     "originalText": "Unklare Hautveränderung ohne weitere Gewichtung | Öncelik sıralaması yapılmamış deri lezyonu | Undifferentiated skin finding without prioritisation",
     "proposedReplacement": {
-      "de": "Die Angabe „Der braune Fleck am Schienbein sieht plötzlich anders aus“ vorschnell als unspezifische Reizung ohne Arbeitshypothese einordnen",
-      "tr": "„Kavalımdaki kahverengi leke birden değişti“ yakınmasını çalışma tanısı koymadan özgül olmayan tahriş diye geçiştirmek",
-      "en": "Dismiss “The brown spot on my shin suddenly looks different” as nonspecific irritation without a working diagnosis"
+      "de": "Melanom als alleinige Einordnung und die übrigen Angaben zurückstellen",
+      "tr": "Melanom değerlendirmesini tek başına almak ve diğer bilgileri ertelemek",
+      "en": "Melanoma as the only reading and set the other details aside"
     },
     "language": "de/tr/en",
-    "educationalRationale": "The shared fourth differential is identical across the common pack and does not test a case-specific error. The replacement keeps an incomplete reading and uses the visit's own complaint pattern rather than a blank label. Existing options already name Mögliche seborrhoische Keratose, Melanom and Pigmentiertes Basalzellkarzinom.",
+    "educationalRationale": "The shared fourth differential is identical across the common pack. The replacement is a case-specific incomplete reading: it picks Melanom alone and leaves the working diagnosis open. Existing options already name Mögliche seborrhoische Keratose, Melanom and Pigmentiertes Basalzellkarzinom.",
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bbc59bfa"
   },
   {
@@ -1274,7 +1274,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "a30e3cda"
   },
   {
@@ -1292,7 +1292,7 @@
     "severity": "P2",
     "confidence": "high",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "cd7d8db5"
   },
   {
@@ -1310,7 +1310,7 @@
     "severity": "P2",
     "confidence": "medium",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bfeba4bf"
   },
   {
@@ -1328,7 +1328,7 @@
     "severity": "P2",
     "confidence": "medium",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bfeba4bf"
   },
   {
@@ -1346,7 +1346,7 @@
     "severity": "P2",
     "confidence": "medium",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bfeba4bf"
   },
   {
@@ -1364,7 +1364,7 @@
     "severity": "P2",
     "confidence": "medium",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bfeba4bf"
   },
   {
@@ -1382,7 +1382,7 @@
     "severity": "P2",
     "confidence": "medium",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bfeba4bf"
   },
   {
@@ -1400,7 +1400,7 @@
     "severity": "P2",
     "confidence": "medium",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bfeba4bf"
   },
   {
@@ -1418,7 +1418,7 @@
     "severity": "P2",
     "confidence": "medium",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bfeba4bf"
   },
   {
@@ -1436,7 +1436,7 @@
     "severity": "P2",
     "confidence": "medium",
     "clinicalReviewRequired": true,
-    "baselineCommit": "a4b2fa39ffefc7fc3e19966d297f66124150229d",
+    "baselineCommit": "73e63d309e02ee4075dc3ad4a5523bc94d5388fc",
     "originalTextFingerprint": "bfeba4bf"
   }
 ]

@@ -127,11 +127,11 @@ export default visit({
           'Immune weakness is absent today.'))
     ]),
     d('d02', 'management', 1, [1, 1], t('Was empfehlen Sie heute?', 'Bugün ne önerirsiniz?', 'What do you recommend today?'), [
-      a('a01', 'supported', t('Exposition klären, Wasser prüfen lassen und Verlauf beobachten', 'Maruziyeti netleştirmek, suyu kontrol ettirmek ve seyri izlemek', 'Clarify exposure, have the water checked and observe the course'),
+      a('a01', 'supported', t('Exposition klären, Wasser prüfen, Verlauf beobachten', 'Maruziyeti netleştirmek, suyu kontrol ettirmek, seyri izlemek', 'Clarify exposure, check the water, observe the course'),
         st('guideline', 'cdcswim: Symptoms, course and prevention', 'Milde Ausschläge heilen oft in wenigen Tagen ohne Antibiotikum.',
           'Hafif döküntüler çoğu zaman birkaç günde antibiyotiksiz iyileşir.',
           'Mild rashes often clear in a few days without antibiotic.')),
-      a('a02', 'incomplete', t('Nur Kortisoncreme fortsetzen', 'Yalnızca kortizon kreme devam etmek', 'Continue corticosteroid cream only'),
+      a('a02', 'incomplete', t('Nur die Kortisoncreme fortsetzen', 'Yalnızca kortizon kreme devam etmek', 'Continue only the corticosteroid cream'),
         st('interpretation', 'cdcswim: Symptoms, course and prevention', 'Kortison behandelt die Ursache nicht.',
           'Kortizon nedeni tedavi etmez.',
           'Corticosteroid does not treat the cause.')),
@@ -181,11 +181,11 @@ export default visit({
           'Not justified in a mild course.'))
     ]),
     d('d05', 'followup', 2, [1, 1], t('Nach 3 Tagen ist der Ausschlag schlimmer. Wie gehen Sie vor?', '3 gün sonra döküntü kötüleşmiş. Nasıl ilerlersiniz?', 'After 3 days the rash is worse. How do you proceed?'), [
-      a('a01', 'supported', t('Jetzt neu einschätzen und bei Bedarf eine Probe nehmen', 'Şimdi yeniden değerlendirmek, gerekirse örnek almak', 'Reassess now and take a sample if needed'),
+      a('a01', 'supported', t('Jetzt neu einschätzen, bei Bedarf Probe nehmen', 'Şimdi yeniden değerlendirmek, gerekirse örnek almak', 'Reassess now and take a sample if needed'),
         st('guideline', 'cdcswim: Symptoms, course and prevention', 'Verschlechterung ändert den Plan.',
           'Kötüleşme planı değiştirir.',
           'Worsening changes the plan.')),
-      a('a02', 'incomplete', t('Weiter nur beobachten', 'Yalnızca izlemeye devam', 'Keep observing only'),
+      a('a02', 'incomplete', t('Trotz schlimmerem Ausschlag weiter nur beobachten', 'Döküntü kötüleşse de yalnızca izlemeye devam', 'Keep observing only despite the worse rash'),
         st('interpretation', '', 'Bei Verschlechterung nicht mehr ausreichend.',
           'Kötüleşmede artık yeterli değil.',
           'No longer enough when worsening.')),

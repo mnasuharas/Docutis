@@ -123,15 +123,15 @@ export default visit({
           'Facial corticosteroid was denied.'))
     ]),
     d('d02', 'management', 1, [1, 1], t('Was empfehlen Sie heute?', 'Bugün ne önerirsiniz?', 'What do you recommend today?'), [
-      a('a01', 'supported', t('Pustelinhalt gewinnen und das Antibiotikum nicht einfach verlängern', 'Püstül içeriği almak ve antibiyotiği öylece uzatmamak', 'Take pustule contents and do not simply extend the antibiotic'),
+      a('a01', 'supported', t('Pustelinhalt gewinnen und das Antibiotikum nicht verlängern', 'Püstül içeriği almak ve antibiyotiği uzatmamak', 'Take pustule contents and do not extend the antibiotic'),
         st('guideline', 'sau: Deep infection, culture and systemic treatment | ac: Antibiotic duration and combination therapy', 'Ohne Probe ist eine weitere Verlängerung unzureichend.',
           'Örnek olmadan uzatma yetersizdir.',
           'Without a sample further extension is insufficient.')),
-      a('a02', 'unsafe', t('Das Antibiotikum einfach verlängern', 'Antibiyotiği yalnızca uzatmak', 'Simply extend the antibiotic'),
+      a('a02', 'unsafe', t('Das bisherige Antibiotikum unverändert verlängern', 'Önceki antibiyotiği değiştirmeden uzatmak', 'Extend the previous antibiotic unchanged'),
         st('guideline', 'ac: Antibiotic duration and combination therapy', 'Das fördert Resistenz und klärt die Ursache nicht.',
           'Bu direnci artırır ve nedeni açıklamaz.',
           'This promotes resistance and does not clarify the cause.')),
-      a('a03', 'incomplete', t('Nur die Pflege umstellen', 'Yalnızca bakımı değiştirmek', 'Change skin care only'),
+      a('a03', 'incomplete', t('Nur die Gesichtspflege umstellen', 'Yalnızca yüz bakımını değiştirmek', 'Change only the facial skin care'),
         st('interpretation', '', 'Das lässt die mögliche neue Ursache unbeachtet.',
           'Bu olası yeni nedeni göz ardı eder.',
           'This ignores the possible new cause.')),
@@ -177,11 +177,11 @@ export default visit({
           'This continues the previous misdirection.'))
     ]),
     d('d05', 'management', 2, [1, 1], t('Der Probenbefund liegt vor. Wie gehen Sie weiter?', 'Örnek sonucu geldi. Nasıl devam edersiniz?', 'The sample result is back. How do you proceed?'), [
-      a('a01', 'supported', t('Therapie am Befund ausrichten und Doxycyclin beenden', 'Tedaviyi sonuca göre ayarlamak ve doksisiklini bitirmek', 'Align treatment with the result and stop doxycycline'),
+      a('a01', 'supported', t('Therapie am Befund ausrichten, Doxycyclin beenden', 'Tedaviyi sonuca göre ayarlamak, doksisiklini bitirmek', 'Align treatment with the result, stop doxycycline'),
         st('interpretation', 'gnf: 3.2 Gram-negative folliculitis | ac: Antibiotic duration and combination therapy', 'Die bisherige lange Gabe hat nicht geholfen.',
           'Şimdiye kadarki uzun kullanım işe yaramadı.',
           'The long previous course has not helped.')),
-      a('a02', 'incomplete', t('Doxycyclin trotz Befund weitergeben', 'Sonuca rağmen doksisikline devam', 'Continue doxycycline despite the result'),
+      a('a02', 'incomplete', t('Doxycyclin trotz des Probenbefunds unverändert weitergeben', 'Örnek sonucuna rağmen doksisiklini değiştirmeden sürdürmek', 'Continue doxycycline unchanged despite the sample result'),
         st('guideline', 'ac: Antibiotic duration and combination therapy', 'Das ignoriert das Therapieversagen.',
           'Bu tedavi başarısızlığını yok sayar.',
           'This ignores treatment failure.')),
@@ -189,7 +189,7 @@ export default visit({
         st('conditional', 'gnf: 3.2 Gram-negative folliculitis', 'Nur nach vorliegendem Befund.',
           'Yalnızca sonuç geldikten sonra.',
           'Only after the result is available.')),
-      a('a04', 'unnecessary', t('Sofort Isotretinoin ohne weitere Prüfung beginnen', 'Ek inceleme olmadan hemen izotretinoin başlamak', 'Start isotretinoin at once without further check'),
+      a('a04', 'unnecessary', t('Sofort Isotretinoin ohne neue Prüfung beginnen', 'Yeni inceleme olmadan hemen izotretinoin başlamak', 'Start isotretinoin at once without a new check'),
         st('interpretation', 'ac: Antibiotic duration and combination therapy', 'Heute ist zuerst die neue Ursache zu klären.',
           'Bugün önce yeni neden netleşmelidir.',
           'Today the new cause must be clarified first.'))

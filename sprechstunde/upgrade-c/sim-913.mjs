@@ -143,11 +143,11 @@ export default visit({
           'This would need more itch and coating, not grouped erosions with tingling.'))
     ]),
     d('d02', 'management', 1, [1, 1], t('Was empfehlen Sie heute?', 'Bugün ne önerirsiniz?', 'What do you recommend today?'), [
-      a('a01', 'supported', t('Abstrich nehmen, Ulkusdiagnostik ergänzen und orale Therapie prüfen', 'Sürüntü almak, ülser incelemesini eklemek ve oral tedaviyi değerlendirmek', 'Take a swab, add ulcer work-up and assess oral treatment'),
+      a('a01', 'supported', t('Abstrich nehmen, Ulkusdiagnostik ergänzen, orale Therapie prüfen', 'Sürüntü almak, ülser incelemesini eklemek, oral tedaviyi değerlendirmek', 'Take a swab, add ulcer work-up and assess oral treatment'),
         st('guideline', 'hsv: Laboratory confirmation, recurrent disease, counselling | fiaci: 4.1–4.2 genital herpes treatment and prophylaxis', 'Nachweis und frühe orale Therapie gehören zusammen. Dies ist ein Rezidiv, keine erste Episode. Die deutsche Fachinformation nennt 200 mg Aciclovir 5 mal täglich. Die europäische Leitlinie nennt beim Rezidiv auch 800 mg 3 mal täglich für 2 Tage.',
           'Tanı ve erken oral tedavi birlikte gider. Bu bir nükstür, ilk atak değildir. Alman ürün bilgisi günde 5 kez 200 mg asiklovir belirtir. Avrupa kılavuzu nükste 2 gün boyunca günde 3 kez 800 mg da anar.',
           'Detection and early oral treatment belong together. This is a recurrence, not a first episode. The German product information names 200 mg aciclovir 5 times daily. The European guideline also names 800 mg 3 times daily for 2 days in recurrence.')),
-      a('a02', 'incomplete', t('Nur eine Pflegecreme geben und den Verlauf abwarten', 'Yalnızca bakım kremi verip seyri beklemek', 'Give only a care cream and wait for the course'),
+      a('a02', 'incomplete', t('Nur eine Pflegecreme geben, den Verlauf abwarten und keinen Abstrich nehmen', 'Yalnızca bakım kremi vermek, seyri beklemek ve sürüntü almamak', 'Give only a care cream, wait for the course and take no swab'),
         st('interpretation', '', 'Das lässt Nachweis und gezielte Therapie aus.',
           'Bu tanı ve hedefli tedaviyi dışarıda bırakır.',
           'This leaves out detection and targeted treatment.')),
@@ -155,7 +155,7 @@ export default visit({
         st('interpretation', '', 'Ohne Abstrich wird die wahrscheinliche Ursache verfehlt.',
           'Sürüntü olmadan olası neden kaçırılır.',
           'Without a swab the likely cause is missed.')),
-      a('a04', 'unsafe', t('Nur ein topisches Virustatikum geben', 'Yalnızca topikal antiviral vermek', 'Give only a topical antiviral'),
+      a('a04', 'unsafe', t('Nur ein topisches Virustatikum auf die Erosionen geben', 'Erozyonlara yalnızca topikal antiviral vermek', 'Give only a topical antiviral on the erosions'),
         st('guideline', 'hsv: Laboratory confirmation, recurrent disease, counselling', 'Topische Virustatika werden nicht empfohlen.',
           'Topikal antiviraller önerilmez.',
           'Topical antivirals are not recommended.'))
@@ -201,7 +201,7 @@ export default visit({
         st('guideline', 'hsv: Laboratory confirmation, recurrent disease, counselling', 'Die Beratung umfasst Verlauf, Rückfälle und Weitergabe.',
           'Danışma seyir, nüks ve bulaşı kapsar.',
           'Counselling covers course, recurrences and transmission.')),
-      a('a02', 'incomplete', t('Nur die Creme fortsetzen, der Befund sei egal', 'Yalnızca kreme devam, sonuç önemsiz demek', 'Continue the cream only and ignore the result'),
+      a('a02', 'incomplete', t('Nur die Creme fortsetzen und den Befund beiseitelassen', 'Yalnızca kreme devam edip sonucu bir kenara bırakmak', 'Continue the cream only and set the result aside'),
         st('interpretation', '', 'Das ignoriert den Nachweis.',
           'Bu tanıyı yok sayar.',
           'This ignores the detection.')),

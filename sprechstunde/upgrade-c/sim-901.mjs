@@ -133,7 +133,7 @@ export default visit({
         { adjust: [adj({ not: { asked: ['q05'] } }, 'conditional', st('interpretation', 'ficef: 4.1–4.3 skin and soft tissue, adult dose, penicillin cross-allergy', 'Die Allergieanamnese fehlt noch. Vor einem Betalaktam muss sie geklärt sein.',
           'Alerji öyküsü hâlâ yok. Bir beta laktam öncesi netleşmelidir.',
           'The allergy history is still missing. It must be clarified before a beta-lactam.'))] }),
-      a('a02', 'incomplete', t('Nur weiter verbinden und die Kruste belassen', 'Yalnızca pansumana devam edip kabuğu bırakmak', 'Continue dressing only and leave the crust'),
+      a('a02', 'incomplete', t('Nur weiter verbinden, die Kruste belassen und keine Probe nehmen', 'Yalnızca pansumana devam etmek, kabuğu bırakmak ve örnek almamak', 'Continue dressing only, leave the crust and take no sample'),
         st('interpretation', 'idsa: Impetigo and ecthyma, erysipeloid', 'Bei tieferer Infektion ist das oft unzureichend.',
           'Daha derin enfeksiyonda bu çoğu zaman yetersizdir.',
           'In deeper infection this is often insufficient.')),
@@ -141,7 +141,7 @@ export default visit({
         st('interpretation', '', 'Das übersieht die Entwicklung aus der Pustel.',
           'Bu, püstülden gelişimi kaçırır.',
           'This misses the development from the pustule.')),
-      a('a04', 'unsafe', t('Sofort Cefalexin geben, ohne die Penicillinreaktion zu klären', 'Penisilin tepkisini netleştirmeden hemen sefaleksin vermek', 'Give cefalexin at once without clarifying the penicillin reaction'),
+      a('a04', 'unsafe', t('Sofort Cefalexin geben bei unklarer Penicillinreaktion', 'Penisilin tepkisi belirsizken hemen sefaleksin vermek', 'Give cefalexin at once with an unclear penicillin reaction'),
         st('guideline', 'ficef: 4.1–4.3 skin and soft tissue, adult dose, penicillin cross-allergy', 'Die Fachinformation unterscheidet schwere Sofortreaktionen von leichteren Penicillinreaktionen. Die unklare Kindheitsreaktion muss zuerst geklärt werden, bevor Cefalexin gegeben wird.',
           'Ürün bilgisi ağır ani tepkileri daha hafif penisilin tepkilerinden ayırır. Belirsiz çocukluk tepkisi, sefaleksin verilmeden önce netleşmelidir.',
           'The product information separates severe immediate reactions from milder penicillin reactions. The unclear childhood reaction must be clarified before cefalexin is given.'))
@@ -159,7 +159,7 @@ export default visit({
         st('interpretation', 'ficef: 4.1–4.3 skin and soft tissue, adult dose, penicillin cross-allergy', 'Die unklare Kindheitsreaktion darf nicht übergangen werden.',
           'Belirsiz çocukluk tepkisi atlanmamalıdır.',
           'The unclear childhood reaction must not be skipped.')),
-      a('a04', 'incomplete', t('Die festhaftende Kruste täglich abreißen, damit die Wunde sauber wirkt', 'Yara temiz görünsün diye yapışık kabuğu her gün koparmak', 'Tear the adherent crust off daily so the wound looks clean'),
+      a('a04', 'incomplete', t('Die festhaftende Kruste täglich abreißen und die Wunde offen lassen', 'Yapışık kabuğu her gün koparıp yarayı açık bırakmak', 'Tear the adherent crust off every day and leave the wound open'),
         st('interpretation', '', 'Das verletzt den Ulkusgrund unnötig.',
           'Bu ülser tabanını gereksiz yere zedeler.',
           'This injures the ulcer base unnecessarily.'))

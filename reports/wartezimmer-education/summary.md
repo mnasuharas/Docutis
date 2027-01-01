@@ -1,23 +1,23 @@
 # Wartezimmer educational quality audit
 
 Registered V2 consultations: 175
-Findings: P0 0, P1 0, P2 689, P3 116
+Findings: P0 0, P1 0, P2 689, P3 115
 
 ## Blind guessing baselines
 
 | Language | Items | Random | Longest | Shortest | First after shuffle | Cautious |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| de | 793 | 20.7% | 25.4% | 13.7% | 20.2% | 21.7% |
-| tr | 793 | 20.7% | 32.5% | 10.0% | 20.2% | 21.3% |
-| en | 793 | 20.7% | 26.5% | 12.0% | 20.2% | 21.5% |
+| de | 793 | 19.7% | 20.7% | 14.6% | 19.3% | 20.7% |
+| tr | 793 | 19.7% | 28.7% | 10.2% | 19.3% | 20.3% |
+| en | 793 | 19.7% | 22.6% | 12.5% | 19.3% | 20.6% |
 
-Exact match uses the minimum required picks. Intersection is no longer the headline metric.
+Exact match is supported-set agreement. Variable-count items are averaged across every permitted pick count. Intersection is no longer the headline metric.
 
 | Language | Random normalized | Longest normalized | Shortest normalized |
 | --- | ---: | ---: | ---: |
-| de | 46.4% | 50.8% | 40.9% |
-| tr | 46.4% | 57.5% | 36.5% |
-| en | 46.4% | 51.8% | 39.9% |
+| de | 46.4% | 49.3% | 41.5% |
+| tr | 46.4% | 56.3% | 37.3% |
+| en | 46.4% | 50.9% | 40.2% |
 
 Hit means the guessed set contains at least one supported option. This is a blind heuristic, not psychometric validation.
 

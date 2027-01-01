@@ -694,9 +694,9 @@ export default {
           id: "a03",
           grade: "incomplete",
           label: {
-            de: "Nur ein Kortisonpräparat auf den Rand geben",
-            tr: "Kenara yalnızca kortizon sürmek",
-            en: "Apply only a corticosteroid to the rim"
+            de: "Nur ein Kortisonpräparat auf den Wundrand geben und sonst abwarten",
+            tr: "Yara kenarına yalnızca kortizon sürüp gerisini beklemek",
+            en: "Apply only a corticosteroid to the wound rim and otherwise wait"
           },
           why: {
             text: {

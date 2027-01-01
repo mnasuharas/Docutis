@@ -657,8 +657,8 @@ export default {
           id: "a01",
           grade: "supported",
           label: {
-            de: "Therapie nach aktuellem Ratgeber, Nägel und Kopf einbeziehen",
-            tr: "Güncel rehbere göre tedavi, tırnak ve başı dahil etmek",
+            de: "Nach aktuellem Ratgeber behandeln, Nägel und Kopf einbeziehen",
+            tr: "Güncel rehbere göre tedavi etmek, tırnak ve başı katmak",
             en: "Treat by current guidance, include nails and scalp"
           },
           why: {
@@ -680,9 +680,9 @@ export default {
           id: "a02",
           grade: "incomplete",
           label: {
-            de: "Nur die juckenden Stellen eincremen",
-            tr: "Yalnızca kaşınan yerleri kremlemek",
-            en: "Cream only the itching areas"
+            de: "Nur die juckenden Stellen mit Pflegecreme behandeln",
+            tr: "Yalnızca kaşınan yerleri bakım kremiyle tedavi etmek",
+            en: "Treat only the itching areas with a care cream"
           },
           why: {
             text: {
@@ -703,9 +703,9 @@ export default {
           id: "a03",
           grade: "unsafe",
           label: {
-            de: "Kortisoncreme weitergeben, weil es wie Ekzem aussieht",
-            tr: "Egzamaya benzediği için kortizon kreme devam etmek",
-            en: "Continue corticosteroid cream because it looks like eczema"
+            de: "Die Kortisoncreme wie bei einem Ekzem weitergeben",
+            tr: "Egzamadaki gibi kortizon kreme devam etmek",
+            en: "Continue corticosteroid cream as for eczema"
           },
           why: {
             text: {
@@ -789,9 +789,9 @@ export default {
           id: "a02",
           grade: "incomplete",
           label: {
-            de: "Nur die Bettdecke wechseln",
-            tr: "Yalnızca yorganı değiştirmek",
-            en: "Change only the duvet"
+            de: "Nur die Bettdecke wechseln und Kontakte abwarten",
+            tr: "Yalnızca yorganı değiştirip temaslıları beklemek",
+            en: "Change only the duvet and wait on contacts"
           },
           why: {
             text: {

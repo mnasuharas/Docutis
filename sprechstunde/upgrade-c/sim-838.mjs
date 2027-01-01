@@ -119,15 +119,15 @@ export default visit({
           'This would need pigment, irregularity or growth.'))
     ]),
     d('d02', 'management', 1, [1, 1], t('Was empfehlen Sie heute?', 'Bugün ne önerirsiniz?', 'What do you recommend today?'), [
-      a('a01', 'supported', t('Reibung mindern und bei Bedarf fachgerecht entfernen', 'Sürtünmeyi azaltmak, gerekirse klinikte almak', 'Reduce friction and remove professionally if needed'),
+      a('a01', 'supported', t('Reibung mindern, bei Bedarf fachgerecht entfernen', 'Sürtünmeyi azaltmak, gerekirse klinikte almak', 'Reduce friction, remove professionally if needed'),
         st('interpretation', 'tag: Clinical features and treatment', 'Die Kette erklärt die Beschwerden. Entfernung gehört in fachliche Hand.',
           'Kolye yakınmayı açıklar. Alınma uzman ele aittir.',
           'The chain explains the symptoms. Removal belongs in professional hands.')),
-      a('a02', 'unsafe', t('Zu Hause mit einem Faden abbinden', 'Evde iple bağlamak', 'Tie it off at home with a thread'),
+      a('a02', 'unsafe', t('Die Läsion zu Hause mit einem Faden abbinden und abwarten', 'Lezyonu evde iple bağlayıp sonucu beklemek', 'Tie the lesion off at home with a thread and wait'),
         st('interpretation', 'tag: Clinical features and treatment', 'Das kann bluten, infizieren und die Basis unklar machen.',
           'Bu kanatabilir, enfekte edebilir ve tabanı belirsizleştirebilir.',
           'This can bleed, infect and make the base unclear.')),
-      a('a03', 'unsafe', t('Das gekaufte Warzenmittel auftragen', 'Alınan siğil ilacını sürmek', 'Apply the bought wart remover'),
+      a('a03', 'unsafe', t('Das gekaufte Warzenmittel auf den Hals auftragen', 'Alınan siğil ilacını boyuna sürmek', 'Apply the bought wart remover to the neck'),
         st('interpretation', 'wart: Filiform warts', 'Säure verletzt gesunde Halshaut und behandelt den falschen Befund.',
           'Asit sağlam boyun derisini yakar ve yanlış lezyonu tedavi eder.',
           'Acid injures healthy neck skin and treats the wrong lesion.')),
@@ -155,7 +155,7 @@ export default visit({
           'This is wrong.'))
     ]),
     d('d04', 'followup', 1, [1, 1], t('Welche Kontrolle vereinbaren Sie?', 'Nasıl bir kontrol planlarsınız?', 'What review do you arrange?'), [
-      a('a01', 'supported', t('Termin zur fachgerechten Entfernung, falls der Wunsch bleibt', 'İstek sürerse klinikte alınma randevusu', 'Appointment for professional removal if the wish remains'),
+      a('a01', 'supported', t('Termin zur Entfernung, falls der Wunsch bleibt', 'İstek sürerse alınma randevusu', 'Appointment for removal if the wish remains'),
         st('interpretation', 'tag: Clinical features and treatment', 'Nach Reibminderung kann der Wunsch bleiben oder entfallen.',
           'Sürtünme azalınca istek sürebilir veya kalkabilir.',
           'After reducing friction the wish may remain or fade.')),
@@ -173,11 +173,11 @@ export default visit({
           'There is no reason for this with a typical soft lesion.'))
     ]),
     d('d05', 'management', 2, [1, 1], t('Die Patientin kommt zur Entfernung. Was prüfen Sie zuerst?', 'Hasta alınma için geliyor. Önce neyi kontrol edersiniz?', 'The patient returns for removal. What do you check first?'), [
-      a('a01', 'supported', t('Basis erneut ansehen und nur bei unverändertem Befund entfernen', 'Tabanı yeniden bakmak, bulgu aynıysa almak', 'Look at the base again and remove only if the finding is unchanged'),
+      a('a01', 'supported', t('Basis erneut ansehen, bei gleichem Befund entfernen', 'Tabanı yeniden bakmak, bulgu aynıysa almak', 'Look at the base again, remove if unchanged'),
         st('interpretation', 'tag: Clinical features and treatment', 'Rasche Änderung oder unklare Basis stoppt die Entfernung.',
           'Hızlı değişim veya belirsiz taban alınmayı durdurur.',
           'Rapid change or an unclear base stops removal.')),
-      a('a02', 'unsafe', t('Ohne erneute Untersuchung sofort abtragen', 'Yeniden muayene etmeden hemen almak', 'Remove at once without re-examining'),
+      a('a02', 'unsafe', t('Ohne erneute Untersuchung die Läsion sofort abtragen', 'Yeniden muayene etmeden lezyonu hemen almak', 'Remove the lesion at once without re-examining'),
         st('interpretation', '', 'Zwischenzeitliche Änderung würde übersehen.',
           'Aradaki değişim gözden kaçar.',
           'A change in the meantime would be missed.')),
