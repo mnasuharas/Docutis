@@ -171,32 +171,17 @@ const play = (d, { skip = [], picks = {} } = {}) => replay(d, course(replay, d, 
   choose: (step, open) => picks[step.id] ?? open.filter(o => o.grade === 'supported').slice(0, step.pick[1]).map(o => o.id).sort()
 }), 0)
 
-test('duet: sim-816 asks about the head after the fall, and the head scan follows from it', () => {
-  const d = visit('sim-816'), ask = id => d.history.find(q => q.id === id)
-  assert.match(ask('q14').question.de, /Kopf/)
-  for (const word of [/bewusstlos/, /erbrochen/, /Kopfschmerzen/]) assert.match(ask('q15').question.de, word)
-  assert.deepEqual([ask('q14').after, ask('q15').after], [{ asked: ['q13'] }, { asked: ['q14'] }])
-  for (const q of ['q14', 'q15']) assert.ok(play(d).asked.includes(q), q + ' can be reached')
-  const scan = d.tests.find(t => t.id === 'i05')
-  assert.ok(/CT des Kopfes/.test(scan.label.de) && scan.grade === 'supported')
-  // Nobody asked and nobody scanned: weaker feedback and a labelled adverse course. Either step prevents it.
-  const blind = play(d, { skip: ['q14', 'i05'] }), story = state => viewFor(d, state, 'de').scene.text
-  assert.equal(judge(option(d, 'd01.a01'), blind).grade, 'conditional')
-  assert.match(story(blind), /^Ungünstiger Lehrverlauf:.*gestürzt/)
-  for (const skip of [[], ['i05'], ['q14']]) {
-    assert.equal(judge(option(d, 'd01.a01'), play(d, { skip })).grade, 'supported', said(skip))
-    assert.doesNotMatch(story(play(d, { skip })), /^Ungünstig/, said(skip))
-  }
-})
-
-test('duet: sim-816 calls 112, avoids morphine and names the disagreement about fentanyl', () => {
-  const d = visit('sim-816')
+test('duet: sim-816 teaches the skin signs, the look-alikes and the limits of a biopsy', () => {
+  const d = visit('sim-816'), text = said(d)
   for (const l of languages) assert.match(option(d, 'd01.a01').label[l], /112/)
-  const pain = option(d, 'd03.a02')
-  assert.ok(/kein Morphin/.test(pain.label.de) && /Monitor/.test(pain.label.de) && /Hydromorphon/.test(pain.why.text.de))
-  assert.ok(pain.why.refs.some(([k]) => k === 'ufen') && pain.why.refs.some(([k]) => k === 'uhym'))
-  assert.ok(d.report.detail.some(s => /Pregabalin/.test(s.text.de) && /Hämodialyse/.test(s.text.de)))
-  assert.match(said(d.gaps), /widersprechen sich aber bei Fentanyl/)
+  for (const word of [/netzförmige Purpura/, /brettharte/, /Kossa/, /Pyoderma gangraenosum/, /Cumarinnekrose/, /Nekrotisierende Infektion/]) assert.match(text, word)
+  const biopsy = d.tests.find(t => t.id === 'i05')
+  assert.ok(biopsy.grade === 'conditional' && /Rand/.test(said(biopsy)), 'a biopsy from the edge, in hospital only')
+  for (const ref of ['d01.a02', 'd01.a04']) assert.equal(option(d, ref).grade, 'unsafe', ref)
+  assert.ok(d.report.differentials.length >= 5)
+  // Without looking and feeling, the same call is weaker.
+  const urgent = option(d, 'd01.a01')
+  assert.notEqual(judge(urgent, play(d, { skip: ['e01', 'e02'] })).why.text.de, judge(urgent, play(d)).why.text.de)
 })
 
 test('duet: sim-808 starts at 5 mg/kg and does not tie 10 mg/kg to the eye', () => {
@@ -216,13 +201,16 @@ test('duet: sim-802 keeps itch relief apart from treatment against the larva', (
   assert.equal(judge(prednicarbate, play(d, { skip: ['q03'] })).grade, 'conditional')
 })
 
-test('duet: sim-728 treats one tablet as no trial, adapts gabapentin to the kidney and never offers an NSAID', () => {
+test('duet: sim-728 stays with the skin, the kidney and the time of referral, and never offers an NSAID', () => {
   const d = visit('sim-728'), next = option(d, 'd04.a01')
   assert.match(d.history.find(q => q.id === 'q03').why.text.de, /kein Therapieversagen/)
+  assert.match(d.history.find(q => q.id === 'q14').question.de, /Stelle|Windpocken/)
+  assert.match(said(d.exam), /Th10/)
+  assert.match(said(d.exam.find(e => e.id === 'e04')), /Watte/)
+  assert.match(option(d, 'd02.a01').label.de, /Valaciclovir 1000 mg 2-mal täglich, 7 Tage/)
   assert.match(option(d, 'd02.a01').why.text.de, /Paracetamol 500 mg fest alle 6 Stunden/)
-  assert.ok(/Gabapentin 3-mal 100 mg/.test(next.label.de) && /24 bis 48/.test(next.label.de))
-  assert.equal(judge(next, play(d, { skip: ['q14'] })).grade, 'conditional')
-  assert.equal(option(d, 'd04.a05').grade, 'alternative')
+  assert.ok(/Nierentabelle/.test(next.label.de) && /48 h/.test(next.label.de))
+  assert.ok(option(d, 'd04.a05').grade === 'alternative' && /Schmerzambulanz/.test(option(d, 'd04.a05').label.de))
   for (const s of d.steps) for (const o of s.options) if (['supported', 'alternative'].includes(o.grade)) assert.doesNotMatch(o.label.de, /ibuprofen|diclofenac/i)
 })
 
@@ -244,11 +232,59 @@ test('duet: expired melanoma guidelines are shown as expired and never stand alo
   }
 })
 
-test('duet: the editorial suggestions are listed and every question stays open', () => {
+const queue = folder => readFileSync(join(__dirname, '../sprechstunde', folder, 'physician-review-queue.md'), 'utf8')
+
+test('duet: the editorial suggestions are listed, each one open or out of scope, none approved', () => {
   for (const [folder, wanted] of [['upgrade-a', [718]], ['common', [728, 744]], ['upgrade-b', [802, 808, 810, 816]], ['primary24', [821, 822]]]) {
-    const text = readFileSync(join(__dirname, '../sprechstunde', folder, 'physician-review-queue.md'), 'utf8')
-    const rows = text.slice(text.indexOf('Editoryal öneriler, 1 Ocak 2027')).split('\n').filter(l => /^\| .*sim-\d{3}/.test(l))
+    const text = queue(folder), from = text.indexOf('Editoryal öneriler, 1 Ocak 2027')
+    const rows = text.slice(from, text.indexOf('\n## ', from) + 1 || undefined).split('\n').filter(l => /^\| .*sim-\d{3}/.test(l))
     for (const n of wanted) assert.ok(rows.some(r => r.includes('sim-' + n)), `${folder} ${n}`)
-    for (const r of rows) assert.match(r, /\| Açık \|$/)
+    for (const r of rows) {
+      assert.match(r, /\| (?:Açık|Kapsam dışı) \|$/)
+      if (/Kapsam dışı \|$/.test(r)) assert.match(r, /sim-(?:816|728) /, 'only these two lost a suggestion to the new scope')
+    }
+    assert.match(text, /kapanmaları onay anlamına gelmez/, folder)
   }
+})
+
+// Scope correction of 1 January 2027: what a dermatologist in practice would not decide alone is recognised and referred.
+const scope = Object.keys(JSON.parse(readFileSync(join(__dirname, 'sprechstunde-duet-scope-logs.json'), 'utf8')))
+
+test('duet: sim-816 and sim-728 keep no trace of the head injury or of choosing an opioid', () => {
+  const gone = {
+    'sim-816': /subdural|hämatom|hematom|haematom|CT des Kopfes|Kopf-CT|CT of the head|head CT|kafa BT|bewusstlos|unconscious|bilinç kayb|fentan|hydromorph|hidromorf|oxycod|oksikod|PPSB|palliat|palyatif/i,
+    'sim-728': /fentan|hydromorph|hidromorf|oxycod|oksikod|tilid|opioid|tramadol/i
+  }
+  for (const [id, words] of Object.entries(gone)) {
+    const d = visit(id)
+    assert.doesNotMatch(said(d), words, id)
+    assert.doesNotMatch(said(references(id, '2027-01-01')), words, id + ' sources')
+  }
+})
+
+test('duet: no correct answer in the corrected visits is another specialty’s dose or schedule', () => {
+  assert.equal(scope.length, 13)
+  const foreign = /fentanyl|hydromorphon|oxycodon|tilidin|gabapentin \d|pregabalin \d|metformin|ramipril \d|captopril|methotrexat|azathioprin|mycophenolat|prednisolon \d|levothyroxin|statin \d/i
+  for (const id of scope) for (const o of options(visit(id))) if (['supported', 'alternative'].includes(o.grade)) assert.doesNotMatch(o.label.de, foreign, `${id} ${o.step.id}.${o.id}`)
+})
+
+test('duet: the corrected visits teach dermatology where the other specialty stood', () => {
+  const taught = {
+    'sim-703': ['d04', /Mometason/], 'sim-707': ['d05', /Trichoskopie/], 'sim-709': ['d05', /Wood-Licht/], 'sim-715': ['d04', /Ulkus/],
+    'sim-804': ['d05', /antibakterielle Seife/], 'sim-806': ['d04', /Nagelfalz/], 'sim-811': ['d05', /Immunhistochemie/],
+    'sim-812': ['d03', /Immunhistochemie/], 'sim-815': ['d05', /Histologie/], 'sim-822': ['d03', /Ivermectin/], 'sim-825': ['d03', /Laser oder Schnitt/]
+  }
+  for (const [id, [step, word]] of Object.entries(taught))
+    assert.ok(visit(id).steps.find(s => s.id === step).options.some(o => o.grade === 'supported' && word.test(o.label.de)), `${id} ${step}`)
+})
+
+test('duet: consultations saved just before the scope correction still open', () => {
+  const logs = JSON.parse(readFileSync(join(__dirname, 'sprechstunde-duet-scope-logs.json'), 'utf8'))
+  let count = 0
+  for (const [id, list] of Object.entries(logs)) for (const log of list) {
+    const state = replay(visit(id), decode(log), 0)
+    for (const lang of languages) assert.ok(viewFor(visit(id), state, lang), `${id} ${log}`)
+    count++
+  }
+  assert.ok(count > 100, String(count))
 })

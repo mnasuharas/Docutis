@@ -358,35 +358,7 @@ export const evidence =
       "version": "2026-01",
       "url": "https://fachinfo.de/pdf/006833",
       "section": "§4.2, Table 2; §§4.4, 4.5",
-      "scope": "Renal dose table for adults, respiratory depression, falls and combination with opioids. Licensed for peripheral neuropathic pain, acute zoster pain is not named."
-    },
-    "til": {
-      "title": "DE Fachinformation · Tilidin und Naloxon Retardtabletten",
-      "version": "2020-09",
-      "url": "https://fachinfo.de/fi/pdf/009605/tilidin-ratiopharm-plus-retardtabletten",
-      "section": "§§4.1, 4.2, 4.4",
-      "scope": "Severe pain, lower starting dose without previous opioids, no change for impaired kidneys."
-    },
-    "lon": {
-      "title": "Praxiswerkzeug zur S3-Leitlinie LONTS · Opioidhaltige Analgetika bei Niereninsuffizienz",
-      "version": "2019-08-19",
-      "url": "https://www.schmerzgesellschaft.de/fileadmin/2019/lonts/Praxiswerkzeug_-_Opioidhaltige__Analgetika_bei_Niereninsuffizienz.pdf",
-      "section": "nicht-dialysepflichtige Niereninsuffizienz",
-      "scope": "Advises a lower dose or longer interval for tilidine, unlike the product information."
-    },
-    "dwo": {
-      "title": "Oxycodone and gabapentin for acute pain in herpes zoster, randomised trial · Pain · PMID 19195785, abstract only",
-      "version": "2009",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/19195785/",
-      "section": "Abstract",
-      "scope": "87 participants aged 50 or older. Pain relief, side effects and withdrawals."
-    },
-    "gck": {
-      "title": "Starting dose of gabapentinoids in older adults with kidney disease, cohort · Am J Kidney Dis · PMID 34979160, abstract only",
-      "version": "2022",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/34979160/",
-      "section": "Abstract",
-      "scope": "30-day risk of falls, confusion and respiratory depression by starting dose."
+      "scope": "Renal dose table for adults, respiratory depression, drowsiness and falls. Licensed for peripheral neuropathic pain, acute zoster pain is not named."
     },
     "ead": {
       "title": "EADO, EDF and EORTC · Melanoma guideline, part 2, treatment, update 2024 · Eur J Cancer · PMID 39709737",
@@ -406,7 +378,7 @@ export const evidence =
       "title": "AWMF 013-023 · S2k Zoster und Postzosterneuralgie",
       "version": "2019-05, valid to 2024-05-23",
       "url": "https://register.awmf.org/assets/guidelines/013-023k_S2k_Diagnostik-Therapie-Zoster-Postzosterneuralgie_2020-09.pdf",
-      "section": "Antivirale Therapie, Diagnostik, Analgetische Therapie",
+      "section": "Diagnostik, Therapieindikation, i.v.-Therapie, Antivirale Systemtherapie, Schmerztherapie bei Zoster, Antikonvulsiva, Lokaltherapie",
       "scope": "Indication, 72 hour window, warning signs, pain scale and renal function. Expired."
     },
     "aks": {
@@ -524,12 +496,8 @@ export const evidence =
     ],
     "sim-728": [
       "clinical728",
-      "dwo",
       "gbp",
-      "gck",
-      "lon",
       "pcm",
-      "til",
       "val",
       "vzc",
       "zos"

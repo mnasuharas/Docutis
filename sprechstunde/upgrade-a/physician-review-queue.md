@@ -12,8 +12,8 @@ Yanlış öğrenilirse hastaya zarar verebilecek noktalar. Karar sütunu hekim i
 | 714 | Yaygın mukoza tutulumunda yatış eşiği ve sistemik steroid başlangıcı | Genel durum önce gelir, doz verilmez. Avrupa kılavuzunun yalnız özeti okundu. | |
 | 712 | Penisilin alerjisi kaydı test yapılmadan kaldırılabilir mi? | Sorunsuz geçen amoksisilin haftasına dayanarak kaldırıldı. Doz ve süre ürün bilgisinden. | |
 | 712 | Almanya penisilin, NICE flukloksasilin öneriyor | Almanya uygulaması izlendi, fark metinde belirtildi. | |
-| 713 | İdrarda kan ve protein varken nefroloji kaç gün içinde? | 1 ila 2 gün, editör kararı. Steroid ve böbrek biyopsisi açık bırakıldı. | |
-| 715 | Organ nakilli hastada *M. haemophilum* tedavisi, takrolimus etkileşimi | İlaç ve süre önerisi verilmedi, yalnız olgu sunumları var. QT uzaması ayrıca düşünülmeli. | |
+| 713 | İdrarda kan ve protein varken nefroloji kaç gün içinde? | 1 ila 2 gün, editör kararı. Böbrek tedavisi: **Kapsam dışı:** ürün yönü, 1 Ocak 2027. Hekim yanıtı değildir. | |
+| 715 | Organ nakilli hastada *M. haemophilum* tedavisi, takrolimus etkileşimi | İlaç ve süre önerisi verilmedi, yalnız olgu sunumları var. İlaç seçimi: **Kapsam dışı:** ürün yönü, 1 Ocak 2027. Hekim yanıtı değildir. Açık kalan: biyopsi, kültür ve direnç testi yolu uygun mu. | |
 | 716 | Sonuç gelmeden aynı gün penisilin | Savunulabilir seçenek olarak sunuldu. Göz, kulak ve sinir belirtileri ayrı acil yol. | |
 | 718 | Biyopsiye en çok iki hafta uygun mu? | Klinik ölçüt, kaynak koşulu değil. | |
 | 781 | Bir mi iki mi antibiyotik, simvastatin ne olacak? | Klaritromisinle birlikte simvastatin verilmez. Tek veya çift ilaç kararı açık. | |
@@ -90,8 +90,9 @@ Uygulamada olgunun sonunda da görünür.
 
 **sim-703**
 
-- ACR/CHEST ile İngiliz kılavuzu akciğer taramasında BT’ye farklı ağırlık verir. Buradaki seçimi romatoloji değerlendirmelidir.
+- ACR/CHEST ile İngiliz kılavuzu akciğer taramasında BT’ye farklı ağırlık verir. Seçim romatolojinindir. **Kapsam dışı:** ürün yönü, 1 Ocak 2027. Hekim yanıtı değildir.
 - Tümör taraması kılavuzunun yalnız özeti okundu. Yüksek risk basamağının ayrıntılı ölçütleri orada yer almıyor.
+- El ve göz kapağında mometazon %0,1 ve takrolimus %0,1 gücü, sıklığı ve süresi: endikasyon dışı, kanıt zayıf. Uygun mu?
 
 **sim-704**
 
@@ -112,6 +113,7 @@ Uygulamada olgunun sonunda da görünür.
 
 - Almanya’da yasal sigortalar saç çıkmasını destekleyen ilaçları genellikle ödemez. Ağır biçimler için güncel durum denetlenmelidir.
 - Okunan kılavuz metninde kendiliğinden iyileşme oranı için sayı yok.
+- Aktivite trikoskopi, çekme testi ve SALT ile izleniyor. 3 ay yanıt yoksa enjeksiyonu bırakmak uygun mu?
 
 **sim-708**
 
@@ -122,6 +124,8 @@ Uygulamada olgunun sonunda da görünür.
 
 - Alman S1 kılavuzunun yalnız özeti okundu. Bir meslek portalı ruksolitinib kremi ilk seçenek sayan daha yeni bir sürümden söz ediyor, metnine ulaşılamadı.
 - Gebelikte UVB sırasında doz sınırları ve folik asidin yararı bir kaynakla desteklenmedi.
+- Renk geldikten sonra haftada 2 kez takrolimus %0,1: tek çalışmada (35 erişkin) fark yalnız tedaviyi tam kullananlarda anlamlı. Gebelik planında yine de önerilir mi?
+- Wood lambası ve fotoğrafla 3 ayda bir kontrol klinik ölçüttür.
 
 **sim-710**
 
@@ -152,6 +156,8 @@ Uygulamada olgunun sonunda da görünür.
 
 - Bu seyrek enfeksiyonun tedavisi için yalnız olgu sunumları ve derlemeler var. İlaç ve süre bu yüzden öneri olarak verilmedi.
 - Pozitif boyada bildirim yükümlülüğü ve tüberkülozun dışlanması yerinde laboratuvar ve sağlık dairesiyle netleştirilmelidir.
+- Kültür koşulları (30 °C, demir veya hemin) her laboratuvarda sağlanmaz. Hangi laboratuvarla çalışılacağı yerel olarak belirlenmeli.
+- Antibiyotik kombinasyonu ve süresi enfeksiyon hastalıklarınındır. **Kapsam dışı:** ürün yönü, 1 Ocak 2027. Hekim yanıtı değildir.
 
 **sim-716**
 
@@ -200,3 +206,14 @@ Bunlar proje sahibi Murat’ın editoryal önerileridir, klinik yayın onayı de
 | No | Öneri | Kaynaklar ne diyor | Metindeki sonuç | Durum |
 | --- | --- | --- | --- | --- |
 | sim-718 | S3 3.3’ü tarihsel statüyle koru, EADO, ESMO ve diğer kaynaklarla karşılaştır | Matriks biyopsisi ve doku tanısı hepsiyle bağdaşır. Ampütasyon ve sınırda kaynaklar çelişiyor (bölüm 2). ESMO tırnağı ayrıca ele almıyor | Çelişkiler ayrıntıda, süresi dolan iki kılavuz işaretli | Açık |
+
+## 10. Önce dermatoloji: kapsam düzeltmesi, 1 Ocak 2027
+
+Murat’ın 1 Ocak 2027 tarihli ürün yönü gereği her değerlendirilen karar şu soruyla ölçüldü: Almanya’da muayenehanede çalışan bir dermatologdan bu kararı tek başına vermesi beklenir mi? Yanıt hayırsa vaka yalnız tanımayı, acil güvenliği, sevki ve haberleşmeyi öğretir. “Kapsam dışı” yazan sorular bu yüzden kapandı. Hiçbirini bir hekim yanıtlamadı, kapanmaları onay anlamına gelmez. Numaralar değişmedi.
+
+| Olgu | Çıkan | Yerine gelen |
+| --- | --- | --- |
+| 703 | Prednizolon dozu ve ikinci ilacın seçimi | Deri için topikal tedavi, güneşten korunma, kaşıntı, dirençli deride immünglobulin önerisi |
+| 707 | TSH yüksekliğinin yönetimi | Trikoskopi, çekme testi, SALT ile aktivite izlemi |
+| 709 | Tiroit antikoru izlemi | Foto ve Wood ışığı, Koebner, kamuflaj, idame takrolimus |
+| 715 | Antibiyotik kombinasyonunun seçimi, kan ve EKG izlemi | Doku, kültür ve direnç testi, lezyon ölçümü, granülomu doğru okuma, ilaç döküntülerini tanıma |
