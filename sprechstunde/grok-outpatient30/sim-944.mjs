@@ -4,34 +4,45 @@ const sources = "id: II–III, recommendations 3–4, recurrent abscess 1–4"
 const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
 const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
 
+// First matching condition governs both the return scene and its decision.
+const complication = { picked: ['d02.a03'] }
+const omission = {"not": {"tested": ["i01"]}}
+const nextCare = [
+    explain(t("Bei MSSA lokal empfohlene gezielte Option wählen.", "MSSA için yerel hedefli seçeneği belirleyin.", "Choose directed local regimen for MSSA.")),
+    explain(t("Resthöhle oder unvollständige Drainage prüfen.", "Kalan boşluk ve yetersiz drenajı değerlendirin.", "Assess residual cavity or incomplete drainage.")),
+    explain(t("Sepsisabklärung, Drainage und systemische Antibiotika dringend.", "Sepsis incelemesi, drenaj ve sistemik antibiyotik acil.", "Urgent sepsis assessment, drainage and systemic antibiotics."))
+  ]
+
 export default visit({
   id: "sim-944", skill: "safety", level: "resident",
   patient: { who: t("Dachdecker, 33", "Çatı ustası, erkek, 33", "Male roofer, 33"), visit: t("Schmerzhafter Oberschenkelknoten", "Ağrılı uyluk nodülü", "Painful thigh lump") },
   opening: t("Schon der vierte. Gestern konnte ich den Gurt nicht mehr anlegen. Reicht wieder Salbe?", "Bu dördüncü. Dün kemeri takamadım. Yine merhem yeter mi?", "My fourth. Yesterday I couldn't fasten my harness. Will ointment do again?"),
   history: [
     q("q01", "onset", "useful", t("Aktueller Verlauf?", "Bu sefer nasıl?", "Current episode?"),
-      t("In 3 Tagen aus einem Haarpickel gewachsen.", "3 günde kıl dibinden büyüdü.", "Grew from a hair bump over 3 days."), "positive", t("In 3 Tagen aus einem Haarpickel gewachsen.", "3 günde kıl dibinden büyüdü.", "Grew from a hair bump over 3 days."), {  }),
+      t("In 3 Tagen aus einem Haarpickel gewachsen.", "3 günde kıl dibinden büyüdü.", "Grew from a hair bump over 3 days."), "positive", t("Binnen 3 Tagen aus Haarpustel entstanden", "3 günde kıl dibinden büyüdü.", "Grew from a hair bump over 3 days.")),
     q("q02", "previous", "key", t("Frühere Orte?", "Önceki yerler?", "Previous sites?"),
-      t("Unterarm, Bauch und anderer Schenkel binnen 6 Monaten.", "6 ayda önkol, karın ve diğer uyluk.", "Forearm, abdomen and opposite thigh in 6 months."), "positive", t("Unterarm, Bauch und anderer Schenkel binnen 6 Monaten.", "6 ayda önkol, karın ve diğer uyluk.", "Forearm, abdomen and opposite thigh in 6 months."), { why: explain(t("Wechselnde Orte sprechen gegen einzelnen Fremdkörper.", "Farklı yerler tek yabancı cismi zayıflatır.", "Changing sites argue against a single foreign body.")) }),
+      t("Unterarm, Bauch und anderer Schenkel binnen 6 Monaten.", "6 ayda önkol, karın ve diğer uyluk.", "Forearm, abdomen and opposite thigh in 6 months."), "positive", t("Vorher Unterarm, Bauch und Gegenseite binnen 6 Monaten", "6 ayda önkol, karın ve diğer uyluk.", "Forearm, abdomen and opposite thigh in 6 months."), { why: explain(t("Wechselnde Orte sprechen gegen einzelnen Fremdkörper.", "Farklı yerler tek yabancı cismi zayıflatır.", "Changing sites argue against a single foreign body.")) }),
     q("q03", "previous", "useful", t("Kulturen damals?", "O zaman kültür?", "Previous cultures?"),
-      t("Nie, alle gingen selbst auf.", "Hiç yok, kendileri açıldı.", "None, all drained themselves."), "positive", t("Nie, alle gingen selbst auf.", "Hiç yok, kendileri açıldı.", "None, all drained themselves."), { after: { asked: ["q02"] } }),
+      t("Nie, alle gingen selbst auf.", "Hiç yok, kendileri açıldı.", "None, all drained themselves."), "positive", t("Spontandrainagen ohne Kultur", "Hiç yok, kendileri açıldı.", "None, all drained themselves."), { after: { asked: ["q02"] } }),
     q("q04", "symptoms", "safety", t("Fieber oder Schüttelfrost?", "Ateş veya titreme?", "Fever or rigors?"),
-      t("Nein, nur Druckschmerz.", "Hayır sadece basınç ağrısı.", "No, just pressure pain."), "negative", t("Nein, nur Druckschmerz.", "Hayır sadece basınç ağrısı.", "No, just pressure pain."), { why: explain(t("Systemzeichen verändern Dringlichkeit und Antibiotikaindikation.", "Sistemik bulgu aciliyeti ve antibiyotik kararını değiştirir.", "Systemic features affect urgency and antibiotic choice.")) }),
+      t("Nein, nur Druckschmerz.", "Hayır sadece basınç ağrısı.", "No, just pressure pain."), "negative", t("Druckschmerz ohne Fieber oder Schüttelfrost", "Hayır sadece basınç ağrısı.", "No, just pressure pain."), { why: explain(t("Systemzeichen verändern Dringlichkeit und Antibiotikaindikation.", "Sistemik bulgu aciliyeti ve antibiyotik kararını değiştirir.", "Systemic features affect urgency and antibiotic choice.")) }),
     q("q05", "contacts", "useful", t("Ähnliches zu Hause?", "Evde benzeri?", "Similar household lesions?"),
-      t("Mein Sohn hatte letzte Woche einen Eiterknoten.", "Oğlumda geçen hafta irinli nodül vardı.", "My son had a pus-filled lump last week."), "positive", t("Mein Sohn hatte letzte Woche einen Eiterknoten.", "Oğlumda geçen hafta irinli nodül vardı.", "My son had a pus-filled lump last week."), {  }),
+      t("Mein Sohn hatte letzte Woche einen Eiterknoten.", "Oğlumda geçen hafta irinli nodül vardı.", "My son had a pus-filled lump last week."), "positive", t("Sohn mit eitrigem Knoten in Vorwoche", "Oğlumda geçen hafta irinli nodül vardı.", "My son had a pus-filled lump last week.")),
     q("q06", "environment", "useful", t("Gemeinsame Gegenstände?", "Ortak eşya?", "Shared items?"),
-      t("Manchmal dasselbe Badetuch.", "Bazen aynı havlu.", "Sometimes the same towel."), "positive", t("Manchmal dasselbe Badetuch.", "Bazen aynı havlu.", "Sometimes the same towel."), { after: { asked: ["q05"] } }),
+      t("Manchmal dasselbe Badetuch.", "Bazen aynı havlu.", "Sometimes the same towel."), "positive", t("Teilweise gemeinsames Handtuch", "Bazen aynı havlu.", "Sometimes the same towel."), { after: { asked: ["q05"] } }),
     q("q07", "occupation", "useful", t("Scheuert der Gurt?", "Kemer sürtüyor mu?", "Harness friction?"),
-      t("Direkt über der Stelle.", "Tam oraya sürtüyor.", "Right over the spot."), "positive", t("Direkt über der Stelle.", "Tam oraya sürtüyor.", "Right over the spot."), {  }),
+      t("Direkt über der Stelle.", "Tam oraya sürtüyor.", "Right over the spot."), "positive", t("Gurtreibung über Herd", "Tam oraya sürtüyor.", "Right over the spot.")),
     q("q08", "comorbid", "useful", t("Zucker oder Immunsuppression?", "Diyabet veya immün baskı?", "Diabetes or immunosuppression?"),
-      t("Weder noch, als Kind keine Infekte gehäuft.", "İkisi de yok, çocuklukta sık enfeksiyon yok.", "Neither, no childhood infection pattern."), "negative", t("Weder noch, als Kind keine Infekte gehäuft.", "İkisi de yok, çocuklukta sık enfeksiyon yok.", "Neither, no childhood infection pattern."), {  }),
+      t("Weder noch, als Kind keine Infekte gehäuft.", "İkisi de yok, çocuklukta sık enfeksiyon yok.", "Neither, no childhood infection pattern."), "negative", t("Kein Diabetes, keine Immunsuppression oder Infekthäufung im Kindesalter", "İkisi de yok, çocuklukta sık enfeksiyon yok.", "Neither, no childhood infection pattern.")),
     q("q09", "medication", "useful", t("Welche Salbe?", "Hangi merhem?", "Which ointment?"),
-      t("Die dunkle Zugsalbe aus der Apotheke.", "Eczaneden koyu renkli merhem.", "Dark drawing ointment from pharmacy."), "positive", t("Die dunkle Zugsalbe aus der Apotheke.", "Eczaneden koyu renkli merhem.", "Dark drawing ointment from pharmacy."), { med: "m01" }),
+      t("Die dunkle Zugsalbe aus der Apotheke.", "Eczaneden koyu renkli merhem.", "Dark drawing ointment from pharmacy."), "positive", t("Zugsalbe aus Apotheke", "Eczaneden koyu renkli merhem.", "Dark drawing ointment from pharmacy."), { med: "m01" }),
     q("q10", "application", "useful", t("Seit wann benutzt?", "Ne zamandır sürdünüz?", "How used?"),
-      t("2 Nächte unter Pflaster, größer geworden, heute entfernt.", "2 gece bant altında, büyüyünce bugün çıkardım.", "Covered for 2 nights, removed today as it grew."), "positive", t("2 Nächte unter Pflaster, größer geworden, heute entfernt.", "2 gece bant altında, büyüyünce bugün çıkardım.", "Covered for 2 nights, removed today as it grew."), { after: { asked: ["q09"] } })
+      t("2 Nächte unter Pflaster, größer geworden, heute entfernt.", "2 gece bant altında, büyüyünce bugün çıkardım.", "Covered for 2 nights, removed today as it grew."), "positive", t("2 Nächte okklusiv, heute wegen Größenzunahme entfernt", "2 gece bant altında, büyüyünce bugün çıkardım.", "Covered for 2 nights, removed today as it grew."), { after: { asked: ["q09"] } }),
+    q("q11", "symptoms", "useful", t("Ist die Stelle heute aufgegangen?", "Bugün açıldı mı?", "Has it opened today?"),
+      t("Vorhin ein Tropfen, der Druck ist weiter da.", "Az önce bir damla çıktı, basınç sürüyor.", "One drop earlier, pressure persists."), "positive", t("Minimale spontane Entleerung bei anhaltendem Druck", "Az önce bir damla çıktı, basınç sürüyor.", "One drop earlier, pressure persists."), { after: { asked: ["q04"] } })
   ],
   meds: [
-    med("m01", t("Ammoniumbituminosulfonat", "Amonyum bitüminosülfonat", "Ammonium bituminosulfonate"), "interpretation", "", [["ingredient", t("Ammoniumbituminosulfonat", "Amonyum bitüminosülfonat", "Ammonium bituminosulfonate")], ["form", t("20 % Salbe", "%20 pomad", "20% ointment")]])
+    med("m01", t("Ammoniumbituminosulfonat", "Amonyum bitüminosülfonat", "Ammonium bituminosulfonate"), "interpretation", "", [["ingredient", t("Ammoniumbituminosulfonat", "Amonyum bitüminosülfonat", "Ammonium bituminosulfonate")], ["form", t("20 % Salbe", "%20 pomad", "20% ointment")], ["use", t("2 Nächte unter Pflaster, größer geworden, heute entfernt.", "2 gece bant altında, büyüyünce bugün çıkardım.", "Covered for 2 nights, removed today as it grew."), "q10"]])
   ],
   exam: [
     e("e01", "useful", t("Oberschenkel", "Uyluk", "Thigh"), [
@@ -57,7 +68,9 @@ export default visit({
       a("a02", "incomplete", t("Frühe oberflächliche Follikulitis", "Erken yüzeyel folikülit", "Early superficial folliculitis"),
         explain(t("Tiefe Fluktuation spricht gegen reine Pustel.", "Derin fluktuasyon yüzeyel püstüle uymaz.", "Deep fluctuation exceeds a surface pustule."))),
       a("a03", "conditional", t("Hidradenitis suppurativa", "Hidradenitis süpürativa", "Hidradenitis suppurativa"),
-        explain(t("Faltenschwerpunkt fehlt, bei typischen Rezidiven erneut prüfen.", "Kıvrım baskın değil, tipik nükste tekrar inceleyin.", "No fold predominance, revisit if typical recurrences.")))
+        explain(t("Faltenschwerpunkt fehlt, bei typischen Rezidiven erneut prüfen.", "Kıvrım baskın değil, tipik nükste tekrar inceleyin.", "No fold predominance, revisit if typical recurrences."))),
+      a("a04", "conditional", t("Entzündete Epidermoidzyste", "İnflame epidermoid kist", "Inflamed epidermoid cyst"),
+        explain(t("Ein vorbestehender Knoten mit Porus würde dafür sprechen.", "Önceden olan poruslu nodül desteklerdi.", "A pre-existing nodule with punctum would favour a cyst.")))
     ]),
     d("d02", "management", 1, [1, 1], t("Heute vor Ort?", "Bugün burada?", "Today on site?"), [
       a("a01", "supported", t("Eröffnen und tief beproben", "Drene et, derin örnek al", "Drain and culture deeply"),
@@ -81,18 +94,18 @@ export default visit({
     ]),
     d("d05", "followup", 2, [1, 1], t("Wie reagieren Sie auf diesen Verlauf?", "Bu seyirde ne yaparsınız?", "How would you act on this course?"), [
       a("a01", "supported", t("Antibiogramm und Hygiene prüfen", "Antibiyogram ve hijyeni incele", "Review susceptibility and hygiene"),
-        explain(t("Bei MSSA lokal empfohlene gezielte Option wählen.", "MSSA için yerel hedefli seçeneği belirleyin.", "Choose directed local regimen for MSSA.")), { adjust: [adj({"not": {"not": {"any": [{"picked": ["d02.a03"]}, {"not": {"tested": ["i01"]}}]}}}, "incomplete", explain(t("Bei MSSA lokal empfohlene gezielte Option wählen.", "MSSA için yerel hedefli seçeneği belirleyin.", "Choose directed local regimen for MSSA.")))] }),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "incomplete", nextCare[1])] }),
       a("a02", "incomplete", t("Erneut inspizieren und beproben", "Tekrar incele ve örnekle", "Inspect and sample again"),
-        explain(t("Resthöhle oder unvollständige Drainage prüfen.", "Kalan boşluk ve yetersiz drenajı değerlendirin.", "Assess residual cavity or incomplete drainage.")), { adjust: [adj({"all": [{"not": {"tested": ["i01"]}}, {"not": {"picked": ["d02.a03"]}}]}, "supported", explain(t("Resthöhle oder unvollständige Drainage prüfen.", "Kalan boşluk ve yetersiz drenajı değerlendirin.", "Assess residual cavity or incomplete drainage.")))] }),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "supported", nextCare[1])] }),
       a("a03", "incomplete", t("Sofort Klinikeinweisung", "Hemen hastaneye sevk", "Immediate hospital transfer"),
-        explain(t("Sepsisabklärung, Drainage und systemische Antibiotika dringend.", "Sepsis incelemesi, drenaj ve sistemik antibiyotik acil.", "Urgent sepsis assessment, drainage and systemic antibiotics.")), { adjust: [adj({"picked": ["d02.a03"]}, "supported", explain(t("Sepsisabklärung, Drainage und systemische Antibiotika dringend.", "Sepsis incelemesi, drenaj ve sistemik antibiyotik acil.", "Urgent sepsis assessment, drainage and systemic antibiotics.")))] })
+        nextCare[0], { adjust: [adj(complication, "supported", nextCare[2]), adj(omission, "incomplete", nextCare[1])] })
     ])
   ],
   followup: { delayDays: 2, when: t("Kontrolle nach 2 Tagen", "2 gün sonra kontrol", "Review after 2 days"), scenes: [
-    scene("s01", {"picked": ["d02.a03"]}, t("Entlastung verzögert, Schüttelfrost.", "Drenaj gecikti, titreme başladı.", "Delayed drainage, rigors."), [
+    scene("s01", complication, t("Entlastung verzögert, Schüttelfrost.", "Drenaj gecikti, titreme başladı.", "Delayed drainage, rigors."), [
       ["neutral", t("39 °C, Puls 118, Rötung 12 cm.", "39 °C, nabız 118, eritem 12 cm.", "39 °C, pulse 118, erythema 12 cm.")]
     ]),
-    scene("s02", {"not": {"tested": ["i01"]}}, t("Kein Material eingesandt.", "Materyal gönderilmemiş.", "No sample submitted."), [
+    scene("s02", omission, t("Kein Material eingesandt.", "Materyal gönderilmemiş.", "No sample submitted."), [
       ["neutral", t("Restsekret und 1 cm Randsaum.", "Akıntı ve 1 cm eritem.", "Residual pus and 1 cm rim.")]
     ]),
     scene("s03", null, t("Verbandwechsel problemlos.", "Pansuman rahat.", "Dressing changed easily."), [
@@ -108,14 +121,15 @@ export default visit({
     exam: explain(t("Haarbezug plus fluktuierende Eiterhöhle.", "Kıl odağı ve fluktuan irin boşluğu.", "Follicular origin with fluctuant collection.")),
     medication: explain(t("Bei wiederholtem S. aureus nach Hygieneprüfung Dekolonisation erwägen. IDSA schwache Empfehlung für 5 Tage intranasales Mupirocin zweimal täglich und tägliche Chlorhexidinwaschung plus Textilwechsel.", "Yineleyen S. aureus için hijyen sonrası dekolonizasyon düşünülebilir. IDSA zayıf önerisi 5 gün burun içi günde iki mupirosin, günlük klorheksidin yıkaması ve çamaşır değişimi.", "For recurrent S. aureus consider decolonisation after hygiene review. Weak IDSA recommendation for 5 days intranasal mupirocin twice daily with daily chlorhexidine wash and linen changes.")),
     differentials: [
-    ddx(t("Frühe oberflächliche Follikulitis", "Erken yüzeyel folikülit", "Early superficial folliculitis"), explain(t("Tiefe Fluktuation spricht gegen reine Pustel.", "Derin fluktuasyon yüzeyel püstüle uymaz.", "Deep fluctuation exceeds a surface pustule."))),
-    ddx(t("Hidradenitis suppurativa", "Hidradenitis süpürativa", "Hidradenitis suppurativa"), explain(t("Faltenschwerpunkt fehlt, bei typischen Rezidiven erneut prüfen.", "Kıvrım baskın değil, tipik nükste tekrar inceleyin.", "No fold predominance, revisit if typical recurrences.")))
-  ],
+      ddx(t("Frühe oberflächliche Follikulitis", "Erken yüzeyel folikülit", "Early superficial folliculitis"), explain(t("Tiefe Fluktuation spricht gegen reine Pustel.", "Derin fluktuasyon yüzeyel püstüle uymaz.", "Deep fluctuation exceeds a surface pustule."))),
+      ddx(t("Hidradenitis suppurativa", "Hidradenitis süpürativa", "Hidradenitis suppurativa"), explain(t("Faltenschwerpunkt fehlt, bei typischen Rezidiven erneut prüfen.", "Kıvrım baskın değil, tipik nükste tekrar inceleyin.", "No fold predominance, revisit if typical recurrences."))),
+      ddx(t("Entzündete Epidermoidzyste", "İnflame epidermoid kist", "Inflamed epidermoid cyst"), explain(t("Ein vorbestehender Knoten mit Porus würde dafür sprechen.", "Önceden olan poruslu nodül desteklerdi.", "A pre-existing nodule with punctum would favour a cyst.")))
+    ],
     safety: [explain(t("Bei Fieber sofortige Wiedervorstellung, sonst Wundkontrolle nach 2 Tagen.", "Ateşte hemen, yoksa 2 gün sonra yara kontrolü.", "Immediate review for fever, otherwise wound check in 2 days."))],
     detail: [explain(t("Fluktuation erfordert zeitnahe Entlastung unter sterilen Bedingungen.", "Fluktuasyon steril şartlarda hızlı drenaj gerektirir.", "Fluctuation warrants prompt sterile drainage."))],
     followup: explain(t("IDSA bei Rezidiv 5 bis 10 Tage nach Isolat, schwache Evidenz. Systemzeichen erfordern rasche Therapie.", "IDSA nükste etkene göre 5 ila 10 gün, kanıt zayıf. Sistemik bulguda hızla tedavi.", "IDSA suggests 5 to 10 days guided by isolate for recurrence, weak evidence. Act promptly for systemic signs.")),
-    changes: explain(t("Sepsisabklärung, Drainage und systemische Antibiotika dringend.", "Sepsis incelemesi, drenaj ve sistemik antibiyotik acil.", "Urgent sepsis assessment, drainage and systemic antibiotics.")),
-    reconsider: explain(t("Resthöhle oder unvollständige Drainage prüfen.", "Kalan boşluk ve yetersiz drenajı değerlendirin.", "Assess residual cavity or incomplete drainage."))
+    changes: nextCare[2],
+    reconsider: nextCare[1]
   },
   gaps: [t("Aktuelles deutsches Antibiotika- und Sanierungsschema prüfen.", "Güncel Alman antibiyotik ve dekolonizasyon şemasını doğrulayın.", "Verify current German antimicrobial and decolonisation policy.")]
 })

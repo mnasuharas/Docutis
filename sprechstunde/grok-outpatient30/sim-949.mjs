@@ -1,8 +1,17 @@
-import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
+import { a, adj, d, ddx, e, i, q, scene, st, t, visit } from './format.mjs'
 
-const sources = "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy"
+const sources = "ak: rec. 6.2 pp. 166–167"
 const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
 const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
+
+// First matching condition governs both the return scene and its decision.
+const complication = { picked: ['d02.a03'] }
+const omission = {"not": {"tested": ["i01"]}}
+const nextCare = [
+    explain(t("Histologische Randkontrolle und risikoadaptierte Ausbreitungsdiagnostik veranlassen.", "Histolojik sınır kontrolü ve riske göre evreleme düzenleyin.", "Arrange histological margin assessment and risk-based staging.")),
+    explain(t("Termin allein ersetzt keine Probe.", "Randevu örnek yerine geçmez.", "Booking alone is not sampling.")),
+    explain(t("Vorliegenden invasiven Befund sofort weiterleiten, sonst dringlich beproben.", "İnvaziv sonuç varsa hemen iletin, yoksa acilen örnekleyin.", "Forward any invasive report immediately, otherwise sample urgently."))
+  ]
 
 export default visit({
   id: "sim-949", skill: "safety", level: "resident",
@@ -10,25 +19,27 @@ export default visit({
   opening: t("Ein Stückchen Kruste reißt jeden Morgen auf. Können Sie das vor dem Törn vereisen?", "Küçük kabuk her sabah açılıyor. Seyahatten önce dondursanız?", "The same crust splits each morning. Could you freeze it before I sail?"),
   history: [
     q("q01", "onset", "useful", t("Dauer der Rauigkeit?", "Pürüz ne zamandır?", "How long rough?"),
-      t("Ganze Unterlippe seit 3 Jahren.", "3 yıldır tüm alt dudak.", "Whole lower lip for 3 years."), "positive", t("Ganze Unterlippe seit 3 Jahren.", "3 yıldır tüm alt dudak.", "Whole lower lip for 3 years."), {  }),
+      t("Ganze Unterlippe seit 3 Jahren.", "3 yıldır tüm alt dudak.", "Whole lower lip for 3 years."), "positive", t("Unterlippe diffus rau seit 3 Jahren", "3 yıldır tüm alt dudak.", "Whole lower lip for 3 years.")),
     q("q02", "complaint", "key", t("Was ist neu?", "Yeni olan ne?", "What's new?"),
-      t("Seit 6 Wochen links eine harte Stelle.", "6 haftadır solda sertlik.", "Hard area on left for 6 weeks."), "positive", t("Seit 6 Wochen links eine harte Stelle.", "6 haftadır solda sertlik.", "Hard area on left for 6 weeks."), { after: { asked: ["q01"] }, why: explain(t("Neue fokale Induration verlangt Gewebe.", "Yeni bölgesel sertlik doku incelemesi gerektirir.", "New focal induration requires tissue.")) }),
+      t("Seit 6 Wochen links eine harte Stelle.", "6 haftadır solda sertlik.", "Hard area on left for 6 weeks."), "positive", t("Seit 6 Wochen fokale Induration links", "6 haftadır solda sertlik.", "Hard area on left for 6 weeks."), { after: { asked: ["q01"] }, why: explain(t("Neue fokale Induration verlangt Gewebe.", "Yeni bölgesel sertlik doku incelemesi gerektirir.", "New focal induration requires tissue.")) }),
     q("q03", "symptoms", "key", t("Blutung oder Schmerz?", "Kanama veya ağrı?", "Bleeding or pain?"),
-      t("Blutet auch spontan, sticht beim Essen.", "Kendiliğinden kanıyor, yemekte batıyor.", "Bleeds spontaneously, stings eating."), "positive", t("Blutet auch spontan, sticht beim Essen.", "Kendiliğinden kanıyor, yemekte batıyor.", "Bleeds spontaneously, stings eating."), { after: { asked: ["q02"] }, why: explain(t("Spontanblutung erhöht Invasionsverdacht.", "Spontan kanama invazyon kuşkusunu artırır.", "Spontaneous bleeding raises concern for invasion.")) }),
+      t("Blutet auch spontan, sticht beim Essen.", "Kendiliğinden kanıyor, yemekte batıyor.", "Bleeds spontaneously, stings eating."), "positive", t("Spontanblutung und stechender Schmerz beim Essen", "Kendiliğinden kanıyor, yemekte batıyor.", "Bleeds spontaneously, stings eating."), { after: { asked: ["q02"] }, why: explain(t("Spontanblutung erhöht Invasionsverdacht.", "Spontan kanama invazyon kuşkusunu artırır.", "Spontaneous bleeding raises concern for invasion.")) }),
     q("q04", "environment", "useful", t("Sonne auf See?", "Denizde güneş?", "Sun at sea?"),
-      t("Seit 40 Jahren jeden Sommer, Lippen nie geschützt.", "40 yıldır her yaz, dudağa koruyucu sürmedim.", "Every summer for 40 years, never protected lips."), "positive", t("Seit 40 Jahren jeden Sommer, Lippen nie geschützt.", "40 yıldır her yaz, dudağa koruyucu sürmedim.", "Every summer for 40 years, never protected lips."), {  }),
+      t("Seit 40 Jahren jeden Sommer, Lippen nie geschützt.", "40 yıldır her yaz, dudağa koruyucu sürmedim.", "Every summer for 40 years, never protected lips."), "positive", t("40 Jahre sommerliche UV-Exposition ohne Lippenschutz", "40 yıldır her yaz, dudağa koruyucu sürmedim.", "Every summer for 40 years, never protected lips.")),
     q("q05", "previous", "useful", t("Was versucht?", "Ne denediniz?", "What's been tried?"),
-      t("Vaseline nachts 5 Wochen, Kruste blieb, dann aufgehört.", "5 hafta gece vazelin, kabuk kalınca bıraktım.", "Petrolatum nightly for 5 weeks, stopped as crust persisted."), "positive", t("Vaseline nachts 5 Wochen, Kruste blieb, dann aufgehört.", "5 hafta gece vazelin, kabuk kalınca bıraktım.", "Petrolatum nightly for 5 weeks, stopped as crust persisted."), {  }),
+      t("Vaseline nachts 5 Wochen, Kruste blieb, dann aufgehört.", "5 hafta gece vazelin, kabuk kalınca bıraktım.", "Petrolatum nightly for 5 weeks, stopped as crust persisted."), "positive", t("Vaseline nachts 5 Wochen erfolglos, beendet", "5 hafta gece vazelin, kabuk kalınca bıraktım.", "Petrolatum nightly for 5 weeks, stopped as crust persisted.")),
     q("q06", "comorbid", "useful", t("Frühere Hauttumoren?", "Eski deri tümörü?", "Past skin tumours?"),
-      t("Vor 2 Jahren weißer Hautkrebs am Ohr.", "2 yıl önce kulakta melanom dışı kanser.", "Nonmelanoma skin cancer on ear 2 years ago."), "positive", t("Vor 2 Jahren weißer Hautkrebs am Ohr.", "2 yıl önce kulakta melanom dışı kanser.", "Nonmelanoma skin cancer on ear 2 years ago."), {  }),
+      t("Vor 2 Jahren weißer Hautkrebs am Ohr.", "2 yıl önce kulakta melanom dışı kanser.", "Nonmelanoma skin cancer on ear 2 years ago."), "positive", t("Weißer Hautkrebs am Ohr vor 2 Jahren", "2 yıl önce kulakta melanom dışı kanser.", "Nonmelanoma skin cancer on ear 2 years ago.")),
     q("q07", "medication", "useful", t("Immunsuppression oder Blutverdünner?", "İmmün baskı veya kan sulandırıcı?", "Immunosuppressants or anticoagulants?"),
-      t("Beides nehme ich nicht.", "İkisini de almıyorum.", "I take neither."), "negative", t("Beides nehme ich nicht.", "İkisini de almıyorum.", "I take neither."), {  }),
+      t("Beides nehme ich nicht.", "İkisini de almıyorum.", "I take neither."), "negative", t("Keine Immunsuppression oder Blutverdünnung", "İkisini de almıyorum.", "I take neither.")),
     q("q08", "environment", "useful", t("Tabak?", "Tütün?", "Tobacco?"),
-      t("Seit 15 Jahren rauchfrei.", "15 yıldır içmiyorum.", "Smoke-free for 15 years."), "negative", t("Seit 15 Jahren rauchfrei.", "15 yıldır içmiyorum.", "Smoke-free for 15 years."), {  }),
+      t("Seit 15 Jahren rauchfrei.", "15 yıldır içmiyorum.", "Smoke-free for 15 years."), "negative", t("Rauchfrei seit 15 Jahren", "15 yıldır içmiyorum.", "Smoke-free for 15 years.")),
     q("q09", "symptoms", "useful", t("Halsknoten oder Taubheit?", "Boyunda kitle veya uyuşma?", "Neck lump or numbness?"),
-      t("Nichts bemerkt.", "Fark etmedim.", "Haven't noticed either."), "negative", t("Nichts bemerkt.", "Fark etmedim.", "Haven't noticed either."), {  }),
+      t("Nichts bemerkt.", "Fark etmedim.", "Haven't noticed either."), "negative", t("Keine Halsknoten oder Hypästhesie bemerkt", "Fark etmedim.", "Haven't noticed either.")),
     q("q10", "expectations", "useful", t("Wann legen Sie ab?", "Ne zaman açılıyorsunuz?", "When do you sail?"),
-      t("In 9 Tagen, könnte umbuchen.", "9 gün sonra, değiştirebilirim.", "In 9 days, could reschedule."), "positive", t("In 9 Tagen, könnte umbuchen.", "9 gün sonra, değiştirebilirim.", "In 9 days, could reschedule."), {  })
+      t("In 9 Tagen, könnte umbuchen.", "9 gün sonra, değiştirebilirim.", "In 9 days, could reschedule."), "positive", t("Abreise in 9 Tagen verschiebbar", "9 gün sonra, değiştirebilirim.", "In 9 days, could reschedule.")),
+    q("q11", "previous", "useful", t("Haben Sie die Kruste entfernt?", "Kabuğu kaldırdınız mı?", "Did you pick at the crust?"),
+      t("Nein, manchmal ist schon morgens Blut auf dem Kissen.", "Hayır, bazen sabah yastıkta kan var.", "No, sometimes blood on the pillow by morning."), "positive", t("Nächtliche Blutspuren ohne Manipulation", "Hayır, bazen sabah yastıkta kan var.", "No, sometimes blood on the pillow by morning."), { after: { asked: ["q03"] } })
   ],
   meds: [],
   exam: [
@@ -59,11 +70,13 @@ export default visit({
     ]),
     d("d02", "management", 1, [1, 1], t("Vor Feldtherapie?", "Alan tedavisinden önce?", "Before field therapy?"), [
       a("a01", "supported", t("Histologie priorisieren", "Histolojiye öncelik ver", "Prioritise histology"),
-        explain(t("S3 Empfehlung 6.2 empfiehlt Invasionsabklärung vor Therapiewahl.", "S3 öneri 6.2 tedavi seçiminden önce invazyon değerlendirmesini destekler.", "S3 recommendation 6.2 favours sampling before treatment choice."))),
+        explain(t("Die S3-Leitlinie empfiehlt in 6.2 eine Invasionsabklärung vor Therapiewahl.", "S3 öneri 6.2 tedavi seçiminden önce invazyon değerlendirmesini destekler.", "S3 recommendation 6.2 favours sampling before treatment choice."))),
       a("a02", "alternative", t("Dringliche operative Abklärung", "Acil cerrahi değerlendirme", "Expedited surgical assessment"),
         explain(t("Direkte fachchirurgische Gewebesicherung ist vertretbar.", "Uzman cerrahiyle doğrudan örnekleme uygundur.", "Direct specialist tissue diagnosis is reasonable."))),
       a("a03", "unsafe", t("Empirisch vereisen", "Ampirik dondur", "Empirical freezing"),
-        explain(t("Zerstörung erschwert Beurteilung einer Invasion.", "Yıkım invazyon yorumunu zorlaştırır.", "Destruction impairs invasion assessment.")))
+        explain(t("Zerstörung erschwert Beurteilung einer Invasion.", "Yıkım invazyon yorumunu zorlaştırır.", "Destruction impairs invasion assessment."))),
+      a("a04", "incomplete", t("Erst Feldtherapie, bei Persistenz biopsieren", "Önce alan tedavisi, sürerse biyopsi", "Field therapy first, biopsy persistence"),
+        explain(t("Die fokale Härte verbietet hier einen längeren Therapieversuch vor Histologie.", "Sert odakta histolojiyi uzun tedaviyle geciktirmeyin.", "Focal induration argues against a trial delaying histology.")))
     ]),
     d("d03", "counselling", 1, [1, 1], t("Reiseplanung?", "Seyahat?", "Travel?"), [
       a("a01", "supported", t("Rückmeldung vor Abreise sichern", "Gidişten önce sonucu güvenceye al", "Ensure contact before sailing"),
@@ -79,18 +92,18 @@ export default visit({
     ]),
     d("d05", "followup", 2, [1, 1], t("Wie reagieren Sie auf diesen Verlauf?", "Bu seyirde ne yaparsınız?", "How would you act on this course?"), [
       a("a01", "supported", t("Dringlich definitive Exzision planen", "Hızla kesin eksizyon planla", "Expedite definitive excision"),
-        explain(t("Histologische Randkontrolle und risikoadaptierte Ausbreitungsdiagnostik veranlassen.", "Histolojik sınır kontrolü ve riske göre evreleme düzenleyin.", "Arrange histological margin assessment and risk-based staging.")), { adjust: [adj({"not": {"not": {"any": [{"picked": ["d02.a03"]}, {"not": {"tested": ["i01"]}}]}}}, "incomplete", explain(t("Histologische Randkontrolle und risikoadaptierte Ausbreitungsdiagnostik veranlassen.", "Histolojik sınır kontrolü ve riske göre evreleme düzenleyin.", "Arrange histological margin assessment and risk-based staging.")))] }),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "incomplete", nextCare[1])] }),
       a("a02", "incomplete", t("Heute Gewebesicherung veranlassen", "Bugün doku tanısı düzenle", "Secure tissue diagnosis today"),
-        explain(t("Termin allein ersetzt keine Probe.", "Randevu örnek yerine geçmez.", "Booking alone is not sampling.")), { adjust: [adj({"all": [{"not": {"tested": ["i01"]}}, {"not": {"picked": ["d02.a03"]}}]}, "supported", explain(t("Termin allein ersetzt keine Probe.", "Randevu örnek yerine geçmez.", "Booking alone is not sampling.")))] }),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "supported", nextCare[1])] }),
       a("a03", "incomplete", t("Destruktion stoppen, Histologie klären", "Yıkımı durdur, histolojiyi netleştir", "Stop destruction and resolve pathology"),
-        explain(t("Vorliegenden invasiven Befund sofort weiterleiten, sonst dringlich beproben.", "İnvaziv sonuç varsa hemen iletin, yoksa acilen örnekleyin.", "Forward any invasive report immediately, otherwise sample urgently.")), { adjust: [adj({"picked": ["d02.a03"]}, "supported", explain(t("Vorliegenden invasiven Befund sofort weiterleiten, sonst dringlich beproben.", "İnvaziv sonuç varsa hemen iletin, yoksa acilen örnekleyin.", "Forward any invasive report immediately, otherwise sample urgently.")))] })
+        nextCare[0], { adjust: [adj(complication, "supported", nextCare[2]), adj(omission, "incomplete", nextCare[1])] })
     ])
   ],
   followup: { delayDays: 7, when: t("Kontrolle nach 7 Tagen", "7 gün sonra kontrol", "Review after 7 days"), scenes: [
-    scene("s01", {"picked": ["d02.a03"]}, t("Kryowunsch bei Zweitprüfung gestoppt.", "İkinci değerlendirmede dondurma durduruldu.", "Freezing intercepted at second check."), [
+    scene("s01", complication, t("Kryowunsch bei Zweitprüfung gestoppt.", "İkinci değerlendirmede dondurma durduruldu.", "Freezing intercepted at second check."), [
       ["neutral", t("Verhärtung weiter tastbar.", "Sertlik hâlâ ele geliyor.", "Induration still palpable.")]
     ]),
-    scene("s02", {"not": {"tested": ["i01"]}}, t("Noch keine Gewebeprobe.", "Henüz örnek yok.", "No tissue yet."), [
+    scene("s02", omission, t("Noch keine Gewebeprobe.", "Henüz örnek yok.", "No tissue yet."), [
       ["neutral", t("Fokus nun 8 mm und blutend.", "Odak şimdi 8 mm ve kanıyor.", "Focus now 8 mm and bleeding.")]
     ]),
     scene("s03", null, t("Befund telefonisch besprochen.", "Sonuç telefonla konuşuldu.", "Results discussed by phone."), [
@@ -106,14 +119,14 @@ export default visit({
     exam: explain(t("Chronischer UV-Feldschaden mit fokaler Härte und Blutung.", "Kronik UV alan hasarı içinde sertlik ve kanama.", "Chronic UV field damage with focal firmness and bleeding.")),
     medication: explain(t("Keine empirische Feldcreme am suspekten Fokus. Nach Tumorversorgung Restfeld separat behandeln, konsequenter UV-Lippenschutz.", "Şüpheli odağa ampirik alan kremi yok. Tümör sonrası kalan alanı ayrıca tedavi edin, dudak UV koruması sağlayın.", "No empirical field cream on suspicious focus. Treat remaining field separately after tumour care and protect lips from UV.")),
     differentials: [
-    ddx(t("Cheilitis actinica ohne Invasionsverdacht", "İnvazyon şüphesiz aktinik keilit", "Actinic cheilitis without invasion concern"), explain(t("Der tastbare Grund widerspricht reiner Feldveränderung.", "Sert taban basit alan değişimine uymaz.", "Palpable base argues against field change alone."))),
-    ddx(t("Rezidivierender Lippenherpes", "Yineleyen dudak uçuğu", "Recurrent labial herpes"), explain(t("Keine abheilenden Bläschenschübe.", "İyileşen vezikül atakları yok.", "No resolving vesicular crops.")))
-  ],
+      ddx(t("Cheilitis actinica ohne Invasionsverdacht", "İnvazyon şüphesiz aktinik keilit", "Actinic cheilitis without invasion concern"), explain(t("Der tastbare Grund widerspricht reiner Feldveränderung.", "Sert taban basit alan değişimine uymaz.", "Palpable base argues against field change alone."))),
+      ddx(t("Rezidivierender Lippenherpes", "Yineleyen dudak uçuğu", "Recurrent labial herpes"), explain(t("Keine abheilenden Bläschenschübe.", "İyileşen vezikül atakları yok.", "No resolving vesicular crops.")))
+    ],
     safety: [explain(t("Angeschnittene Basis erlaubt keine endgültige Tiefenangabe.", "Kesilmiş tabanda kesin derinlik verilemez.", "Transected base precludes final depth measurement."))],
-    detail: [explain(t("S3 Empfehlung 6.2 empfiehlt Invasionsabklärung vor Therapiewahl.", "S3 öneri 6.2 tedavi seçiminden önce invazyon değerlendirmesini destekler.", "S3 recommendation 6.2 favours sampling before treatment choice."))],
+    detail: [explain(t("Die S3-Leitlinie empfiehlt in 6.2 eine Invasionsabklärung vor Therapiewahl.", "S3 öneri 6.2 tedavi seçiminden önce invazyon değerlendirmesini destekler.", "S3 recommendation 6.2 favours sampling before treatment choice."))],
     followup: explain(t("Persistierende Induration erfordert repräsentative Tiefe.", "Kalıcı sertlik temsil edici derinlik gerektirir.", "Persistent induration requires adequate depth.")),
-    changes: explain(t("Vorliegenden invasiven Befund sofort weiterleiten, sonst dringlich beproben.", "İnvaziv sonuç varsa hemen iletin, yoksa acilen örnekleyin.", "Forward any invasive report immediately, otherwise sample urgently.")),
-    reconsider: explain(t("Termin allein ersetzt keine Probe.", "Randevu örnek yerine geçmez.", "Booking alone is not sampling."))
+    changes: nextCare[2],
+    reconsider: nextCare[1]
   },
   gaps: [t("Operativer Zugangsweg und Lymphknotensonographie?", "Cerrahi yaklaşım ve lenf nodu ultrasonu?", "Operative route and nodal ultrasound?")]
 })

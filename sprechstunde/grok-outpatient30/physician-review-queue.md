@@ -7,14 +7,36 @@ All 30 visits remain clinician-review drafts. No approval is claimed.
 | sim-922 | Whether a fluctuant nodule may be incised in clinic |
 | sim-923 | Exact interval after a mild ALT and triglyceride rise |
 | sim-924 | Spironolactone dose and potassium checks, off-label |
-| sim-926 | Rosacea guideline expired 31.12.2026, no successor found |
-| sim-928 | Acrylate series availability and occupational reporting |
-| sim-929 | Alitretinoin versus phototherapy after topical failure |
-| sim-930 | When adult systemic therapy starts after adequate topical care |
-| sim-935 | JAK inhibitor threshold in limited alopecia areata |
-| sim-937 | When to repeat terbinafine versus change diagnosis |
-| sim-939 | Local emergency pathway for ACE-inhibitor angioedema |
-| sim-943 | Exact tuberculosis screening set before a biologic |
-| sim-945 | Maintenance interval after clobetasol induction |
-| sim-949 | When actinic cheilitis needs biopsy versus field therapy |
-| sim-950 | Compression class after ABI, including ABI 0.6 to 0.8 |
+
+## Independent review of 925–950
+
+Check the entire trilingual visit, evidence, prescriptions and clinical safety. These prompts identify additional unresolved decisions. See evidence-notes.md for source limits.
+
+| ID | Lernziel | Ärztlich zu klären |
+| --- | --- | --- |
+| sim-925 | Steroidmaskierung erkennen | Schwelle für orale Therapie bei Tierkontakt? |
+| sim-926 | Exposition vor Versagen prüfen | Aktueller Ersatz für 013-065? |
+| sim-927 | Rhagaden differenzieren | Reicht Klasse III plantar? |
+| sim-928 | Fernmanifestation zuordnen | Welche Ersatzprodukte und Handschuhdurchbruchzeiten? |
+| sim-929 | Therapiegrenze von Exposition trennen | Phototherapie oder Alitretinoin bei Versagen? |
+| sim-930 | Systemindikation dokumentieren | Alternative bei chronischer Augenreizung? |
+| sim-931 | Lokale Fragilität erkennen | Ausmaß der Resorptionsabklärung? |
+| sim-932 | Indirekte Exposition erfassen | Lokale Alternative bei Persistenz? |
+| sim-933 | Verzögerung erklären | Laborumfang bei klarem Auslöser? |
+| sim-934 | Frühe mechanische Schäden erkennen | Biopsieschwelle bei erhaltenem Saum? |
+| sim-935 | Begrenzten Befall behandeln | Injektionsintervall und Präparat lokal prüfen. |
+| sim-936 | Vernarbung von Aktivität trennen | Lokale Therapie und Eingriffsschwelle prüfen. |
+| sim-937 | Therapieversagen objektivieren | Wann zusätzliche PCR nach Vorbehandlung? |
+| sim-938 | Matrix und Bett unterscheiden | Off-label-Schema und Biopsieort festlegen. |
+| sim-939 | Rezidiv nach Entlassung verhindern | Schwelle für Komplementdiagnostik bei spätem Beginn? |
+| sim-940 | Primärbefund rekonstruieren | Wann direkte Immunfluoreszenz ohne Blasen? |
+| sim-941 | Faltenbefall erkennen | Off-label-Erhaltung bei Rückfall? |
+| sim-942 | Systemtherapie gemeinsam wählen | Wirkstoffwahl nach MTX-Unverträglichkeit? |
+| sim-943 | TB-Risiko vor Psoriasistherapie einordnen | Prävention und Startzeitpunkt mit TB-Ambulanz? |
+| sim-944 | Drainagebedarf erkennen | Aktuelles deutsches Antibiotika- und Sanierungsschema prüfen. |
+| sim-945 | Vernarbung früh erkennen | Konkretes Präparat, Off-label-Aufklärung und Erhaltung? |
+| sim-946 | Realistische Pigmentziele | Zulässige Alternativen bei Kinderwunsch? |
+| sim-947 | Lichtmuster und Arznei verknüpfen | Zeitpunkt der UV-exponierten Arbeitsrückkehr? |
+| sim-948 | Kleberand von Naht unterscheiden | Testreihe nach Kleberzusammensetzung? |
+| sim-949 | Invasion im Feld erkennen | Operativer Zugangsweg und Lymphknotensonographie? |
+| sim-950 | Perfusion vor Kompression prüfen | Lokales System und Zeitpunkt der Refluxintervention? |

@@ -1,8 +1,17 @@
 import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
 
-const sources = "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening | cal: 4.1–4.4 | sec: 4.1–4.5"
+const sources = "psl: pp. 22–23, 174–176 | cal: 4.1–4.4 | sec: 4.1–4.5"
 const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
 const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
+
+// First matching condition governs both the return scene and its decision.
+const complication = { picked: ['d02.a03'] }
+const omission = {"any": [{"not": {"tested": ["i01"]}}, {"not": {"tested": ["i02"]}}]}
+const nextCare = [
+    explain(t("Gutes Ansprechen in beiden Dimensionen.", "İki ölçütte de iyi yanıt.", "Good response on both measures.")),
+    explain(t("Fehlende Sicherheitsbefunde vor jeder Freigabe nachfordern. Der PASI erfasst Scham nicht.", "Onay öncesi eksik güvenlik sonuçlarını tamamlayın. PASI utancı ölçmez.", "Resolve missing safety records before clearance. PASI misses embarrassment.")),
+    explain(t("Exposition klären, schwere Infektion ausschließen.", "Maruziyeti belirleyip ağır enfeksiyonu dışlayın.", "Clarify exposure, exclude serious infection."))
+  ]
 
 export default visit({
   id: "sim-942", skill: "followup", level: "resident",
@@ -10,28 +19,30 @@ export default visit({
   opening: t("Im Spind liegt ein zweites schwarzes Hemd. Bis mittags sind beide weiß.", "Dolapta ikinci siyah gömleğim var. Öğlene ikisi de beyaz oluyor.", "I keep a spare black shirt in my locker. Both are white by lunch."),
   history: [
     q("q01", "onset", "useful", t("Ausbreitung wann?", "Ne zaman yayıldı?", "When did it spread?"),
-      t("Seit 12 Jahren Ellenbogen, jetzt ganzer Rücken.", "12 yıldır dirsek, şimdi tüm sırt.", "Elbows for 12 years, now whole back."), "positive", t("Seit 12 Jahren Ellenbogen, jetzt ganzer Rücken.", "12 yıldır dirsek, şimdi tüm sırt.", "Elbows for 12 years, now whole back."), {  }),
+      t("Seit 12 Jahren Ellenbogen, jetzt ganzer Rücken.", "12 yıldır dirsek, şimdi tüm sırt.", "Elbows for 12 years, now whole back."), "positive", t("Ellenbogen seit 12 Jahren, Ausbreitung auf Rücken", "12 yıldır dirsek, şimdi tüm sırt.", "Elbows for 12 years, now whole back.")),
     q("q02", "medication", "useful", t("Letzte Verordnung?", "Son reçete?", "Last prescription?"),
-      t("Kombisalbe laut Plan.", "Plandaki kombine pomad.", "Combination ointment on chart."), "positive", t("Kombisalbe laut Plan.", "Plandaki kombine pomad.", "Combination ointment on chart."), { med: "m01" }),
+      t("Kombisalbe laut Plan.", "Plandaki kombine pomad.", "Combination ointment on chart."), "positive", t("Kombinationssalbe laut Plan", "Plandaki kombine pomad.", "Combination ointment on chart."), { med: "m01" }),
     q("q03", "application", "key", t("Rücken erreicht?", "Sırta ulaşabildiniz mi?", "Could you reach your back?"),
-      t("Partner half täglich dünn für 4 Wochen, dann planmäßig beendet.", "Eşim 4 hafta her gün ince sürdü, planlı bitirdik.", "Partner applied thinly daily for 4 weeks then stopped per plan."), "positive", t("Partner half täglich dünn für 4 Wochen, dann planmäßig beendet.", "Eşim 4 hafta her gün ince sürdü, planlı bitirdik.", "Partner applied thinly daily for 4 weeks then stopped per plan."), { after: { asked: ["q02"] }, why: explain(t("Rücken als Anwendungslücke prüfen.", "Sırtta eksik uygulamayı araştırın.", "Check inaccessible sites before escalation.")) }),
+      t("Partner half täglich dünn für 4 Wochen, dann planmäßig beendet.", "Eşim 4 hafta her gün ince sürdü, planlı bitirdik.", "Partner applied thinly daily for 4 weeks then stopped per plan."), "positive", t("Täglich dünn mit Partnerhilfe für 4 Wochen, planmäßig beendet", "Eşim 4 hafta her gün ince sürdü, planlı bitirdik.", "Partner applied thinly daily for 4 weeks then stopped per plan."), { after: { asked: ["q02"] }, why: explain(t("Rücken als Anwendungslücke prüfen.", "Sırtta eksik uygulamayı araştırın.", "Check inaccessible sites before escalation.")) }),
     q("q04", "adherence", "useful", t("Effekt?", "Etkisi?", "Benefit?"),
-      t("Schuppen dünner, Fläche nahm zu.", "Skuam inceldi, alan genişledi.", "Less scale, larger area."), "positive", t("Schuppen dünner, Fläche nahm zu.", "Skuam inceldi, alan genişledi.", "Less scale, larger area."), { after: { asked: ["q03"] } }),
+      t("Schuppen dünner, Fläche nahm zu.", "Skuam inceldi, alan genişledi.", "Less scale, larger area."), "positive", t("Weniger Schuppung, zunehmende Fläche", "Skuam inceldi, alan genişledi.", "Less scale, larger area."), { after: { asked: ["q03"] } }),
     q("q05", "previous", "useful", t("Licht oder Tabletten?", "Işık veya tablet?", "Phototherapy or tablets?"),
-      t("UVB erfolglos, Methotrexat wegen Übelkeit ärztlich beendet.", "UVB etkisiz, metotreksatı hekim bulantıdan kesti.", "UVB failed, physician stopped methotrexate for nausea."), "positive", t("UVB erfolglos, Methotrexat wegen Übelkeit ärztlich beendet.", "UVB etkisiz, metotreksatı hekim bulantıdan kesti.", "UVB failed, physician stopped methotrexate for nausea."), {  }),
+      t("UVB erfolglos, Methotrexat wegen Übelkeit ärztlich beendet.", "UVB etkisiz, metotreksatı hekim bulantıdan kesti.", "UVB failed, physician stopped methotrexate for nausea."), "positive", t("UVB erfolglos, Methotrexat wegen Übelkeit ärztlich beendet", "UVB etkisiz, metotreksatı hekim bulantıdan kesti.", "UVB failed, physician stopped methotrexate for nausea.")),
     q("q06", "symptoms", "useful", t("Morgensteife, Fersenschmerz?", "Sabah tutukluğu, topuk ağrısı?", "Morning stiffness or heel pain?"),
-      t("Weder noch, keine dicken Finger.", "İkisi de yok, parmak şişliği yok.", "Neither, no swollen fingers."), "negative", t("Weder noch, keine dicken Finger.", "İkisi de yok, parmak şişliği yok.", "Neither, no swollen fingers."), {  }),
+      t("Weder noch, keine dicken Finger.", "İkisi de yok, parmak şişliği yok.", "Neither, no swollen fingers."), "negative", t("Keine Morgensteife, Fersenschmerzen oder Fingerschwellung", "İkisi de yok, parmak şişliği yok.", "Neither, no swollen fingers.")),
     q("q07", "comorbid", "safety", t("Darmentzündung oder wiederholter Soor?", "Bağırsak iltihabı veya tekrarlayan pamukçuk?", "Bowel inflammation or recurrent thrush?"),
-      t("Beides nie.", "İkisi de olmadı.", "Neither ever."), "negative", t("Beides nie.", "İkisi de olmadı.", "Neither ever."), { why: explain(t("Relevant für IL-17-Hemmung.", "IL-17 inhibisyonu için önemli.", "Matters for IL-17 blockade.")) }),
+      t("Beides nie.", "İkisi de olmadı.", "Neither ever."), "negative", t("Keine Darmentzündung oder rezidivierender Soor", "İkisi de olmadı.", "Neither ever."), { why: explain(t("Relevant für IL-17-Hemmung.", "IL-17 inhibisyonu için önemli.", "Matters for IL-17 blockade.")) }),
     q("q08", "contacts", "useful", t("Tuberkulosekontakt oder Infekte?", "Tüberküloz teması veya enfeksiyon?", "TB exposure or infection?"),
-      t("Kein Kontakt, kein Husten oder Fieber.", "Temas, öksürük ve ateş yok.", "No exposure, cough or fever."), "negative", t("Kein Kontakt, kein Husten oder Fieber.", "Temas, öksürük ve ateş yok.", "No exposure, cough or fever."), {  }),
+      t("Kein Kontakt, kein Husten oder Fieber.", "Temas, öksürük ve ateş yok.", "No exposure, cough or fever."), "negative", t("Kein TB-Kontakt, Husten oder Fieber", "Temas, öksürük ve ateş yok.", "No exposure, cough or fever.")),
     q("q09", "psychosocial", "useful", t("Freizeit?", "Boş zaman?", "Leisure?"),
-      t("Seit einem Jahr nicht schwimmen gewesen.", "Bir yıldır yüzmeye gitmedim.", "Stopped swimming a year ago."), "positive", t("Seit einem Jahr nicht schwimmen gewesen.", "Bir yıldır yüzmeye gitmedim.", "Stopped swimming a year ago."), {  }),
+      t("Seit einem Jahr nicht schwimmen gewesen.", "Bir yıldır yüzmeye gitmedim.", "Stopped swimming a year ago."), "positive", t("Seit einem Jahr Schwimmbadvermeidung", "Bir yıldır yüzmeye gitmedim.", "Stopped swimming a year ago.")),
     q("q10", "expectations", "useful", t("Therapiepräferenz?", "Tedavi tercihi?", "Treatment preference?"),
-      t("Nach Schulung spritze ich lieber selbst.", "Eğitimden sonra kendim enjeksiyon isterim.", "I'd prefer self-injection after training."), "positive", t("Nach Schulung spritze ich lieber selbst.", "Eğitimden sonra kendim enjeksiyon isterim.", "I'd prefer self-injection after training."), {  })
+      t("Nach Schulung spritze ich lieber selbst.", "Eğitimden sonra kendim enjeksiyon isterim.", "I'd prefer self-injection after training."), "positive", t("Selbstinjektion nach Schulung bevorzugt", "Eğitimden sonra kendim enjeksiyon isterim.", "I'd prefer self-injection after training.")),
+    q("q11", "previous", "useful", t("Wie lief die Tablettentherapie genau?", "Tablet tedavisi nasıldı?", "Previous tablet schedule?"),
+      t("Laut Brief Methotrexat 15 mg einmal wöchentlich für 8 Wochen, auch mit Folsäure blieb mir übel.", "Rapora göre metotreksat 8 hafta haftada bir 15 mg, folik aside rağmen bulantı sürdü.", "Letter says methotrexate 15 mg once weekly for 8 weeks, nausea despite folate."), "positive", t("Methotrexat 15 mg einmal wöchentlich über 8 Wochen, Übelkeit trotz Folsäure", "Rapora göre metotreksat 8 hafta haftada bir 15 mg, folik aside rağmen bulantı sürdü.", "Letter says methotrexate 15 mg once weekly for 8 weeks, nausea despite folate."), { after: { asked: ["q05"] } })
   ],
   meds: [
-    med("m01", t("Calcipotriol und Betamethason", "Kalsipotriol ve betametazon", "Calcipotriol and betamethasone"), "interpretation", "", [["ingredient", t("Calcipotriol und Betamethason", "Kalsipotriol ve betametazon", "Calcipotriol and betamethasone")], ["form", t("50 µg/g plus 0,5 mg/g Salbe", "50 µg/g ve 0,5 mg/g pomad", "50 µg/g plus 0.5 mg/g ointment")]])
+    med("m01", t("Calcipotriol und Betamethason", "Kalsipotriol ve betametazon", "Calcipotriol and betamethasone"), "interpretation", "", [["ingredient", t("Calcipotriol und Betamethason", "Kalsipotriol ve betametazon", "Calcipotriol and betamethasone")], ["form", t("50 µg/g plus 0,5 mg/g Salbe", "50 µg/g ve 0,5 mg/g pomad", "50 µg/g plus 0.5 mg/g ointment")], ["use", t("Partner half täglich dünn für 4 Wochen, dann planmäßig beendet.", "Eşim 4 hafta her gün ince sürdü, planlı bitirdik.", "Partner applied thinly daily for 4 weeks then stopped per plan."), "q03"], ["response", t("Schuppen dünner, Fläche nahm zu.", "Skuam inceldi, alan genişledi.", "Less scale, larger area."), "q04"]])
   ],
   exam: [
     e("e01", "useful", t("Streckseiten und Rücken", "Ekstansörler ve sırt", "Extensors and back"), [
@@ -79,22 +90,24 @@ export default visit({
       a("a01", "supported", t("Mindestens PASI 75", "En az PASI 75", "At least PASI 75"),
         explain(t("PASI von 16 auf höchstens 4 als Mindestziel, zusätzlich DLQI verfolgen.", "Asgari hedef PASI 16’dan en çok 4’e, DLQI da izlenir.", "Minimum reduction from PASI 16 to 4 or lower, also track DLQI."))),
       a("a02", "incomplete", t("Nur dünnere Schuppen", "Yalnız skuam incelmesi", "Thinner scales alone"),
-        explain(t("Auch Ausdehnung und Infiltration zählen.", "Yaygınlık ve infiltrasyon da önemlidir.", "Extent and thickness matter too.")))
+        explain(t("Auch Ausdehnung und Infiltration zählen.", "Yaygınlık ve infiltrasyon da önemlidir.", "Extent and thickness matter too."))),
+      a("a03", "alternative", t("PASI 90 als höheres Ziel vereinbaren", "Daha yüksek hedef olarak PASI 90 seç", "Agree on PASI 90 as a higher goal"),
+        explain(t("Ambitionierteres gemeinsames Ziel bei moderner Systemtherapie sinnvoll.", "Modern sistemik tedavide daha yüksek ortak hedef makul.", "A higher shared goal is reasonable with modern systemic treatment.")))
     ]),
     d("d05", "followup", 2, [1, 1], t("Wie reagieren Sie auf diesen Verlauf?", "Bu seyirde ne yaparsınız?", "How would you act on this course?"), [
       a("a01", "supported", t("Erhaltung fortführen", "İdameyi sürdür", "Continue maintenance"),
-        explain(t("Gutes Ansprechen in beiden Dimensionen.", "İki ölçütte de iyi yanıt.", "Good response on both measures.")), { adjust: [adj({"not": {"not": {"any": [{"picked": ["d02.a03"]}, {"not": {"tested": ["i01"]}}]}}}, "incomplete", explain(t("Gutes Ansprechen in beiden Dimensionen.", "İki ölçütte de iyi yanıt.", "Good response on both measures.")))] }),
-      a("a02", "incomplete", t("Restbelastung erfragen", "Kalan yükü sorgula", "Explore residual burden"),
-        explain(t("PASI-Erfolg erfasst Scham nicht.", "PASI başarısı utancı ölçmez.", "PASI improvement misses embarrassment.")), { adjust: [adj({"all": [{"not": {"tested": ["i01"]}}, {"not": {"picked": ["d02.a03"]}}]}, "supported", explain(t("PASI-Erfolg erfasst Scham nicht.", "PASI başarısı utancı ölçmez.", "PASI improvement misses embarrassment.")))] }),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "incomplete", nextCare[1])] }),
+      a("a02", "incomplete", t("Screening und Belastung prüfen", "Tarama ve yükü sorgula", "Review screening and burden"),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "supported", nextCare[1])] }),
       a("a03", "incomplete", t("Gabe aussetzen, akut abklären", "Dozu durdur, acil değerlendir", "Hold and assess acutely"),
-        explain(t("Exposition klären, schwere Infektion ausschließen.", "Maruziyeti belirleyip ağır enfeksiyonu dışlayın.", "Clarify exposure, exclude serious infection.")), { adjust: [adj({"picked": ["d02.a03"]}, "supported", explain(t("Exposition klären, schwere Infektion ausschließen.", "Maruziyeti belirleyip ağır enfeksiyonu dışlayın.", "Clarify exposure, exclude serious infection.")))] })
+        nextCare[0], { adjust: [adj(complication, "supported", nextCare[2]), adj(omission, "incomplete", nextCare[1])] })
     ])
   ],
   followup: { delayDays: 112, when: t("Kontrolle nach 112 Tagen", "112 gün sonra kontrol", "Review after 112 days"), scenes: [
-    scene("s01", {"picked": ["d02.a03"]}, t("Doppelverordnung aufgefallen, heute Fieber.", "Çift reçete fark edildi, bugün ateşi var.", "Duplicate prescription flagged, fever today."), [
+    scene("s01", complication, t("Doppelverordnung aufgefallen, heute Fieber.", "Çift reçete fark edildi, bugün ateşi var.", "Duplicate prescription flagged, fever today."), [
       ["neutral", t("39 °C und produktiver Husten.", "39 °C ve balgamlı öksürük.", "39 °C and productive cough.")]
     ]),
-    scene("s02", {"not": {"tested": ["i01"]}}, t("Keine Ausgangsbefragung, meidet Umkleide.", "Başlangıç anketi yok, soyunma odasından kaçınıyor.", "No baseline questionnaire, avoids changing rooms."), [
+    scene("s02", omission, t("Vorbefunde mussten nachgefordert werden, er meidet weiterhin die Umkleide.", "Eksik başlangıç belgeleri sonradan istendi, soyunma odasından kaçınıyor.", "Baseline records had to be retrieved, still avoids changing rooms."), [
       ["neutral", t("PASI 3, jetzt DLQI 14.", "PASI 3, şimdi DLQI 14.", "PASI 3, current DLQI 14.")]
     ]),
     scene("s03", null, t("Wieder im Schwimmbad.", "Yeniden yüzüyor.", "Swimming again."), [
@@ -110,14 +123,14 @@ export default visit({
     exam: explain(t("Streckseiten, Lamellen und Tüpfel passen zusammen.", "Ekstansör, lameller ve çukurlar uyumlu.", "Extensors, scale and pits align.")),
     medication: explain(t("Secukinumab 300 mg s.c. in Woche 0, 1, 2, 3 und 4, dann monatlich. Ohne Ansprechen nach 16 Wochen Absetzen erwägen.", "Sekukinumab 300 mg s.c. hafta 0, 1, 2, 3 ve 4, sonra aylık. 16 haftada yanıtsızsa kesmeyi düşünün.", "Secukinumab 300 mg SC weeks 0, 1, 2, 3 and 4 then monthly. Consider stopping if no response at 16 weeks.")),
     differentials: [
-    ddx(t("Chronisches Ekzem", "Kronik egzama", "Chronic eczema"), explain(t("Scharfe Infiltration statt diffuser Lichenifikation.", "Yaygın likenifikasyon yerine keskin infiltrasyon.", "Sharp infiltration rather than diffuse lichenification."))),
-    ddx(t("Tinea corporis", "Tinea korporis", "Tinea corporis"), explain(t("Keine aktive Ringkante.", "Aktif halkasal kenar yok.", "No advancing annular edge.")))
-  ],
+      ddx(t("Chronisches Ekzem", "Kronik egzama", "Chronic eczema"), explain(t("Scharfe Infiltration statt diffuser Lichenifikation.", "Yaygın likenifikasyon yerine keskin infiltrasyon.", "Sharp infiltration rather than diffuse lichenification."))),
+      ddx(t("Tinea corporis", "Tinea korporis", "Tinea corporis"), explain(t("Keine aktive Ringkante.", "Aktif halkasal kenar yok.", "No advancing annular edge.")))
+    ],
     safety: [explain(t("Nicht bei relevanter aktiver Infektion oder schwerer Überempfindlichkeit. Keine Lebendimpfstoffe, auf Darmsymptome und Candida achten.", "Önemli aktif enfeksiyon veya ağır aşırı duyarlılıkta vermeyin. Canlı aşı yok, bağırsak belirtileri ve kandidaları izleyin.", "Avoid clinically important active infection or serious hypersensitivity. No live vaccines, monitor bowel symptoms and Candida."))],
     detail: [explain(t("Ausdehnung, Vorversagen und Belastung tragen die Systemindikation.", "Yaygınlık, yanıtsızlık ve yük sistemik tedaviyi destekler.", "Extent, prior failure and impact support systemic therapy."))],
     followup: explain(t("PASI von 16 auf höchstens 4 als Mindestziel, zusätzlich DLQI verfolgen.", "Asgari hedef PASI 16’dan en çok 4’e, DLQI da izlenir.", "Minimum reduction from PASI 16 to 4 or lower, also track DLQI.")),
-    changes: explain(t("Exposition klären, schwere Infektion ausschließen.", "Maruziyeti belirleyip ağır enfeksiyonu dışlayın.", "Clarify exposure, exclude serious infection.")),
-    reconsider: explain(t("PASI-Erfolg erfasst Scham nicht.", "PASI başarısı utancı ölçmez.", "PASI improvement misses embarrassment."))
+    changes: nextCare[2],
+    reconsider: nextCare[1]
   },
   gaps: [t("Wirkstoffwahl nach MTX-Unverträglichkeit?", "MTX intoleransı sonrası seçim?", "Agent choice after MTX intolerance?")]
 })

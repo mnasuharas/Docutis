@@ -58,7 +58,7 @@ for (const d of reviewCandidates) test(d.id+' clinical pathways, evidence, resul
     assert.doesNotMatch(value[lang],filler,key)
   for(const s of Object.values(statements(d))) for(const [ref] of s.refs) assert.ok(matrix[d.id].includes(ref))
   const [bad,miss] = d.followup.scenes
-  const omitted = Object.values(miss.when.not)[0][0]
+  const omitted = Object.values((miss.when.any?.[0] ?? miss.when).not)[0][0]
   const unsafe = bad.when.picked[0]
   for(const [index,expected] of ['s03','s02','s01'].entries()){
     const events = course(replay,d,{
@@ -89,5 +89,73 @@ for (const d of reviewCandidates) test(d.id+' clinical pathways, evidence, resul
         assert.equal(end.tests.find(t=>t.id===row.id).result.text,test.result.text[lang])
       }
     }
+  }
+})
+
+// Word windows also catch copied paragraphs with swapped disease names or numbers.
+// Use the same clinical fields as the exact comparison. No source lines or prompts.
+const shingles = (pack, lang) => {
+  const cases = pack.map(d => {
+    const units = new Set()
+    for (const [k,v] of Object.entries(paths(d))) {
+      if (!/\.answer$|^exam\..*\.findings\..*text$|^tests\..*result.text$|^followup.scenes.*text$|^report\.(medication|takeaway|reconsider|detail|changes|followup).*text$|\.why.text$|^steps.*options\.\w+.label$/.test(k)) continue
+      const words = v[lang].toLocaleLowerCase(lang).replace(/\d+/g,'#').match(/[\p{L}#]+/gu) || []
+      for(let i=4;i<words.length;i++) units.add(words.slice(i-4,i+1).join(' '))
+    }
+    return units
+  })
+  const scores = cases.flatMap((a,i)=>cases.slice(i+1).map(b=>{
+    const overlap = [...a].filter(s=>b.has(s)).length
+    return overlap / (a.size+b.size-overlap || 1)
+  }))
+  return { max: Math.max(...scores), mean: scores.reduce((s,n)=>s+n,0)/scores.length }
+}
+test('cross-case five-word similarity, including numeric masking',()=>{
+  for (const lang of languages) {
+    const scores = shingles(reviewCandidates,lang)
+    console.log(lang, scores)
+    assert.ok(scores.max < 0.20)
+    const clone = structuredClone(reviewCandidates[0])
+    clone.history[0].answer[lang] += ' 35'
+    assert.ok(shingles([clone,reviewCandidates[0]],lang).max>0.9)
+  }
+})
+
+test('all scenes reachable, priority consistent, feedback matches the actual return',()=>{
+  for (const d of reviewCandidates){
+    const reached = new Set()
+    const first = d.steps.filter(s=>s.visit===1)
+    const full = course(replay,d)
+    const prefix = full.slice(0,full.findIndex(e=>e.type==='commit'))
+    const scenarios = [prefix, prefix.filter(e=>e.id===d.exam[0].id)]
+    for (const start of scenarios) for (const step of first) for(const option of step.options){
+      const events = start.concat(full.slice(prefix.length,-1).map(e=>e.step===step.id?{...e,picks:[option.id]}:e))
+      const state = replay(d,events,0)
+      assert.equal(state.stage,'return')
+      reached.add(sceneOf(d,state).id)
+      const choices = d.steps.at(-1).options.map(o=>judge(o,state))
+      assert.equal(choices.filter(o=>o.grade==='supported').length,1)
+      const key = choices.findIndex(o=>o.grade==='supported')
+      const expected = {s01:2,s02:1,s03:0,s04:3}[sceneOf(d,state).id]
+      assert.equal(key,expected,d.id)
+      assert.ok(choices[key].why.text.de.trim())
+      const done = replay(d,[...events,{...full.at(-1),picks:[d.steps.at(-1).options[key].id]}],0)
+      assert.equal(done.stage,'done')
+    }
+    assert.deepEqual(reached,new Set(d.followup.scenes.map(s=>s.id)),d.id)
+  }
+})
+test('safety anchors survive translation and dose edits',()=>{
+  const visit = id=>reviewCandidates.find(d=>d.id==='sim-'+id)
+  for(const l of languages){
+    assert.match(visit(925).report.medication.text[l],/4/)
+    assert.match(visit(926).followup.scenes.find(s=>s.id==='s04').text[l],/0[,.]75/)
+    assert.match(visit(929).report.medication.text[l],/20 mg\/g/)
+    assert.match(visit(930).report.medication.text[l],/600 mg/)
+    assert.match(visit(935).report.medication.text[l],/0[.,]1 ml\/cm²/)
+    assert.match(visit(939).steps[2].options[0].label[l],/112/)
+    assert.match(visit(943).tests[0].result.text[l],/IGRA/i)
+    assert.match(visit(949).tests[0].result.text[l],/strom/i)
+    assert.match(visit(950).report.medication.text[l],/40 mmHg/)
   }
 })

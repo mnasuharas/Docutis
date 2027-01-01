@@ -1,8 +1,17 @@
 import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
 
-const sources = "acr: Exposure, diagnosis and prevention | ha: wet work, patch test after 3 months or treatment failure | dg: §§2.1–2.3 F6050 | mo: 4.1–4.4"
+const sources = "acr: Exposure, diagnosis and prevention | ha: pp. 7–8, 15–17, 42 | dg: §2.1–2.3 and §202 SGB VII | mo: 4.1–4.4"
 const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
 const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
+
+// First matching condition governs both the return scene and its decision.
+const complication = { picked: ['d02.a03'] }
+const omission = {"not": {"tested": ["i01"]}}
+const nextCare = [
+    explain(t("Exposition, Spätreaktion und Karenzeffekt passen zusammen.", "Temas, geç reaksiyon ve kaçınma yanıtı uyumlu.", "Exposure, delayed reaction and avoidance response agree.")),
+    explain(t("Vor dauerhafter Einschränkung Relevanz klären.", "Kalıcı kısıtlamadan önce ilişkiyi araştırın.", "Establish relevance before lasting restrictions.")),
+    explain(t("Rohgelreaktion ist nicht standardisiert auswertbar.", "Ham jel testi standart yorumlanamaz.", "Raw gel reaction cannot be scored reliably."))
+  ]
 
 export default visit({
   id: "sim-928", skill: "history", level: "resident",
@@ -10,28 +19,32 @@ export default visit({
   opening: t("Die Kunden fragen nach meinen Händen. Verliere ich jetzt meine Stelle?", "Müşteriler ellerimi soruyor. İşimi kaybedecek miyim?", "Clients ask about my hands. Will I lose my job?"),
   history: [
     q("q01", "onset", "useful", t("Seit wann?", "Ne zamandır?", "How long?"),
-      t("Seit dem Sortimentswechsel vor 4 Monaten.", "4 ay önce ürün değişince başladı.", "Since the range changed 4 months ago."), "positive", t("Seit dem Sortimentswechsel vor 4 Monaten.", "4 ay önce ürün değişince başladı.", "Since the range changed 4 months ago."), {  }),
+      t("Seit dem Sortimentswechsel vor 4 Monaten.", "4 ay önce ürün değişince başladı.", "Since the range changed 4 months ago."), "positive", t("Beginn nach Produktwechsel vor 4 Monaten", "4 ay önce ürün değişince başladı.", "Since the range changed 4 months ago.")),
     q("q02", "occupation", "key", t("Welcher Arbeitsschritt?", "Hangi işlem?", "Which task?"),
-      t("UV-Aufbaugel, laut Datenblatt HEMA.", "UV yapı jeli, bilgi formunda HEMA var.", "UV builder gel, HEMA on the data sheet."), "positive", t("UV-Aufbaugel, laut Datenblatt HEMA.", "UV yapı jeli, bilgi formunda HEMA var.", "UV builder gel, HEMA on the data sheet."), { why: explain(t("Produktliste mit Testreaktion abgleichen.", "Ürün listesini testle karşılaştırın.", "Match ingredients to test reactions.")) }),
+      t("UV-Aufbaugel, laut Datenblatt HEMA.", "UV yapı jeli, bilgi formunda HEMA var.", "UV builder gel, HEMA on the data sheet."), "positive", t("HEMA-haltiges UV-Aufbaugel", "UV yapı jeli, bilgi formunda HEMA var.", "UV builder gel, HEMA on the data sheet."), { why: explain(t("Produktliste mit Testreaktion abgleichen.", "Ürün listesini testle karşılaştırın.", "Match ingredients to test reactions.")) }),
     q("q03", "environment", "key", t("Wie kommt Gel auf die Haut?", "Jel deriye nasıl değiyor?", "How does gel reach skin?"),
-      t("Ich wische nasses Gel mit dem Zeigefinger ab.", "Islak jeli işaret parmağımla siliyorum.", "I wipe uncured gel with my index finger."), "positive", t("Ich wische nasses Gel mit dem Zeigefinger ab.", "Islak jeli işaret parmağımla siliyorum.", "I wipe uncured gel with my index finger."), { after: { asked: ["q02"] }, why: explain(t("Flüssiges Monomer erreicht die Fingerkuppe.", "Sıvı monomer parmak ucuna ulaşıyor.", "Liquid monomer reaches the pulp.")) }),
+      t("Ich wische nasses Gel mit dem Zeigefinger ab.", "Islak jeli işaret parmağımla siliyorum.", "I wipe uncured gel with my index finger."), "positive", t("Feuchtes Gel am Zeigefinger", "Islak jeli işaret parmağımla siliyorum.", "I wipe uncured gel with my index finger."), { after: { asked: ["q02"] }, why: explain(t("Flüssiges Monomer erreicht die Fingerkuppe.", "Sıvı monomer parmak ucuna ulaşıyor.", "Liquid monomer reaches the pulp.")) }),
     q("q04", "occupation", "useful", t("Handschuhe?", "Eldiven?", "Gloves?"),
-      t("Zum Feilen, beim Modellieren nicht.", "Törpülerken var, şekillendirirken yok.", "For filing but not sculpting."), "positive", t("Zum Feilen, beim Modellieren nicht.", "Törpülerken var, şekillendirirken yok.", "For filing but not sculpting."), { after: { asked: ["q03"] } }),
+      t("Zum Feilen, beim Modellieren nicht.", "Törpülerken var, şekillendirirken yok.", "For filing but not sculpting."), "positive", t("Handschuhe nur zum Feilen", "Törpülerken var, şekillendirirken yok.", "For filing but not sculpting."), { after: { asked: ["q03"] } }),
     q("q05", "symptoms", "useful", t("Wann schwellen die Lider?", "Kapaklar ne zaman şişiyor?", "When do lids swell?"),
-      t("Am Morgen danach. Ich reibe oft die Augen.", "Ertesi sabah. Gözlerimi sık ovuştururum.", "Next morning. I rub my eyes often."), "positive", t("Am Morgen danach. Ich reibe oft die Augen.", "Ertesi sabah. Gözlerimi sık ovuştururum.", "Next morning. I rub my eyes often."), {  }),
+      t("Am Morgen danach. Ich reibe oft die Augen.", "Ertesi sabah. Gözlerimi sık ovuştururum.", "Next morning. I rub my eyes often."), "positive", t("Lidschwellung am Folgetag, häufiges Augenreiben", "Ertesi sabah. Gözlerimi sık ovuştururum.", "Next morning. I rub my eyes often.")),
     q("q06", "environment", "useful", t("An freien Tagen?", "İzinlerde?", "Time off?"),
-      t("Nach 10 Tagen Urlaub fast weg.", "10 gün tatilde neredeyse geçti.", "Almost clear after 10 days off."), "positive", t("Nach 10 Tagen Urlaub fast weg.", "10 gün tatilde neredeyse geçti.", "Almost clear after 10 days off."), {  }),
+      t("Nach 10 Tagen Urlaub fast weg.", "10 gün tatilde neredeyse geçti.", "Almost clear after 10 days off."), "positive", t("Fast beschwerdefrei nach 10 Tagen Karenz", "10 gün tatilde neredeyse geçti.", "Almost clear after 10 days off.")),
     q("q07", "medication", "useful", t("Welche Selbstbehandlung?", "Kendiniz ne kullandınız?", "Self-treatment?"),
-      t("Apothekencreme für die Finger.", "Parmaklara eczaneden krem.", "Pharmacy cream for fingers."), "positive", t("Apothekencreme für die Finger.", "Parmaklara eczaneden krem.", "Pharmacy cream for fingers."), { med: "m01" }),
+      t("Apothekencreme für die Finger.", "Parmaklara eczaneden krem.", "Pharmacy cream for fingers."), "positive", t("Apothekencreme an Fingern", "Parmaklara eczaneden krem.", "Pharmacy cream for fingers."), { med: "m01" }),
     q("q08", "application", "useful", t("Mit welchem Effekt?", "Etkisi?", "Effect?"),
-      t("7 Abende dünn, weniger Jucken, nach Kundentermin wieder da. Dann abgesetzt.", "7 akşam ince sürdüm, kaşıntı azaldı, müşteri sonrası dönünce bıraktım.", "Thinly for 7 evenings, less itch, relapsed after a client so I stopped."), "positive", t("7 Abende dünn, weniger Jucken, nach Kundentermin wieder da. Dann abgesetzt.", "7 akşam ince sürdüm, kaşıntı azaldı, müşteri sonrası dönünce bıraktım.", "Thinly for 7 evenings, less itch, relapsed after a client so I stopped."), { after: { asked: ["q07"] } }),
+      t("7 Abende dünn, weniger Jucken, nach Kundentermin wieder da. Dann abgesetzt.", "7 akşam ince sürdüm, kaşıntı azaldı, müşteri sonrası dönünce bıraktım.", "Thinly for 7 evenings, less itch, relapsed after a client so I stopped."), "positive", t("7 Abende dünn, weniger Pruritus, nach Reexposition Rezidiv und Abbruch", "7 akşam ince sürdüm, kaşıntı azaldı, müşteri sonrası dönünce bıraktım.", "Thinly for 7 evenings, less itch, relapsed after a client so I stopped."), { after: { asked: ["q07"] } }),
     q("q09", "symptoms", "useful", t("Sehprobleme oder Augenschmerz?", "Görme sorunu veya göz ağrısı?", "Visual change or eye pain?"),
-      t("Nur die Haut juckt.", "Yalnız cilt kaşınıyor.", "Only skin itch."), "negative", t("Nur die Haut juckt.", "Yalnız cilt kaşınıyor.", "Only skin itch."), {  }),
+      t("Nur die Haut juckt.", "Yalnız cilt kaşınıyor.", "Only skin itch."), "negative", t("Nur Hautpruritus, keine Augensymptome", "Yalnız cilt kaşınıyor.", "Only skin itch.")),
     q("q10", "reproductive", "useful", t("Schwanger oder stillend?", "Gebelik, emzirme?", "Pregnancy or nursing?"),
-      t("Beides nein.", "İkisi de yok.", "Neither."), "negative", t("Beides nein.", "İkisi de yok.", "Neither."), {  })
+      t("Beides nein.", "İkisi de yok.", "Neither."), "negative", t("Keine Schwangerschaft oder Stillzeit", "İkisi de yok.", "Neither.")),
+    q("q11", "occupation", "useful", t("Zugang zu Sicherheitsdatenblättern?", "Güvenlik bilgi formları var mı?", "Access to safety sheets?"),
+      t("Die Chefin schickt die Listen für Primer und Versiegler.", "Patronum primer ve son kat listesini gönderecek.", "Manager will forward primer and top coat details."), "positive", t("Weitere Produktlisten angefordert", "Patronum primer ve son kat listesini gönderecek.", "Manager will forward primer and top coat details."), { after: { asked: ["q02"] } }),
+    q("q12", "environment", "useful", t("Was benutzen Sie direkt am Lid?", "Kapağa ne uyguluyorsunuz?", "Anything directly on the lid?"),
+      t("Nur Wasser, keine Augenkosmetik.", "Sadece su, göz kozmetiği yok.", "Water only, no eye makeup."), "positive", t("Lidreinigung mit Wasser ohne Kosmetik", "Sadece su, göz kozmetiği yok.", "Water only, no eye makeup."), { after: { asked: ["q05"] } })
   ],
   meds: [
-    med("m01", t("Hydrocortison", "Hidrokortizon", "Hydrocortisone"), "interpretation", "", [["ingredient", t("Hydrocortison", "Hidrokortizon", "Hydrocortisone")], ["form", t("0,5 % Creme", "%0,5 krem", "0.5% cream")]])
+    med("m01", t("Hydrocortison", "Hidrokortizon", "Hydrocortisone"), "interpretation", "", [["ingredient", t("Hydrocortison", "Hidrokortizon", "Hydrocortisone")], ["form", t("0,5 % Creme", "%0,5 krem", "0.5% cream")], ["use", t("7 Abende dünn, weniger Jucken, nach Kundentermin wieder da. Dann abgesetzt.", "7 akşam ince sürdüm, kaşıntı azaldı, müşteri sonrası dönünce bıraktım.", "Thinly for 7 evenings, less itch, relapsed after a client so I stopped."), "q08"]])
   ],
   exam: [
     e("e01", "useful", t("Nagelfalze", "Tırnak kıvrımları", "Nail folds"), [
@@ -65,7 +78,9 @@ export default visit({
       a("a02", "alternative", t("Expositionsfreie Umsetzung und Testung", "Maruziyetsiz göreve geçiş ve test", "Exposure-free reassignment and testing"),
         explain(t("Auch externe Aufgaben sind möglich.", "Salon dışı görevler de olur.", "Off-site duties also work."))),
       a("a03", "unsafe", t("Eigenes Rohgel okklusiv testen", "Ham jeli kapalı test et", "Patch test with neat uncured gel"),
-        explain(t("Sensibilisierungsrisiko durch Rohmonomere.", "Ham monomer duyarlılık oluşturabilir.", "Raw monomers may sensitise.")))
+        explain(t("Sensibilisierungsrisiko durch Rohmonomere.", "Ham monomer duyarlılık oluşturabilir.", "Raw monomers may sensitise."))),
+      a("a04", "incomplete", t("Auf ein als HEMA-frei beworbenes Gel wechseln", "HEMA içermediği söylenen jele geç", "Switch directly to a HEMA-free gel"),
+        explain(t("Weitere Monomere und Mitreaktionen erst prüfen.", "Önce diğer monomerleri ve eş duyarlılığı araştırın.", "Review other monomers and co-sensitisation first.")))
     ]),
     d("d03", "counselling", 1, [1, 1], t("Bedeutung der Lider?", "Kapakların anlamı?", "Lid mechanism?"), [
       a("a01", "supported", t("Verschleppung berücksichtigen", "Elle taşınmayı düşün", "Consider hand transfer"),
@@ -77,22 +92,24 @@ export default visit({
       a("a01", "supported", t("Hautarztverfahren einleiten", "Hautarztverfahren başlat", "Start occupational referral"),
         explain(t("F6050 bei Einverständnis an UV-Träger, arbeitsmedizinische Schutzberatung.", "Onamla F6050 kaza sigortasına, iş hekimliğiyle korunma planı.", "With consent send F6050 to accident insurer and plan workplace protection."))),
       a("a02", "incomplete", t("Erst Berufswechsel abwarten", "Önce meslek değişimini bekle", "Wait for a career change"),
-        explain(t("Prävention beginnt bei Verdacht.", "Koruma şüphede başlar.", "Prevention starts at suspicion.")))
+        explain(t("Prävention beginnt bei Verdacht.", "Koruma şüphede başlar.", "Prevention starts at suspicion."))),
+      a("a03", "incomplete", t("Erst nach gesicherter Berufskrankheit melden", "Yalnız meslek hastalığı kesinleşince bildir", "Report only after occupational disease is established"),
+        explain(t("Das Hautarztverfahren soll bereits der Entstehung vorbeugen.", "Hautarztverfahren hastalık gelişimini de önlemeyi amaçlar.", "The procedure also aims to prevent occupational disease.")))
     ]),
     d("d05", "followup", 2, [1, 1], t("Wie reagieren Sie auf diesen Verlauf?", "Bu seyirde ne yaparsınız?", "How would you act on this course?"), [
       a("a01", "supported", t("HEMA meiden, Pass ausstellen", "HEMA önlemi ve alerji kartı", "Avoid HEMA, issue allergy card"),
-        explain(t("Exposition, Spätreaktion und Karenzeffekt passen zusammen.", "Temas, geç reaksiyon ve kaçınma yanıtı uyumlu.", "Exposure, delayed reaction and avoidance response agree.")), { adjust: [adj({"not": {"not": {"any": [{"picked": ["d02.a03"]}, {"not": {"tested": ["i01"]}}]}}}, "incomplete", explain(t("Exposition, Spätreaktion und Karenzeffekt passen zusammen.", "Temas, geç reaksiyon ve kaçınma yanıtı uyumlu.", "Exposure, delayed reaction and avoidance response agree.")))] }),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "incomplete", nextCare[1])] }),
       a("a02", "incomplete", t("Gezielte Testung nachholen", "Hedefli testi tamamla", "Arrange directed patch testing"),
-        explain(t("Vor dauerhafter Einschränkung Relevanz klären.", "Kalıcı kısıtlamadan önce ilişkiyi araştırın.", "Establish relevance before lasting restrictions.")), { adjust: [adj({"all": [{"not": {"tested": ["i01"]}}, {"not": {"picked": ["d02.a03"]}}]}, "supported", explain(t("Vor dauerhafter Einschränkung Relevanz klären.", "Kalıcı kısıtlamadan önce ilişkiyi araştırın.", "Establish relevance before lasting restrictions.")))] }),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "supported", nextCare[1])] }),
       a("a03", "incomplete", t("Akut versorgen, Rohgel meiden", "Akut bakım, ham jelden kaçın", "Treat reaction, avoid raw gel"),
-        explain(t("Eigenreaktion ist nicht standardisiert auswertbar.", "Ev testi standart yorumlanamaz.", "Home reaction cannot be scored reliably.")), { adjust: [adj({"picked": ["d02.a03"]}, "supported", explain(t("Eigenreaktion ist nicht standardisiert auswertbar.", "Ev testi standart yorumlanamaz.", "Home reaction cannot be scored reliably.")))] })
+        nextCare[0], { adjust: [adj(complication, "supported", nextCare[2]), adj(omission, "incomplete", nextCare[1])] })
     ])
   ],
   followup: { delayDays: 35, when: t("Kontrolle nach 35 Tagen", "35 gün sonra kontrol", "Review after 35 days"), scenes: [
-    scene("s01", {"picked": ["d02.a03"]}, t("Nach Selbsttest Blasen am Arm.", "Ev testi sonrası kolda kabarcık.", "Blisters after self-testing arm."), [
+    scene("s01", complication, t("Nach Rohgeltest Blasen am Arm.", "Ham jel testi sonrası kolda kabarcık.", "Arm blisters after testing raw gel."), [
       ["neutral", t("3 cm nässendes Testfeld.", "3 cm sulantılı alan.", "3 cm weeping site.")]
     ]),
-    scene("s02", {"not": {"tested": ["i01"]}}, t("Ohne Test jetzt Beratung im Studio.", "Testsiz salonda danışmanlık yapıyor.", "Advising in salon without testing."), [
+    scene("s02", omission, t("Ohne Test jetzt Beratung im Studio.", "Testsiz salonda danışmanlık yapıyor.", "Advising in salon without testing."), [
       ["neutral", t("Noch 3 juckende Nagelfalze.", "3 tırnak kıvrımında kaşıntı sürüyor.", "3 itchy folds remain.")]
     ]),
     scene("s03", null, t("Rezeption seit 5 Wochen.", "5 haftadır resepsiyonda.", "Reception for 5 weeks."), [
@@ -108,14 +125,14 @@ export default visit({
     exam: explain(t("Verzögertes Lid- und Fingerbild nach Nassgel.", "Yaş jel sonrası gecikmiş kapak ve parmak bulgusu.", "Delayed lid and finger eruption after wet gel.")),
     medication: explain(t("Hier Mometasonfuroat 1 mg/g Salbe täglich dünn für 7 Tage auf intakte entzündete Fingerhaut. Lider reizarm pflegen.", "Burada mometazon furoat 1 mg/g pomad, bütünlüğü korunmuş iltihaplı parmak derisine günde bir ince, 7 gün. Kapağa sade bakım.", "Here mometasone furoate 1 mg/g ointment thinly daily for 7 days to intact inflamed finger skin. Bland lid care.")),
     differentials: [
-    ddx(t("Irritatives Feilekzem", "Törpüye bağlı irritan egzama", "Irritant filing dermatitis"), explain(t("Reibung allein erklärt Lidrezidive schlechter.", "Sürtünme kapak nüksünü az açıklar.", "Friction poorly explains recurrent lid disease."))),
-    ddx(t("Bakterielle Paronychie", "Bakteriyel paronişi", "Bacterial paronychia"), explain(t("Juckende Bläschen ohne Eiter sprechen dagegen.", "İrinsiz kaşıntılı veziküller aleyhte.", "Itchy vesicles without pus argue against it.")))
-  ],
+      ddx(t("Irritatives Feilekzem", "Törpüye bağlı irritan egzama", "Irritant filing dermatitis"), explain(t("Reibung allein erklärt Lidrezidive schlechter.", "Sürtünme kapak nüksünü az açıklar.", "Friction poorly explains recurrent lid disease."))),
+      ddx(t("Bakterielle Paronychie", "Bakteriyel paronişi", "Bacterial paronychia"), explain(t("Juckende Bläschen ohne Eiter sprechen dagegen.", "İrinsiz kaşıntılı veziküller aleyhte.", "Itchy vesicles without pus argue against it.")))
+    ],
     safety: [explain(t("Kein Mometason an Lidern, offenen Rissen oder bei Infekt.", "Kapakta, açık çatlakta veya enfeksiyonda mometazon kullanmayın.", "No mometasone on lids, open cracks or infection."))],
     detail: [explain(t("Rezeption ohne Produktumgang ermöglicht Karenz.", "Ürünsüz resepsiyon işi kaçınmayı sağlar.", "Reception duties permit avoidance."))],
     followup: explain(t("F6050 bei Einverständnis an UV-Träger, arbeitsmedizinische Schutzberatung.", "Onamla F6050 kaza sigortasına, iş hekimliğiyle korunma planı.", "With consent send F6050 to accident insurer and plan workplace protection.")),
-    changes: explain(t("Eigenreaktion ist nicht standardisiert auswertbar.", "Ev testi standart yorumlanamaz.", "Home reaction cannot be scored reliably.")),
-    reconsider: explain(t("Vor dauerhafter Einschränkung Relevanz klären.", "Kalıcı kısıtlamadan önce ilişkiyi araştırın.", "Establish relevance before lasting restrictions."))
+    changes: nextCare[2],
+    reconsider: nextCare[1]
   },
   gaps: [t("Welche Ersatzprodukte und Handschuhdurchbruchzeiten?", "Hangi alternatif ürünler ve eldiven geçirgenlik süreleri?", "Which substitutes and glove breakthrough times?")]
 })

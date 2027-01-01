@@ -1,8 +1,17 @@
-import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
+import { a, adj, d, ddx, e, i, q, scene, st, t, visit } from './format.mjs'
 
-const sources = "fidoxy: 4.3 to 4.6 phototoxicity, pregnancy, isotretinoin | photo: Features, management and prevention"
+const sources = "fidoxy: §§4.4–4.5 pp. 3–4 | photo: Features, management and prevention"
 const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
 const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
+
+// First matching condition governs both the return scene and its decision.
+const complication = { picked: ['d02.a03'] }
+const omission = {"not": {"tested": ["i01"]}}
+const nextCare = [
+    explain(t("Alternative ohne erneute Provokation wählen.", "Tekrar provokasyonsuz alternatif seçin.", "Choose alternative without rechallenge.")),
+    explain(t("Wiederholung durch Arzneipass verhindern.", "İlaç kartıyla tekrarı önleyin.", "Document culprit to prevent recurrence.")),
+    explain(t("Verbrennungsausmaß und Kreislauf beurteilen.", "Yanık alanı ve dolaşımı değerlendirin.", "Assess burn extent and circulation."))
+  ]
 
 export default visit({
   id: "sim-947", skill: "safety", level: "resident",
@@ -10,25 +19,27 @@ export default visit({
   opening: t("So rot war ich noch nie nach einer Schicht. Unter der Uhr ist alles weiß geblieben.", "Bir vardiyada hiç böyle kızarmadım. Saatimin altı bembeyaz kaldı.", "I've never gone this red after one shift. It's white under my watch."),
   history: [
     q("q01", "onset", "key", t("Zeitlicher Verlauf?", "Zamanlama?", "Timeline?"),
-      t("Schon nach 2 Stunden auf dem Dach brannte es.", "Çatıda 2 saat sonra yanmaya başladı.", "Burning within 2 hours on the roof."), "positive", t("Schon nach 2 Stunden auf dem Dach brannte es.", "Çatıda 2 saat sonra yanmaya başladı.", "Burning within 2 hours on the roof."), { why: explain(t("Kurze Latenz spricht für direkte Lichtreaktion.", "Kısa süre doğrudan ışık reaksiyonuna uyar.", "Short latency supports direct light injury.")) }),
+      t("Schon nach 2 Stunden auf dem Dach brannte es.", "Çatıda 2 saat sonra yanmaya başladı.", "Burning within 2 hours on the roof."), "positive", t("Brennen nach 2 Stunden Dacharbeit", "Çatıda 2 saat sonra yanmaya başladı.", "Burning within 2 hours on the roof."), { why: explain(t("Kurze Latenz spricht für direkte Lichtreaktion.", "Kısa süre doğrudan ışık reaksiyonuna uyar.", "Short latency supports direct light injury.")) }),
     q("q02", "medication", "key", t("Was ist neu?", "Yeni ne var?", "Anything new?"),
-      t("Seit 6 Tagen Tabletten gegen Rückenakne. Die Apotheke kann nachsehen.", "6 gündür sırt aknesine hap alıyorum. Eczane bakabilir.", "Back acne tablets for 6 days. Pharmacy can check."), "positive", t("Seit 6 Tagen Tabletten gegen Rückenakne. Die Apotheke kann nachsehen.", "6 gündür sırt aknesine hap alıyorum. Eczane bakabilir.", "Back acne tablets for 6 days. Pharmacy can check."), { why: explain(t("Wirkstoff vor nächster Dosis klären.", "Sonraki dozdan önce etkeni öğrenin.", "Identify drug before next dose.")) }),
+      t("Seit 6 Tagen Tabletten gegen Rückenakne. Die Apotheke kann nachsehen.", "6 gündür sırt aknesine hap alıyorum. Eczane bakabilir.", "Back acne tablets for 6 days. Pharmacy can check."), "positive", t("Seit 6 Tagen orale Aknetherapie, Apothekenabgleich möglich", "6 gündür sırt aknesine hap alıyorum. Eczane bakabilir.", "Back acne tablets for 6 days. Pharmacy can check."), { why: explain(t("Wirkstoff vor nächster Dosis klären.", "Sonraki dozdan önce etkeni öğrenin.", "Identify drug before next dose.")) }),
     q("q03", "adherence", "useful", t("Wie eingenommen?", "Nasıl aldınız?", "Actual dosing?"),
-      t("Jeden Morgen eine mit Wasser, heute auch.", "Her sabah suyla bir tane, bugün de.", "One every morning with water including today."), "positive", t("Jeden Morgen eine mit Wasser, heute auch.", "Her sabah suyla bir tane, bugün de.", "One every morning with water including today."), { after: { asked: ["q02"] } }),
+      t("Jeden Morgen eine mit Wasser, heute auch.", "Her sabah suyla bir tane, bugün de.", "One every morning with water including today."), "positive", t("Eine Tablette morgens durchgehend bis heute", "Her sabah suyla bir tane, bugün de.", "One every morning with water including today."), { after: { asked: ["q02"] } }),
     q("q04", "previous", "useful", t("Effekt am Rücken?", "Sırtta etkisi?", "Back response?"),
-      t("Noch kaum Änderung.", "Henüz pek fark yok.", "Little change yet."), "positive", t("Noch kaum Änderung.", "Henüz pek fark yok.", "Little change yet."), { after: { asked: ["q02"] } }),
+      t("Noch kaum Änderung.", "Henüz pek fark yok.", "Little change yet."), "positive", t("Bisher kaum Aknebesserung", "Henüz pek fark yok.", "Little change yet."), { after: { asked: ["q02"] } }),
     q("q05", "environment", "useful", t("Lichtschutz?", "Güneş koruması?", "Sun protection?"),
-      t("Kurzarm, nur Nase eingecremt.", "Kısa kollu, sadece burnuma sürdüm.", "Short sleeves, sunscreen only on nose."), "positive", t("Kurzarm, nur Nase eingecremt.", "Kısa kollu, sadece burnuma sürdüm.", "Short sleeves, sunscreen only on nose."), {  }),
+      t("Kurzarm, nur Nase eingecremt.", "Kısa kollu, sadece burnuma sürdüm.", "Short sleeves, sunscreen only on nose."), "positive", t("Kurze Ärmel, Lichtschutz nur nasal", "Kısa kollu, sadece burnuma sürdüm.", "Short sleeves, sunscreen only on nose.")),
     q("q06", "occupation", "useful", t("Sonstiger Kontakt?", "Başka temas?", "Other exposure?"),
-      t("Nur Dachziegel, keine Pflanzen oder Teer.", "Sadece kiremit, bitki ve katran yok.", "Only tiles, no plants or tar."), "positive", t("Nur Dachziegel, keine Pflanzen oder Teer.", "Sadece kiremit, bitki ve katran yok.", "Only tiles, no plants or tar."), {  }),
+      t("Nur Dachziegel, keine Pflanzen oder Teer.", "Sadece kiremit, bitki ve katran yok.", "Only tiles, no plants or tar."), "positive", t("Kein Pflanzen- oder Teerkontakt", "Sadece kiremit, bitki ve katran yok.", "Only tiles, no plants or tar.")),
     q("q07", "symptoms", "safety", t("Blasen, Mund- oder Augenschmerz?", "Bül, ağız veya göz ağrısı?", "Blisters, mouth or eye pain?"),
-      t("Keine Blasen, Augen und Mund normal.", "Bül yok, göz ve ağız normal.", "No blisters, eyes and mouth normal."), "negative", t("Keine Blasen, Augen und Mund normal.", "Bül yok, göz ve ağız normal.", "No blisters, eyes and mouth normal."), { why: explain(t("Schleimhauterosionen ändern die Dringlichkeit.", "Mukozal erozyon aciliyeti değiştirir.", "Mucosal erosions change urgency.")) }),
+      t("Keine Blasen, Augen und Mund normal.", "Bül yok, göz ve ağız normal.", "No blisters, eyes and mouth normal."), "negative", t("Keine Blasen, Mund- oder Augenbeschwerden", "Bül yok, göz ve ağız normal.", "No blisters, eyes and mouth normal."), { why: explain(t("Schleimhauterosionen ändern die Dringlichkeit.", "Mukozal erozyon aciliyeti değiştirir.", "Mucosal erosions change urgency.")) }),
     q("q08", "symptoms", "useful", t("Fieber oder Schwindel?", "Ateş veya baş dönmesi?", "Fever or dizziness?"),
-      t("Nein, trinke normal.", "Hayır, su içebiliyorum.", "No, drinking normally."), "negative", t("Nein, trinke normal.", "Hayır, su içebiliyorum.", "No, drinking normally."), {  }),
+      t("Nein, trinke normal.", "Hayır, su içebiliyorum.", "No, drinking normally."), "negative", t("Kein Fieber oder Schwindel, Trinken möglich", "Hayır, su içebiliyorum.", "No, drinking normally.")),
     q("q09", "medication", "useful", t("Weitere Aknemittel oral?", "Başka oral akne ilacı?", "Other oral acne drugs?"),
-      t("Keine Vitamin-A-Kapseln oder anderen Tabletten.", "A vitamini kapsülü veya başka hap yok.", "No vitamin A capsules or other tablets."), "negative", t("Keine Vitamin-A-Kapseln oder anderen Tabletten.", "A vitamini kapsülü veya başka hap yok.", "No vitamin A capsules or other tablets."), {  }),
+      t("Keine Vitamin-A-Kapseln oder anderen Tabletten.", "A vitamini kapsülü veya başka hap yok.", "No vitamin A capsules or other tablets."), "negative", t("Keine zusätzlichen oralen Präparate", "A vitamini kapsülü veya başka hap yok.", "No vitamin A capsules or other tablets.")),
     q("q10", "expectations", "useful", t("Nächste Schicht?", "Sonraki vardiya?", "Next shift?"),
-      t("Morgen wieder draußen, Lager wäre möglich.", "Yarın dışarıdayım, depo da olabilir.", "Outside tomorrow, warehouse possible."), "positive", t("Morgen wieder draußen, Lager wäre möglich.", "Yarın dışarıdayım, depo da olabilir.", "Outside tomorrow, warehouse possible."), {  })
+      t("Morgen wieder draußen, Lager wäre möglich.", "Yarın dışarıdayım, depo da olabilir.", "Outside tomorrow, warehouse possible."), "positive", t("Innenarbeit alternativ möglich", "Yarın dışarıdayım, depo da olabilir.", "Outside tomorrow, warehouse possible.")),
+    q("q11", "medication", "useful", t("Ist die Packung erreichbar?", "Kutuya ulaşabiliyor musunuz?", "Can you get the box?"),
+      t("Im Bauwagen, mein Kollege kann ein Foto senden.", "Şantiyede, arkadaşım fotoğraf gönderebilir.", "In the site cabin, a colleague can send a photo."), "positive", t("Zusätzlich Packungsfoto über Kollegen möglich", "Şantiyede, arkadaşım fotoğraf gönderebilir.", "In the site cabin, a colleague can send a photo."), { after: { asked: ["q02"] } })
   ],
   meds: [],
   exam: [
@@ -55,7 +66,9 @@ export default visit({
       a("a02", "conditional", t("Gewöhnlicher Sonnenbrand", "Sıradan güneş yanığı", "Ordinary sunburn"),
         explain(t("UV-Dosis relevant, ungewohnte Stärke spricht für Verstärkung.", "UV önemli, alışılmadık şiddet artışı düşündürür.", "UV matters but unusual severity suggests amplification."))),
       a("a03", "incomplete", t("Photoallergisches Ekzem", "Fotoalerjik egzama", "Photoallergic eczema"),
-        explain(t("Eher verzögert juckend als rasch schmerzhaft.", "Daha çok gecikmiş kaşıntı beklenir.", "Usually delayed itch rather than rapid pain.")))
+        explain(t("Eher verzögert juckend als rasch schmerzhaft.", "Daha çok gecikmiş kaşıntı beklenir.", "Usually delayed itch rather than rapid pain."))),
+      a("a04", "conditional", t("Phytophotodermatitis", "Fitofotodermatit", "Phytophotodermatitis"),
+        explain(t("Keine streifigen Spritzer oder Pflanzenexposition erinnert.", "Bitki teması veya çizgisel sıçrama yok.", "No splash streaks or recalled plant exposure.")))
     ]),
     d("d02", "management", 1, [1, 1], t("Vor nächster Aknetablette?", "Sonraki akne dozu öncesi?", "Before next acne dose?"), [
       a("a01", "supported", t("Verdächtiges Mittel pausieren, UV meiden", "Şüpheli ilaca ara ver, UV’den kaçın", "Hold suspect drug, avoid UV"),
@@ -79,18 +92,18 @@ export default visit({
     ]),
     d("d05", "followup", 2, [1, 1], t("Wie reagieren Sie auf diesen Verlauf?", "Bu seyirde ne yaparsınız?", "How would you act on this course?"), [
       a("a01", "supported", t("Pflege und Akneplan", "Bakım ve akne planı", "Skin care and acne plan"),
-        explain(t("Alternative ohne erneute Provokation wählen.", "Tekrar provokasyonsuz alternatif seçin.", "Choose alternative without rechallenge.")), { adjust: [adj({"not": {"not": {"any": [{"picked": ["d02.a03"]}, {"not": {"tested": ["i01"]}}]}}}, "incomplete", explain(t("Alternative ohne erneute Provokation wählen.", "Tekrar provokasyonsuz alternatif seçin.", "Choose alternative without rechallenge.")))] }),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "incomplete", nextCare[1])] }),
       a("a02", "incomplete", t("Packung vor Neustart prüfen", "Başlamadan kutuyu doğrula", "Verify pack before restart"),
-        explain(t("Wiederholung durch Arzneipass verhindern.", "İlaç kartıyla tekrarı önleyin.", "Document culprit to prevent recurrence.")), { adjust: [adj({"all": [{"not": {"tested": ["i01"]}}, {"not": {"picked": ["d02.a03"]}}]}, "supported", explain(t("Wiederholung durch Arzneipass verhindern.", "İlaç kartıyla tekrarı önleyin.", "Document culprit to prevent recurrence.")))] }),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "supported", nextCare[1])] }),
       a("a03", "incomplete", t("Akutversorgung veranlassen", "Acil bakım sağla", "Arrange emergency care"),
-        explain(t("Verbrennungsausmaß und Kreislauf beurteilen.", "Yanık alanı ve dolaşımı değerlendirin.", "Assess burn extent and circulation.")), { adjust: [adj({"picked": ["d02.a03"]}, "supported", explain(t("Verbrennungsausmaß und Kreislauf beurteilen.", "Yanık alanı ve dolaşımı değerlendirin.", "Assess burn extent and circulation.")))] })
+        nextCare[0], { adjust: [adj(complication, "supported", nextCare[2]), adj(omission, "incomplete", nextCare[1])] })
     ])
   ],
   followup: { delayDays: 5, when: t("Kontrolle nach 5 Tagen", "5 gün sonra kontrol", "Review after 5 days"), scenes: [
-    scene("s01", {"picked": ["d02.a03"]}, t("Erneute Dachschicht.", "Yeniden çatı işi.", "Another roof shift."), [
+    scene("s01", complication, t("Erneute Dachschicht.", "Yeniden çatı işi.", "Another roof shift."), [
       ["neutral", t("Ausgedehnte Blasen, Schwindel.", "Yaygın bül, baş dönmesi.", "Extensive blisters, dizziness.")]
     ]),
-    scene("s02", {"not": {"tested": ["i01"]}}, t("Wirkstoff blieb ungeprüft, zweite Packung besorgt.", "Etken doğrulanmadı, ikinci kutuyu almış.", "Drug unchecked, second pack collected."), [
+    scene("s02", omission, t("Wirkstoff blieb ungeprüft, zweite Packung besorgt.", "Etken doğrulanmadı, ikinci kutuyu almış.", "Drug unchecked, second pack collected."), [
       ["neutral", t("Arme noch druckempfindlich.", "Kollar hâlâ hassas.", "Arms still tender.")]
     ]),
     scene("s03", null, t("Im Lager geblieben.", "Depoda çalışmış.", "Stayed indoors."), [
@@ -106,14 +119,15 @@ export default visit({
     exam: explain(t("Plötzliches Brennen mit Aussparung unter der Uhr nach neuer Medikation.", "Yeni ilaç sonrası saat altını koruyan ani yanma.", "Abrupt burning sparing watch area after new drug.")),
     medication: explain(t("Doxycyclin absetzen, kühle feuchte Umschläge und reizfreie Pflege bei intakter Haut. Auch Nägel kontrollieren.", "Doksisiklin kesilir, sağlam deriye serin nemli kompres ve sade bakım. Tırnakları da inceleyin.", "Stop doxycycline, cool wet compresses and bland care on intact skin. Check nails too.")),
     differentials: [
-    ddx(t("Gewöhnlicher Sonnenbrand", "Sıradan güneş yanığı", "Ordinary sunburn"), explain(t("UV-Dosis relevant, ungewohnte Stärke spricht für Verstärkung.", "UV önemli, alışılmadık şiddet artışı düşündürür.", "UV matters but unusual severity suggests amplification."))),
-    ddx(t("Photoallergisches Ekzem", "Fotoalerjik egzama", "Photoallergic eczema"), explain(t("Eher verzögert juckend als rasch schmerzhaft.", "Daha çok gecikmiş kaşıntı beklenir.", "Usually delayed itch rather than rapid pain.")))
-  ],
+      ddx(t("Gewöhnlicher Sonnenbrand", "Sıradan güneş yanığı", "Ordinary sunburn"), explain(t("UV-Dosis relevant, ungewohnte Stärke spricht für Verstärkung.", "UV önemli, alışılmadık şiddet artışı düşündürür.", "UV matters but unusual severity suggests amplification."))),
+      ddx(t("Photoallergisches Ekzem", "Fotoalerjik egzama", "Photoallergic eczema"), explain(t("Eher verzögert juckend als rasch schmerzhaft.", "Daha çok gecikmiş kaşıntı beklenir.", "Usually delayed itch rather than rapid pain."))),
+      ddx(t("Phytophotodermatitis", "Fitofotodermatit", "Phytophotodermatitis"), explain(t("Keine streifigen Spritzer oder Pflanzenexposition erinnert.", "Bitki teması veya çizgisel sıçrama yok.", "No splash streaks or recalled plant exposure.")))
+    ],
     safety: [explain(t("Doxycyclin nicht mit systemischem Isotretinoin kombinieren.", "Doksisiklin sistemik izotretinoinle birleştirilmez.", "Avoid combining doxycycline and systemic isotretinoin."))],
     detail: [explain(t("Bei Akne hier Doxycyclin beenden und Verordner informieren.", "Bu akne olgusunda doksisiklini kesip hekimi bilgilendirin.", "Stop doxycycline here for acne and notify prescriber."))],
     followup: explain(t("Schleimhäute und Allgemeinzustand sofort erneut prüfen.", "Mukoza ve genel duruma hemen tekrar bakın.", "Reassess mucosa and systemic state immediately.")),
-    changes: explain(t("Verbrennungsausmaß und Kreislauf beurteilen.", "Yanık alanı ve dolaşımı değerlendirin.", "Assess burn extent and circulation.")),
-    reconsider: explain(t("Wiederholung durch Arzneipass verhindern.", "İlaç kartıyla tekrarı önleyin.", "Document culprit to prevent recurrence."))
+    changes: nextCare[2],
+    reconsider: nextCare[1]
   },
   gaps: [t("Zeitpunkt der UV-exponierten Arbeitsrückkehr?", "Güneşli işe dönüş zamanı?", "When to resume outdoor work?")]
 })

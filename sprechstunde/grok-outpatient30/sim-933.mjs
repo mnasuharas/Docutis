@@ -1,8 +1,17 @@
-import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
+import { a, adj, d, ddx, e, i, q, scene, st, t, visit } from './format.mjs'
 
 const sources = "hair: trigger timing and expected recovery"
 const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
 const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
+
+// First matching condition governs both the return scene and its decision.
+const complication = { picked: ['d02.a03'] }
+const omission = {"not": {"asked": ["q02"]}}
+const nextCare = [
+    explain(t("Neuwuchs erklärt kurze abstehende Haare.", "Kısa dik saçlar yeni büyümedir.", "Short flyaways reflect regrowth.")),
+    explain(t("Fieber und Beginn auf Kalender markieren.", "Ateş ve başlangıcı takvimde işaretleyin.", "Map fever and onset on a calendar.")),
+    explain(t("Einnahmemenge und Toxizität zeitnah klären.", "Alınan miktar ve toksisiteyi hızla inceleyin.", "Assess dose and toxicity promptly."))
+  ]
 
 export default visit({
   id: "sim-933", skill: "history", level: "resident",
@@ -10,25 +19,27 @@ export default visit({
   opening: t("Ich habe den Beutel mitgebracht. Das ist von einer einzigen Wäsche!", "Poşeti getirdim. Bu tek yıkamada döküldü!", "I brought this bag. That's from one wash!"),
   history: [
     q("q01", "onset", "useful", t("Wann begann der Verlust?", "Dökülme ne zaman başladı?", "When did shedding start?"),
-      t("Schlagartig vor 4 Wochen.", "4 hafta önce aniden.", "Suddenly 4 weeks ago."), "positive", t("Schlagartig vor 4 Wochen.", "4 hafta önce aniden.", "Suddenly 4 weeks ago."), {  }),
+      t("Schlagartig vor 4 Wochen.", "4 hafta önce aniden.", "Suddenly 4 weeks ago."), "positive", t("Abrupter Beginn vor 4 Wochen", "4 hafta önce aniden.", "Suddenly 4 weeks ago.")),
     q("q02", "comorbid", "key", t("Erkrankungen davor?", "Öncesinde hastalık?", "Preceding illness?"),
-      t("Vor 4 Monaten Lungenentzündung mit hohem Fieber.", "4 ay önce yüksek ateşli zatürre.", "Pneumonia with high fever 4 months ago."), "positive", t("Vor 4 Monaten Lungenentzündung mit hohem Fieber.", "4 ay önce yüksek ateşli zatürre.", "Pneumonia with high fever 4 months ago."), { why: explain(t("Latenz von rund drei Monaten ist typisch.", "Yaklaşık üç aylık gecikme tipik.", "About three months of latency is typical.")) }),
+      t("Vor 4 Monaten Lungenentzündung mit hohem Fieber.", "4 ay önce yüksek ateşli zatürre.", "Pneumonia with high fever 4 months ago."), "positive", t("Hochfieberhafte Pneumonie vor 4 Monaten", "4 ay önce yüksek ateşli zatürre.", "Pneumonia with high fever 4 months ago."), { why: explain(t("Latenz von rund drei Monaten ist typisch.", "Yaklaşık üç aylık gecikme tipik.", "About three months of latency is typical.")) }),
     q("q03", "medication", "useful", t("Neue Dauermittel danach?", "Sonra yeni sürekli ilaç?", "New long-term drugs afterwards?"),
-      t("Nur kurz Antibiotikum im Krankenhaus, seither nichts.", "Yalnız hastanede kısa süre antibiyotik, sonra yok.", "Brief inpatient antibiotics only, nothing since."), "positive", t("Nur kurz Antibiotikum im Krankenhaus, seither nichts.", "Yalnız hastanede kısa süre antibiyotik, sonra yok.", "Brief inpatient antibiotics only, nothing since."), { after: { asked: ["q02"] } }),
+      t("Nur kurz Antibiotikum im Krankenhaus, seither nichts.", "Yalnız hastanede kısa süre antibiyotik, sonra yok.", "Brief inpatient antibiotics only, nothing since."), "positive", t("Kurze stationäre Antibiose, keine Folgemedikation", "Yalnız hastanede kısa süre antibiyotik, sonra yok.", "Brief inpatient antibiotics only, nothing since."), { after: { asked: ["q02"] } }),
     q("q04", "symptoms", "useful", t("Jucken oder Schmerzen?", "Kaşıntı veya ağrı?", "Scalp symptoms?"),
-      t("Weder Brennen noch Schmerzen.", "Yanma ve ağrı yok.", "No burning or pain."), "negative", t("Weder Brennen noch Schmerzen.", "Yanma ve ağrı yok.", "No burning or pain."), {  }),
+      t("Weder Brennen noch Schmerzen.", "Yanma ve ağrı yok.", "No burning or pain."), "negative", t("Keine Schmerzen oder Brennen", "Yanma ve ağrı yok.", "No burning or pain.")),
     q("q05", "complaint", "useful", t("Verteilung?", "Dağılım?", "Distribution?"),
-      t("Überall, der Zopf ist dünner.", "Her yerde, örgüm inceldi.", "All over, thinner ponytail."), "positive", t("Überall, der Zopf ist dünner.", "Her yerde, örgüm inceldi.", "All over, thinner ponytail."), {  }),
+      t("Überall, der Zopf ist dünner.", "Her yerde, örgüm inceldi.", "All over, thinner ponytail."), "positive", t("Diffuse Ausdünnung", "Her yerde, örgüm inceldi.", "All over, thinner ponytail.")),
     q("q06", "reproductive", "key", t("Blutungen, Geburt?", "Kanama, doğum?", "Bleeding or delivery?"),
-      t("Regel leicht, nie schwanger.", "Adet hafif, hiç gebe kalmadım.", "Light periods, never pregnant."), "positive", t("Regel leicht, nie schwanger.", "Adet hafif, hiç gebe kalmadım.", "Light periods, never pregnant."), { why: explain(t("Blutverlust und Wochenbett ändern die Gewichtung.", "Kan kaybı ve lohusalık yorumu değiştirir.", "Blood loss or recent delivery changes attribution.")) }),
+      t("Regel leicht, nie schwanger.", "Adet hafif, hiç gebe kalmadım.", "Light periods, never pregnant."), "positive", t("Schwache Menstruation, nulligravida", "Adet hafif, hiç gebe kalmadım.", "Light periods, never pregnant."), { why: explain(t("Blutverlust und Wochenbett ändern die Gewichtung.", "Kan kaybı ve lohusalık yorumu değiştirir.", "Blood loss or recent delivery changes attribution.")) }),
     q("q07", "environment", "useful", t("Diät oder Gewichtsverlust?", "Diyet veya kilo kaybı?", "Diet or weight loss?"),
-      t("Gewicht stabil, Mischkost.", "Kilom sabit, karışık besleniyorum.", "Stable weight, varied diet."), "negative", t("Gewicht stabil, Mischkost.", "Kilom sabit, karışık besleniyorum.", "Stable weight, varied diet."), {  }),
+      t("Gewicht stabil, Mischkost.", "Kilom sabit, karışık besleniyorum.", "Stable weight, varied diet."), "negative", t("Gewicht stabil unter Mischkost", "Kilom sabit, karışık besleniyorum.", "Stable weight, varied diet.")),
     q("q08", "family", "useful", t("Scheitel in der Familie?", "Ailede ayrım genişlemesi?", "Family pattern?"),
-      t("Mama hat seit Jahren einen breiten Scheitel.", "Annemin saç ayrımı yıllardır geniş.", "Mum has a wide parting."), "positive", t("Mama hat seit Jahren einen breiten Scheitel.", "Annemin saç ayrımı yıllardır geniş.", "Mum has a wide parting."), {  }),
+      t("Mama hat seit Jahren einen breiten Scheitel.", "Annemin saç ayrımı yıllardır geniş.", "Mum has a wide parting."), "positive", t("Mutter mit verbreitertem Scheitel", "Annemin saç ayrımı yıllardır geniş.", "Mum has a wide parting.")),
     q("q09", "previous", "useful", t("Schon behandelt?", "Tedavi denediniz mi?", "Any treatment?"),
-      t("Noch nichts gekauft.", "Henüz bir şey almadım.", "Nothing bought yet."), "negative", t("Noch nichts gekauft.", "Henüz bir şey almadım.", "Nothing bought yet."), {  }),
+      t("Noch nichts gekauft.", "Henüz bir şey almadım.", "Nothing bought yet."), "negative", t("Keine Vorbehandlung", "Henüz bir şey almadım.", "Nothing bought yet.")),
     q("q10", "expectations", "useful", t("Größte Sorge?", "En büyük endişe?", "Biggest fear?"),
-      t("Dass ich bald eine Perücke brauche.", "Yakında peruk gerekecek diye korkuyorum.", "Needing a wig soon."), "positive", t("Dass ich bald eine Perücke brauche.", "Yakında peruk gerekecek diye korkuyorum.", "Needing a wig soon."), {  })
+      t("Dass ich bald eine Perücke brauche.", "Yakında peruk gerekecek diye korkuyorum.", "Needing a wig soon."), "positive", t("Sorge vor Perückenbedarf", "Yakında peruk gerekecek diye korkuyorum.", "Needing a wig soon.")),
+    q("q11", "symptoms", "useful", t("Fällt es beim Waschen oder auch trocken aus?", "Sadece yıkarken mi kuru saçta da mı?", "Only during washing or also dry?"),
+      t("Auch auf dem Kissen liegen lange Haare.", "Yastıkta da uzun saç var.", "Long hairs on my pillow too."), "positive", t("Auch spontan lange Haare auf dem Kopfkissen", "Yastıkta da uzun saç var.", "Long hairs on my pillow too."), { after: { asked: ["q05"] } })
   ],
   meds: [],
   exam: [
@@ -63,7 +74,9 @@ export default visit({
       a("a02", "alternative", t("Kontrollierter Verlauf mit Labor", "Laboratuvarla kontrollü izlem", "Observation with targeted labs"),
         explain(t("Bei Sorge um Eisenmangel nachvollziehbar.", "Demir eksikliği kaygısında makul.", "Reasonable if iron deficiency suspected."))),
       a("a03", "unsafe", t("Hochdosiert Eisen auf Verdacht", "Ampirik yüksek doz demir", "Empirical high-dose iron"),
-        explain(t("Ohne Mangel unnötiges Toxizitätsrisiko.", "Eksiklik yoksa gereksiz toksisite riski.", "Unnecessary toxicity without deficiency.")))
+        explain(t("Ohne Mangel unnötiges Toxizitätsrisiko.", "Eksiklik yoksa gereksiz toksisite riski.", "Unnecessary toxicity without deficiency."))),
+      a("a04", "incomplete", t("Unbefristet Minoxidil beginnen", "Süresiz minoksidil başla", "Start indefinite minoxidil"),
+        explain(t("Zunächst Verlauf nach einmaligem Auslöser prüfen. Musterverlust wäre eine andere Indikation.", "Önce tek tetikleyici sonrası seyri izleyin. Patern kayıp ayrı değerlendirilir.", "Observe recovery from a discrete trigger first. Pattern loss is a different question.")))
     ]),
     d("d03", "counselling", 1, [1, 1], t("Erwartbare Dauer?", "Beklenen süre?", "Likely duration?"), [
       a("a01", "supported", t("Meist 3 bis 6 Monate Ausfall", "Genelde 3 ila 6 ay dökülme", "Usually 3 to 6 months shedding"),
@@ -79,18 +92,18 @@ export default visit({
     ]),
     d("d05", "followup", 2, [1, 1], t("Wie reagieren Sie auf diesen Verlauf?", "Bu seyirde ne yaparsınız?", "How would you act on this course?"), [
       a("a01", "supported", t("Verlauf beobachten", "Seyri izle", "Observe recovery"),
-        explain(t("Neuwuchs erklärt kurze abstehende Haare.", "Kısa dik saçlar yeni büyümedir.", "Short flyaways reflect regrowth.")), { adjust: [adj({"not": {"not": {"any": [{"picked": ["d02.a03"]}, {"not": {"asked": ["q02"]}}]}}}, "incomplete", explain(t("Neuwuchs erklärt kurze abstehende Haare.", "Kısa dik saçlar yeni büyümedir.", "Short flyaways reflect regrowth.")))] }),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "incomplete", nextCare[1])] }),
       a("a02", "incomplete", t("Trigger rekonstruieren", "Tetikleyiciyi sorgula", "Reconstruct triggers"),
-        explain(t("Fieber und Beginn auf Kalender markieren.", "Ateş ve başlangıcı takvimde işaretleyin.", "Map fever and onset on a calendar.")), { adjust: [adj({"all": [{"not": {"asked": ["q02"]}}, {"not": {"picked": ["d02.a03"]}}]}, "supported", explain(t("Fieber und Beginn auf Kalender markieren.", "Ateş ve başlangıcı takvimde işaretleyin.", "Map fever and onset on a calendar.")))] }),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "supported", nextCare[1])] }),
       a("a03", "incomplete", t("Eisen pausieren, Dosis prüfen", "Demire ara ver, dozu incele", "Hold iron, review dose"),
-        explain(t("Einnahmemenge und Toxizität zeitnah klären.", "Alınan miktar ve toksisiteyi hızla inceleyin.", "Assess dose and toxicity promptly.")), { adjust: [adj({"picked": ["d02.a03"]}, "supported", explain(t("Einnahmemenge und Toxizität zeitnah klären.", "Alınan miktar ve toksisiteyi hızla inceleyin.", "Assess dose and toxicity promptly.")))] })
+        nextCare[0], { adjust: [adj(complication, "supported", nextCare[2]), adj(omission, "incomplete", nextCare[1])] })
     ])
   ],
   followup: { delayDays: 84, when: t("Kontrolle nach 84 Tagen", "84 gün sonra kontrol", "Review after 84 days"), scenes: [
-    scene("s01", {"picked": ["d02.a03"]}, t("Seit Eisentabletten Verstopfung.", "Demirden beri kabızlık.", "Constipation since iron."), [
+    scene("s01", complication, t("Seit Eisentabletten Verstopfung.", "Demirden beri kabızlık.", "Constipation since iron."), [
       ["neutral", t("Ausfall unverändert, Bauchdruck.", "Dökülme aynı, karında baskı.", "Unchanged loss, abdominal pressure.")]
     ]),
-    scene("s02", {"not": {"asked": ["q02"]}}, t("Zeitachse blieb offen, sie zählt täglich.", "Zamanlama belirsiz kaldı, günlük sayıyor.", "Still counting daily without a timeline."), [
+    scene("s02", omission, t("Zeitachse blieb offen, sie zählt täglich.", "Zamanlama belirsiz kaldı, günlük sayıyor.", "Still counting daily without a timeline."), [
       ["neutral", t("Diffuser Zugtest noch positiv.", "Yaygın çekme hâlâ pozitif.", "Pull still diffusely positive.")]
     ]),
     scene("s03", null, t("Weniger Haare im Sieb.", "Süzgeçte saç azaldı.", "Less hair in strainer."), [
@@ -106,14 +119,14 @@ export default visit({
     exam: explain(t("Diffuser Kolbenhaarverlust zeitversetzt nach Fieber.", "Ateşten sonra gecikmiş yaygın topuz saç kaybı.", "Delayed diffuse club hair loss after fever.")),
     medication: explain(t("Bei normaler Versorgung keine routinemäßige Substitution. Schonend kämmen.", "Eksiklik yoksa rutin takviye yok. Nazikçe tarayın.", "No routine supplements if replete. Comb gently.")),
     differentials: [
-    ddx(t("Androgenetische Alopezie", "Androgenetik alopesi", "Female pattern hair loss"), explain(t("Familiär möglich, Scheitel bisher unauffällig.", "Ailesel olabilir, ayrım şimdilik normal.", "Possible predisposition, currently normal part."))),
-    ddx(t("Diffuse Alopecia areata", "Diffüz alopesi areata", "Diffuse alopecia areata"), explain(t("Keine typischen dystrophen Haare.", "Tipik distrofik saç yok.", "No characteristic dystrophic hairs.")))
-  ],
+      ddx(t("Androgenetische Alopezie", "Androgenetik alopesi", "Female pattern hair loss"), explain(t("Familiär möglich, Scheitel bisher unauffällig.", "Ailesel olabilir, ayrım şimdilik normal.", "Possible predisposition, currently normal part."))),
+      ddx(t("Diffuse Alopecia areata", "Diffüz alopesi areata", "Diffuse alopecia areata"), explain(t("Keine typischen dystrophen Haare.", "Tipik distrofik saç yok.", "No characteristic dystrophic hairs.")))
+    ],
     safety: [explain(t("Entzündung oder Ostienverlust zeitnah erneut untersuchen.", "İnflamasyon veya açıklık kaybında erken kontrol.", "Review inflammation or ostial loss promptly."))],
     detail: [explain(t("Nach Triggerende oft spontane Erholung, Dichte folgt verzögert.", "Tetikleyici bitince sıklıkla kendiliğinden düzelir, yoğunluk geç döner.", "Recovery often spontaneous after trigger resolution, density lags."))],
     followup: explain(t("Bei Miniaturisierung zusätzliche Musteralopezie prüfen.", "Minyatürleşmede ek patern alopesiyi değerlendirin.", "Miniaturisation warrants assessment for concurrent pattern loss.")),
-    changes: explain(t("Einnahmemenge und Toxizität zeitnah klären.", "Alınan miktar ve toksisiteyi hızla inceleyin.", "Assess dose and toxicity promptly.")),
-    reconsider: explain(t("Fieber und Beginn auf Kalender markieren.", "Ateş ve başlangıcı takvimde işaretleyin.", "Map fever and onset on a calendar."))
+    changes: nextCare[2],
+    reconsider: nextCare[1]
   },
   gaps: [t("Laborumfang bei klarem Auslöser?", "Açık tetikleyicide tetkik kapsamı?", "Lab scope with clear trigger?")]
 })

@@ -1,8 +1,17 @@
-import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
+import { a, adj, d, ddx, e, i, q, scene, st, t, visit } from './format.mjs'
 
 const sources = "akn: Features, cultures, treatment | mo: 4.1–4.4"
 const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
 const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
+
+// First matching condition governs both the return scene and its decision.
+const complication = { picked: ['d02.a03'] }
+const omission = {"not": {"asked": ["q02"]}}
+const nextCare = [
+    explain(t("Stabile Narbe ist kein Entzündungsversagen.", "Sabit skar tedavi başarısızlığı değildir.", "Stable scarring does not mean persistent inflammation.")),
+    explain(t("Die wiederholte hautnahe Rasur provoziert neue Papeln.", "Tekrarlanan dipten tıraş yeni papülleri tetikler.", "Repeated close shaving provokes new papules.")),
+    explain(t("Abszess vor weiterer Entzündungshemmung versorgen.", "Antiinflamatuvar öncesi apseyi tedavi edin.", "Address abscess before anti-inflammatory therapy."))
+  ]
 
 export default visit({
   id: "sim-936", skill: "morphology", level: "resident",
@@ -10,25 +19,25 @@ export default visit({
   opening: t("Der Kunde sieht meinen Nacken im Spiegel. Ich rasiere immer gründlicher, aber die Knubbel bleiben.", "Müşteri aynada ensemi görüyor. Daha dipten alsam da kabarıklıklar geçmiyor.", "Clients see my neck in the mirror. I shave closer but the bumps stay."),
   history: [
     q("q01", "onset", "useful", t("Dauer?", "Süresi?", "Duration?"),
-      t("Seit 10 Monaten am Haaransatz.", "10 aydır saç sınırında.", "Hairline for 10 months."), "positive", t("Seit 10 Monaten am Haaransatz.", "10 aydır saç sınırında.", "Hairline for 10 months."), {  }),
+      t("Seit 10 Monaten am Haaransatz.", "10 aydır saç sınırında.", "Hairline for 10 months."), "positive", t("Nuchaler Beginn vor 10 Monaten", "10 aydır saç sınırında.", "Hairline for 10 months.")),
     q("q02", "occupation", "key", t("Schnitttechnik?", "Kesim şekli?", "Clipping technique?"),
-      t("Alle 3 Tage auf null gegen den Strich.", "3 günde bir ters yönde sıfır.", "Zero guard against growth every 3 days."), "positive", t("Alle 3 Tage auf null gegen den Strich.", "3 günde bir ters yönde sıfır.", "Zero guard against growth every 3 days."), { why: explain(t("Wiederholte Mikrotraumen unterhalten Entzündung.", "Tekrarlanan mikrotravma inflamasyonu sürdürür.", "Repeated trauma sustains inflammation.")) }),
+      t("Alle 3 Tage auf null gegen den Strich.", "3 günde bir ters yönde sıfır.", "Zero guard against growth every 3 days."), "positive", t("Nullschnitt gegen Wuchsrichtung alle 3 Tage", "3 günde bir ters yönde sıfır.", "Zero guard against growth every 3 days."), { why: explain(t("Wiederholte Mikrotraumen unterhalten Entzündung.", "Tekrarlanan mikrotravma inflamasyonu sürdürür.", "Repeated trauma sustains inflammation.")) }),
     q("q03", "environment", "useful", t("Weitere Reibung?", "Başka sürtünme?", "Other rubbing?"),
-      t("Steifer Hemdkragen bei der Arbeit.", "İşte sert gömlek yakası.", "Stiff work collar."), "positive", t("Steifer Hemdkragen bei der Arbeit.", "İşte sert gömlek yakası.", "Stiff work collar."), { after: { asked: ["q02"] } }),
+      t("Steifer Hemdkragen bei der Arbeit.", "İşte sert gömlek yakası.", "Stiff work collar."), "positive", t("Reibung durch Hemdkragen", "İşte sert gömlek yakası.", "Stiff work collar."), { after: { asked: ["q02"] } }),
     q("q04", "symptoms", "useful", t("Was spüren Sie zuerst?", "Önce ne hissediyorsunuz?", "First symptom?"),
-      t("Jucken vor der Verhärtung.", "Sertleşmeden önce kaşıntı.", "Itch before hardening."), "positive", t("Jucken vor der Verhärtung.", "Sertleşmeden önce kaşıntı.", "Itch before hardening."), {  }),
+      t("Jucken vor der Verhärtung.", "Sertleşmeden önce kaşıntı.", "Itch before hardening."), "positive", t("Pruritus vor Induration", "Sertleşmeden önce kaşıntı.", "Itch before hardening.")),
     q("q05", "adverse", "useful", t("Eiter oder Fieber?", "İrin veya ateş?", "Pus or fever?"),
-      t("Kein Fieber, selten ein Eitertropfen.", "Ateş yok, nadiren bir damla irin.", "No fever, occasional drop of pus."), "positive", t("Kein Fieber, selten ein Eitertropfen.", "Ateş yok, nadiren bir damla irin.", "No fever, occasional drop of pus."), {  }),
+      t("Kein Fieber, selten ein Eitertropfen.", "Ateş yok, nadiren bir damla irin.", "No fever, occasional drop of pus."), "positive", t("Afebril, selten Eiter", "Ateş yok, nadiren bir damla irin.", "No fever, occasional drop of pus.")),
     q("q06", "previous", "useful", t("Was versucht?", "Ne denediniz?", "Attempts?"),
-      t("Alkoholisches Rasierwasser täglich 2 Wochen, brannte nur, abgesetzt.", "2 hafta günlük alkollü losyon, yaktı bıraktım.", "Alcohol splash daily for 2 weeks, burned so stopped."), "positive", t("Alkoholisches Rasierwasser täglich 2 Wochen, brannte nur, abgesetzt.", "2 hafta günlük alkollü losyon, yaktı bıraktım.", "Alcohol splash daily for 2 weeks, burned so stopped."), {  }),
+      t("Alkoholisches Rasierwasser täglich 2 Wochen, brannte nur, abgesetzt.", "2 hafta günlük alkollü losyon, yaktı bıraktım.", "Alcohol splash daily for 2 weeks, burned so stopped."), "positive", t("Alkoholisches Rasierwasser täglich 2 Wochen, Abbruch wegen Brennen", "2 hafta günlük alkollü losyon, yaktı bıraktım.", "Alcohol splash daily for 2 weeks, burned so stopped.")),
     q("q07", "complaint", "key", t("Haarverlust?", "Saç kaybı?", "Hair loss?"),
-      t("Auf der harten Linie wächst nichts mehr.", "Sert çizgide artık çıkmıyor.", "Nothing grows on the hard ridge."), "positive", t("Auf der harten Linie wächst nichts mehr.", "Sert çizgide artık çıkmıyor.", "Nothing grows on the hard ridge."), { why: explain(t("Narbenbildung droht dauerhaft zu bleiben.", "Skar kalıcı olabilir.", "Scarring may persist.")) }),
+      t("Auf der harten Linie wächst nichts mehr.", "Sert çizgide artık çıkmıyor.", "Nothing grows on the hard ridge."), "positive", t("Fehlender Nachwuchs im verhärteten Areal", "Sert çizgide artık çıkmıyor.", "Nothing grows on the hard ridge."), { why: explain(t("Narbenbildung droht dauerhaft zu bleiben.", "Skar kalıcı olabilir.", "Scarring may persist.")) }),
     q("q08", "family", "useful", t("Wulstige Narben sonst?", "Başka kabarık iz?", "Other raised scars?"),
-      t("Ohrpiercing glatt verheilt.", "Kulak deliği düz iyileşti.", "Ear piercing healed flat."), "negative", t("Ohrpiercing glatt verheilt.", "Kulak deliği düz iyileşti.", "Ear piercing healed flat."), {  }),
+      t("Ohrpiercing glatt verheilt.", "Kulak deliği düz iyileşti.", "Ear piercing healed flat."), "negative", t("Ohrpiercing ohne Narbenwulst", "Kulak deliği düz iyileşti.", "Ear piercing healed flat.")),
     q("q09", "comorbid", "useful", t("Knoten axillär?", "Koltuk altında nodül?", "Axillary lumps?"),
-      t("Achseln und Leisten frei.", "Koltuk altı ve kasık temiz.", "Axillae and groin clear."), "negative", t("Achseln und Leisten frei.", "Koltuk altı ve kasık temiz.", "Axillae and groin clear."), {  }),
+      t("Achseln und Leisten frei.", "Koltuk altı ve kasık temiz.", "Axillae and groin clear."), "negative", t("Axillär und inguinal beschwerdefrei", "Koltuk altı ve kasık temiz.", "Axillae and groin clear.")),
     q("q10", "medication", "useful", t("Haarmedikamente?", "Saç ilacı?", "Hair drugs?"),
-      t("Keine, auch kein Aufbaupräparat.", "Yok, kas ilacı da yok.", "None, no bodybuilding drugs either."), "negative", t("Keine, auch kein Aufbaupräparat.", "Yok, kas ilacı da yok.", "None, no bodybuilding drugs either."), {  })
+      t("Keine, auch kein Aufbaupräparat.", "Yok, kas ilacı da yok.", "None, no bodybuilding drugs either."), "negative", t("Keine Haarmittel oder Aufbaupräparate", "Yok, kas ilacı da yok.", "None, no bodybuilding drugs either."))
   ],
   meds: [],
   exam: [
@@ -55,7 +64,9 @@ export default visit({
       a("a02", "incomplete", t("Einfache bakterielle Follikulitis", "Basit bakteriyel folikülit", "Simple bacterial folliculitis"),
         explain(t("Erklärt den chronischen Narbenwall schlecht.", "Kronik skarı açıklamaz.", "Poor explanation for chronic scar ridge."))),
       a("a03", "incomplete", t("Dissezierende Kopfhautentzündung", "Disekan selülit", "Dissecting cellulitis"),
-        explain(t("Tiefe kommunizierende Knoten fehlen.", "Derin bağlantılı nodüller yok.", "No communicating deep nodules.")))
+        explain(t("Tiefe kommunizierende Knoten fehlen.", "Derin bağlantılı nodüller yok.", "No communicating deep nodules."))),
+      a("a04", "conditional", t("Folliculitis decalvans", "Folikülitis dekalvans", "Folliculitis decalvans"),
+        explain(t("Büschelhaare passen auch hierzu. Die nuchale Papelreihe mit Reibung spricht eher für Keloidalis.", "Demet kıllar buna da uyar. Sürtünme hattındaki ense papülleri keloidalisi destekler.", "Tufting overlaps, but nuchal papules along friction sites favour keloidalis.")))
     ]),
     d("d02", "management", 1, [1, 1], t("Aktiver Saum?", "Aktif kenar?", "Active edge?"), [
       a("a01", "supported", t("Reibung stoppen, lokal antientzündlich", "Sürtünmeyi azalt, lokal tedavi", "Stop friction, topical anti-inflammatory"),
@@ -79,18 +90,18 @@ export default visit({
     ]),
     d("d05", "followup", 2, [1, 1], t("Wie reagieren Sie auf diesen Verlauf?", "Bu seyirde ne yaparsınız?", "How would you act on this course?"), [
       a("a01", "supported", t("Reizschutz beibehalten", "Korumayı sürdür", "Maintain protection"),
-        explain(t("Stabile Narbe ist kein Entzündungsversagen.", "Sabit skar tedavi başarısızlığı değildir.", "Stable scarring does not mean persistent inflammation.")), { adjust: [adj({"not": {"not": {"any": [{"picked": ["d02.a03"]}, {"not": {"asked": ["q02"]}}]}}}, "incomplete", explain(t("Stabile Narbe ist kein Entzündungsversagen.", "Sabit skar tedavi başarısızlığı değildir.", "Stable scarring does not mean persistent inflammation.")))] }),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "incomplete", nextCare[1])] }),
       a("a02", "incomplete", t("Schnitttechnik korrigieren", "Kesimi düzelt", "Change clipping technique"),
-        explain(t("Wiederkehrender Zug und Schnitt provozieren.", "Tekrarlayan çekiş ve kesim tetikler.", "Recurrent trauma provokes lesions.")), { adjust: [adj({"all": [{"not": {"asked": ["q02"]}}, {"not": {"picked": ["d02.a03"]}}]}, "supported", explain(t("Wiederkehrender Zug und Schnitt provozieren.", "Tekrarlayan çekiş ve kesim tetikler.", "Recurrent trauma provokes lesions.")))] }),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "supported", nextCare[1])] }),
       a("a03", "incomplete", t("Heute entlasten und kultivieren", "Bugün boşalt ve kültür al", "Drain and culture today"),
-        explain(t("Abszess vor weiterer Entzündungshemmung versorgen.", "Antiinflamatuvar öncesi apseyi tedavi edin.", "Address abscess before anti-inflammatory therapy.")), { adjust: [adj({"picked": ["d02.a03"]}, "supported", explain(t("Abszess vor weiterer Entzündungshemmung versorgen.", "Antiinflamatuvar öncesi apseyi tedavi edin.", "Address abscess before anti-inflammatory therapy.")))] })
+        nextCare[0], { adjust: [adj(complication, "supported", nextCare[2]), adj(omission, "incomplete", nextCare[1])] })
     ])
   ],
   followup: { delayDays: 35, when: t("Kontrolle nach 35 Tagen", "35 gün sonra kontrol", "Review after 35 days"), scenes: [
-    scene("s01", {"picked": ["d02.a03"]}, t("Injektion bei Eiter erwogen, jetzt Schmerzen.", "İrinde enjeksiyon düşünülmüş, şimdi ağrı var.", "Injection considered despite pus, now painful."), [
+    scene("s01", complication, t("Injektion bei Eiter erwogen, jetzt Schmerzen.", "İrinde enjeksiyon düşünülmüş, şimdi ağrı var.", "Injection considered despite pus, now painful."), [
       ["neutral", t("Warmer fluktuierender Knoten.", "Sıcak fluktuan nodül.", "Warm fluctuant nodule.")]
     ]),
-    scene("s02", {"not": {"asked": ["q02"]}}, t("Weiter Nullschnitt.", "Hâlâ sıfır kesim.", "Still shaving close."), [
+    scene("s02", omission, t("Weiter Nullschnitt.", "Hâlâ sıfır kesim.", "Still shaving close."), [
       ["neutral", t("16 Papeln am Schnittrand.", "Kesim hattında 16 papül.", "16 papules at clip line.")]
     ]),
     scene("s03", null, t("Maschinenschnitt mit Aufsatz.", "Taraklı makine kullanıyor.", "Guard now used."), [
@@ -106,14 +117,15 @@ export default visit({
     exam: explain(t("Nuchale Papeln gehen in vernarbendes Band über.", "Ense papülleri skar bandına birleşiyor.", "Nuchal papules merge into a scar band.")),
     medication: explain(t("Nur infektfrei hier Mometasonfuroat 1 mg/g Salbe dünn täglich 10 Tage auf aktive Nackenpapeln. Individueller Versuch, spezifische Zulassung offen.", "Enfeksiyon yoksa aktif ense papüllerine mometazon furoat 1 mg/g pomad günde bir ince 10 gün. Bireysel deneme, özgül ruhsat belirsiz.", "Only if uninfected, trial mometasone furoate 1 mg/g ointment thinly daily for 10 days on active nape papules. Specific indication unverified.")),
     differentials: [
-    ddx(t("Einfache bakterielle Follikulitis", "Basit bakteriyel folikülit", "Simple bacterial folliculitis"), explain(t("Erklärt den chronischen Narbenwall schlecht.", "Kronik skarı açıklamaz.", "Poor explanation for chronic scar ridge."))),
-    ddx(t("Dissezierende Kopfhautentzündung", "Disekan selülit", "Dissecting cellulitis"), explain(t("Tiefe kommunizierende Knoten fehlen.", "Derin bağlantılı nodüller yok.", "No communicating deep nodules.")))
-  ],
+      ddx(t("Einfache bakterielle Follikulitis", "Basit bakteriyel folikülit", "Simple bacterial folliculitis"), explain(t("Erklärt den chronischen Narbenwall schlecht.", "Kronik skarı açıklamaz.", "Poor explanation for chronic scar ridge."))),
+      ddx(t("Dissezierende Kopfhautentzündung", "Disekan selülit", "Dissecting cellulitis"), explain(t("Tiefe kommunizierende Knoten fehlen.", "Derin bağlantılı nodüller yok.", "No communicating deep nodules."))),
+      ddx(t("Folliculitis decalvans", "Folikülitis dekalvans", "Folliculitis decalvans"), explain(t("Büschelhaare passen auch hierzu. Die nuchale Papelreihe mit Reibung spricht eher für Keloidalis.", "Demet kıllar buna da uyar. Sürtünme hattındaki ense papülleri keloidalisi destekler.", "Tufting overlaps, but nuchal papules along friction sites favour keloidalis.")))
+    ],
     safety: [explain(t("Keine Okklusion oder Anwendung bei Atrophie.", "Oklüzyon yok, atrofide kullanmayın.", "Avoid occlusion and atrophic skin."))],
     detail: [explain(t("Aktive Papeln sind besser beeinflussbar als Fibrose.", "Aktif papül fibrozdan iyi yanıt verir.", "Active papules more amenable than fibrosis."))],
     followup: explain(t("Nach 5 Wochen Aktivität und Atrophie prüfen.", "5 haftada aktivite ve atrofiye bakın.", "Review activity and atrophy at 5 weeks.")),
-    changes: explain(t("Abszess vor weiterer Entzündungshemmung versorgen.", "Antiinflamatuvar öncesi apseyi tedavi edin.", "Address abscess before anti-inflammatory therapy.")),
-    reconsider: explain(t("Wiederkehrender Zug und Schnitt provozieren.", "Tekrarlayan çekiş ve kesim tetikler.", "Recurrent trauma provokes lesions."))
+    changes: nextCare[2],
+    reconsider: nextCare[1]
   },
   gaps: [t("Lokale Therapie und Eingriffsschwelle prüfen.", "Lokal tedavi ve girişim eşiğini doğrulayın.", "Review topical choice and procedural threshold.")]
 })

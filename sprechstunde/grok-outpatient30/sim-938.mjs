@@ -1,8 +1,17 @@
-import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
+import { a, adj, d, ddx, e, i, q, scene, st, t, visit } from './format.mjs'
 
-const sources = "nail: Features, diagnosis, management | onych: sampling, terbinafine, nail psoriasis differential, treatment failure | psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening"
+const sources = "nail: Features, diagnosis, management | onych: p. 7, sampling and susceptibility | psl: pp. 22–23, 174–176"
 const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
 const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
+
+// First matching condition governs both the return scene and its decision.
+const complication = { picked: ['d02.a03'] }
+const omission = {"not": {"tested": ["i01"]}}
+const nextCare = [
+    explain(t("Distale Besserung bei weiterer Matrixaktivität.", "Matriks aktifken uç düzeliyor.", "Distal improvement despite matrix activity.")),
+    explain(t("Koexistenz vor Lokalsteroid prüfen.", "Steroid öncesi birlikteliği araştırın.", "Check coinfection before steroids.")),
+    explain(t("Tumor vor destruktiver Therapie ausschließen.", "Yıkıcı işlem öncesi tümörü dışlayın.", "Exclude tumour before destructive treatment."))
+  ]
 
 export default visit({
   id: "sim-938", skill: "differential", level: "resident",
@@ -10,25 +19,25 @@ export default visit({
   opening: t("An jedem Band bleibe ich hängen. Kann man den Nagel einfach ziehen?", "Her kurdeleye takılıyor. Tırnağı çeksek olmaz mı?", "It catches every ribbon. Could you pull it out?"),
   history: [
     q("q01", "onset", "key", t("Welcher zuerst?", "Önce hangisi?", "Which first?"),
-      t("Nur rechter Zeigefinger seit 7 Monaten.", "7 aydır sadece sağ işaret.", "Only right index for 7 months."), "positive", t("Nur rechter Zeigefinger seit 7 Monaten.", "7 aydır sadece sağ işaret.", "Only right index for 7 months."), { why: explain(t("Einzelnagel verlangt Tumorausschluss bei Progress.", "Tek tırnak ilerlerse tümörü dışlayın.", "Progress in one nail warrants tumour exclusion.")) }),
+      t("Nur rechter Zeigefinger seit 7 Monaten.", "7 aydır sadece sağ işaret.", "Only right index for 7 months."), "positive", t("Rechter Zeigefinger isoliert seit 7 Monaten", "7 aydır sadece sağ işaret.", "Only right index for 7 months."), { why: explain(t("Einzelnagel verlangt Tumorausschluss bei Progress.", "Tek tırnak ilerlerse tümörü dışlayın.", "Progress in one nail warrants tumour exclusion.")) }),
     q("q02", "occupation", "useful", t("Feuchtigkeit?", "Nem?", "Moisture?"),
-      t("Ständig nasse Blumenstiele.", "Sürekli ıslak çiçek sapları.", "Wet stems all day."), "positive", t("Ständig nasse Blumenstiele.", "Sürekli ıslak çiçek sapları.", "Wet stems all day."), {  }),
+      t("Ständig nasse Blumenstiele.", "Sürekli ıslak çiçek sapları.", "Wet stems all day."), "positive", t("Regelmäßige Feuchtarbeit", "Sürekli ıslak çiçek sapları.", "Wet stems all day.")),
     q("q03", "environment", "key", t("Wie reinigen Sie darunter?", "Altını nasıl temizliyorsunuz?", "Cleaning underneath?"),
-      t("Täglich mit einer Metallspitze.", "Her gün metal uçla.", "Metal pick every day."), "positive", t("Täglich mit einer Metallspitze.", "Her gün metal uçla.", "Metal pick every day."), { after: { asked: ["q02"] }, why: explain(t("Unterfahren vergrößert die Ablösung.", "Altını kazımak ayrılmayı artırır.", "Probing worsens separation.")) }),
+      t("Täglich mit einer Metallspitze.", "Her gün metal uçla.", "Metal pick every day."), "positive", t("Tägliche subunguale Manipulation mit Metall", "Her gün metal uçla.", "Metal pick every day."), { after: { asked: ["q02"] }, why: explain(t("Unterfahren vergrößert die Ablösung.", "Altını kazımak ayrılmayı artırır.", "Probing worsens separation.")) }),
     q("q04", "symptoms", "useful", t("Schmerzen oder Blut?", "Ağrı veya kanama?", "Pain or bleeding?"),
-      t("Nie, nur das Hängenbleiben.", "Hiç yok, sadece takılıyor.", "Never, just snagging."), "negative", t("Nie, nur das Hängenbleiben.", "Hiç yok, sadece takılıyor.", "Never, just snagging."), {  }),
+      t("Nie, nur das Hängenbleiben.", "Hiç yok, sadece takılıyor.", "Never, just snagging."), "negative", t("Hängenbleiben ohne Blutung oder Schmerz", "Hiç yok, sadece takılıyor.", "Never, just snagging.")),
     q("q05", "family", "useful", t("Hautveränderungen bei Angehörigen?", "Ailede deri sorunu?", "Family skin changes?"),
-      t("Bruder mit schuppigen Knien.", "Kardeşimin dizleri kepekli.", "Brother has scaly knees."), "positive", t("Bruder mit schuppigen Knien.", "Kardeşimin dizleri kepekli.", "Brother has scaly knees."), {  }),
+      t("Bruder mit schuppigen Knien.", "Kardeşimin dizleri kepekli.", "Brother has scaly knees."), "positive", t("Bruder mit Schuppung an Knien", "Kardeşimin dizleri kepekli.", "Brother has scaly knees.")),
     q("q06", "complaint", "useful", t("Eigene Schuppenherde?", "Sizde kepekli alan?", "Own scaly patches?"),
-      t("Auch am Kopf nichts.", "Başımda bile yok.", "None even on scalp."), "negative", t("Auch am Kopf nichts.", "Başımda bile yok.", "None even on scalp."), {  }),
+      t("Auch am Kopf nichts.", "Başımda bile yok.", "None even on scalp."), "negative", t("Keine weiteren Herde anamnestisch", "Başımda bile yok.", "None even on scalp.")),
     q("q07", "comorbid", "useful", t("Gelenkprobleme?", "Eklem sorunu?", "Joint trouble?"),
-      t("Keine Steife oder Schwellung.", "Tutukluk ve şişme yok.", "No stiffness or swelling."), "negative", t("Keine Steife oder Schwellung.", "Tutukluk ve şişme yok.", "No stiffness or swelling."), {  }),
+      t("Keine Steife oder Schwellung.", "Tutukluk ve şişme yok.", "No stiffness or swelling."), "negative", t("Keine Gelenksteife oder Schwellung", "Tutukluk ve şişme yok.", "No stiffness or swelling.")),
     q("q08", "previous", "useful", t("Behandlung?", "Tedavi?", "Treatment?"),
-      t("Nagelöl jeden Abend 6 Wochen, wirkungslos abgesetzt.", "6 hafta her akşam tırnak yağı, faydasız diye bıraktım.", "Nail oil nightly for 6 weeks, stopped for no benefit."), "positive", t("Nagelöl jeden Abend 6 Wochen, wirkungslos abgesetzt.", "6 hafta her akşam tırnak yağı, faydasız diye bıraktım.", "Nail oil nightly for 6 weeks, stopped for no benefit."), {  }),
+      t("Nagelöl jeden Abend 6 Wochen, wirkungslos abgesetzt.", "6 hafta her akşam tırnak yağı, faydasız diye bıraktım.", "Nail oil nightly for 6 weeks, stopped for no benefit."), "positive", t("Nagelöl abends 6 Wochen erfolglos, abgesetzt", "6 hafta her akşam tırnak yağı, faydasız diye bıraktım.", "Nail oil nightly for 6 weeks, stopped for no benefit.")),
     q("q09", "medication", "useful", t("Tabletten oder Lack?", "Hap veya oje?", "Tablets or lacquer?"),
-      t("Beides nie benutzt.", "İkisini de kullanmadım.", "Never used either."), "negative", t("Beides nie benutzt.", "İkisini de kullanmadım.", "Never used either."), {  }),
+      t("Beides nie benutzt.", "İkisini de kullanmadım.", "Never used either."), "negative", t("Keine Tabletten oder Lacke", "İkisini de kullanmadım.", "Never used either.")),
     q("q10", "expectations", "useful", t("Ziel?", "Hedef?", "Goal?"),
-      t("Wieder binden ohne Pflaster.", "Bantsız buket yapmak.", "Tie bouquets without tape."), "positive", t("Wieder binden ohne Pflaster.", "Bantsız buket yapmak.", "Tie bouquets without tape."), {  })
+      t("Wieder binden ohne Pflaster.", "Bantsız buket yapmak.", "Tie bouquets without tape."), "positive", t("Ziel freie Arbeit ohne Pflaster", "Bantsız buket yapmak.", "Tie bouquets without tape."))
   ],
   meds: [],
   exam: [
@@ -55,7 +64,9 @@ export default visit({
       a("a02", "conditional", t("Distale Onychomykose", "Distal onikomikoz", "Distal onychomycosis"),
         explain(t("Ablösung passt, tiefe Grübchen weniger.", "Ayrılma uyar, derin çukurlar daha az.", "Separation fits better than deep pits."))),
       a("a03", "conditional", t("Traumatische Nagelablösung", "Travmatik tırnak ayrılması", "Traumatic nail separation"),
-        explain(t("Metallspitze verstärkt, erklärt Ölfleck schlecht.", "Metal uç artırır, yağ lekesini açıklamaz.", "Pick aggravates but poorly explains oil spot.")))
+        explain(t("Metallspitze verstärkt, erklärt Ölfleck schlecht.", "Metal uç artırır, yağ lekesini açıklamaz.", "Pick aggravates but poorly explains oil spot."))),
+      a("a04", "conditional", t("Subungualer Tumor", "Tırnak altı tümörü", "Subungual tumour"),
+        explain(t("Beim solitären Nagel besonders auf fokale Blutung und Destruktion achten.", "Tek tırnakta odaksal kanama ve yıkıma dikkat edin.", "With a single nail watch for focal bleeding or destruction.")))
     ]),
     d("d02", "management", 1, [1, 1], t("Zunächst?", "İlk adım?", "First approach?"), [
       a("a01", "supported", t("Schützen und mykologisch prüfen", "Koru ve mikoloji iste", "Protect and sample"),
@@ -79,18 +90,18 @@ export default visit({
     ]),
     d("d05", "followup", 2, [1, 1], t("Wie reagieren Sie auf diesen Verlauf?", "Bu seyirde ne yaparsınız?", "How would you act on this course?"), [
       a("a01", "supported", t("Schutz und Fotokontrolle", "Koruma ve fotoğraf", "Protect and photograph"),
-        explain(t("Distale Besserung bei weiterer Matrixaktivität.", "Matriks aktifken uç düzeliyor.", "Distal improvement despite matrix activity.")), { adjust: [adj({"not": {"not": {"any": [{"picked": ["d02.a03"]}, {"not": {"tested": ["i01"]}}]}}}, "incomplete", explain(t("Distale Besserung bei weiterer Matrixaktivität.", "Matriks aktifken uç düzeliyor.", "Distal improvement despite matrix activity.")))] }),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "incomplete", nextCare[1])] }),
       a("a02", "incomplete", t("Direktpräparat und Kultur", "Direkt bakı ve kültür", "Microscopy and culture"),
-        explain(t("Koexistenz vor Lokalsteroid prüfen.", "Steroid öncesi birlikteliği araştırın.", "Check coinfection before steroids.")), { adjust: [adj({"all": [{"not": {"tested": ["i01"]}}, {"not": {"picked": ["d02.a03"]}}]}, "supported", explain(t("Koexistenz vor Lokalsteroid prüfen.", "Steroid öncesi birlikteliği araştırın.", "Check coinfection before steroids.")))] }),
+        nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "supported", nextCare[1])] }),
       a("a03", "incomplete", t("Dringliche gezielte Biopsie", "Acil hedefli biyopsi", "Prompt targeted biopsy"),
-        explain(t("Tumor vor destruktiver Therapie ausschließen.", "Yıkıcı işlem öncesi tümörü dışlayın.", "Exclude tumour before destructive treatment.")), { adjust: [adj({"picked": ["d02.a03"]}, "supported", explain(t("Tumor vor destruktiver Therapie ausschließen.", "Yıkıcı işlem öncesi tümörü dışlayın.", "Exclude tumour before destructive treatment.")))] })
+        nextCare[0], { adjust: [adj(complication, "supported", nextCare[2]), adj(omission, "incomplete", nextCare[1])] })
     ])
   ],
   followup: { delayDays: 84, when: t("Kontrolle nach 84 Tagen", "84 gün sonra kontrol", "Review after 84 days"), scenes: [
-    scene("s01", {"picked": ["d02.a03"]}, t("Eingriff zurückgestellt, jetzt Blutung.", "İşlem ertelendi, şimdi kanama.", "Ablation deferred, now bleeding."), [
+    scene("s01", complication, t("Eingriff zurückgestellt, jetzt Blutung.", "İşlem ertelendi, şimdi kanama.", "Ablation deferred, now bleeding."), [
       ["neutral", t("3 mm subungualer Knoten.", "3 mm tırnak altı nodülü.", "3 mm subungual nodule.")]
     ]),
-    scene("s02", {"not": {"tested": ["i01"]}}, t("Keine Späne gewonnen.", "Örnek alınmamış.", "No shavings taken."), [
+    scene("s02", omission, t("Keine Späne gewonnen.", "Örnek alınmamış.", "No shavings taken."), [
       ["neutral", t("Neue gelbe subunguale Krümel.", "Yeni sarı tırnak altı kırıntılar.", "New yellow subungual debris.")]
     ]),
     scene("s03", null, t("Kein Metallstift mehr.", "Metal ucu bırakmış.", "No more picking."), [
@@ -106,14 +117,15 @@ export default visit({
     exam: explain(t("Grübchen betreffen Matrix, Ölfleck und Onycholyse das Bett.", "Çukurlar matriksi, yağ lekesi ve onikoliz yatağı gösterir.", "Pits implicate matrix, oil spot and separation the bed.")),
     medication: explain(t("Bei geringer Ausdehnung zunächst mechanischer Schutz. Bei Persistenz nach Abklärung starkes Lokalsteroid am proximalen Nagelfalz für Matrixbefall diskutieren.", "Sınırlı tutulumda önce mekanik koruma. Sürerse inceleme sonrası matriks için proksimal kıvrıma güçlü topikal steroid tartışın.", "Limited disease warrants protection first. If persistent after workup discuss potent topical steroid to proximal fold for matrix disease.")),
     differentials: [
-    ddx(t("Distale Onychomykose", "Distal onikomikoz", "Distal onychomycosis"), explain(t("Ablösung passt, tiefe Grübchen weniger.", "Ayrılma uyar, derin çukurlar daha az.", "Separation fits better than deep pits."))),
-    ddx(t("Traumatische Nagelablösung", "Travmatik tırnak ayrılması", "Traumatic nail separation"), explain(t("Metallspitze verstärkt, erklärt Ölfleck schlecht.", "Metal uç artırır, yağ lekesini açıklamaz.", "Pick aggravates but poorly explains oil spot.")))
-  ],
+      ddx(t("Distale Onychomykose", "Distal onikomikoz", "Distal onychomycosis"), explain(t("Ablösung passt, tiefe Grübchen weniger.", "Ayrılma uyar, derin çukurlar daha az.", "Separation fits better than deep pits."))),
+      ddx(t("Traumatische Nagelablösung", "Travmatik tırnak ayrılması", "Traumatic nail separation"), explain(t("Metallspitze verstärkt, erklärt Ölfleck schlecht.", "Metal uç artırır, yağ lekesini açıklamaz.", "Pick aggravates but poorly explains oil spot."))),
+      ddx(t("Subungualer Tumor", "Tırnak altı tümörü", "Subungual tumour"), explain(t("Beim solitären Nagel besonders auf fokale Blutung und Destruktion achten.", "Tek tırnakta odaksal kanama ve yıkıma dikkat edin.", "With a single nail watch for focal bleeding or destruction.")))
+    ],
     safety: [explain(t("Nagelfalzhäute intakt lassen, Gelenke mitbeobachten.", "Kütikülü koruyun, eklemleri izleyin.", "Preserve cuticles and monitor joints."))],
     detail: [explain(t("Bei einem Nagel vor immunsuppressiver Therapie abklären.", "Tek tırnakta immünosupresyon öncesi araştırın.", "Investigate single nail disease before immunosuppression."))],
     followup: explain(t("Progrediente Einzeldystrophie zeitnah im Nagelzentrum abklären.", "İlerleyen tek tırnak distrofisini hızla merkeze gönderin.", "Prompt nail unit evaluation of progressive single nail disease.")),
-    changes: explain(t("Tumor vor destruktiver Therapie ausschließen.", "Yıkıcı işlem öncesi tümörü dışlayın.", "Exclude tumour before destructive treatment.")),
-    reconsider: explain(t("Koexistenz vor Lokalsteroid prüfen.", "Steroid öncesi birlikteliği araştırın.", "Check coinfection before steroids."))
+    changes: nextCare[2],
+    reconsider: nextCare[1]
   },
   gaps: [t("Off-label-Schema und Biopsieort festlegen.", "Endikasyon dışı şema ve biyopsi yerini belirleyin.", "Review off-label schedule and biopsy site.")]
 })
