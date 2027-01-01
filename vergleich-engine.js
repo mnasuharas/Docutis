@@ -105,7 +105,20 @@
     return state;
   }
 
-  const api = { DAYS, judge, shuffle, interleave, choose, start, mixed, single, update, finish, summary, clean };
+  // Exhaust unseen pairs first. Never repeat a photo within a short round.
+  function quickDeck(pool, seen, random = Math.random) {
+    const used = new Set(), deck = [];
+    for (const key of shuffle(pool, random)) {
+      const ids = key.split("-");
+      if (seen.has(key) || ids.some(id => used.has(id))) continue;
+      deck.push(key);
+      ids.forEach(id => used.add(id));
+      if (deck.length === 10) break;
+    }
+    return deck;
+  }
+
+  const api = { quickDeck, DAYS, judge, shuffle, interleave, choose, start, mixed, single, update, finish, summary, clean };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.DOCUTIS_VERGLEICH_ENGINE = api;
 })(typeof window !== "undefined" ? window : globalThis);
