@@ -4,6 +4,10 @@ Published preview baseline: PR #165. Run the coverage and rendered-language chec
 
 Status: partial translation preview; educational drafts requiring clinician review. Publication is performed after passing local and GitHub checks; consult GitHub deployment status. English fallback is intentional for untranslated sections. Publication authorized by the user on 2026-12-03. See the current pull request and deployment status for publication confirmation.
 
+## Pattern and context source figure checkpoint (2027-01-01)
+
+- Localized nine stored figure-description suffixes in the source links after revealing a case and in the final lesson comparison. The current four lesson models contain ten rows; three lessons (eight rows with seven translated descriptions and one unchanged ISIC identifier) are playable under the existing quarantine. The two rows of the held lesson remain unavailable. Citation titles, panel designations, source links, original records, EN/TR display and quarantine remain unchanged.
+
 ## Pink lesion practice source figure checkpoint (2026-12-31)
 
 - Localized eight distinct figure-description strings in the Pink Lesion Practice post-reveal source line (nine stored case records; only seven currently playable under the image quarantine). Citation author, journal, year, panel designation, source URL and all original source/media data remain unchanged. English and Turkish display, reveal gating and quarantine are unchanged. This checkpoint covers only the displayed figure-description suffix.
