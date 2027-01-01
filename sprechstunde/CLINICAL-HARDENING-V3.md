@@ -55,10 +55,12 @@ Expired without a replacement found on 2027-01-01: 013-002, 013-023, 013-038, 01
 - A grade is a judgement. The change of 186 grades needs a second clinical look, first of all the 131 raised to unsafe.
 - Doses in rare and inpatient situations are orientation and are decided by the treating centre.
 
-## For a physician to decide
+## Chosen by the product owner on 2027-01-01, not a formal approval
 
-1. **705**, pemphigoid at 81 with HbA1c 8.1 %: clobetasol by a care service plus doxycycline 200 mg off label is now `supported`. Clobetasol alone, prednisolone 0.5 mg/kg and doxycycline alone are `alternative`. The guideline also supports prednisolone as the usual systemic drug.
-2. **870** d01.a03, resuming aspirin alone and leaving out clopidogrel after a recent stent, was raised to unsafe. It was not part of the earlier owner decision.
-3. **914** d05.a02, watching a bleeding, hardened papule, was raised to unsafe. It was not part of the earlier owner decision.
+1. **705**, pemphigoid at 81 with HbA1c 8.1 %: clobetasol by a care service plus doxycycline 200 mg off label stays `supported`. Clobetasol alone, prednisolone 0.5 mg/kg and doxycycline alone stay `alternative`. The guideline also supports prednisolone as the usual systemic drug.
+2. **870** d01.a03, resuming aspirin alone and leaving out clopidogrel until after the operation, seven weeks after a stent, stays `unsafe`.
+3. **914** d05.a02, only watching a bleeding, hardened papule, stays `unsafe`.
+
+All three visits keep "clinician review required".
 
 The earlier owner decisions on 718, 802, 822, 864, 870, 886, 914 and 944 were otherwise left as they are.

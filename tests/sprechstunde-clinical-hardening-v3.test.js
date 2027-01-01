@@ -128,6 +128,11 @@ test('one source key never means two documents within a visit, and every place b
   }
 })
 
+test('owner decisions of 2027-01-01 on the first treatment in sim-705 are kept', async () => {
+  const d = await find('705')
+  assert.deepEqual(['a01', 'a02', 'a03', 'a06'].map(id => option(d, 'd03.' + id).grade), ['alternative', 'alternative', 'alternative', 'supported'])
+})
+
 test('owner decisions of 2026-12 on sim-718, 802, 864, 870, 886 and 944 are kept', async () => {
   const grades = async n => (await find(n)).steps.flatMap(s => s.options.map(o => o.grade))
   for (const n of ['718', '802', '864', '870', '886', '944']) assert.ok((await grades(n)).includes('supported'), n)
