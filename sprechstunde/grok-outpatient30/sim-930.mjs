@@ -1,161 +1,121 @@
 import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
 
-// Moderate to severe atopic dermatitis with inadequate control
+const sources = "ad: step care, proactive therapy, systemic treatment checklist | dup: 4.1–4.5, AD adults | mo: 4.1–4.4"
+const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
+const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
+
 export default visit({
-  id: "sim-930", skill: "followup", level: "advanced",
-  patient: { who: t("Patientin, 36 Jahre, Lehrerin", "Kadın hasta, 36 yaşında, öğretmen", "Woman, 36, teacher"), visit: t("Unzureichende Kontrolle trotz Lokaltherapie", "Lokal tedaviye rağmen yetersiz kontrol", "Inadequate control despite topical therapy") },
-  opening: t("Ich creme täglich und habe die Kortisoncreme richtig benutzt. Trotzdem schlafe ich wegen Juckreiz kaum. So geht es seit Monaten.", "Her gün krem sürüyorum ve kortizon kremini doğru kullandım. Yine de kaşıntıdan neredeyse uyuyamıyorum. Aylardır böyle.", "I moisturise daily and used the steroid cream correctly. Still I hardly sleep because of itch. It has been like this for months."),
+  id: "sim-930", skill: "followup", level: "resident",
+  patient: { who: t("Lehrerin, 36", "Öğretmen, kadın, 36", "Female teacher, 36"), visit: t("Nächtliche Kratzattacken", "Gece kaşıma nöbetleri", "Night scratching") },
+  opening: t("Ich schlafe im Lehrerzimmer ein. Gibt es etwas, das länger hilft?", "Öğretmenler odasında uyuyakalıyorum. Daha kalıcı bir çare var mı?", "I fall asleep in the staff room. Can anything help for longer?"),
   history: [
-    q("q01", "complaint", "useful", t("Was stört Sie heute am meisten?", "Bugün sizi en çok ne rahatsız ediyor?", "What bothers you most today?"),
-      t("Ich creme täglich und habe die Kortisoncreme richtig benutzt. Trotzdem schlafe ich wegen Juckreiz kaum. So geht es seit Monaten.", "Her gün krem sürüyorum ve kortizon kremini doğru kullandım. Yine de kaşıntıdan neredeyse uyuyamıyorum. Aylardır böyle.", "I moisturise daily and used the steroid cream correctly. Still I hardly sleep because of itch. It has been like this for months."),
-      "positive", t("Aktuelle Hauptbeschwerde", "Güncel ana yakınma", "Current main complaint")),
-    q("q02", "onset", "useful", t("Seit wann besteht das, und wie hat es sich entwickelt?", "Bu ne zamandır var, nasıl gelişti?", "How long has this been present, and how has it developed?"),
-      t("Seit mehreren Wochen bis Monaten, nicht nur seit gestern.", "Birkaç hafta ile ay arası, yalnızca dünden beri değil.", "For several weeks to months, not only since yesterday."),
-      "positive", t("Längerer Verlauf", "Uzun seyir", "Longer course")),
-    q("q03", "medication", "key", t("Welche Mittel haben Sie benutzt, und haben Sie die Packung dabei?", "Hangi ürünleri kullandınız, kutu yanınızda mı?", "Which products have you used, and do you have the pack?"),
-      t("Eine Creme, den Namen weiß ich nicht sicher. Die Packung habe ich dabei.", "Bir krem, adından emin değilim. Kutu yanımda.", "A cream, I am not sure of the name. I have the pack with me."),
-      "neutral", t("Packung liegt vor", "Kutu mevcut", "Pack is available"), { med: "m01", why: st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q04", "application", "key", t("Wie oft und wie haben Sie die Creme wirklich benutzt?", "Kremi gerçekte ne sıklıkla ve nasıl kullandınız?", "How often and how did you actually use the cream?"),
-      t("Fast täglich, aber oft nur dünn und unregelmäßig.", "Neredeyse her gün ama çoğu zaman ince ve düzensiz.", "Almost daily, but often only thinly and irregularly."),
-      "positive", t("Anwendung nicht durchgehend gesichert", "Uygulama kesintisiz doğrulanmadı", "Use not fully confirmed"), { after: { asked: ["q03"] }, why: st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q05", "previous", "useful", t("Was wurde früher schon versucht?", "Daha önce ne denendi?", "What has been tried before?"),
-      t("Hausmittel und eine Creme vom Hausarzt.", "Ev yöntemleri ve aile hekiminden bir krem.", "Home remedies and a cream from the GP."),
-      "positive", t("Vorbehandlung ohne klaren Wirkstoff", "Etkeni net olmayan ön tedavi", "Pretreatment without a clear ingredient")),
-    q("q06", "adverse", "useful", t("Hat die bisherige Behandlung Beschwerden gemacht?", "Önceki tedavi yakınma yaptı mı?", "Did previous treatment cause complaints?"),
-      t("Manchmal Brennen oder Spannen.", "Bazen yanma veya gerginlik.", "Sometimes burning or tightness."),
-      "positive", t("Gelegentliches Brennen", "Ara sıra yanma", "Occasional burning")),
-    q("q07", "comorbid", "useful", t("Haben Sie andere Erkrankungen oder nehmen Sie Medikamente?", "Başka hastalığınız var mı, ilaç alıyor musunuz?", "Do you have other conditions or take medicines?"),
-      t("Nichts Regelmäßiges.", "Düzenli bir şey yok.", "Nothing regular."),
-      "negative", t("Keine Dauermedikation angegeben", "Sürekli ilaç bildirilmiyor", "No regular medicine reported")),
-    q("q08", "allergy", "useful", t("Gab es Unverträglichkeiten gegen Medikamente?", "İlaçlara intolerans oldu mu?", "Have there been intolerances to medicines?"),
-      t("Nicht dass ich wüsste.", "Bildiğim kadarıyla yok.", "Not that I know of."),
-      "negative", t("Keine bekannte Unverträglichkeit", "Bilinen intolerans yok", "No known intolerance")),
-    q("q09", "occupation", "useful", t("Was machen Sie beruflich, und spielt das eine Rolle?", "Mesleğiniz nedir, bunun rolü var mı?", "What is your job, and does it play a role?"),
-      t("Patientin, 36 Jahre, Lehrerin", "Kadın hasta, 36 yaşında, öğretmen", "Woman, 36, teacher"),
-      "positive", t("Beruf angegeben", "Meslek bildirildi", "Occupation stated")),
-    q("q10", "psychosocial", "useful", t("Wie sehr belastet Sie das im Alltag?", "Bu günlük hayatta sizi ne kadar yüklüyor?", "How much does this burden you in daily life?"),
-      t("Es stört bei der Arbeit und im Umgang mit anderen.", "İşte ve insanlarla ilişkide rahatsız ediyor.", "It bothers me at work and with other people."),
-      "positive", t("Alltagsbelastung angegeben", "Günlük yük bildirildi", "Daily burden reported")),
-    q("q11", "expectations", "useful", t("Was erwarten Sie von der heutigen Vorstellung?", "Bugünkü başvurudan ne bekliyorsunuz?", "What do you expect from today’s visit?"),
-      t("Eine klare Einschätzung und einen Plan, der im Alltag klappt.", "Net bir değerlendirme ve günlük hayatta işleyen bir plan.", "A clear assessment and a plan that works in daily life."),
-      "positive", t("Wunsch nach klarem Plan", "Net plan isteği", "Wish for a clear plan")),
-    q("q12", "family", "background", t("Gibt es ähnliche Beschwerden in der Familie?", "Ailede benzer yakınmalar var mı?", "Are there similar complaints in the family?"),
-      t("Nicht bekannt.", "Bilinen yok.", "None known."),
-      "negative", t("Keine familiäre Angabe", "Aile öyküsü yok", "No family history given")),
+    q("q01", "onset", "useful", t("Erste Schübe?", "İlk ataklar?", "First flares?"),
+      t("Seit dem Kindergarten in den Beugen.", "Anaokulundan beri kıvrımlarda.", "Flexures since preschool."), "positive", t("Seit dem Kindergarten in den Beugen.", "Anaokulundan beri kıvrımlarda.", "Flexures since preschool."), {  }),
+    q("q02", "symptoms", "key", t("Schlafverlust?", "Uyku kaybı?", "Sleep loss?"),
+      t("5 Nächte pro Woche wach, Jucken 9/10.", "Haftada 5 gece uyanıyorum, kaşıntı 9/10.", "Awake 5 nights weekly, itch 9/10."), "positive", t("5 Nächte pro Woche wach, Jucken 9/10.", "Haftada 5 gece uyanıyorum, kaşıntı 9/10.", "Awake 5 nights weekly, itch 9/10."), { why: explain(t("Schlafverlust begründet hohen Leidensdruck.", "Uyku kaybı ağır yük göstergesidir.", "Sleep loss marks substantial burden.")) }),
+    q("q03", "medication", "useful", t("Letzter Plan?", "Son plan?", "Last plan?"),
+      t("Hier ist der Schulungsbogen mit Rezept.", "Eğitim formum ve reçetem burada.", "Here are my education sheet and prescription."), "positive", t("Hier ist der Schulungsbogen mit Rezept.", "Eğitim formum ve reçetem burada.", "Here are my education sheet and prescription."), { med: "m01" }),
+    q("q04", "application", "key", t("Wie umgesetzt?", "Nasıl uyguladınız?", "What did you do?"),
+      t("14 Tage täglich dünn auf Rumpfherde, dann wie vereinbart Pause.", "14 gün gövdedeki alanlara her gün ince, sonra planlı ara.", "Thinly daily on trunk patches for 14 days then planned break."), "positive", t("14 Tage täglich dünn auf Rumpfherde, dann wie vereinbart Pause.", "14 gün gövdedeki alanlara her gün ince, sonra planlı ara.", "Thinly daily on trunk patches for 14 days then planned break."), { after: { asked: ["q03"] }, why: explain(t("Dosis und Ort vor Eskalation prüfen.", "Basamak öncesi doz ve yeri doğrulayın.", "Verify dose and site before escalation.")) }),
+    q("q05", "adherence", "useful", t("Wirkung und Pflege?", "Yanıt ve bakım?", "Effect and care?"),
+      t("Rückfall nach 3 Tagen trotz täglicher Basispflege.", "Günlük bakıma rağmen 3 günde nüks.", "Relapse in 3 days despite daily emollients."), "positive", t("Rückfall nach 3 Tagen trotz täglicher Basispflege.", "Günlük bakıma rağmen 3 günde nüks.", "Relapse in 3 days despite daily emollients."), { after: { asked: ["q04"] } }),
+    q("q06", "previous", "useful", t("Lichttherapie?", "Fototerapi?", "Light therapy?"),
+      t("Nach 24 Sitzungen weiter Schübe.", "24 seans sonrası hâlâ atak var.", "Still flaring after 24 sessions."), "positive", t("Nach 24 Sitzungen weiter Schübe.", "24 seans sonrası hâlâ atak var.", "Still flaring after 24 sessions."), {  }),
+    q("q07", "comorbid", "useful", t("Augen und Atemwege?", "Göz ve solunum?", "Eyes and airways?"),
+      t("Heuschnupfen, trockene Augen.", "Polen alerjisi, göz kuruluğu.", "Hay fever, dry eyes."), "positive", t("Heuschnupfen, trockene Augen.", "Polen alerjisi, göz kuruluğu.", "Hay fever, dry eyes."), {  }),
+    q("q08", "symptoms", "useful", t("Fieber oder Bläschen?", "Ateş veya kabarcık?", "Fever or blisters?"),
+      t("Kein Fieber, keine Blasen.", "Ateş ve kabarcık yok.", "Neither fever nor blisters."), "negative", t("Kein Fieber, keine Blasen.", "Ateş ve kabarcık yok.", "Neither fever nor blisters."), {  }),
+    q("q09", "reproductive", "useful", t("Kinderwunsch, Schwangerschaft, Stillen?", "Çocuk planı, gebelik, emzirme?", "Planning, pregnant or nursing?"),
+      t("Alles verneint.", "Hiçbiri yok.", "None of these."), "negative", t("Alles verneint.", "Hiçbiri yok.", "None of these."), {  }),
+    q("q10", "expectations", "useful", t("Spritzen denkbar?", "İğne olur mu?", "Would injections work for you?"),
+      t("Mit Anleitung ja, Impfpass dabei.", "Öğretirseniz olur, aşı kartım yanımda.", "With training yes, I brought vaccination records."), "positive", t("Mit Anleitung ja, Impfpass dabei.", "Öğretirseniz olur, aşı kartım yanımda.", "With training yes, I brought vaccination records."), {  })
   ],
   meds: [
-    med("m01", t("Bisherige Creme", "Önceki krem", "Previous cream"), "interpretation", "", [
-      ["ingredient", t("Wirkstoff noch zu klären", "Etken madde henüz netleşmedi", "Ingredient still to be clarified")],
-      ["use", t("Unregelmäßig", "Düzensiz", "Irregular")],
-    ]),
+    med("m01", t("Mometasonfuroat", "Mometazon furoat", "Mometasone furoate"), "interpretation", "", [["ingredient", t("Mometasonfuroat", "Mometazon furoat", "Mometasone furoate")], ["form", t("1 mg/g Salbe", "1 mg/g pomad", "1 mg/g ointment")]])
   ],
   exam: [
-    e("e01", "key", t("Betroffene Region bei gutem Licht untersuchen", "Etkilenen bölgeyi iyi ışıkta incelemek", "Examine the affected region in good light"), [
-      ["distribution", "positive", t("Lichenifizierte Beugen, Exkoriationen, trockene Haut, Schlafmangel", "Likenifiye kıvrımlar, ekskoriasyon, kuru deri, uyku kaybı", "Lichenified flexures, excoriations, dry skin, sleep loss")],
-      ["secondary", "positive", t("Kratzspuren oder Schuppung je nach Bild", "Tabloya göre kaşıma izi veya skuam", "Scratch marks or scale depending on the picture")],
-      ["other", "negative", t("Keine Fieberzeichen", "Ateş bulgusu yok", "No signs of fever")],
-    ], { why: st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Morphologie und Verteilung tragen die Einordnung.", "Morfoloji ve dağılım değerlendirmeyi taşır.", "Morphology and distribution carry the reading.") }),
-    e("e02", "useful", t("Angrenzende Haut und Nägel mitbeurteilen", "Komşu deri ve tırnakları da değerlendirmek", "Also assess adjacent skin and nails"), [
-      ["nails", "neutral", t("Nägel mitbeurteilt, Befund dokumentiert", "Tırnaklar değerlendirildi, bulgu kaydedildi", "Nails assessed, finding documented")],
+    e("e01", "useful", t("Beugen und Stamm", "Kıvrımlar ve gövde", "Flexures and trunk"), [
+      ["primary", "positive", t("Symmetrische lichenifizierte rote Plaques mit Exkoriationen, BSA 24 %, EASI 23.", "Simetrik likenifiye kırmızı plaklar ve ekskoriasyon, BSA %24, EASI 23.", "Symmetric lichenified red plaques and excoriations, BSA 24%, EASI 23.")]
     ]),
-    e("e03", "useful", t("Allgemeinzustand kurz prüfen", "Genel durumu kısaca kontrol etmek", "Briefly check general condition"), [
-      ["general", "negative", t("Wirkt nicht akut krank", "Akut hasta görünmüyor", "Does not look acutely ill")],
+    e("e02", "useful", t("Krusten prüfen", "Krut ara", "Check crusts"), [
+      ["secondary", "negative", t("Keine honiggelben Krusten oder ausgestanzten Erosionen.", "Bal rengi krut veya zımba deliği erozyon yok.", "No honey crust or punched-out erosions.")]
     ]),
+    e("e03", "useful", t("Augenstatus", "Göz muayenesi", "Eye check"), [
+      ["eyes", "negative", t("Konjunktiven nicht gerötet.", "Konjonktival kızarıklık yok.", "No conjunctival redness.")]
+    ])
   ],
   tests: [
-    i("i01", "now", t("Gezielte Probe oder Messung je nach Fragestellung", "Soruya göre hedefli örnek veya ölçüm", "Targeted sample or measurement according to the question"), "neutral",
-      t("Heute geplant oder durchgeführt, Ergebnis je nach Test", "Bugün planlandı veya yapıldı, sonuç teste göre", "Planned or done today, result depending on the test"), "supported",
-      st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Die Untersuchung soll die Entscheidung tragen.", "İnceleme kararı taşımalıdır.", "The investigation should carry the decision.")),
-    i("i02", "later", t("Weiterführende Diagnostik mit späterem Ergebnis", "Sonucu sonra gelen ileri inceleme", "Further diagnostics with a later result"), "unknown",
-      t("Ergebnis steht aus", "Sonuç bekleniyor", "Result pending"), "conditional",
-      st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Sinnvoll, wenn der erste Schritt die Frage nicht klärt.", "İlk adım soruyu netleştirmezse yararlıdır.", "Useful if the first step does not settle the question.")),
-    i("i03", "now", t("Ungezieltes Routinelabor ohne Fragestellung", "Sorusuz hedefsiz rutin laboratuvar", "Untargeted routine labs without a question"), "neutral",
-      t("Nicht bestimmt", "Bakılmadı", "Not measured"), "unnecessary",
-      st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Ohne klinische Frage heute nicht nötig.", "Klinik soru yokken bugün gerekli değil.", "Not needed today without a clinical question.")),
+    i("i01", "now", t("DLQI erheben", "DLQI ölç", "Measure DLQI"), "positive", t("DLQI 19/30, Unterricht beeinträchtigt.", "DLQI 19/30, dersler aksıyor.", "DLQI 19/30, teaching affected."),
+      "supported", explain(t("Verlauf neben EASI messen.", "EASI ile birlikte izleyin.", "Follow alongside EASI."))),
+    i("i02", "none", t("Gesamt-IgE", "Total IgE", "Total IgE"), "unavailable", t("Keine Serumprobe.", "Serum alınmadı.", "No serum sample."),
+      "unnecessary", explain(t("Keine Dosissteuerung hier.", "Burada dozu belirlemez.", "Does not guide this dose.")))
   ],
   steps: [
-    d("d01", "differential", 1, [1, 2], t("Wie ordnen Sie den Befund ein?", "Bulguyu nasıl değerlendirirsiniz?", "How do you classify the findings?"), [
-      a("a01", "supported", t("Mittelschwere bis schwere atopische Dermatitis mit unzureichender Kontrolle", "Yetersiz kontrollü orta-ağır atopik dermatit", "Moderate to severe atopic dermatitis with inadequate control"),
-        st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Morphologie und Verlauf tragen diese Einordnung.", "Morfoloji ve seyir bu değerlendirmeyi taşır.", "Morphology and course carry this reading.")),
-      a("a02", "incomplete", t("Nur unspezifische Reizung", "Yalnızca özgül olmayan tahriş ve önceki seyri kaydetmek", "Only nonspecific irritation"),
-        st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Das erklärt den typischen Befund nicht.", "Bu tipik bulguyu açıklamaz.", "This does not explain the typical finding.")),
-      a("a03", "conditional", t("Andere Ursache bei neuem Warnzeichen und den bisherigen Verlauf notieren", "Yeni uyarıda başka neden", "Other cause if a new warning appears and note the previous course"),
-        st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Nur bei Fieber, rascher Ausbreitung oder Schmerz.", "Yalnızca ateş, hızlı yayılma veya ağrıda.", "Only with fever, rapid spread or pain.")),
-      a("a04", "incomplete", t("Rein kosmetisches Problem", "Yalnızca kozmetik sorun", "Purely cosmetic problem"),
-        st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Beschwerden und Befund sprechen dagegen.", "Yakınma ve bulgu buna karşıdır.", "Complaints and findings argue against this.")),
+    d("d01", "differential", 1, [1, 1], t("Muster?", "Örüntü?", "Pattern?"), [
+      a("a01", "supported", t("Atopische Dermatitis", "Atopik dermatit", "Atopic dermatitis"),
+        explain(t("Früher Beginn und chronische Beugenlichenifikation.", "Erken başlangıç ve kronik fleksural likenifikasyon.", "Early onset and chronic flexural lichenification."))),
+      a("a02", "conditional", t("Kontaktallergie als Zusatz", "Ek temas alerjisi", "Additional contact allergy"),
+        explain(t("Bei lokaler Produktreaktion testen.", "Ürünle lokal reaksiyonda test edin.", "Test if product-specific flares occur."))),
+      a("a03", "incomplete", t("Plaque-Psoriasis", "Plak psoriasis", "Plaque psoriasis"),
+        explain(t("Unscharfe Beugenherde dominieren.", "Belirsiz sınırlı fleksural odaklar baskın.", "Poorly defined flexural lesions dominate.")))
     ]),
-    d("d02", "management", 1, [1, 1], t("Was ist heute der richtige Schritt?", "Bugün doğru adım nedir?", "What is the right step today?"), [
-      a("a01", "supported", t("Adhärenz prüfen, proaktiv behandeln, Systemtherapie nach Checkliste erwägen", "Uyumu kontrol etmek, proaktif tedavi etmek, kontrol listesine göre sistemik tedaviyi düşünmek", "Check adherence, treat proactively, consider systemic therapy by checklist"),
-        st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Systemtherapie kommt bei unzureichender Kontrolle trotz angemessener Lokaltherapie in Betracht.", "Kaynak notu bu kararı destekler.", "The source note supports this decision.")),
-      a("a02", "alternative", t("Engmaschig kontrollieren und Plan schriftlich geben und den bisherigen Verlauf notieren", "Sık kontrol etmek ve planı yazılı vermek ve önceki seyri kaydetmek ve önceki seyri kaydetmek", "Review closely and give the plan in writing and note the previous course"),
-        st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Vertretbar, wenn die Diagnose noch unsicher ist.", "Tanı hâlâ belirsizse kabul edilebilir.", "Acceptable if the diagnosis is still uncertain.")),
-      a("a03", "incomplete", t("Nur die Pflege verstärken und abwarten", "Yalnızca bakımı artırmak ve beklemek", "Only intensify care and wait"),
-        st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Das lässt die Ursache oder das Versagen unbearbeitet.", "Bu, nedeni veya başarısızlığı işlemez bırakır.", "This leaves the cause or the failure unaddressed.")),
-      a("a04", "unsafe", t("Ohne Untersuchung sofort stark behandeln", "İncelemeden hemen güçlü tedavi etmek", "Treat strongly at once without examination"),
-        st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Ohne Befund und Gegenanzeigen ist das unsicher.", "Bulgu ve kontrendikasyon olmadan bu güvensizdir.", "Without findings and contraindications this is unsafe.")),
+    d("d02", "management", 1, [1, 1], t("Langzeitstrategie?", "Uzun dönem strateji?", "Long-term plan?"), [
+      a("a01", "supported", t("Dupilumab plus Lokaltherapie", "Dupilumab ve lokal tedavi", "Dupilumab plus topical therapy"),
+        explain(t("Trotz Lokaltherapie und UV unkontrolliert. Systemindikation dokumentieren.", "Lokal ve UV ile kontrolsüz. Sistemik endikasyonu belgeleyin.", "Uncontrolled despite topicals and UV. Document systemic indication."))),
+      a("a02", "alternative", t("Andere zugelassene Systemoption abwägen", "Ruhsatlı başka sistemik seçeneği tart", "Discuss another licensed systemic"),
+        explain(t("Komorbidität und Präferenz entscheiden mit.", "Eşlik eden hastalık ve tercih önemlidir.", "Comorbidity and preferences matter."))),
+      a("a03", "unsafe", t("Dauertherapie mit Prednisolon", "Sürekli prednizolon", "Maintenance oral prednisolone"),
+        explain(t("Kumulative Schäden bei chronischem Einsatz.", "Kronik kullanımda birikimli zarar.", "Chronic exposure causes cumulative harms.")))
     ]),
-    d("d03", "counselling", 1, [2, 3], t("Was muss die Person heute mitnehmen?", "Kişi bugün neyi öğrenmiş olarak çıkmalı?", "What must the person take away today?"), [
-      a("a01", "supported", t("Plan und Warnzeichen erklären", "Planı ve uyarıları anlatmak", "Explain the plan and warning signs"),
-        st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Das sichert die Umsetzung.", "Bu uygulamayı güvenceye alır.", "This secures implementation.")),
-      a("a02", "supported", t("Bisherige Mittel mitbringen lassen", "Önceki ürünleri getirtmek", "Have previous products brought in"),
-        st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Ohne Wirkstoff bleibt die Beurteilung unsicher.", "Etken madde olmadan değerlendirme belirsiz kalır.", "Without the ingredient the assessment stays uncertain.")),
-      a("a03", "supported", t("Kontrolle fest vereinbaren", "Kontrolü sabitlemek", "Fix a review appointment"),
-        st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Ein festes Intervall verhindert Abbruch.", "Sabit aralık bırakmayı önler.", "A fixed interval prevents drop-out.")),
-      a("a04", "incomplete", t("Nur abwarten ohne Plan und den bisherigen Verlauf notieren", "Plansız yalnızca beklemek", "Only wait without a plan and note the previous course"),
-        st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Ohne Plan bleibt der Verlauf unklar.", "Plan olmadan seyir belirsiz kalır.", "Without a plan the course stays unclear.")),
+    d("d03", "counselling", 1, [1, 1], t("Vor erster Injektion?", "İlk enjeksiyon öncesi?", "Before first injection?"), [
+      a("a01", "supported", t("Impfpass prüfen", "Aşı kartını incele", "Review vaccination"),
+        explain(t("Lebendimpfungen vorher aktualisieren, unter Dupilumab vermeiden.", "Canlı aşıları önce tamamlayın, dupilumab altında kaçının.", "Update live vaccines first, avoid during dupilumab."))),
+      a("a02", "incomplete", t("Impfungen generell pausieren", "Tüm aşıları ertele", "Suspend all vaccination"),
+        explain(t("Totimpfstoffe sind möglich.", "İnaktif aşılar yapılabilir.", "Inactivated vaccines are possible.")))
     ]),
-    d("d04", "followup", 1, [1, 1], t("Welche Kontrolle vereinbaren Sie?", "Nasıl bir kontrol planlarsınız?", "What review do you arrange?"), [
-      a("a01", "supported", t("Kontrolle in wenigen Wochen", "Birkaç hafta sonra kontrol", "Review in a few weeks"),
-        st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Ein festes Intervall erlaubt die Beurteilung.", "Sabit aralık değerlendirmeye izin verir.", "A fixed interval allows judgement.")),
-      a("a02", "incomplete", t("Nur bei Bedarf wiederkommen", "Yalnızca gerekirse gelmek", "Return only if needed"),
-        st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Dann fehlt der Zeitpunkt für die nächste Stufe.", "O zaman sonraki basamağın zamanı kalmaz.", "Then the moment for the next step is missing.")),
-      a("a03", "incomplete", t("Schon nach zwei Tagen Endurteil", "Daha iki gün sonra nihai karar", "Final judgement after only two days"),
-        st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Zu früh.", "Çok erken.", "Too early.")),
-      a("a04", "alternative", t("Kontrolle nach acht Wochen", "Sekiz hafta sonra kontrol", "Review after eight weeks"),
-        st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Möglich, wenn der Verlauf stabil ist.", "Seyir sabitse mümkün.", "Possible if the course is stable.")),
+    d("d04", "followup", 1, [1, 1], t("Bei Lichtscheu und Augenschmerz?", "Fotofobi ve göz ağrısında?", "Photophobia and ocular pain?"), [
+      a("a01", "supported", t("Dringende Augenabklärung", "Acil göz değerlendirmesi", "Urgent eye assessment"),
+        explain(t("Bei Keratitisverdacht nicht bis Woche 16 warten.", "Keratit şüphesinde hafta 16 beklenmez.", "Do not wait until week 16 if keratitis suspected."))),
+      a("a02", "unsafe", t("Pflege bis zur Verlaufskontrolle", "Kontrole kadar yalnız bakım", "Lubrication until scheduled review"),
+        explain(t("Schmerz kann Hornhautbefall anzeigen.", "Ağrı kornea tutulumunu gösterebilir.", "Pain may indicate corneal disease.")))
     ]),
-    d("d05", "management", 2, [1, 1], t("Wie gehen Sie in der Kontrolle vor?", "Kontrolde nasıl ilerlersiniz?", "How do you proceed at review?"), [
-      a("a01", "supported", t("Bei unzureichendem Ansprechen Stufe anpassen", "Yanıt yetersizse basamağı uyarlamak", "Adjust the step if response is inadequate"),
-        st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Die Kontrolle prüft Wirkung und Verträglichkeit.", "Kontrol etki ve toleransı denetler.", "The review checks effect and tolerability.")),
-      a("a02", "incomplete", t("Unverändert weiter trotz fehlender Wirkung", "Etki yokken aynen sürdürmek", "Continue unchanged despite no effect"),
-        st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Fehlende Wirkung verlangt eine Neubewertung.", "Etki yokluğu yeniden değerlendirme ister.", "Lack of effect requires reassessment.")),
-      a("a03", "unsafe", t("Warnzeichen ignorieren und abwarten", "Uyarıları yok sayıp beklemek", "Ignore warning signs and wait"),
-        st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Warnzeichen ändern die Dringlichkeit.", "Uyarılar aciliyeti değiştirir.", "Warning signs change urgency.")),
-      a("a04", "alternative", t("Erhaltung nach gutem Ansprechen", "İyi yanıttan sonra idame", "Maintenance after a good response"),
-        st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Sinnvoll, wenn das Ziel erreicht ist.", "Hedef tuttuysa uygundur.", "Appropriate if the target is met.")),
-    ]),
+    d("d05", "followup", 2, [1, 1], t("Wie reagieren Sie auf diesen Verlauf?", "Bu seyirde ne yaparsınız?", "How would you act on this course?"), [
+      a("a01", "supported", t("Wirksame Therapie fortsetzen", "Etkili tedaviyi sürdür", "Continue effective therapy"),
+        explain(t("Objektiver und subjektiver Gewinn.", "Nesnel ve öznel düzelme.", "Objective and subjective benefit.")), { adjust: [adj({"not": {"not": {"any": [{"picked": ["d02.a03"]}, {"not": {"asked": ["q04"]}}]}}}, "incomplete", explain(t("Objektiver und subjektiver Gewinn.", "Nesnel ve öznel düzelme.", "Objective and subjective benefit.")))] }),
+      a("a02", "incomplete", t("Lokalplan schulen und nachmessen", "Lokal eğitimi verip yeniden ölç", "Teach topical plan and reassess"),
+        explain(t("Teilansprechen rechtfertigt Optimierung.", "Kısmi yanıtta tedaviyi düzenleyin.", "Partial response warrants optimisation.")), { adjust: [adj({"all": [{"not": {"asked": ["q04"]}}, {"not": {"picked": ["d02.a03"]}}]}, "supported", explain(t("Teilansprechen rechtfertigt Optimierung.", "Kısmi yanıtta tedaviyi düzenleyin.", "Partial response warrants optimisation.")))] }),
+      a("a03", "incomplete", t("Kontrolliert ausschleichen und wechseln", "Gözetimle azalt ve değiştir", "Supervised taper and switch"),
+        explain(t("Nach Dauersteroid nicht abrupt absetzen.", "Uzun kullanım sonrası aniden kesmeyin.", "Avoid abrupt withdrawal after prolonged steroids.")), { adjust: [adj({"picked": ["d02.a03"]}, "supported", explain(t("Nach Dauersteroid nicht abrupt absetzen.", "Uzun kullanım sonrası aniden kesmeyin.", "Avoid abrupt withdrawal after prolonged steroids.")))] })
+    ])
   ],
-  followup: { delayDays: 28, when: t("Kontrolle nach 4 Wochen", "4 hafta sonra kontrol", "Review after 4 weeks"), scenes: [
-    scene("s01", {"picked": ["d02.a03"]}, t("Die bisherige Behandlung wurde fortgesetzt. Der Befund ist kaum besser.", "Önceki tedavi sürdürüldü. Bulgu neredeyse düzelmedi.", "The previous treatment was continued. The finding is hardly better."), [
-      ["positive", t("Unzureichendes Ansprechen", "Yetersiz yanıt", "Inadequate response")],
+  followup: { delayDays: 112, when: t("Kontrolle nach 112 Tagen", "112 gün sonra kontrol", "Review after 112 days"), scenes: [
+    scene("s01", {"picked": ["d02.a03"]}, t("Schübe bei jeder Tablettenreduktion.", "Her tablet azaltımında atak.", "Flares with every tablet reduction."), [
+      ["neutral", t("EASI 21, neue Striae.", "EASI 21, yeni strialar.", "EASI 21, new striae.")]
     ]),
-    scene("s02", null, t("Der vereinbarte Plan wurde umgesetzt. Es geht besser, ganz weg ist es nicht.", "Kararlaştırılan plan uygulandı. Daha iyi ama tamamen geçmedi.", "The agreed plan was followed. It is better but not gone."), [
-      ["positive", t("Teilweises Ansprechen", "Kısmi yanıt", "Partial response")],
+    scene("s02", {"not": {"asked": ["q04"]}}, t("Lokalplan blieb unklar, sie ließ ihn weg.", "Lokal plan anlaşılmadı, uygulamadı.", "Unclear topical plan, omitted it."), [
+      ["neutral", t("EASI 14, entzündete Beugen.", "EASI 14, aktif fleksural alanlar.", "EASI 14, active flexures.")]
     ]),
+    scene("s03", null, t("Schläft wieder durch.", "Artık deliksiz uyuyor.", "Sleeping through again."), [
+      ["neutral", t("EASI 5, DLQI 3.", "EASI 5, DLQI 3.", "EASI 5, DLQI 3.")]
+    ])
   ] },
   report: {
-    objective: t("Die leitende Entscheidung dieser Vorstellung treffen.", "Bu başvurunun yönlendirici kararını vermek.", "Make the guiding decision of this visit."),
-    second: t("Vorbehandlung, Morphologie und Sicherheit zusammenführen.", "Ön tedavi, morfoloji ve güvenliği birleştirmek.", "Bring pretreatment, morphology and safety together."),
-    takeaway: st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Systemtherapie kommt bei unzureichender Kontrolle trotz angemessener Lokaltherapie in Betracht.", "Bu olgunun ana kararı kaynak nota dayanır.", "The main decision of this case rests on the source note."),
-    summary: st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Patientin, 36 Jahre, Lehrerin. Unzureichende Kontrolle trotz Lokaltherapie. Lichenifizierte Beugen, Exkoriationen, trockene Haut, Schlafmangel", "Kadın hasta, 36 yaşında, öğretmen. Lokal tedaviye rağmen yetersiz kontrol. Likenifiye kıvrımlar, ekskoriasyon, kuru deri, uyku kaybı", "Woman, 36, teacher. Inadequate control despite topical therapy. Lichenified flexures, excoriations, dry skin, sleep loss"),
-    diagnosis: st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Klinische Einordnung: Mittelschwere bis schwere atopische Dermatitis mit unzureichender Kontrolle", "Klinik değerlendirme: Yetersiz kontrollü orta-ağır atopik dermatit", "Clinical reading: Moderate to severe atopic dermatitis with inadequate control"),
-    exam: st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Untersuchungsbefund: Lichenifizierte Beugen, Exkoriationen, trockene Haut, Schlafmangel", "Muayene bulgusu: Likenifiye kıvrımlar, ekskoriasyon, kuru deri, uyku kaybı", "Examination finding: Lichenified flexures, excoriations, dry skin, sleep loss"),
-    followup: st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Kontrolle in wenigen Wochen mit Blick auf Wirkung und Warnzeichen.", "Birkaç hafta sonra etki ve uyarı kontrolü.", "Review in a few weeks looking at effect and warning signs."),
-    changes: st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Neue Warnzeichen oder ein anderer Verlauf würden den Plan ändern.", "Yeni uyarılar veya farklı seyir planı değiştirirdi.", "New warning signs or a different course would change the plan."),
-    reconsider: st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Wer nur die Beschwerde hört, übersieht Morphologie und Vorbehandlung.", "Yalnızca yakınmayı dinleyen morfolojiyi ve ön tedaviyi kaçırır.", "Hearing only the complaint misses morphology and pretreatment."),
-    medication: st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Bisherige Mittel müssen über die Packung geklärt werden.", "Önceki ürünler kutu üzerinden netleştirilmelidir.", "Previous products must be clarified from the pack."),
+    objective: t("Systemindikation dokumentieren", "Sistemik endikasyonu belgele", "Document systemic eligibility"),
+    second: t("Lebendimpfungen vorher aktualisieren, unter Dupilumab vermeiden.", "Canlı aşıları önce tamamlayın, dupilumab altında kaçının.", "Update live vaccines first, avoid during dupilumab."),
+    takeaway: explain(t("Schlaf und Schubabstand ergänzen die Fläche.", "Uyku ve atak aralığı alan ölçümünü tamamlar.", "Sleep and relapse interval complement area.")),
+    summary: explain(combine(t("Lehrerin, 36", "Öğretmen, kadın, 36", "Female teacher, 36"), t("Nächtliche Kratzattacken", "Gece kaşıma nöbetleri", "Night scratching"), t("Atopische Dermatitis", "Atopik dermatit", "Atopic dermatitis"))),
+    diagnosis: explain(combine(t("Atopische Dermatitis", "Atopik dermatit", "Atopic dermatitis"), t("Früher Beginn und chronische Beugenlichenifikation.", "Erken başlangıç ve kronik fleksural likenifikasyon.", "Early onset and chronic flexural lichenification."))),
+    exam: explain(t("Früher Beginn und chronische Beugenlichenifikation.", "Erken başlangıç ve kronik fleksural likenifikasyon.", "Early onset and chronic flexural lichenification.")),
+    medication: explain(t("Dupilumab initial 600 mg s.c. an 2 Stellen zu 300 mg, dann 300 mg alle 2 Wochen. Ohne Ansprechen nach 16 Wochen Abbruch erwägen.", "Dupilumab başlangıçta 2 yere 300 mg s.c., toplam 600 mg, sonra 2 haftada bir 300 mg. 16 haftada yanıtsızsa kesmeyi düşünün.", "Dupilumab 600 mg SC initially as 2 separate 300 mg injections, then 300 mg every 2 weeks. Consider stopping for nonresponse at 16 weeks.")),
     differentials: [
-      ddx(t("Unspezifische Reizung", "Özgül olmayan tahriş", "Nonspecific irritation"), st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Dazu fehlten die typischen Primäreffloreszenzen.", "Buna tipik primer lezyonlar eşlik etmezdi.", "Typical primary lesions would be missing.")),
-      ddx(t("Andere entzündliche Dermatose", "Başka iltihaplı dermatoz", "Other inflammatory dermatosis"), st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Das bleibt möglich, wenn der Verlauf nicht passt.", "Seyir uymazsa bu mümkün kalır.", "This remains possible if the course does not fit.")),
-    ],
-    safety: [
-      st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Warnzeichen und Gegenanzeigen vor Therapie prüfen.", "Tedavi öncesi uyarıları ve kontrendikasyonları kontrol etmek.", "Check warning signs and contraindications before treatment."),
-    ],
-    detail: [
-      st("interpretation", "ad: step care, proactive therapy, systemic treatment checklist", "Systemtherapie kommt bei unzureichender Kontrolle trotz angemessener Lokaltherapie in Betracht.", "Ayrıntı hekim incelemesine bırakılmıştır.", "The detail is left to physician review."),
-    ]
+    ddx(t("Kontaktallergie als Zusatz", "Ek temas alerjisi", "Additional contact allergy"), explain(t("Bei lokaler Produktreaktion testen.", "Ürünle lokal reaksiyonda test edin.", "Test if product-specific flares occur."))),
+    ddx(t("Plaque-Psoriasis", "Plak psoriasis", "Plaque psoriasis"), explain(t("Unscharfe Beugenherde dominieren.", "Belirsiz sınırlı fleksural odaklar baskın.", "Poorly defined flexural lesions dominate.")))
+  ],
+    safety: [explain(t("Überempfindlichkeit ausschließen, Augenbeschwerden melden.", "Aşırı duyarlılığı dışlayın, göz belirtilerini bildirin.", "Exclude hypersensitivity, report ocular symptoms."))],
+    detail: [explain(t("Trotz Lokaltherapie und UV unkontrolliert. Systemindikation dokumentieren.", "Lokal ve UV ile kontrolsüz. Sistemik endikasyonu belgeleyin.", "Uncontrolled despite topicals and UV. Document systemic indication."))],
+    followup: explain(t("Bei Keratitisverdacht nicht bis Woche 16 warten.", "Keratit şüphesinde hafta 16 beklenmez.", "Do not wait until week 16 if keratitis suspected.")),
+    changes: explain(t("Nach Dauersteroid nicht abrupt absetzen.", "Uzun kullanım sonrası aniden kesmeyin.", "Avoid abrupt withdrawal after prolonged steroids.")),
+    reconsider: explain(t("Teilansprechen rechtfertigt Optimierung.", "Kısmi yanıtta tedaviyi düzenleyin.", "Partial response warrants optimisation."))
   },
-  gaps: [
-    t("Einzelne Dosierungen und Intervalle sind redaktionell und brauchen ärztliche Prüfung.", "Bazı dozlar ve aralıklar editör seçimidir, hekim incelemesi gerekir.", "Some doses and intervals are editorial and need physician review."),
-  ]
+  gaps: [t("Alternative bei chronischer Augenreizung?", "Kronik göz tahrişinde alternatif?", "Alternative for chronic eye irritation?")]
 })
