@@ -1,0 +1,54 @@
+# Hekim incelemesi listesi · Upgrade B
+
+24 vakanın hepsi kurgusal taslaktır ve `clinician review required` durumundadır. Bu liste onay kaydetmez. Testler yapı, dil ve kaynak eşleşmesini denetler, tıbbi doğruluğu denetlemez.
+
+## 1. Önce bunlar: yanlışsa hastaya zarar verebilecek kararlar
+
+| No | Vaka | Karar | Neden size soruluyor |
+| --- | --- | --- | --- |
+| B1 | sim-816 | Diyaliz hastasında ağrılı nekroz: hemen ambulans, kalsifilaksi ve nekrotizan enfeksiyon birlikte, fenprokumon, kalsiyum ve D vitamini kesilir, morfin yok | “Morfin yok” kuralının ayrı kaynağı yok. Enfeksiyon kılavuzu 2014 tarihli |
+| B2 | sim-832 | Prednizolonu kendisi 25 mg’dan 5 mg’a indirmiş hasta: aynı gün plandaki doza dönüş | Plandan yüksek doz gerekip gerekmediği ve acile gönderme eşiği kesin değil |
+| B3 | sim-817 | Stentten 5 hafta sonra 4 gündür klopidogrel almıyor: aynı gün kardiyoloji ve yeniden başlama | Yükleme dozu için kardiyoloji kılavuzu incelenmedi |
+| B4 | sim-808 | Göz tutulumlu ekzema herpetikum: şüpheyle asiklovir, hastane | Doz kaynaklara göre 5 mg/kg ile 10 mg/kg arasında |
+| B5 | sim-806 | Sistemik skleroz şüphesinde prednizolonun azaltmadan kesilmesi, tansiyon 158’e 96 ve kreatinin 104 µmol/l | 6 gün sonra birden kesme klinik değerlendirme. Böbrek krizi sınırı açık bırakıldı |
+| B6 | sim-802 | Gebelikte kutanöz larva migrans tedavisi | Kılavuz ivermektini dışlıyor, ürün bilgisi zorunluysa izin veriyor. Topikal albendazol açık |
+| B7 | sim-812 | Nakilli hastada Merkel hücreli karsinom: bağışıklık baskılamayı kim, ne kadar azaltır, apiksaban | Çalışmayla belirlenmiş bir ölçü yok |
+| B8 | sim-834 | Diyabetli şoförde iltihaplı kist: fluktuasyon yokken antibiyotiksiz ve açmadan 2 gün izleme | IDSA 2014 iltihaplı kisti genel olarak açmayı öneriyor |
+| B9 | sim-810, sim-833 | Kuşkulu lezyonda tam çıkarma, süre ve sınır | Alman melanom kılavuzu açılmadı. Süreler öneridir |
+| B10 | sim-818 | Gebelik isteyen hastada yüksek doz A vitamininin bırakılması | Sınır doz için kaynak incelenmedi, bu yüzden sayı verilmedi |
+
+## 2. Tedavi ve doz soruları
+
+| No | Vaka | Soru |
+| --- | --- | --- |
+| T1 | sim-803 | Doksisiklin süresi: kılavuz ve ürün bilgisi farklı en kısa süre veriyor |
+| T2 | sim-809 | Sporotrikozda terbinafin: günde 2 kez 500 mg mi, günde 250 mg mı. Endikasyon dışı |
+| T3 | sim-813 | Folikülit dekalvansta antibiyotik dozu ve süresi. 2025 Avrupa önerisinin yalnız özeti okundu. Saç ekimi öncesi sessiz süre açık |
+| T4 | sim-814 | N-asetilsistein endikasyon dışı, kanıt az |
+| T5 | sim-815 | Tilidin azaltma planı yalnız ilke olarak verildi |
+| T6 | sim-805 | Perniyoda nifedipin: kanıt zayıf, endikasyon dışı |
+| T7 | sim-801 | Alüminyum tuzuna ilk günden mi, antibiyotikten sonra mı başlanmalı |
+| T8 | sim-832 | Sırtta ketokonazollü şampuan, ürüne göre endikasyon dışı. İnfliksimab öncesi bekleme gerekir mi |
+| T9 | sim-831 | Kayış altında adapalen: araştırılmamış |
+| T10 | sim-811 | Sonuç çıkana dek hormon bandı ne olacak |
+| T11 | sim-829 | Erişkin yüzünde düz siğil: izlem yeterli mi, topikal retinoid eklenmeli mi |
+| T12 | sim-830 | Halo nevüslü, teyzesi vitiligolu çocukta yılda bir kontrol uygun mu |
+
+## 3. Kaynakların durumu
+
+- Kısmen okunan: folikülit dekalvans EADV önerisi yalnız özet, akne S2k ve RKI uyuz metninin son bölümü hariç, IDSA 2014 metninin son bölümü hariç, sistemik skleroz kılavuzunun kısa sürümü, meme kanseri S3 kılavuzunun kısa sürümü.
+- Eski: kutanöz larva migrans S1 (2014, yenisi bulunamadı), IDSA (2014), açılabilen doksisiklin ürün bilgisi (2015), trikotillomani derlemesi (2016), polimorf ışık erüpsiyonu derlemesi (2018), ekzema herpetikum için NICE ölçütü (2013, çocuklar için).
+- Bulunamayan Alman kılavuzu: çukurcuklu keratoliz, eritrazma, perniyo, polimorf ışık erüpsiyonu, glomus tümörü, keratozis pilaris.
+- Var olduğu bilinip tam metni okunmayan: atopik dermatit, melanom, HPV ilişkili deri lezyonları, yumuşak doku enfeksiyonları.
+- Kaynakların çeliştiği yerler: dermatofibromda nüks (sim-833), Wood lambasında pitiriyazis alba (sim-830), larva migransta ivermektin ve gebelik (sim-802), doksisiklin süresi (sim-803).
+- Kılavuz geçerlilik tarihi olanlardan 1 Ocak 2027’de süresi dolmuş olan yok. Yukarıdaki eski kaynakların çoğunda böyle bir tarih yazmıyor.
+
+## 4. Dil ve üslup
+
+- Türkçe ve İngilizce metinler ayrı yazıldı, ana dili konuşan bir hekim okumadı.
+- “Olumsuz öğretim seyri” diye başlayan izlemler öğrencinin kararına bağlı kurgusal sonuçlardır, olasılık bildirmez.
+- Her vakada olağan uygulama ile kaynaklı bilgi ayrıldı: kaynaksız cümleler “yorum” olarak işaretlidir.
+
+## Yanıt biçimi
+
+Örnek: “B3 uygun, B8 değişsin: önce açılsın, T2 günde 250 mg”. Yanıtınız kayda ancak siz yazarsanız onay olarak geçer.
