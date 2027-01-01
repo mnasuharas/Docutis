@@ -5,11 +5,13 @@ import { judge, languages, review, topics, validatePack, viewFor } from '../shar
 import { replay } from '../engine/index.mjs'
 import { beforeDiscussion, contentProblems, course, paths, spoilers, statements } from '../simulations/checks.mjs'
 import { publications as elsewhere } from '../simulations/evidence.mjs'
+import { evidence as commonEvidence } from '../common/evidence.mjs'
 import { publications as rarePublications } from '../rare/publications.mjs'
 import { publications } from './publications.mjs'
 import { spoilers as mine } from './spoilers.mjs'
 import { systemicVisits as drafts } from './index.mjs'
 import { sourceProblems } from './check-sources.mjs'
+import { evidenceMap } from './evidence.mjs'
 Object.assign(spoilers, mine)
 
 const here = new URL('./', import.meta.url)
@@ -205,3 +207,24 @@ for (const d of drafts) {
     for (const s of list) assert.ok(s.basis !== 'guideline' || s.refs.length, 'a guideline statement names the guideline')
   })
 }
+
+test('the evidence map matches the visits and source keys do not clash with other packages', () => {
+  assert.equal(readFileSync(new URL('EVIDENCE.md', here), 'utf8'), evidenceMap())
+  for (const library of [elsewhere, rarePublications, commonEvidence.sources]) for (const key of Object.keys(publications))
+    if (library[key]) assert.equal(library[key].url, publications[key].url, key)
+})
+
+test('picture candidates are complete, openly licensed and undecided', () => {
+  const rows = JSON.parse(readFileSync(new URL('images/candidates.json', here)))
+  assert.equal(new Set(rows.map(r => r.id)).size, rows.length)
+  assert.equal(new Set(rows.map(r => r.consultation)).size, 20)
+  for (const r of rows) {
+    assert.ok(byId[r.consultation], r.id)
+    assert.ok(['CC0', 'Public Domain', 'CC BY 4.0', 'CC BY-SA 4.0'].includes(r.licence.name), r.id)
+    assert.match(r.consent.level, /written/, r.id)
+    assert.ok(r.consent.quote && r.figure && r.originalCaption && r.publication.doi && r.publication.authors.length && r.publication.year, r.id)
+    assert.deepEqual(r.review, { physician: 'not reviewed', privacy: 'not reviewed', rights: 'not reviewed', status: 'awaiting human review' })
+  }
+  const named = rows.filter(r => r.role === 'target' && r.type === 'clinical' && r.consent.level === 'written, pictures named')
+  assert.ok(new Set(named.map(r => r.consultation)).size >= 15)
+})

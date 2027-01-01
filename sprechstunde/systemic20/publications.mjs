@@ -30,7 +30,7 @@ export const publications = {
   beb: { title: 'Behçet’s disease, accuracy of the 2014 international criteria in a UK cohort · PMID 28283043', version: '2017', url: pmc(5346254) },
   gpg: { title: 'German S1 guideline, diagnosis and treatment of generalized pustular psoriasis · JDDG · PMID 42290078', version: '2026', url: pmc(13749572) },
   gpa: { title: 'Generalized pustular psoriasis, Asia-Pacific Delphi consensus · PMID 39390737', version: '2024', url: pmc(11624156) },
-  hsv: { title: 'European guidelines for the management of genital herpes · JEADV · PMID 39620271', version: '2024', url: pmc(11934026) },
+  eghs: { title: 'European guidelines for the management of genital herpes · JEADV · PMID 39620271', version: '2024', url: pmc(11934026) },
   nmg: { title: 'Glucagonoma syndrome, comparison of published case series · review · PMID 40613421', version: '2025', url: pmc(12413680) },
   nmr: { title: 'Glucagonoma, a comprehensive review · PMID 41868867', version: '2025', url: pmc(13004814) },
   nmz: { title: 'Necrolytic migratory erythema with zinc deficiency, case report after gastric surgery · PMID 34061321', version: '2022', url: pmc(8964611) },
