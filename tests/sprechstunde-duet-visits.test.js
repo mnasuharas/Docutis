@@ -220,6 +220,10 @@ test('duet: sim-821 and sim-822 send the eye to specialists today and name no ho
   assert.match(option(baby, 'd01.a01').why.text.de, /sofort, auch nachts/)
   assert.match(option(baby, 'd03.a01').why.text.de, /Zentrum mit Erfahrung/)
   assert.match(option(rosacea, 'd01.a01').label.de, /Augennotdienst oder in die Augenklinik.*nicht selbst am Steuer/)
+  for (const warning of Object.values(rosacea.report.safety.at(-1).text)) {
+    assert.match(warning, /112/)
+    assert.doesNotMatch(warning, /taxi|taksi/i)
+  }
   for (const d of [baby, rosacea]) assert.doesNotMatch(said(d), /(?:Universitätsklinikum|Uniklinik|Klinikum) [A-ZÄÖÜ]/)
 })
 

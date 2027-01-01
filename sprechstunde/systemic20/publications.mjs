@@ -55,6 +55,7 @@ export const publications = {
   faf: { title: 'Females with Fabry disease, expert opinion on diagnosis and management · PMID 39773286', version: '2024', url: pmc(11707893) },
   mas: { title: 'French guidelines for mastocytosis in adults · PMID 41039576', version: '2025', url: pmc(12492810) },
   mau: { title: 'Mastocytosis, recommendations for diagnosis and treatment · An Bras Dermatol · PMID 35688791', version: '2022', url: pmc(9605912) },
+  rcu: { title: 'Resuscitation Council UK · First Aid Guidelines · Anaphylaxis', version: '2025', url: 'https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines' },
     anag: { title: 'S2k · Acute therapy and management of anaphylaxis, 2021 update · AWMF 061-025 · Allergo J Int · doi 10.1007/s40629-020-00158-y', version: '2021, next revision was due 2025', url: pmc(7841027) },
     hymg: { title: 'S2k · Hymenoptera venom allergy, diagnosis and treatment · Allergologie select · doi 10.5414/ALX02430E', version: '2023', url: pmc(10580978) },
   acr: { title: 'Adult-onset acquired ichthyosis and colon adenocarcinoma, case report with review · PMID 39640179', version: '2024', url: pmc(11620771) },

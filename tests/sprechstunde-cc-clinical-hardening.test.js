@@ -131,6 +131,7 @@ test('873 raises the ACE inhibitor although creatinine rises', async () => {
 
 test('886 repeats adrenaline after 5 to 10 minutes and has two injectors', async () => {
   const d = await visit(886)
+  every(d.report.safety[0], { de: /bei Atemnot den Oberkörper anheben/, tr: /nefes darlığında .*gövdeyi yükseltin/, en: /if breathing is difficult, raise the upper body/ })
   every(d.report.safety[0], /5 (bis|ile|to) 10/)
   assert.ok(!/15 (Minuten|dakika|minutes)/.test(JSON.stringify(d.report.safety)))
   assert.ok(cites(d.steps.flatMap(s => s.options).find(o => /Zwei Adrenalin/.test(o.label.de)).why, 'anag'))
