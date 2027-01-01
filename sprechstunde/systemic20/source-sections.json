@@ -723,5 +723,73 @@
   "Supporting information",
   "TABLE 1",
   "TABLE 2"
+ ],
+ "nmg": [
+  "Abstract",
+  "Author Contributions",
+  "Characteristics of Included Studies",
+  "Conflicts of Interest",
+  "Discussion",
+  "Introduction",
+  "Methods",
+  "Methods > Inclusion and Exclusion Criteria",
+  "Methods > Literature Search",
+  "Results",
+  "Results > Clinical Manifestation",
+  "Results > Demographic Data",
+  "Results > Metastatic Disease",
+  "Results > Treatment and Prognosis",
+  "Results > Tumour Site and Size",
+  "Table 1",
+  "Table 2",
+  "Table 3",
+  "Table 4",
+  "Table 5"
+ ],
+ "nmr": [
+  "Abstract",
+  "Introduction",
+  "Introduction > Clinical features",
+  "Introduction > Diagnostic modalities",
+  "Introduction > Epidemiology and classification",
+  "Introduction > Histopathology and immunochemistry",
+  "Introduction > Therapeutic approach"
+ ],
+ "nmz": [
+  "Abstract",
+  "Case presentation",
+  "Conclusion",
+  "Conclusion > What does this report add?",
+  "Conclusion > What is already known about this subject?",
+  "Discussion",
+  "Introduction",
+  "Table 1"
+ ],
+ "aer": [
+  "Abstract",
+  "Discussion",
+  "Introduction",
+  "Limitations",
+  "Methods",
+  "Methods > Data collection",
+  "Methods > Exclusion criteria",
+  "Methods > Search strategy and selection criteria",
+  "Results",
+  "Results > Associated conditions",
+  "Results > Clinical characteristics",
+  "Results > Dermatologic manifestations",
+  "Results > Dermatologic tests",
+  "Results > Laboratory abnormalities",
+  "Results > Treatment and prognosis",
+  "Table 1",
+  "Table 2",
+  "Table 3"
+ ],
+ "aei": [
+  "Abstract",
+  "CASE REPORT",
+  "Chart 1:",
+  "DISCUSSION",
+  "INTRODUCTION"
  ]
 }

@@ -9,5 +9,7 @@ export const spoilers = {
   'sim-877': /pemphigoid|pemfigoid|MMP/i,
   'sim-878': /pyoderm|piyoderm|gangr/i,
   'sim-879': /beh[cç]et|behçet/i,
-  'sim-880': /pustular psoriasis|pustulöse[nr]? psoriasis|püstüler (?:psoriasis|sedef)|GPP|AGEP/i
+  'sim-880': /pustular psoriasis|pustulöse[nr]? psoriasis|püstüler (?:psoriasis|sedef)|GPP|AGEP/i,
+  'sim-881': /glu[ck]agon|nekroly|necroly|nekrolit|pan[ck]reas/i,
+  'sim-882': /a[ck]rodermatit|zinkmangel|çinko eksikl|zinc defici/i
 }
