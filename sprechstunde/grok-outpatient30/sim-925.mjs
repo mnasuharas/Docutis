@@ -1,161 +1,123 @@
 import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
 
-// Steroid-modified dermatophyte infection of facial skin
+const sources = "tinea: steroid modified face, scrapings after stopping cream | fa: Causes and treatment | cl: 4.1–4.5"
+const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
+const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
+
 export default visit({
   id: "sim-925", skill: "differential", level: "resident",
-  patient: { who: t("Patient, 46 Jahre, Landwirt", "Erkek hasta, 46 yaşında, çiftçi", "Man, 46, farmer"), visit: t("Einseitige Gesichtsrötung nach Creme", "Krem sonrası tek taraflı yüz kızarıklığı", "One-sided facial redness after cream") },
-  opening: t("Die rechte Wange ist seit Wochen rot und schuppt. Die Kortisoncreme hilft kurz, danach wird es schlimmer. Eine Katze schläft bei mir.", "Sağ yanağım haftalardır kızarık ve kepekleniyor. Kortizon kremi kısa süre iyi geliyor, sonra kötüleşiyor. Bir kedi yanımda uyuyor.", "My right cheek has been red and scaling for weeks. The steroid cream helps briefly, then it gets worse. A cat sleeps with me."),
+  patient: { who: t("Landwirt, 46", "Çiftçi, erkek, 46", "Male farmer, 46"), visit: t("Fleck rechts im Gesicht", "Yüzün sağında leke", "Right facial patch") },
+  opening: t("Auf dem Hoffoto sieht man den Fleck sogar von weitem. Kann ich wieder die weiße Creme nehmen?", "Çiftlik fotoğrafında uzaktan bile görünüyor. Beyaz kremi tekrar süreyim mi?", "Even from across the yard you can see it in the photo. Can I restart the white cream?"),
   history: [
-    q("q01", "complaint", "useful", t("Was stört Sie heute am meisten?", "Bugün sizi en çok ne rahatsız ediyor?", "What bothers you most today?"),
-      t("Die rechte Wange ist seit Wochen rot und schuppt. Die Kortisoncreme hilft kurz, danach wird es schlimmer. Eine Katze schläft bei mir.", "Sağ yanağım haftalardır kızarık ve kepekleniyor. Kortizon kremi kısa süre iyi geliyor, sonra kötüleşiyor. Bir kedi yanımda uyuyor.", "My right cheek has been red and scaling for weeks. The steroid cream helps briefly, then it gets worse. A cat sleeps with me."),
-      "positive", t("Aktuelle Hauptbeschwerde", "Güncel ana yakınma", "Current main complaint")),
-    q("q02", "onset", "useful", t("Seit wann besteht das, und wie hat es sich entwickelt?", "Bu ne zamandır var, nasıl gelişti?", "How long has this been present, and how has it developed?"),
-      t("Seit mehreren Wochen bis Monaten, nicht nur seit gestern.", "Birkaç hafta ile ay arası, yalnızca dünden beri değil.", "For several weeks to months, not only since yesterday."),
-      "positive", t("Längerer Verlauf", "Uzun seyir", "Longer course")),
-    q("q03", "medication", "key", t("Welche Mittel haben Sie benutzt, und haben Sie die Packung dabei?", "Hangi ürünleri kullandınız, kutu yanınızda mı?", "Which products have you used, and do you have the pack?"),
-      t("Eine Creme, den Namen weiß ich nicht sicher. Die Packung habe ich dabei.", "Bir krem, adından emin değilim. Kutu yanımda.", "A cream, I am not sure of the name. I have the pack with me."),
-      "neutral", t("Packung liegt vor", "Kutu mevcut", "Pack is available"), { med: "m01", why: st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q04", "application", "key", t("Wie oft und wie haben Sie die Creme wirklich benutzt?", "Kremi gerçekte ne sıklıkla ve nasıl kullandınız?", "How often and how did you actually use the cream?"),
-      t("Fast täglich, aber oft nur dünn und unregelmäßig.", "Neredeyse her gün ama çoğu zaman ince ve düzensiz.", "Almost daily, but often only thinly and irregularly."),
-      "positive", t("Anwendung nicht durchgehend gesichert", "Uygulama kesintisiz doğrulanmadı", "Use not fully confirmed"), { after: { asked: ["q03"] }, why: st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q05", "previous", "useful", t("Was wurde früher schon versucht?", "Daha önce ne denendi?", "What has been tried before?"),
-      t("Hausmittel und eine Creme vom Hausarzt.", "Ev yöntemleri ve aile hekiminden bir krem.", "Home remedies and a cream from the GP."),
-      "positive", t("Vorbehandlung ohne klaren Wirkstoff", "Etkeni net olmayan ön tedavi", "Pretreatment without a clear ingredient")),
-    q("q06", "adverse", "useful", t("Hat die bisherige Behandlung Beschwerden gemacht?", "Önceki tedavi yakınma yaptı mı?", "Did previous treatment cause complaints?"),
-      t("Manchmal Brennen oder Spannen.", "Bazen yanma veya gerginlik.", "Sometimes burning or tightness."),
-      "positive", t("Gelegentliches Brennen", "Ara sıra yanma", "Occasional burning")),
-    q("q07", "comorbid", "useful", t("Haben Sie andere Erkrankungen oder nehmen Sie Medikamente?", "Başka hastalığınız var mı, ilaç alıyor musunuz?", "Do you have other conditions or take medicines?"),
-      t("Nichts Regelmäßiges.", "Düzenli bir şey yok.", "Nothing regular."),
-      "negative", t("Keine Dauermedikation angegeben", "Sürekli ilaç bildirilmiyor", "No regular medicine reported")),
-    q("q08", "allergy", "useful", t("Gab es Unverträglichkeiten gegen Medikamente?", "İlaçlara intolerans oldu mu?", "Have there been intolerances to medicines?"),
-      t("Nicht dass ich wüsste.", "Bildiğim kadarıyla yok.", "Not that I know of."),
-      "negative", t("Keine bekannte Unverträglichkeit", "Bilinen intolerans yok", "No known intolerance")),
-    q("q09", "occupation", "useful", t("Was machen Sie beruflich, und spielt das eine Rolle?", "Mesleğiniz nedir, bunun rolü var mı?", "What is your job, and does it play a role?"),
-      t("Patient, 46 Jahre, Landwirt", "Erkek hasta, 46 yaşında, çiftçi", "Man, 46, farmer"),
-      "positive", t("Beruf angegeben", "Meslek bildirildi", "Occupation stated")),
-    q("q10", "psychosocial", "useful", t("Wie sehr belastet Sie das im Alltag?", "Bu günlük hayatta sizi ne kadar yüklüyor?", "How much does this burden you in daily life?"),
-      t("Es stört bei der Arbeit und im Umgang mit anderen.", "İşte ve insanlarla ilişkide rahatsız ediyor.", "It bothers me at work and with other people."),
-      "positive", t("Alltagsbelastung angegeben", "Günlük yük bildirildi", "Daily burden reported")),
-    q("q11", "expectations", "useful", t("Was erwarten Sie von der heutigen Vorstellung?", "Bugünkü başvurudan ne bekliyorsunuz?", "What do you expect from today’s visit?"),
-      t("Eine klare Einschätzung und einen Plan, der im Alltag klappt.", "Net bir değerlendirme ve günlük hayatta işleyen bir plan.", "A clear assessment and a plan that works in daily life."),
-      "positive", t("Wunsch nach klarem Plan", "Net plan isteği", "Wish for a clear plan")),
-    q("q12", "family", "background", t("Gibt es ähnliche Beschwerden in der Familie?", "Ailede benzer yakınmalar var mı?", "Are there similar complaints in the family?"),
-      t("Nicht bekannt.", "Bilinen yok.", "None known."),
-      "negative", t("Keine familiäre Angabe", "Aile öyküsü yok", "No family history given")),
+    q("q01", "onset", "useful", t("Wie fing es an?", "Nasıl başladı?", "How did it start?"),
+      t("Vor 5 Wochen münzgroß am rechten Jochbein.", "5 hafta önce sağ elmacık kemiğimde bozuk para kadardı.", "Coin-sized over my right cheekbone 5 weeks ago."), "positive", t("Vor 5 Wochen münzgroß am rechten Jochbein.", "5 hafta önce sağ elmacık kemiğimde bozuk para kadardı.", "Coin-sized over my right cheekbone 5 weeks ago."), {  }),
+    q("q02", "symptoms", "useful", t("Was spüren Sie?", "Ne hissediyorsunuz?", "How does it feel?"),
+      t("Abends juckt der Rand.", "Akşam kenarı kaşınıyor.", "The edge itches at night."), "positive", t("Abends juckt der Rand.", "Akşam kenarı kaşınıyor.", "The edge itches at night."), {  }),
+    q("q03", "medication", "key", t("Welche Tube war das?", "Hangi tüptü?", "Which tube?"),
+      t("Meine Frau schickt ein Foto vom Etikett.", "Eşim etiketin fotoğrafını gönderiyor.", "My wife is sending a photo of the label."), "positive", t("Meine Frau schickt ein Foto vom Etikett.", "Eşim etiketin fotoğrafını gönderiyor.", "My wife is sending a photo of the label."), { med: "m01", why: explain(t("Das Steroid kann die Randbetonung verwischen.", "Steroid kenarı belirsizleştirebilir.", "Steroids may blur the margin.")) }),
+    q("q04", "application", "useful", t("Wie angewendet?", "Nasıl sürdünüz?", "How did you apply it?"),
+      t("14 Abende dünn auf die ganze Stelle.", "14 akşam tüm lekeye ince sürdüm.", "A thin layer over the whole patch for 14 evenings."), "positive", t("14 Abende dünn auf die ganze Stelle.", "14 akşam tüm lekeye ince sürdüm.", "A thin layer over the whole patch for 14 evenings."), { after: { asked: ["q03"] } }),
+    q("q05", "adherence", "useful", t("Warum aufgehört?", "Neden bıraktınız?", "Why stop?"),
+      t("Blasser, aber doppelt so groß. Seit 4 Tagen nichts mehr.", "Soldu ama iki katına çıktı. 4 gündür sürmüyorum.", "Paler but twice as wide. Nothing for 4 days."), "positive", t("Blasser, aber doppelt so groß. Seit 4 Tagen nichts mehr.", "Soldu ama iki katına çıktı. 4 gündür sürmüyorum.", "Paler but twice as wide. Nothing for 4 days."), { after: { asked: ["q04"] } }),
+    q("q06", "contacts", "key", t("Tierpflege auf dem Hof?", "Hayvanlara bakıyor musunuz?", "Animal care on the farm?"),
+      t("Ein Fundkätzchen schläft an meiner Wange.", "Bulduğum yavru kedi yanağımda uyuyor.", "A rescue kitten sleeps against my cheek."), "positive", t("Ein Fundkätzchen schläft an meiner Wange.", "Bulduğum yavru kedi yanağımda uyuyor.", "A rescue kitten sleeps against my cheek."), { why: explain(t("Direkter Tierkontakt eröffnet eine Ansteckungsquelle.", "Doğrudan temas olası bulaş kaynağıdır.", "Direct animal contact suggests a source.")) }),
+    q("q07", "contacts", "useful", t("Fellveränderungen?", "Tüylerinde değişiklik?", "Any coat changes?"),
+      t("Kahle Stelle am Ohr.", "Kulağında tüysüz alan var.", "A bald spot by its ear."), "positive", t("Kahle Stelle am Ohr.", "Kulağında tüysüz alan var.", "A bald spot by its ear."), { after: { asked: ["q06"] } }),
+    q("q08", "symptoms", "useful", t("Schmerzen beim Rasieren?", "Tıraşta ağrı?", "Pain shaving?"),
+      t("Nein, auch keine lockeren Barthaare.", "Yok, sakalım da dökülmüyor.", "No pain or loose beard hairs."), "negative", t("Nein, auch keine lockeren Barthaare.", "Yok, sakalım da dökülmüyor.", "No pain or loose beard hairs."), {  }),
+    q("q09", "previous", "useful", t("Andere Lokaltherapie?", "Başka krem?", "Other topicals?"),
+      t("Nur Wasser seit der Pause.", "Bıraktığımdan beri sadece su.", "Just water since stopping."), "negative", t("Nur Wasser seit der Pause.", "Bıraktığımdan beri sadece su.", "Just water since stopping."), {  }),
+    q("q10", "allergy", "useful", t("Arzneireaktionen oder Dauermittel?", "İlaç reaksiyonu veya düzenli ilaç?", "Drug reactions or regular medicines?"),
+      t("Keine bekannt, keine Medikamente.", "Bilinen reaksiyon ve ilacım yok.", "No known reactions or medicines."), "negative", t("Keine bekannt, keine Medikamente.", "Bilinen reaksiyon ve ilacım yok.", "No known reactions or medicines."), {  })
   ],
   meds: [
-    med("m01", t("Bisherige Creme", "Önceki krem", "Previous cream"), "interpretation", "", [
-      ["ingredient", t("Wirkstoff noch zu klären", "Etken madde henüz netleşmedi", "Ingredient still to be clarified")],
-      ["use", t("Unregelmäßig", "Düzensiz", "Irregular")],
-    ]),
+    med("m01", t("Hydrocortison", "Hidrokortizon", "Hydrocortisone"), "interpretation", "", [["ingredient", t("Hydrocortison", "Hidrokortizon", "Hydrocortisone")], ["form", t("Creme 1 %", "%1 krem", "1% cream")]])
   ],
   exam: [
-    e("e01", "key", t("Betroffene Region bei gutem Licht untersuchen", "Etkilenen bölgeyi iyi ışıkta incelemek", "Examine the affected region in good light"), [
-      ["distribution", "positive", t("Einseitige unscharf begrenzte Rötung mit Schuppung, einzelne Pusteln, kein zentral abgeheilter Ring mehr klar", "Tek taraflı belirsiz sınırlı kızarıklık ve skuam, tek tek püstül, ortası iyileşmiş halka artık net değil", "One-sided poorly bordered redness with scale, a few pustules, a centrally cleared ring no longer clear")],
-      ["secondary", "positive", t("Kratzspuren oder Schuppung je nach Bild", "Tabloya göre kaşıma izi veya skuam", "Scratch marks or scale depending on the picture")],
-      ["other", "negative", t("Keine Fieberzeichen", "Ateş bulgusu yok", "No signs of fever")],
-    ], { why: st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Morphologie und Verteilung tragen die Einordnung.", "Morfoloji ve dağılım değerlendirmeyi taşır.", "Morphology and distribution carry the reading.") }),
-    e("e02", "useful", t("Angrenzende Haut und Nägel mitbeurteilen", "Komşu deri ve tırnakları da değerlendirmek", "Also assess adjacent skin and nails"), [
-      ["nails", "neutral", t("Nägel mitbeurteilt, Befund dokumentiert", "Tırnaklar değerlendirildi, bulgu kaydedildi", "Nails assessed, finding documented")],
+    e("e01", "key", t("Wangen vergleichen", "Yanakları karşılaştır", "Compare cheeks"), [
+      ["border", "positive", t("Rechts 5 cm flaches Erythem, lateral bogenförmig schuppend mit 3 Pusteln, zentral noch rot. Links frei.", "Sağda 5 cm düz eritem, dışta yay şeklinde skuam ve 3 püstül, orta kısım hâlâ kırmızı. Sol temiz.", "Flat 5 cm right erythema, arc of lateral scale with 3 pustules, centre still red. Left clear.")]
+    ], { why: explain(t("Hier liegt der aktive Probenrand.", "Aktif örnekleme kenarı burada.", "This is the active sampling edge.")) }),
+    e("e02", "useful", t("Bart und Kopfhaut", "Sakal ve saçlı deri", "Beard and scalp"), [
+      ["hair", "negative", t("Keine Haarbrüche, Knoten oder Infiltration.", "Kırık kıl, nodül veya infiltrasyon yok.", "No broken hairs, nodules or induration.")]
     ]),
-    e("e03", "useful", t("Allgemeinzustand kurz prüfen", "Genel durumu kısaca kontrol etmek", "Briefly check general condition"), [
-      ["general", "negative", t("Wirkt nicht akut krank", "Akut hasta görünmüyor", "Does not look acutely ill")],
-    ]),
+    e("e03", "useful", t("Füße und Nägel", "Ayak ve tırnak", "Feet and nails"), [
+      ["distribution", "negative", t("Zehenzwischenräume trocken, Nägel glatt.", "Parmak araları kuru, tırnaklar düzgün.", "Dry toe webs, smooth nails.")]
+    ])
   ],
   tests: [
-    i("i01", "now", t("Gezielte Probe oder Messung je nach Fragestellung", "Soruya göre hedefli örnek veya ölçüm", "Targeted sample or measurement according to the question"), "neutral",
-      t("Heute geplant oder durchgeführt, Ergebnis je nach Test", "Bugün planlandı veya yapıldı, sonuç teste göre", "Planned or done today, result depending on the test"), "supported",
-      st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Die Untersuchung soll die Entscheidung tragen.", "İnceleme kararı taşımalıdır.", "The investigation should carry the decision.")),
-    i("i02", "later", t("Weiterführende Diagnostik mit späterem Ergebnis", "Sonucu sonra gelen ileri inceleme", "Further diagnostics with a later result"), "unknown",
-      t("Ergebnis steht aus", "Sonuç bekleniyor", "Result pending"), "conditional",
-      st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Sinnvoll, wenn der erste Schritt die Frage nicht klärt.", "İlk adım soruyu netleştirmezse yararlıdır.", "Useful if the first step does not settle the question.")),
-    i("i03", "now", t("Ungezieltes Routinelabor ohne Fragestellung", "Sorusuz hedefsiz rutin laboratuvar", "Untargeted routine labs without a question"), "neutral",
-      t("Nicht bestimmt", "Bakılmadı", "Not measured"), "unnecessary",
-      st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Ohne klinische Frage heute nicht nötig.", "Klinik soru yokken bugün gerekli değil.", "Not needed today without a clinical question.")),
+    i("i01", "now", t("KOH vom Schuppenrand", "Skuamlı kenardan KOH", "Edge scraping for KOH"), "positive", t("Verzweigte septierte Hyphen.", "Dallanan septalı hifler.", "Branching septate hyphae."),
+      "supported", explain(t("Nach Cremepause reichlich Randmaterial abschaben.", "Krem arasından sonra kenardan bol skuam kazıyın.", "Scrape ample peripheral scale after the cream break."))),
+    i("i02", "later", t("Kultur aus Randmaterial", "Kenardan kültür", "Culture of edge scale"), "positive", t("Microsporum canis nach 18 Tagen.", "18 günde Microsporum canis.", "Microsporum canis at 18 days."),
+      "supported", explain(t("Passt zum Tierkontakt, beweist die Quelle nicht.", "Temasla uyumlu, kaynağı ispatlamaz.", "Fits animal exposure but cannot establish the source."))),
+    i("i03", "none", t("Stanzbiopsie", "Punch biyopsi", "Punch biopsy"), "unavailable", t("Heute kein Gewebe entnommen.", "Bugün doku alınmadı.", "No tissue taken today."),
+      "unnecessary", explain(t("Bei wiederholt negativer Mykologie und Persistenz erwägen.", "Mikoloji tekraren negatifse ve leke sürerse düşünün.", "Reserve for persistence despite repeatedly negative mycology.")))
   ],
   steps: [
-    d("d01", "differential", 1, [1, 2], t("Wie ordnen Sie den Befund ein?", "Bulguyu nasıl değerlendirirsiniz?", "How do you classify the findings?"), [
-      a("a01", "supported", t("Steroidmodifizierte Dermatophyteninfektion der Gesichtshaut", "Yüz derisinin steroidle değişmiş dermatofit enfeksiyonu", "Steroid-modified dermatophyte infection of facial skin"),
-        st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Morphologie und Verlauf tragen diese Einordnung.", "Morfoloji ve seyir bu değerlendirmeyi taşır.", "Morphology and course carry this reading.")),
-      a("a02", "incomplete", t("Nur unspezifische Reizung", "Yalnızca özgül olmayan tahriş ve önceki seyri kaydetmek", "Only nonspecific irritation"),
-        st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Das erklärt den typischen Befund nicht.", "Bu tipik bulguyu açıklamaz.", "This does not explain the typical finding.")),
-      a("a03", "conditional", t("Andere Ursache bei neuem Warnzeichen und den bisherigen Verlauf notieren", "Yeni uyarıda başka neden", "Other cause if a new warning appears and note the previous course"),
-        st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Nur bei Fieber, rascher Ausbreitung oder Schmerz.", "Yalnızca ateş, hızlı yayılma veya ağrıda.", "Only with fever, rapid spread or pain.")),
-      a("a04", "incomplete", t("Rein kosmetisches Problem", "Yalnızca kozmetik sorun", "Purely cosmetic problem"),
-        st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Beschwerden und Befund sprechen dagegen.", "Yakınma ve bulgu buna karşıdır.", "Complaints and findings argue against this.")),
+    d("d01", "differential", 1, [1, 1], t("Was erklärt das Wachstum?", "Büyümeyi ne açıklar?", "Why is the patch expanding?"), [
+      a("a01", "supported", t("Tinea faciei incognito", "Tinea fasiyes inkognito", "Tinea faciei incognito"),
+        explain(t("Einseitiger aktiver Rand trotz zentraler Restentzündung.", "Ortada inflamasyon sürse de aktif kenar tek taraflı.", "Unilateral active edge despite residual central inflammation."))),
+      a("a02", "incomplete", t("Nummuläres Ekzem", "Nummüler egzama", "Discoid eczema"),
+        explain(t("Eher flächige Schuppung, Hyphen wären atypisch.", "Daha yaygın skuam beklenir, hif beklenmez.", "More uniform scale expected, hyphae atypical."))),
+      a("a03", "incomplete", t("Papulopustulöse Rosazea", "Papülopüstüler rozase", "Papulopustular rosacea"),
+        explain(t("Die Pusteln folgen einem Bogen statt der Gesichtsmitte.", "Püstüller yüzde merkezi değil yay biçiminde.", "Pustules trace an arc rather than a central facial field.")))
     ]),
-    d("d02", "management", 1, [1, 1], t("Was ist heute der richtige Schritt?", "Bugün doğru adım nedir?", "What is the right step today?"), [
-      a("a01", "supported", t("Kortison absetzen, Schuppen mikroskopieren, lokal antimykotisch behandeln", "Kortizonu kesmek, skuamı mikroskopla bakmak, lokal antifungal vermek", "Stop the steroid, microscopy of scale, treat with a topical antifungal"),
-        st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Steroid verändert das Bild. Nach Absetzen steigt die Nachweisrate.", "Kaynak notu bu kararı destekler.", "The source note supports this decision.")),
-      a("a02", "alternative", t("Engmaschig kontrollieren und Plan schriftlich geben und den bisherigen Verlauf notieren", "Sık kontrol etmek ve planı yazılı vermek", "Review closely and give the plan in writing"),
-        st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Vertretbar, wenn die Diagnose noch unsicher ist.", "Tanı hâlâ belirsizse kabul edilebilir.", "Acceptable if the diagnosis is still uncertain.")),
-      a("a03", "incomplete", t("Weiter Kortison, weil es kurz bessert", "Kısa süre iyi geldiği için kortizona devam etmek ve önceki seyri kaydetmek", "Continue the steroid because it helps briefly and note the previous course"),
-        st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Das lässt die Ursache oder das Versagen unbearbeitet.", "Bu, nedeni veya başarısızlığı işlemez bırakır.", "This leaves the cause or the failure unaddressed.")),
-      a("a04", "unsafe", t("Ohne Untersuchung sofort stark behandeln", "İncelemeden hemen güçlü tedavi etmek", "Treat strongly at once without examination"),
-        st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Ohne Befund und Gegenanzeigen ist das unsicher.", "Bulgu ve kontrendikasyon olmadan bu güvensizdir.", "Without findings and contraindications this is unsafe.")),
+    d("d02", "management", 1, [1, 1], t("Vorgehen an der Wange?", "Yanağa yaklaşım?", "Cheek treatment?"), [
+      a("a01", "supported", t("Steroid absetzen, lokal Clotrimazol", "Steroidi kesip lokal klotrimazol", "Stop steroid, use topical clotrimazole"),
+        explain(t("Begrenzte glatte Haut ohne klinischen Haarbefall erlaubt einen lokalen Versuch.", "Kıl tutulumu olmayan sınırlı alanda topikal tedavi denenebilir.", "Limited glabrous disease permits a topical trial."))),
+      a("a02", "alternative", t("Nach Abschabung anderes lokales Azol", "Skuam örneği sonrası lokal azol", "Topical azole after scale sampling"),
+        explain(t("Ein geeignetes anderes Azol nach Fachinformation ist vertretbar, Steroid pausiert lassen.", "Steroid kesiliyken ürün bilgisine göre başka uygun azol olabilir.", "Another appropriate labelled azole is reasonable while off steroids."))),
+      a("a03", "unsafe", t("Hydrocortison erneut verordnen", "Tekrar hidrokortizon yaz", "Repeat hydrocortisone alone"),
+        explain(t("Die Rötung kann abnehmen, während der Herd wächst.", "Kızarıklık azalırken odak büyüyebilir.", "Erythema can fade as infection spreads.")))
     ]),
-    d("d03", "counselling", 1, [2, 3], t("Was muss die Person heute mitnehmen?", "Kişi bugün neyi öğrenmiş olarak çıkmalı?", "What must the person take away today?"), [
-      a("a01", "supported", t("Plan und Warnzeichen erklären", "Planı ve uyarıları anlatmak", "Explain the plan and warning signs"),
-        st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Das sichert die Umsetzung.", "Bu uygulamayı güvenceye alır.", "This secures implementation.")),
-      a("a02", "supported", t("Bisherige Mittel mitbringen lassen", "Önceki ürünleri getirtmek", "Have previous products brought in"),
-        st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Ohne Wirkstoff bleibt die Beurteilung unsicher.", "Etken madde olmadan değerlendirme belirsiz kalır.", "Without the ingredient the assessment stays uncertain.")),
-      a("a03", "supported", t("Kontrolle fest vereinbaren", "Kontrolü sabitlemek", "Fix a review appointment"),
-        st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Ein festes Intervall verhindert Abbruch.", "Sabit aralık bırakmayı önler.", "A fixed interval prevents drop-out.")),
-      a("a04", "incomplete", t("Nur abwarten ohne Plan und den bisherigen Verlauf notieren", "Plansız yalnızca beklemek", "Only wait without a plan and note the previous course"),
-        st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Ohne Plan bleibt der Verlauf unklar.", "Plan olmadan seyir belirsiz kalır.", "Without a plan the course stays unclear.")),
+    d("d03", "counselling", 1, [1, 1], t("Umgang mit möglicher Quelle?", "Olası kaynak için ne yapılmalı?", "Possible source control?"), [
+      a("a01", "supported", t("Tierärztliche Abklärung", "Veteriner değerlendirmesi", "Veterinary assessment"),
+        explain(t("Die kahle Ohrstelle macht Rückübertragung plausibel.", "Kulaktaki açıklık yeniden bulaşı düşündürür.", "The bald ear patch raises reinfection risk."))),
+      a("a02", "incomplete", t("Nur Rasierer wechseln", "Yalnız tıraş bıçağını değiştir", "Replace the razor alone"),
+        explain(t("Der enge Tierkontakt bleibt bestehen.", "Yakın hayvan teması sürer.", "Close animal exposure continues.")))
     ]),
-    d("d04", "followup", 1, [1, 1], t("Welche Kontrolle vereinbaren Sie?", "Nasıl bir kontrol planlarsınız?", "What review do you arrange?"), [
-      a("a01", "supported", t("Kontrolle in wenigen Wochen", "Birkaç hafta sonra kontrol", "Review in a few weeks"),
-        st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Ein festes Intervall erlaubt die Beurteilung.", "Sabit aralık değerlendirmeye izin verir.", "A fixed interval allows judgement.")),
-      a("a02", "incomplete", t("Nur bei Bedarf wiederkommen", "Yalnızca gerekirse gelmek", "Return only if needed"),
-        st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Dann fehlt der Zeitpunkt für die nächste Stufe.", "O zaman sonraki basamağın zamanı kalmaz.", "Then the moment for the next step is missing.")),
-      a("a03", "incomplete", t("Schon nach zwei Tagen Endurteil", "Daha iki gün sonra nihai karar", "Final judgement after only two days"),
-        st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Zu früh.", "Çok erken.", "Too early.")),
-      a("a04", "alternative", t("Kontrolle nach acht Wochen", "Sekiz hafta sonra kontrol", "Review after eight weeks"),
-        st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Möglich, wenn der Verlauf stabil ist.", "Seyir sabitse mümkün.", "Possible if the course is stable.")),
+    d("d04", "followup", 1, [1, 1], t("Bei tiefen Bartknoten?", "Derin sakal nodüllerinde?", "If deep beard nodules appear?"), [
+      a("a01", "supported", t("Haarprobe und Systemtherapie prüfen", "Kıl örneği ve sistemik tedaviyi değerlendir", "Sample hairs and assess oral therapy"),
+        explain(t("Nach 4 Wochen Rand und Haare prüfen, bei Knoten früher. Follikelbefall verändert die Therapie.", "4 haftada kenarı ve kılları, nodül varsa daha erken kontrol edin. Folikül tutulumu tedaviyi değiştirir.", "Review edge and hairs at 4 weeks, sooner for nodules. Follicular disease changes treatment."))),
+      a("a02", "incomplete", t("Lokaltherapie einfach verlängern", "Mevcut topikal tedavinin süresini uzat", "Extend topical treatment alone"),
+        explain(t("Tiefe Follikel werden unzureichend erreicht.", "Derin foliküllere yeterince ulaşmaz.", "Deep follicles are poorly reached.")))
     ]),
-    d("d05", "management", 2, [1, 1], t("Wie gehen Sie in der Kontrolle vor?", "Kontrolde nasıl ilerlersiniz?", "How do you proceed at review?"), [
-      a("a01", "supported", t("Bei unzureichendem Ansprechen Stufe anpassen", "Yanıt yetersizse basamağı uyarlamak", "Adjust the step if response is inadequate"),
-        st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Die Kontrolle prüft Wirkung und Verträglichkeit.", "Kontrol etki ve toleransı denetler.", "The review checks effect and tolerability.")),
-      a("a02", "incomplete", t("Unverändert weiter trotz fehlender Wirkung", "Etki yokken aynen sürdürmek", "Continue unchanged despite no effect"),
-        st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Fehlende Wirkung verlangt eine Neubewertung.", "Etki yokluğu yeniden değerlendirme ister.", "Lack of effect requires reassessment.")),
-      a("a03", "unsafe", t("Warnzeichen ignorieren und abwarten", "Uyarıları yok sayıp beklemek", "Ignore warning signs and wait"),
-        st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Warnzeichen ändern die Dringlichkeit.", "Uyarılar aciliyeti değiştirir.", "Warning signs change urgency.")),
-      a("a04", "alternative", t("Erhaltung nach gutem Ansprechen", "İyi yanıttan sonra idame", "Maintenance after a good response"),
-        st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Sinnvoll, wenn das Ziel erreicht ist.", "Hedef tuttuysa uygundur.", "Appropriate if the target is met.")),
-    ]),
+    d("d05", "followup", 2, [1, 1], t("Wie reagieren Sie auf diesen Verlauf?", "Bu seyirde ne yaparsınız?", "How would you act on this course?"), [
+      a("a01", "supported", t("Kurs abschließen und beobachten", "Kürü bitirip izle", "Finish course and observe"),
+        explain(t("Restfarbe allein zeigt keine Aktivität.", "Sadece renk aktivite göstermez.", "Colour alone does not imply activity.")), { adjust: [adj({"not": {"not": {"any": [{"picked": ["d02.a03"]}, {"not": {"tested": ["i01"]}}]}}}, "incomplete", explain(t("Restfarbe allein zeigt keine Aktivität.", "Sadece renk aktivite göstermez.", "Colour alone does not imply activity.")))] }),
+      a("a02", "incomplete", t("Mykologie klären, Anwendung prüfen", "Mikolojiyi netleştir, kullanımı sorgula", "Resolve mycology and check use"),
+        explain(t("Vor einem Wirkstoffwechsel vorhandene Kultur prüfen oder erneut schaben.", "İlaç değişiminden önce kültürü inceleyin veya yeniden kazıyın.", "Review any culture or resample before switching.")), { adjust: [adj({"all": [{"not": {"tested": ["i01"]}}, {"not": {"picked": ["d02.a03"]}}]}, "supported", explain(t("Vor einem Wirkstoffwechsel vorhandene Kultur prüfen oder erneut schaben.", "İlaç değişiminden önce kültürü inceleyin veya yeniden kazıyın.", "Review any culture or resample before switching.")))] }),
+      a("a03", "incomplete", t("Bartbefall dringlich abklären", "Sakal tutulumunu hızla araştır", "Promptly assess beard involvement"),
+        explain(t("Steroid stoppen und tiefe Infektion zeitnah mykologisch prüfen.", "Steroidi kesip derin enfeksiyonu gecikmeden mikolojik araştırın.", "Stop steroid and promptly investigate deep infection.")), { adjust: [adj({"picked": ["d02.a03"]}, "supported", explain(t("Steroid stoppen und tiefe Infektion zeitnah mykologisch prüfen.", "Steroidi kesip derin enfeksiyonu gecikmeden mikolojik araştırın.", "Stop steroid and promptly investigate deep infection.")))] })
+    ])
   ],
-  followup: { delayDays: 28, when: t("Kontrolle nach 4 Wochen", "4 hafta sonra kontrol", "Review after 4 weeks"), scenes: [
-    scene("s01", {"picked": ["d02.a03"]}, t("Die bisherige Behandlung wurde fortgesetzt. Der Befund ist kaum besser.", "Önceki tedavi sürdürüldü. Bulgu neredeyse düzelmedi.", "The previous treatment was continued. The finding is hardly better."), [
-      ["positive", t("Unzureichendes Ansprechen", "Yetersiz yanıt", "Inadequate response")],
+  followup: { delayDays: 28, when: t("Kontrolle nach 28 Tagen", "28 gün sonra kontrol", "Review after 28 days"), scenes: [
+    scene("s01", {"picked": ["d02.a03"]}, t("Unter erneuter Steroidcreme jetzt Rasurschmerz.", "Yeniden steroidle tıraş ağrısı başladı.", "Shaving hurts after restarting steroid."), [
+      ["neutral", t("2 tiefe Pustelknoten im Bart.", "Sakalda 2 derin püstüler nodül.", "2 deep pustular beard nodules.")]
     ]),
-    scene("s02", null, t("Der vereinbarte Plan wurde umgesetzt. Es geht besser, ganz weg ist es nicht.", "Kararlaştırılan plan uygulandı. Daha iyi ama tamamen geçmedi.", "The agreed plan was followed. It is better but not gone."), [
-      ["positive", t("Teilweises Ansprechen", "Kısmi yanıt", "Partial response")],
+    scene("s02", {"not": {"tested": ["i01"]}}, t("Ohne Direktprobe zögerte er mit dem Eincremen.", "Direkt inceleme olmayınca kremi geciktirmiş.", "He delayed cream without direct microscopy."), [
+      ["neutral", t("Noch 2 cm schuppender Rand.", "2 cm skuamlı kenar kaldı.", "2 cm scaly edge remains.")]
     ]),
+    scene("s03", null, t("Kater in Behandlung.", "Kedi tedavide.", "Kitten under care."), [
+      ["neutral", t("Nur flache Restpigmentierung, keine Schuppen.", "Yalnız düz pigment kaldı, skuam yok.", "Flat pigment only, no scale.")]
+    ])
   ] },
   report: {
-    objective: t("Die leitende Entscheidung dieser Vorstellung treffen.", "Bu başvurunun yönlendirici kararını vermek.", "Make the guiding decision of this visit."),
-    second: t("Vorbehandlung, Morphologie und Sicherheit zusammenführen.", "Ön tedavi, morfoloji ve güvenliği birleştirmek.", "Bring pretreatment, morphology and safety together."),
-    takeaway: st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Steroid verändert das Bild. Nach Absetzen steigt die Nachweisrate.", "Bu olgunun ana kararı kaynak nota dayanır.", "The main decision of this case rests on the source note."),
-    summary: st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Patient, 46 Jahre, Landwirt. Einseitige Gesichtsrötung nach Creme. Einseitige unscharf begrenzte Rötung mit Schuppung, einzelne Pusteln, kein zentral abgeheilter Ring mehr klar", "Erkek hasta, 46 yaşında, çiftçi. Krem sonrası tek taraflı yüz kızarıklığı. Tek taraflı belirsiz sınırlı kızarıklık ve skuam, tek tek püstül, ortası iyileşmiş halka artık net değil", "Man, 46, farmer. One-sided facial redness after cream. One-sided poorly bordered redness with scale, a few pustules, a centrally cleared ring no longer clear"),
-    diagnosis: st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Klinische Einordnung: Steroidmodifizierte Dermatophyteninfektion der Gesichtshaut", "Klinik değerlendirme: Yüz derisinin steroidle değişmiş dermatofit enfeksiyonu", "Clinical reading: Steroid-modified dermatophyte infection of facial skin"),
-    exam: st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Untersuchungsbefund: Einseitige unscharf begrenzte Rötung mit Schuppung, einzelne Pusteln, kein zentral abgeheilter Ring mehr klar", "Muayene bulgusu: Tek taraflı belirsiz sınırlı kızarıklık ve skuam, tek tek püstül, ortası iyileşmiş halka artık net değil", "Examination finding: One-sided poorly bordered redness with scale, a few pustules, a centrally cleared ring no longer clear"),
-    followup: st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Kontrolle in wenigen Wochen mit Blick auf Wirkung und Warnzeichen.", "Birkaç hafta sonra etki ve uyarı kontrolü.", "Review in a few weeks looking at effect and warning signs."),
-    changes: st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Neue Warnzeichen oder ein anderer Verlauf würden den Plan ändern.", "Yeni uyarılar veya farklı seyir planı değiştirirdi.", "New warning signs or a different course would change the plan."),
-    reconsider: st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Wer nur die Beschwerde hört, übersieht Morphologie und Vorbehandlung.", "Yalnızca yakınmayı dinleyen morfolojiyi ve ön tedaviyi kaçırır.", "Hearing only the complaint misses morphology and pretreatment."),
-    medication: st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Bisherige Mittel müssen über die Packung geklärt werden.", "Önceki ürünler kutu üzerinden netleştirilmelidir.", "Previous products must be clarified from the pack."),
+    objective: t("Steroidmaskierung erkennen", "Steroidin maskelemesini tanı", "Recognise steroid masking"),
+    second: t("Die kahle Ohrstelle macht Rückübertragung plausibel.", "Kulaktaki açıklık yeniden bulaşı düşündürür.", "The bald ear patch raises reinfection risk."),
+    takeaway: explain(t("Ausdehnung trotz Abblassen wiegt mehr als die fehlende Ringform.", "Solarken genişleme halka olmamasından daha önemlidir.", "Expansion despite fading outweighs an incomplete ring.")),
+    summary: explain(combine(t("Landwirt, 46", "Çiftçi, erkek, 46", "Male farmer, 46"), t("Fleck rechts im Gesicht", "Yüzün sağında leke", "Right facial patch"), t("Tinea faciei incognito", "Tinea fasiyes inkognito", "Tinea faciei incognito"))),
+    diagnosis: explain(combine(t("Tinea faciei incognito", "Tinea fasiyes inkognito", "Tinea faciei incognito"), t("Einseitiger aktiver Rand trotz zentraler Restentzündung.", "Ortada inflamasyon sürse de aktif kenar tek taraflı.", "Unilateral active edge despite residual central inflammation."))),
+    exam: explain(t("Einseitiger aktiver Rand trotz zentraler Restentzündung.", "Ortada inflamasyon sürse de aktif kenar tek taraflı.", "Unilateral active edge despite residual central inflammation.")),
+    medication: explain(t("Clotrimazol 1 % Creme dünn 2-mal täglich auf die Wange, mindestens 4 Wochen. Augen aussparen.", "%1 klotrimazol kremi yanağa ince tabaka halinde günde 2 kez en az 4 hafta sürün. Gözden uzak tutun.", "Clotrimazole 1% cream thinly to cheek 2 times daily for at least 4 weeks. Avoid eyes.")),
     differentials: [
-      ddx(t("Unspezifische Reizung", "Özgül olmayan tahriş", "Nonspecific irritation"), st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Dazu fehlten die typischen Primäreffloreszenzen.", "Buna tipik primer lezyonlar eşlik etmezdi.", "Typical primary lesions would be missing.")),
-      ddx(t("Andere entzündliche Dermatose", "Başka iltihaplı dermatoz", "Other inflammatory dermatosis"), st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Das bleibt möglich, wenn der Verlauf nicht passt.", "Seyir uymazsa bu mümkün kalır.", "This remains possible if the course does not fit.")),
-    ],
-    safety: [
-      st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Warnzeichen und Gegenanzeigen vor Therapie prüfen.", "Tedavi öncesi uyarıları ve kontrendikasyonları kontrol etmek.", "Check warning signs and contraindications before treatment."),
-    ],
-    detail: [
-      st("interpretation", "tinea: steroid modified face, scrapings after stopping cream", "Steroid verändert das Bild. Nach Absetzen steigt die Nachweisrate.", "Ayrıntı hekim incelemesine bırakılmıştır.", "The detail is left to physician review."),
-    ]
+    ddx(t("Nummuläres Ekzem", "Nummüler egzama", "Discoid eczema"), explain(t("Eher flächige Schuppung, Hyphen wären atypisch.", "Daha yaygın skuam beklenir, hif beklenmez.", "More uniform scale expected, hyphae atypical."))),
+    ddx(t("Papulopustulöse Rosazea", "Papülopüstüler rozase", "Papulopustular rosacea"), explain(t("Die Pusteln folgen einem Bogen statt der Gesichtsmitte.", "Püstüller yüzde merkezi değil yay biçiminde.", "Pustules trace an arc rather than a central facial field.")))
+  ],
+    safety: [explain(t("Nicht bei Überempfindlichkeit. Polyene wie Nystatin können an Wirkung verlieren.", "Aşırı duyarlılıkta kullanmayın. Nistatin gibi polienlerin etkisi azalabilir.", "Avoid in hypersensitivity. Polyenes such as nystatin may lose efficacy."))],
+    detail: [explain(t("Begrenzte glatte Haut ohne klinischen Haarbefall erlaubt einen lokalen Versuch.", "Kıl tutulumu olmayan sınırlı alanda topikal tedavi denenebilir.", "Limited glabrous disease permits a topical trial."))],
+    followup: explain(t("Nach 4 Wochen Rand und Haare prüfen, bei Knoten früher. Follikelbefall verändert die Therapie.", "4 haftada kenarı ve kılları, nodül varsa daha erken kontrol edin. Folikül tutulumu tedaviyi değiştirir.", "Review edge and hairs at 4 weeks, sooner for nodules. Follicular disease changes treatment.")),
+    changes: explain(t("Steroid stoppen und tiefe Infektion zeitnah mykologisch prüfen.", "Steroidi kesip derin enfeksiyonu gecikmeden mikolojik araştırın.", "Stop steroid and promptly investigate deep infection.")),
+    reconsider: explain(t("Vor einem Wirkstoffwechsel vorhandene Kultur prüfen oder erneut schaben.", "İlaç değişiminden önce kültürü inceleyin veya yeniden kazıyın.", "Review any culture or resample before switching."))
   },
-  gaps: [
-    t("Einzelne Dosierungen und Intervalle sind redaktionell und brauchen ärztliche Prüfung.", "Bazı dozlar ve aralıklar editör seçimidir, hekim incelemesi gerekir.", "Some doses and intervals are editorial and need physician review."),
-  ]
+  gaps: [t("Schwelle für orale Therapie bei Tierkontakt?", "Hayvan temasında oral tedavi eşiği?", "Oral treatment threshold with animal contact?")]
 })

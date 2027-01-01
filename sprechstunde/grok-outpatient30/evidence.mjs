@@ -2,6 +2,15 @@ import { statements } from '../simulations/checks.mjs'
 import { v2Visits } from './index.mjs'
 
 export const publications = {
+  cl: {"title": "FI Clotrimazol Creme 1 %", "version": "02/2025", "section": "4.1–4.5", "url": "https://www.fachinfo.de/fi/detail/020518"},
+  iv: {"title": "FI Ivermectin Creme 10 mg/g", "version": "03/2025", "section": "4.1–4.6", "url": "https://www.fachinfo.de/fi/pdf/020649"},
+  mo: {"title": "FI Mometasonfuroat Salbe 1 mg/g", "version": "09/2020", "section": "4.1–4.4", "url": "https://www.fachinfo.de/fi/pdf/020060"},
+  acr: {"title": "DermNet Acrylate allergy", "version": "2012", "section": "Exposure, diagnosis and prevention", "url": "https://dermnetnz.org/topics/allergy-to-acrylate"},
+  dg: {"title": "DGUV Honorare in der Berufsdermatologie", "version": "11/2026", "section": "§§2.1–2.3 F6050", "url": "https://publikationen.dguv.de/widgets/pdf/download/article/3207"},
+  fa: {"title": "DermNet Tinea faciei", "version": "07/2024", "section": "Causes and treatment", "url": "https://dermnetnz.org/topics/tinea-faciei"},
+  pp: {"title": "DermNet Palmoplantar psoriasis", "version": "01/2015", "section": "Clinical features and diagnosis", "url": "https://dermnetnz.org/topics/psoriasis-of-the-palms-and-soles"},
+  del: {"title": "EMA Delgocitinib 20 mg/g Creme", "version": "DE, accessed 2027-01-01", "section": "Anhang I §§4.1–4.6", "url": "https://www.ema.europa.eu/de/documents/product-information/anzupgo-epar-product-information_de.pdf"},
+
   ac: { title: 'DDG S2k Therapie der Akne AWMF 013-017', version: '3.0, 2026-08-01, valid to 2031-07-31', url: 'https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/013-017l_S2k_Therapie-Akne_2026-08_compressed.pdf', section: '12 week response, isotretinoin, spironolactone, acne tarda' },
   fiiso: { title: 'Fachinformation Isotretinoin Weichkapseln', version: 'accessed 2027-01-01', url: 'https://www.ratiopharm.de/assets/products/de/label/Isotretinoin-ratiopharm%20Weichkapseln%20-%209.pdf?pzn=4478655', section: '4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids' },
   fidoxy: { title: 'Fachinformation Doxycyclin 100 mg Tabletten', version: 'accessed 2027-01-01', url: 'https://www.fachinfo.de/fi/pdf/000659/doxy-m-ratiopharm-r-100-mg-200-mg-tabletten', section: '4.3 to 4.6 phototoxicity, pregnancy, isotretinoin' },
@@ -32,8 +41,8 @@ export const matrix = Object.fromEntries(
     const id = 'sim-' + (921 + i)
     const map = {
       'sim-921': ['ac'], 'sim-922': ['ac', 'fiiso'], 'sim-923': ['ac', 'fiiso', 'fidoxy'],
-      'sim-924': ['ac'], 'sim-925': ['tinea'], 'sim-926': ['ro', 'fidoxy'],
-      'sim-927': ['ha', 'psl'], 'sim-928': ['ha', 'ke', 'epi'], 'sim-929': ['ha'],
+      'sim-924': ['ac'], 'sim-925': ["tinea", "fa", "cl"], 'sim-926': ["ro", "iv", "mo"],
+      'sim-927': ["pp", "psl", "ha", "mo"], 'sim-928': ["acr", "ha", "dg", "mo"], 'sim-929': ["ha", "dg", "del", "mo"],
       'sim-930': ['ad'], 'sim-931': ['ad'], 'sim-932': ['ke', 'epi', 'ad'],
       'sim-933': ['hair'], 'sim-934': ['tricho'], 'sim-935': ['aa'],
       'sim-936': ['aa'], 'sim-937': ['onych'], 'sim-938': ['onych', 'psl'],
