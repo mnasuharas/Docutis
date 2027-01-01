@@ -139,7 +139,7 @@ export default visit({
     ]
   },
   gaps: [
-    t('Die deutsche Leitlinie zum kutanen Lupus ist am 24. März 2025 abgelaufen, eine neue Fassung wurde nicht gefunden. Dosisobergrenze und Augenkontrollen bitte ärztlich festlegen.', 'Alman kutanöz lupus kılavuzunun süresi 24 Mart 2025 tarihinde doldu, yeni sürüm bulunamadı. Doz üst sınırı ve göz kontrolleri hekimce belirlenmelidir.', 'The German cutaneous lupus guideline expired on 24 March 2025 and no new version was found. Please set the dose limit and eye checks clinically.'),
+    t('Die deutsche Leitlinie zum kutanen Lupus ist am 24. März 2025 abgelaufen, eine neue Fassung wurde nicht gefunden. Die S3-Leitlinie zum systemischen Lupus von 2025 (AWMF 060-008) ist neuer, konnte aber nicht geöffnet werden. Dosisobergrenze und Augenkontrollen bitte ärztlich festlegen.', 'Alman kutanöz lupus kılavuzunun süresi 24 Mart 2025 tarihinde doldu, yeni sürüm bulunamadı. 2025 tarihli sistemik lupus S3 kılavuzu (AWMF 060-008) daha yenidir, ama açılamadı. Doz üst sınırı ve göz kontrolleri hekimce belirlenmelidir.', 'The German cutaneous lupus guideline expired on 24 March 2025 and no new version was found. The S3 guideline on systemic lupus of 2025 (AWMF 060-008) is newer but could not be opened. Please set the dose limit and eye checks clinically.'),
     t('Zur Haartransplantation nach ausgebranntem diskoidem Lupus wurde keine belastbare Quelle geprüft.', 'Sönmüş diskoid lupustan sonra saç ekimi için güvenilir bir kaynak incelenmedi.', 'No robust source on hair transplantation after burnt-out discoid lupus was checked.')
   ]
 })
