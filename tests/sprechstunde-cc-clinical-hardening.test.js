@@ -173,6 +173,9 @@ test('safety fields carry no absolute rule or fixed margin that the sources do n
   const safety = async n => (await anyVisit(n)).report.safety
   // 718: signs lead to the biopsy, not every streak
   every((await safety(718))[0], { de: /dermatoskopisch beurteilt.*Warnzeichen.*Matrixbiopsie/, tr: /dermoskopiyle değerlendirilir.*uyarı bulguları.*matriks biyopsisi/, en: /assessed promptly with dermoscopy.*Warning signs.*matrix biopsy/ })
+  // 718: without warning signs a fixed review comes first, and no other line asks for a biopsy of every new streak
+  every((await safety(718))[1], { de: /ohne Warnzeichen.*fester Kontrolltermin/, tr: /uyarı bulgusuzsa.*kontrol tarihi/, en: /without warning signs.*fixed review date/ })
+  assert.doesNotMatch(JSON.stringify(await anyVisit(718)), /Neu oder wachsend beim Erwachsenen trotzdem biopsieren/)
   // 864: a small margin on suspicion, no number
   for (const s of [(await safety(864))[1], option(await anyVisit(864), 'd01', 'a04').why]) {
     assert.ok(cites(s, 'esm')); languages.forEach(l => assert.doesNotMatch(s.text[l], /\d\s?mm/))
