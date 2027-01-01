@@ -1,0 +1,132 @@
+[
+  {
+    "id": "sim-701",
+    "doi": "10.1016/j.jdcr.2024.02.029",
+    "figure": "Figure 1A",
+    "license": "CC BY 4.0",
+    "consent": "Patient consent paragraph reports written permission for online and print publication of photographs.",
+    "fit": "Adult 64. Shin patch initially read as necrobiosis lipoidica, later diagnosed as syringotropic MF. Use only as a variant illustrating diagnostic delay, not a classic patch-stage example.",
+    "status": "unapproved",
+    "use": "contrast only"
+  },
+  {
+    "id": "sim-702",
+    "doi": "10.3389/fendo.2025.1604157",
+    "figure": "Figure 1B",
+    "license": "CC BY 4.0",
+    "consent": "Ethics statement documents written consent to publish potentially identifiable images and data.",
+    "fit": "Adult 57. Rapidly progressive PG on the foot during hospital admission. Different site from the shin simulation.",
+    "status": "unapproved",
+    "use": "contrast only"
+  },
+  {
+    "id": "sim-703",
+    "doi": "10.3389/fimmu.2024.1400575",
+    "figure": "Figure 1D",
+    "license": "CC BY 4.0",
+    "consent": "Ethics statement documents written consent to publish potentially identifiable images and data.",
+    "fit": "Case 4. Gottron papules on hand, panel D verified visually. Crop x1–330 y310–629 of 1000×630.",
+    "status": "unapproved",
+    "use": "check visually"
+  },
+  {
+    "id": "sim-704",
+    "doi": "10.3389/fmed.2025.1669513",
+    "figure": "Figure 1A",
+    "license": "CC BY 4.0",
+    "consent": "Ethics statement documents written consent to publish potentially identifiable images and data.",
+    "fit": "Adult 39. Upper limb wheals in urticarial vasculitis. Duration and vasculitis cannot be inferred from pixels. Panel A visually checked, x22–371 y23–542 of 768×1000.",
+    "status": "unapproved",
+    "use": "check visually"
+  },
+  {
+    "id": "sim-705",
+    "doi": "10.3389/fmed.2022.1055045",
+    "figure": "Figure 1A, lower hand photograph only",
+    "license": "CC BY 4.0",
+    "consent": "Ethics statement documents written consent to publish potentially identifiable images and data.",
+    "fit": "Adult 68. Restrict to hand photo for BP on a different site. Exclude upper photo containing partial face. Crop x5–420 y370–586 of 854×1000.",
+    "status": "unapproved",
+    "use": "contrast only"
+  },
+  {
+    "id": "sim-706",
+    "doi": "10.3389/fmed.2026.1662631",
+    "figure": "Figure 2 (A–E), isolate a nonfacial limb panel after visual inspection",
+    "license": "CC BY 4.0",
+    "consent": "Ethics statement confirms written consent for publication of identifiable images and data, distinct from the participation waiver.",
+    "fit": "Adult 78. Generalised granuloma annulare with umbilication, not a classic localised hand ring. Variant comparison only. Exclude head and neck.",
+    "status": "unapproved",
+    "use": "contrast only"
+  },
+  {
+    "id": "sim-707",
+    "doi": "10.3389/fimmu.2025.1553904",
+    "figure": "Figure 1D",
+    "license": "CC BY 4.0",
+    "consent": "Ethics statement confirms written permission for publication of potentially identifiable images and data.",
+    "fit": "Adult 33. Posterior scalp at baseline with extensive diffuse alopecia areata after an initially patchy course. Contrast only with the focal simulation. Exclude all face panels.",
+    "status": "unapproved",
+    "use": "contrast only"
+  },
+  {
+    "id": "sim-708",
+    "doi": "10.1186/s12895-020-00106-x",
+    "figure": "Figure 1c",
+    "license": "CC BY 4.0",
+    "consent": "Written publication consent explicitly covers clinical images. Patient and spouse consented.",
+    "fit": "Adult 50. Hypopigmented forearm lesions of mycologically investigated pityriasis versicolor before therapy, not a post-treatment back photo. Compare with vitiligo.",
+    "status": "unapproved",
+    "use": "contrast only"
+  },
+  {
+    "id": "sim-709",
+    "doi": "10.3389/fonc.2023.1255832",
+    "figure": "Figure 1, arm crop only after privacy inspection",
+    "license": "CC BY 4.0",
+    "consent": "Ethics statement confirms written permission for publication of potentially identifiable images and data.",
+    "fit": "Adult with acrofacial vitiligo during alpelisib therapy. Use only a separately isolated limb area. The full figure contains a face. Do not infer a drug trigger in the fictional case.",
+    "status": "unapproved",
+    "use": "check visually"
+  },
+  {
+    "id": "sim-713",
+    "doi": "10.1186/s12885-017-3848-6",
+    "figure": "1a",
+    "license": "CC BY 4.0",
+    "consent": "Written patient consent for report and accompanying images, Consent for publication.",
+    "fit": "Adult lower limb purpura at day one. Biopsy supports leukocytoclastic vasculitis. Separate oncology case, not evidence of renal findings.",
+    "status": "unapproved",
+    "use": "check visually"
+  },
+  {
+    "id": "sim-714",
+    "doi": "10.3389/fmed.2026.1859006",
+    "figure": "1C",
+    "license": "CC BY 4.0",
+    "consent": "Ethics statement confirms written consent for publication of potentially identifiable images and data.",
+    "fit": "Adult baseline back erosions, confirmed pemphigus vulgaris. Use back panel alone and exclude facial and follow-up panels.",
+    "status": "unapproved",
+    "use": "check visually"
+  },
+  {
+    "id": "sim-715",
+    "doi": "10.3389/fmed.2023.1098047",
+    "figure": "1C",
+    "license": "CC BY 4.0",
+    "consent": "Ethics statement confirms written consent to publish potentially identifiable images and data.",
+    "fit": "Right shoulder before treatment. Separate injection-related case in an immunocompetent adult, not a leg or transplant case. Only suitable as a contrast after reveal.",
+    "status": "unapproved",
+    "use": "contrast only"
+  },
+  {
+    "id": "sim-716",
+    "doi": "10.3389/fmed.2026.1899418",
+    "figure": "Figure 1",
+    "license": "CC BY 4.0",
+    "consent": "Ethics statement reports written consent to publish potentially identifiable images or data.",
+    "fit": "Adult annular abdominal eruption. Not the palm and sole presentation. Variant only.",
+    "status": "unapproved",
+    "use": "contrast only"
+  }
+]
