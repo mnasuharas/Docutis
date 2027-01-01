@@ -62,7 +62,8 @@ test('sources are complete, all used, and expired ones are shown as expired', ()
   }
   const at = (id, key) => references(drafts.find(d => d.id === id), '2027-01-01').find(s => s.id === key)?.validity
   assert.equal(at('sim-854', 'mlo').expired, true)
-  assert.equal(at('sim-852', 'meb').expired, true)
+  assert.equal(at('sim-852', 'mlo').expired, true)
+  assert.equal(at('sim-852', 'esm'), null)
   assert.equal(at('sim-860', 'akd').expired, false)
 })
 

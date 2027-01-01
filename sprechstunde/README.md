@@ -1,4 +1,6 @@
-# Sprechstunde · 175 outpatient simulations
+# Sprechstunde · 205 outpatient simulations · review build
+
+This review branch combines #410, #411, #412 and #414 on the #408 baseline. The 30 extra IDs (921–950) are included for combined replay and browser tests only. Their clinical status is unchanged. Review [the outstanding questions](grok-outpatient30/physician-review-queue.md) before release. No clinical attestation is implied.
 
 The first eight patients rotate daily. Expand the intake to search by number or complaint. Return visits, outstanding results, newly available results, unfinished work and completed visits stay separate. Patient numbers are stable across languages and independent of the order of the packs. They do not indicate urgency.
 
@@ -41,13 +43,13 @@ These 69 upgrades replace existing slots. New visits use V2. Archived V1 definit
 
 1. Check urgency and escalation in 010, 821–822, 872–875, 880, 889, 891, 896 and 898. Review triage in 702, 808, 816 and 909 before release.
 2. Resolve perioperative interruption in 870, steroid taper and renal crisis in 873, immunosuppressant sequencing in 872, local availability in 880, device and ACE inhibitor decisions in 886 and the disputed INR target in 889. See the [specific systemic decisions](systemic20/physician-review-queue.md).
-3. On 2027-01-01, expiry or source status flagged 29 case–reference pairs across 24 V2 cases. Check 007, 011, 718, 762, 840, 851–857, 860, 864, 867–868, 871, 896, 901, 904–907 and 914. Another limitation is abstract-only reading in 33 cases. Undated or URL-only records do not establish current validity. Reconcile conflicting guidance and local prescribing information before any clinical sign-off.
+3. The 2027-01-01 inventory flags 38 references across 34 visits (including historical guidance) and 68 abstract-only links across 32 visits. These counts overlap. A link is not evidence that a specific dose has been verified.
 
 ## Review boundary
 
 All consultations remain unreviewed drafts. Archived short visits preserve their original single decision, confidence, rationale and debrief. They lack V2 conditional branches, comprehensive senior feedback and a second management decision. Their German summary records only elicited answers, the examination and the learner's choice. Do not infer a treatment recommendation from that choice.
 
-The clinical workbench and its expiry validator cover the original twelve V2 cases only. Generate the 175-visit physician handout with `node sprechstunde/pilot/review.mjs /tmp/clinic-review.html` using an unused output path. Review common-case uncertainties in each case's gap field and the rare-case questions in [the review queue](rare/physician-review-queue.md). Check current product information, emergency pathways, off-label regimens, paediatric use and expired references, including the cutaneous lupus guideline. No consent, evidence or clinician status is inferred from inclusion.
+The clinical workbench and its expiry validator cover the original twelve V2 cases only. Generate the 205-visit physician handout with `node sprechstunde/pilot/review.mjs /tmp/clinic-review.html` using an unused output path. Review common-case uncertainties in each case's gap field and the rare-case questions in [the review queue](rare/physician-review-queue.md). Check current product information, emergency pathways, off-label regimens, paediatric use and expired references, including the cutaneous lupus guideline. No consent, evidence or clinician status is inferred from inclusion.
 
 Clinical spot checks included [AWMF acne](https://register.awmf.org/assets/guidelines/013-017l_S2k_Therapie-Akne_2026-08.pdf), [EMA retinoids](https://www.ema.europa.eu/en/medicines/human/referrals/retinoid-containing-medicinal-products), [Valtrex section 4.2](https://www.fachinfo.de/fi/pdf/007173), [RKI community readmission](https://www.rki.de/DE/Aktuelles/Publikationen/RKI-Ratgeber/Wiederzulassung/Wiederzulassung_Tabelle.pdf?__blob=publicationFile&v=5) and [NICE NG141](https://www.nice.org.uk/guidance/ng141/chapter/Recommendations). The tests check structure, leakage, replay and citation mappings. They cannot establish clinical validity.
 

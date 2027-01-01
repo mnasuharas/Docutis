@@ -5,7 +5,7 @@ import { pack } from '../sprechstunde/pilot/catalogue.mjs'
 const source = p => readFileSync(new URL('../sprechstunde/' + p, import.meta.url), 'utf8').trimEnd()
 const modules = new Map()
 function include(path) {
-  if (!/^(pilot|simulations|engine|shared|ui|compact|common|rare|primary24|oncology20|systemic20|infections24|upgrade-[abc])\/[a-z0-9.-]+\.mjs$/.test(path)) throw Error(path)
+  if (!/^(grok-outpatient30|pilot|simulations|engine|shared|ui|compact|common|rare|primary24|oncology20|systemic20|infections24|upgrade-[abc])\/[a-z0-9.-]+\.mjs$/.test(path)) throw Error(path)
   if (/(?:spoilers|metadata|\.test|check-sources)\.mjs$/.test(path)) throw Error('Editorial module ' + path)
   if (modules.has(path)) return modules.get(path).id
   const names = []

@@ -3,7 +3,7 @@ import { pack, references } from '../sprechstunde/pilot/catalogue.mjs'
 import { expected } from '../sprechstunde/pilot/registry.mjs'
 const today = process.argv[2] ?? new Date().toISOString().slice(0,10)
 if (!/^\d{4}-\d{2}-\d{2}$/.test(today) || new Date(today).toISOString().slice(0,10) !== today) throw Error('Expected ISO date')
-const origin = [[12,388],[718,390],[744,391],[762,392],[783,393],[818,398],[844,399],[870,401],[890,402],[914,400]]
+const origin = [[12,388],[718,390],[744,391],[762,392],[783,393],[818,398],[844,399],[870,401],[890,402],[914,400],[950,413]]
 const cases = pack.map((d,i) => {
   if (d.id !== expected[i] || d.status !== 'clinician review required') throw Error(d.id)
   const sources = d.sources ? d.sources.map(url=>({url})) : references(d.id,today)

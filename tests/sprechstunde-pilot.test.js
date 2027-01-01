@@ -23,7 +23,9 @@ test('pilot: every visit runs to its end, survives reload and stores no clinical
     assert.ok(!raw.includes(d.opening.de) && !raw.includes(d.steps[0].options[0].label.de))
   }
   assert.ok(queue(state, 'tr').filter(row => row.group === 'read').length === simulations.length)
-  assert.match(nextId(state, simulations.at(-1).id), /^sim-7/)
+  const next = nextId(state, simulations.at(-1).id)
+  assert.ok(queue(state,'de').some(row => row.id === next && row.group === 'new'))
+  assert.equal(nextId(restore(JSON.stringify(state)), simulations.at(-1).id), next)
 })
 
 test('pilot: a review visit waits, opens by date or on request, and unread results survive reload', () => {

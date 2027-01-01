@@ -4,7 +4,7 @@ import { validatePack, review } from '../shared/contract.mjs'
 import { validatePack as validateShort } from '../compact/contract.mjs'
 
 const range = (start, end) => Array.from({length:end-start+1}, (_,i) => 'sim-' + String(start+i).padStart(3,'0'))
-export const expected = [[1,12],[701,718],[721,744],[751,762],[781,783],[801,818],[821,844],[851,870],[871,890],[891,914]].flatMap(([a,b]) => range(a,b))
+export const expected = [[1,12],[701,718],[721,744],[751,762],[781,783],[801,818],[821,844],[851,870],[871,890],[891,914],[921,950]].flatMap(([a,b]) => range(a,b))
 export const assignments = {
   a:[...range(701,718), ...range(781,783)],
   b:[...range(801,818), ...range(829,834)],

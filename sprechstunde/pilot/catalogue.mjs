@@ -1,3 +1,5 @@
+import { v2Visits as newCases } from '../grok-outpatient30/index.mjs'
+import { references as newRefs } from '../grok-outpatient30/evidence.mjs'
 import { clinic } from './clinic.mjs'
 import { simulations } from '../simulations/index.mjs'
 import { simulations as commonVisits } from '../common/index.mjs'
@@ -34,7 +36,7 @@ const upgrades = [
   { owner:'b', v2Visits:visitsB, references:refsB },
   { owner:'c', v2Visits:visitsC, references:refsC }
 ]
-export const baseline = [...simulations, ...commonVisits, ...rareVisits, ...primary, ...oncologyVisits, ...systemicVisits, ...v2Visits]
+export const baseline = [...simulations, ...commonVisits, ...rareVisits, ...primary, ...oncologyVisits, ...systemicVisits, ...v2Visits, ...newCases]
 export const originalShort = [...illustrated, ...rare, ...common, ...more, ...extra, ...clinic, ...primaryShort, ...compactVisits]
 const registry = register(baseline, originalShort, previous, upgrades)
 export const pack = registry.pack
@@ -45,6 +47,7 @@ export const short = pack.filter(d => d.version === 1)
 
 export function references(id, today) {
   const d = drafts.get(id)
+  if (newCases.includes(d)) return newRefs(id, today)
   if (registry.routes.has(id)) return registry.routes.get(id)(id,today)
   if (simulations.includes(d)) return sourcesFor(id, today)
   if (primary.includes(d) || primaryShort.includes(d)) return primaryRefs(id, today)

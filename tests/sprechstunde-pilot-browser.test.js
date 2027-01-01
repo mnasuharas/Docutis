@@ -112,10 +112,10 @@ async function journey() {
     check('lookup focus', document.activeElement === el('#lookup'))
     el('#lookup').value = el('.sp-no').textContent
     el('#lookup').dispatchEvent(new Event('input'))
-    check('filtered', all('li:not([hidden]) [data-case]').length < 175)
+    check('filtered', all('li:not([hidden]) [data-case]').length < 205)
     el('#lookup').value = ''
     el('#lookup').dispatchEvent(new Event('input'))
-    check('full inventory', new Set(all('[data-case]').map(x => x.dataset.case)).size === 175)
+    check('full inventory', new Set(all('[data-case]').map(x => x.dataset.case)).size === 205)
     const first = all('[data-case]').find(x => x.dataset.case === 'sim-001')
     first.click()
     check('blind', !el('main a, .sp-report, .sp-turn, .sp-grade') && el('[aria-selected=true]').id === 'sp-tab-history')

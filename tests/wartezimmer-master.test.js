@@ -43,7 +43,7 @@ test('the installed worker can count the generated inventory, including factory 
 
 test('stable patient numbers and a daily mix of cohorts, frequencies and difficulty', () => {
   const numbers = new Map(queue(fresh(),'de').map(x => [x.id,x.number]))
-  assert.equal(new Set(numbers.values()).size,175)
+  assert.equal(new Set(numbers.values()).size,205)
   for(let day=0;day<90;day++) {
     const list = queue({...fresh(),day},'tr').slice(0,8)
     for (const f of [level,frequency]) assert.equal(new Set(list.map(r=>f(r.id))).size,3)

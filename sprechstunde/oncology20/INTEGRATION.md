@@ -25,26 +25,26 @@ Built on PR #398 (`codex/wartezimmer-87`) at `53c599ffbae23e3f41c0cb246ea243670e
 
 | ID | Teaching objective | Level | Frequency | Part of the brief | Second visit after | Sources | Image candidates |
 |---|---|---|---|---|---|---|---|
-| sim-851 | Recognise that a benign report applies only to the piece that was taken. | advanced | uncommon | deceptive | 10 days | mlo bio inf las lmd lmp skd mcs | 1 |
-| sim-852 | Re-examine a pink plaque without itch after treatment has failed. | resident | uncommon | deceptive | 12 days | mlo amd sbd bio meb akd mea | 1 |
-| sim-853 | Treat a scar without a cause as an unexplained tumour. | advanced | rare | deceptive, pathology | 16 days | dme mlo dms dmd bio bcs dfs | 0 |
-| sim-854 | Give speed, elevation and firmness more weight than the ABCD rule. | resident | uncommon | deceptive | 9 days | nmt mlo nmd mea bcs | 1 |
-| sim-855 | Test a plausible explanation against the order of events. | resident | uncommon | deceptive, pathology | 14 days | acr mlo bio las | 3 |
+| sim-851 | Recognise that a benign report applies only to the piece that was taken. | advanced | uncommon | deceptive | 10 days | mlo bio las lmp skd mcs ids | 1 |
+| sim-852 | Re-examine a pink plaque without itch after treatment has failed. | resident | uncommon | deceptive | 12 days | mlo amd sbd bio akd esm | 1 |
+| sim-853 | Treat a scar without a cause as an unexplained tumour. | advanced | rare | deceptive, pathology | 16 days | dme mlo dms dmd bio bcs dfs dsl esm ndm kfi | 0 |
+| sim-854 | Give speed, elevation and firmness more weight than the ABCD rule. | resident | uncommon | deceptive | 9 days | nmt mlo nmd kfi bcs esm sln | 1 |
+| sim-855 | Test a plausible explanation against the order of events. | resident | uncommon | deceptive, pathology | 14 days | acr mlo acn bio las | 3 |
 | sim-856 | Obtain the original histology before any decision. | resident | common | benign, pathology, open | 5 days | rnv rnp rnc mlo las | 5 |
 | sim-857 | Choose between observation and removal in a child, with reasons. | advanced | uncommon | benign | 91 days | spf spz mlo bio spc rnv | 2 |
 | sim-858 | Recognise a travelling scar as a suspected tumour and palpate it. | advanced | common | deceptive, pathology | 10 days | bcs | 2 |
 | sim-859 | Biopsy a single patch that has resisted two creams. | foundation | common | deceptive | 12 days | bcs sbd amd | 2 |
-| sim-860 | Not read brown and scaly as age pigment by default. | resident | uncommon | deceptive | 8 days | las akd pbd sbd skd bio mlo | 2 |
-| sim-861 | Explain to a patient why possible regression is not a plan. | resident | common | differential | 11 days | akd kad scb kam | 3 |
-| sim-862 | Palpate an altered lip completely before discussing procedures. | resident | common | deceptive, procedural | 7 days | akd chb scb chx | 1 |
-| sim-863 | Assess the base of a cutaneous horn and take it along. | foundation | common | benign, procedural | 13 days | hoc hob atg akd atm | 2 |
+| sim-860 | Not read brown and scaly as age pigment by default. | resident | uncommon | deceptive | 8 days | las akd pbd sbd skd bio mlo bma | 2 |
+| sim-861 | Explain to a patient why possible regression is not a plan. | resident | common | differential | 11 days | akd hct kad kam mtx | 3 |
+| sim-862 | Palpate an altered lip completely before discussing procedures. | resident | common | deceptive, procedural | 7 days | akd chb chx mhk | 1 |
+| sim-863 | Assess the base of a cutaneous horn and take it along. | foundation | common | benign, procedural | 13 days | hoc hob akd ehr bun dpb | 2 |
 | sim-864 | Assess each spot before laser and send the one that differs. | foundation | common | benign, procedural | 9 days | skd skm las mlo bcs kad | 1 |
-| sim-865 | Actively bring an open first report to its conclusion. | advanced | rare | pathology, open | 12 days | afo afx cdx mcs inf | 2 |
-| sim-866 | Question a “keloid” with no trigger and no response. | advanced | rare | deceptive, pathology | 15 days | dfs mcs dme | 2 |
-| sim-867 | Ask about past operations when told “no illnesses”. | advanced | rare | deceptive, open | 6 days | cmv cmr mlo | 0 |
-| sim-868 | Judge changing naevi in pregnancy by the same standard. | resident | common | benign | 12 days | dsp npd npr mlo | 1 |
-| sim-869 | Make family history a mandatory part with any sebaceous tumour. | advanced | rare | deceptive, pathology | 16 days | seb las bcs akd | 1 |
-| sim-870 | Protect a vital drug from an elective skin procedure. | advanced | common | pathology, procedural | 7 days | stn bcs atm atp atg | 1 |
+| sim-865 | Actively bring an open first report to its conclusion. | advanced | rare | pathology, open | 12 days | afo afx cdx mcs pds ids | 2 |
+| sim-866 | Question a “keloid” with no trigger and no response. | advanced | rare | deceptive, pathology | 15 days | dfs mcs dme dfi | 2 |
+| sim-867 | Ask about past operations when told “no illnesses”. | advanced | rare | deceptive, open | 6 days | cmv cmr nzk mlo | 0 |
+| sim-868 | Judge changing naevi in pregnancy by the same standard. | resident | common | benign | 12 days | dsp npd npr mlo mip | 1 |
+| sim-869 | Make family history a mandatory part with any sebaceous tumour. | advanced | rare | deceptive, pathology | 16 days | seb las bcs akd krk | 1 |
+| sim-870 | Protect a vital drug from an elective skin procedure. | advanced | common | pathology, procedural | 7 days | dap bcs atp lmw aso dpb bun | 1 |
 
 Frequency is an editorial mix, not prevalence. It follows `pilot/rotation.mjs`.
 

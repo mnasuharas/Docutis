@@ -45,6 +45,7 @@ const sources = {
   mast: topic('mastocytoma'),
   onset: topic('infantile-haemangioma-definition-and-pathogenesis','Definition and natural history'),
   ocular: ['College of Optometrists, Ocular rosacea','https://www.college-optometrists.org/clinical-guidance/clinical-management-guidelines/ocularrosacea','Symptoms and corneal involvement'],
+  rosde: ['AWMF 013-065, S2k Rosazea', 'https://register.awmf.org/assets/guidelines/013-065l_S2k_Rosazea_2022-02.pdf', 'Kapitel 8.4, 9.1, 9.6, 10 und 13', 'January 2022, valid until the end of 2026'],
   drops: ['Conjunctivitis, a systematic review', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4049531/', 'Ominous signs and caution about steroids'],
   sarcoma: ['ESSR soft tissue tumour imaging guidelines', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11213759/', 'Role of tumor centers, 2.1 and 2.2'],
   liver: ['Abnormal liver enzymes, a review for clinicians', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8637680/', 'Diagnostic tests, cholestatic pattern'],
@@ -61,13 +62,16 @@ const sources = {
   sclerosis: topic('morphoea','Linear morphoea and complications'),
   contacts: topic('scabies','History and burrows'),
   triggers: ['Current approach to cutaneous mastocytosis in childhood','https://pmc.ncbi.nlm.nih.gov/articles/PMC5047359/','Treatment and trigger avoidance'],
-  emergency: ['NHS, Anaphylaxis','https://www.nhs.uk/conditions/anaphylaxis/','Breathing and circulatory warning signs']
+  emergency: ['NHS, Anaphylaxis','https://www.nhs.uk/conditions/anaphylaxis/','Breathing and circulatory warning signs'],
+  propranolol: ['Fachinformation, Propranolol 3,75 mg/ml Lösung zum Einnehmen', 'https://www.fachinfo.de/fi/pdf/020236/hemangiol-3-75-mg-ml-loesung-zum-einnehmen', 'Abschnitte 4.1 bis 4.4', 'Stand Mai 2026'],
+  growth: ['AWMF 006-100, S2k Infantile Hämangiome im Säuglings- und Kleinkindesalter', 'https://register.awmf.org/assets/guidelines/006-100l_S2k_Infantile-Haemangiome-Saeuglinge-Kleinkinder_2020-12.pdf', 'S. 4, 8 bis 10', 'Version 6.0, October 2020, review was due in October 2023'],
+  cascade: ['Familial Hypercholesterolemia, Developments in Diagnosis and Treatment, Dtsch Arztebl Int 2014', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4148715', 'Diagnosis, differential diagnosis and treatment', 'Dtsch Arztebl Int 2014, accessed 2027-01-01']
 }
-export const publications = Object.fromEntries(Object.entries(sources).map(([key,[title,url,section]]) =>
-  ['p24'+key,{ title, url, section, version:key === 'itch' ? 'DDG S2k 7.0, June 2026' : 'Clinical reading, accessed 2027-01-01' }]))
+export const publications = Object.fromEntries(Object.entries(sources).map(([key,[title,url,section,version]]) =>
+  ['p24'+key,{ title, url, section, version:version ?? (key === 'itch' ? 'DDG S2k 7.0, June 2026' : 'Clinical reading, accessed 2027-01-01') }]))
 const mapping = [
-  'ih lid onset', 'ros eye ocular drops', 'fat lump sarcoma', 'itch edf liver biliary contacts',
-  'plaques lipids family recurrence', 'paediatric scalp', 'infant diaper barrier newborn candida', 'nodes pn edf burden tumour',
+  'ih lid onset growth propranolol', 'ros eye ocular drops rosde', 'fat lump sarcoma', 'itch edf liver biliary contacts',
+  'plaques lipids family recurrence cascade', 'paediatric scalp', 'infant diaper barrier newborn candida', 'nodes pn edf burden tumour',
   'warts flat', 'pigment alba', 'sport gear', 'follicle steroid yeast withdrawal', 'adult df', 'adult cyst ab',
   'neonate pearl newborn', 'adnexa ducts pearl',
   'vessels glands', 'stalk tag flat', 'pressure ear tumour', 'plantar foot',
