@@ -18,6 +18,11 @@ export const publications = {
   ram: {"title": "FI Ramipril Tabletten", "version": "09/2023 v5", "section": "4.3–4.4", "url": "https://www.fachinfo.de/fi/pdf/008227/ramipril-ratiopharm-r-2-5-mg-5-mg-10-mg-tabletten"},
   nail: {"title": "DermNet Nail psoriasis", "version": "08/2021", "section": "Features, diagnosis, management", "url": "https://dermnetnz.org/topics/nail-psoriasis"},
   akn: {"title": "DermNet Folliculitis keloidalis", "version": "08/2024", "section": "Features, cultures, treatment", "url": "https://dermnetnz.org/topics/folliculitis-keloidalis"},
+  inv: {"title": "DermNet Flexural psoriasis", "version": "2004", "section": "Clinical features and topical treatment", "url": "https://dermnetnz.org/topics/flexural-psoriasis"},
+  id: {"title": "IDSA Skin and soft tissue infections", "version": "2014, historical US guidance", "section": "II–III, recommendations 3–4, recurrent abscess 1–4", "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"},
+  cal: {"title": "FI Calcipotriol/Betamethason Salbe", "version": "09/2025", "section": "4.1–4.4", "url": "https://www.fachinfo.de/fi/pdf/006889"},
+  hc: {"title": "FI Hydrocortison Creme 0.5%", "version": "04/2020", "section": "4.1–4.4", "url": "https://www.fachinfo.de/fi/detail/10309/Ebenol-R-0-5-Creme"},
+  sec: {"title": "FI Secukinumab Injektionslösung", "version": "accessed 2027-01-01", "section": "4.1–4.5", "url": "https://www.fachinfo.de/fi/detail/020597"},
 
   ac: { title: 'DDG S2k Therapie der Akne AWMF 013-017', version: '3.0, 2026-08-01, valid to 2031-07-31', url: 'https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/013-017l_S2k_Therapie-Akne_2026-08_compressed.pdf', section: '12 week response, isotretinoin, spironolactone, acne tarda' },
   fiiso: { title: 'Fachinformation Isotretinoin Weichkapseln', version: 'accessed 2027-01-01', url: 'https://www.ratiopharm.de/assets/products/de/label/Isotretinoin-ratiopharm%20Weichkapseln%20-%209.pdf?pzn=4478655', section: '4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids' },
@@ -54,8 +59,8 @@ export const matrix = Object.fromEntries(
       'sim-930': ["ad", "dup", "mo"], 'sim-931': ["mo", "atro"], 'sim-932': ["eye", "ha", "mo"],
       'sim-933': ["hair"], 'sim-934': ["tr"], 'sim-935': ["aa"],
       'sim-936': ["akn", "mo"], 'sim-937': ["onych", "ter"], 'sim-938': ["nail", "onych", "psl"],
-      'sim-939': ["ace", "ram"], 'sim-940': ['pru'], 'sim-941': ['psl'],
-      'sim-942': ['psl'], 'sim-943': ['psl'], 'sim-944': ['hs'],
+      'sim-939': ["ace", "ram"], 'sim-940': ["pru"], 'sim-941': ["inv", "psl", "hc", "cl"],
+      'sim-942': ["psl", "cal", "sec"], 'sim-943': ["psl", "sec"], 'sim-944': ["id"],
       'sim-945': ['ls'], 'sim-946': ['mel'], 'sim-947': ['fidoxy'],
       'sim-948': ['ak'], 'sim-949': ['ak'], 'sim-950': ['ucv', 'komp']
     }

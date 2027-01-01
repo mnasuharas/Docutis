@@ -1,161 +1,121 @@
 import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
 
-// Inverse psoriasis, separation from intertrigo
+const sources = "inv: Clinical features and topical treatment | psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening | hc: 4.1–4.4 | cl: 4.1–4.5"
+const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
+const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
+
 export default visit({
   id: "sim-941", skill: "differential", level: "resident",
-  patient: { who: t("Patientin, 48 Jahre, Pflegehelferin", "Kadın hasta, 48 yaşında, bakım yardımcısı", "Woman, 48, care assistant"), visit: t("Leistenrötung nach Antipilzcreme", "Antifungal krem sonrası kasık kızarıklığı", "Groin redness after antifungal cream") },
-  opening: t("In den Leisten ist es rot und wund. Die Antipilzcreme hat zwei Wochen nichts gebracht. Es brennt mehr als es juckt.", "Kasıklarım kızarık ve yara gibi. Antifungal krem iki hafta işe yaramadı. Kaşınmadan çok yanıyor.", "The groins are red and sore. The antifungal cream did nothing for two weeks. It burns more than it itches."),
+  patient: { who: t("Pflegehelferin, 48", "Bakım yardımcısı, kadın, 48", "Female care aide, 48"), visit: t("Rote Brustfalten", "Meme altı kızarıklığı", "Red breast folds") },
+  opening: t("Das Puder klumpt beim Dienst. Ist das ansteckend für die Bewohner?", "Nöbette pudra topaklanıyor. Bakım evindekilere bulaşır mı?", "Powder cakes on shift. Could the residents catch this?"),
   history: [
-    q("q01", "complaint", "useful", t("Was stört Sie heute am meisten?", "Bugün sizi en çok ne rahatsız ediyor?", "What bothers you most today?"),
-      t("In den Leisten ist es rot und wund. Die Antipilzcreme hat zwei Wochen nichts gebracht. Es brennt mehr als es juckt.", "Kasıklarım kızarık ve yara gibi. Antifungal krem iki hafta işe yaramadı. Kaşınmadan çok yanıyor.", "The groins are red and sore. The antifungal cream did nothing for two weeks. It burns more than it itches."),
-      "positive", t("Aktuelle Hauptbeschwerde", "Güncel ana yakınma", "Current main complaint")),
-    q("q02", "onset", "useful", t("Seit wann besteht das, und wie hat es sich entwickelt?", "Bu ne zamandır var, nasıl gelişti?", "How long has this been present, and how has it developed?"),
-      t("Seit mehreren Wochen bis Monaten, nicht nur seit gestern.", "Birkaç hafta ile ay arası, yalnızca dünden beri değil.", "For several weeks to months, not only since yesterday."),
-      "positive", t("Längerer Verlauf", "Uzun seyir", "Longer course")),
-    q("q03", "medication", "key", t("Welche Mittel haben Sie benutzt, und haben Sie die Packung dabei?", "Hangi ürünleri kullandınız, kutu yanınızda mı?", "Which products have you used, and do you have the pack?"),
-      t("Eine Creme, den Namen weiß ich nicht sicher. Die Packung habe ich dabei.", "Bir krem, adından emin değilim. Kutu yanımda.", "A cream, I am not sure of the name. I have the pack with me."),
-      "neutral", t("Packung liegt vor", "Kutu mevcut", "Pack is available"), { med: "m01", why: st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q04", "application", "key", t("Wie oft und wie haben Sie die Creme wirklich benutzt?", "Kremi gerçekte ne sıklıkla ve nasıl kullandınız?", "How often and how did you actually use the cream?"),
-      t("Fast täglich, aber oft nur dünn und unregelmäßig.", "Neredeyse her gün ama çoğu zaman ince ve düzensiz.", "Almost daily, but often only thinly and irregularly."),
-      "positive", t("Anwendung nicht durchgehend gesichert", "Uygulama kesintisiz doğrulanmadı", "Use not fully confirmed"), { after: { asked: ["q03"] }, why: st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q05", "previous", "useful", t("Was wurde früher schon versucht?", "Daha önce ne denendi?", "What has been tried before?"),
-      t("Hausmittel und eine Creme vom Hausarzt.", "Ev yöntemleri ve aile hekiminden bir krem.", "Home remedies and a cream from the GP."),
-      "positive", t("Vorbehandlung ohne klaren Wirkstoff", "Etkeni net olmayan ön tedavi", "Pretreatment without a clear ingredient")),
-    q("q06", "adverse", "useful", t("Hat die bisherige Behandlung Beschwerden gemacht?", "Önceki tedavi yakınma yaptı mı?", "Did previous treatment cause complaints?"),
-      t("Manchmal Brennen oder Spannen.", "Bazen yanma veya gerginlik.", "Sometimes burning or tightness."),
-      "positive", t("Gelegentliches Brennen", "Ara sıra yanma", "Occasional burning")),
-    q("q07", "comorbid", "useful", t("Haben Sie andere Erkrankungen oder nehmen Sie Medikamente?", "Başka hastalığınız var mı, ilaç alıyor musunuz?", "Do you have other conditions or take medicines?"),
-      t("Nichts Regelmäßiges.", "Düzenli bir şey yok.", "Nothing regular."),
-      "negative", t("Keine Dauermedikation angegeben", "Sürekli ilaç bildirilmiyor", "No regular medicine reported")),
-    q("q08", "allergy", "useful", t("Gab es Unverträglichkeiten gegen Medikamente?", "İlaçlara intolerans oldu mu?", "Have there been intolerances to medicines?"),
-      t("Nicht dass ich wüsste.", "Bildiğim kadarıyla yok.", "Not that I know of."),
-      "negative", t("Keine bekannte Unverträglichkeit", "Bilinen intolerans yok", "No known intolerance")),
-    q("q09", "occupation", "useful", t("Was machen Sie beruflich, und spielt das eine Rolle?", "Mesleğiniz nedir, bunun rolü var mı?", "What is your job, and does it play a role?"),
-      t("Patientin, 48 Jahre, Pflegehelferin", "Kadın hasta, 48 yaşında, bakım yardımcısı", "Woman, 48, care assistant"),
-      "positive", t("Beruf angegeben", "Meslek bildirildi", "Occupation stated")),
-    q("q10", "psychosocial", "useful", t("Wie sehr belastet Sie das im Alltag?", "Bu günlük hayatta sizi ne kadar yüklüyor?", "How much does this burden you in daily life?"),
-      t("Es stört bei der Arbeit und im Umgang mit anderen.", "İşte ve insanlarla ilişkide rahatsız ediyor.", "It bothers me at work and with other people."),
-      "positive", t("Alltagsbelastung angegeben", "Günlük yük bildirildi", "Daily burden reported")),
-    q("q11", "expectations", "useful", t("Was erwarten Sie von der heutigen Vorstellung?", "Bugünkü başvurudan ne bekliyorsunuz?", "What do you expect from today’s visit?"),
-      t("Eine klare Einschätzung und einen Plan, der im Alltag klappt.", "Net bir değerlendirme ve günlük hayatta işleyen bir plan.", "A clear assessment and a plan that works in daily life."),
-      "positive", t("Wunsch nach klarem Plan", "Net plan isteği", "Wish for a clear plan")),
-    q("q12", "family", "background", t("Gibt es ähnliche Beschwerden in der Familie?", "Ailede benzer yakınmalar var mı?", "Are there similar complaints in the family?"),
-      t("Nicht bekannt.", "Bilinen yok.", "None known."),
-      "negative", t("Keine familiäre Angabe", "Aile öyküsü yok", "No family history given")),
+    q("q01", "onset", "useful", t("Erster Ort?", "İlk yer?", "First site?"),
+      t("Vor 5 Monaten unter beiden Brüsten.", "5 ay önce iki meme altında.", "Under both breasts 5 months ago."), "positive", t("Vor 5 Monaten unter beiden Brüsten.", "5 ay önce iki meme altında.", "Under both breasts 5 months ago."), {  }),
+    q("q02", "environment", "useful", t("Wann schlimmer?", "Ne zaman artıyor?", "When worse?"),
+      t("Nach verschwitzten Doppelschichten.", "Terlediğim çift nöbet sonrası.", "After sweaty double shifts."), "positive", t("Nach verschwitzten Doppelschichten.", "Terlediğim çift nöbet sonrası.", "After sweaty double shifts."), {  }),
+    q("q03", "symptoms", "key", t("Weitere Falten?", "Başka kıvrım?", "Other folds?"),
+      t("Auch am Gesäßspalt eingerissen.", "Kalça arası da çatladı.", "A split in the natal cleft too."), "positive", t("Auch am Gesäßspalt eingerissen.", "Kalça arası da çatladı.", "A split in the natal cleft too."), { why: explain(t("Mehrere Falten lenken über lokale Reibung hinaus.", "Çoklu kıvrım yalnız sürtünmeden fazlasını düşündürür.", "Multiple folds suggest more than local friction.")) }),
+    q("q04", "medication", "useful", t("Letzte Creme?", "Son krem?", "Last cream?"),
+      t("Die Tube aus der Hausarztpraxis.", "Aile hekiminin verdiği tüp.", "Tube from my GP."), "positive", t("Die Tube aus der Hausarztpraxis.", "Aile hekiminin verdiği tüp.", "Tube from my GP."), { med: "m01" }),
+    q("q05", "adherence", "key", t("Wie lange konsequent?", "Düzenli süre?", "Consistent use?"),
+      t("4 Wochen dünn zweimal täglich beidseits, dann wegen fehlender Wirkung gestoppt.", "4 hafta iki tarafa günde iki kez ince, faydasız diye kestim.", "Thinly twice daily both sides for 4 weeks, stopped for no effect."), "positive", t("4 Wochen dünn zweimal täglich beidseits, dann wegen fehlender Wirkung gestoppt.", "4 hafta iki tarafa günde iki kez ince, faydasız diye kestim.", "Thinly twice daily both sides for 4 weeks, stopped for no effect."), { after: { asked: ["q04"] }, why: explain(t("Fehlende Wirkung schwächt reine Hefehypothese.", "Yanıtsızlık yalnız maya olasılığını azaltır.", "Failure weakens yeast-only explanation.")) }),
+    q("q06", "previous", "useful", t("Was danach?", "Sonrasında?", "Then?"),
+      t("Babypuder jeden Morgen.", "Her sabah bebek pudrası.", "Baby powder every morning."), "positive", t("Babypuder jeden Morgen.", "Her sabah bebek pudrası.", "Baby powder every morning."), { after: { asked: ["q05"] } }),
+    q("q07", "family", "useful", t("Hautprobleme zu Hause?", "Ailede cilt sorunu?", "Family skin issues?"),
+      t("Mutter hatte schuppige Kopfhaut.", "Annemin saçı kepekliydi.", "Mum had scaly scalp."), "positive", t("Mutter hatte schuppige Kopfhaut.", "Annemin saçı kepekliydi.", "Mum had scaly scalp."), {  }),
+    q("q08", "comorbid", "useful", t("Diabetes oder Antibiotika?", "Diyabet veya antibiyotik?", "Diabetes or antibiotics?"),
+      t("Kein Zucker, keine Antibiotika.", "Şeker yok, antibiyotik yok.", "No diabetes or antibiotics."), "negative", t("Kein Zucker, keine Antibiotika.", "Şeker yok, antibiyotik yok.", "No diabetes or antibiotics."), {  }),
+    q("q09", "symptoms", "useful", t("Geruch, Pusteln?", "Koku, püstül?", "Odour, pustules?"),
+      t("Nur Brennen, kein Geruch oder Eiter.", "Sadece yanma, koku ve irin yok.", "Only burning, no smell or pus."), "negative", t("Nur Brennen, kein Geruch oder Eiter.", "Sadece yanma, koku ve irin yok.", "Only burning, no smell or pus."), {  }),
+    q("q10", "reproductive", "useful", t("Stillzeit oder Schwangerschaft?", "Emzirme veya gebelik?", "Nursing or pregnant?"),
+      t("Weder noch.", "İkisi de yok.", "Neither applies."), "negative", t("Weder noch.", "İkisi de yok.", "Neither applies."), {  })
   ],
   meds: [
-    med("m01", t("Bisherige Creme", "Önceki krem", "Previous cream"), "interpretation", "", [
-      ["ingredient", t("Wirkstoff noch zu klären", "Etken madde henüz netleşmedi", "Ingredient still to be clarified")],
-      ["use", t("Unregelmäßig", "Düzensiz", "Irregular")],
-    ]),
+    med("m01", t("Clotrimazol", "Klotrimazol", "Clotrimazole"), "interpretation", "", [["ingredient", t("Clotrimazol", "Klotrimazol", "Clotrimazole")], ["form", t("1 % Creme", "%1 krem", "1% cream")]])
   ],
   exam: [
-    e("e01", "key", t("Betroffene Region bei gutem Licht untersuchen", "Etkilenen bölgeyi iyi ışıkta incelemek", "Examine the affected region in good light"), [
-      ["distribution", "positive", t("Scharf begrenzte rote Plaques in den Leisten ohne Satellitenpusteln", "Kasıkta keskin sınırlı kırmızı plaklar, uydu püstül yok", "Sharply bordered red plaques in the groins without satellite pustules")],
-      ["secondary", "positive", t("Kratzspuren oder Schuppung je nach Bild", "Tabloya göre kaşıma izi veya skuam", "Scratch marks or scale depending on the picture")],
-      ["other", "negative", t("Keine Fieberzeichen", "Ateş bulgusu yok", "No signs of fever")],
-    ], { why: st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Morphologie und Verteilung tragen die Einordnung.", "Morfoloji ve dağılım değerlendirmeyi taşır.", "Morphology and distribution carry the reading.") }),
-    e("e02", "useful", t("Angrenzende Haut und Nägel mitbeurteilen", "Komşu deri ve tırnakları da değerlendirmek", "Also assess adjacent skin and nails"), [
-      ["nails", "neutral", t("Nägel mitbeurteilt, Befund dokumentiert", "Tırnaklar değerlendirildi, bulgu kaydedildi", "Nails assessed, finding documented")],
+    e("e01", "useful", t("Inframammär", "Meme altı", "Inframammary"), [
+      ["primary", "positive", t("Spiegelbildlich scharf begrenzte glänzend rote glatte Plaques, kaum Schuppen, keine Satelliten.", "Simetrik keskin sınırlı parlak kırmızı düz plaklar, skuam az, uydu yok.", "Mirrored sharply bounded shiny smooth red plaques, scant scale, no satellites.")]
     ]),
-    e("e03", "useful", t("Allgemeinzustand kurz prüfen", "Genel durumu kısaca kontrol etmek", "Briefly check general condition"), [
-      ["general", "negative", t("Wirkt nicht akut krank", "Akut hasta görünmüyor", "Does not look acutely ill")],
+    e("e02", "useful", t("Rima ani", "İntergluteal oluk", "Natal cleft"), [
+      ["secondary", "positive", t("Lineare oberflächliche Rhagade im roten Grund.", "Kırmızı zeminde yüzeyel çizgisel çatlak.", "Shallow linear fissure on red base.")]
     ]),
+    e("e03", "useful", t("Kopfhaut und Nägel", "Saçlı deri ve tırnak", "Scalp and nails"), [
+      ["distribution", "positive", t("Retroaurikulär weiß schuppende Plaque, einzelne Tüpfel.", "Kulak arkasında beyaz skuamlı plak, birkaç tırnak çukuru.", "White scaly retroauricular plaque, scattered nail pits.")]
+    ])
   ],
   tests: [
-    i("i01", "now", t("Gezielte Probe oder Messung je nach Fragestellung", "Soruya göre hedefli örnek veya ölçüm", "Targeted sample or measurement according to the question"), "neutral",
-      t("Heute geplant oder durchgeführt, Ergebnis je nach Test", "Bugün planlandı veya yapıldı, sonuç teste göre", "Planned or done today, result depending on the test"), "supported",
-      st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Die Untersuchung soll die Entscheidung tragen.", "İnceleme kararı taşımalıdır.", "The investigation should carry the decision.")),
-    i("i02", "later", t("Weiterführende Diagnostik mit späterem Ergebnis", "Sonucu sonra gelen ileri inceleme", "Further diagnostics with a later result"), "unknown",
-      t("Ergebnis steht aus", "Sonuç bekleniyor", "Result pending"), "conditional",
-      st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Sinnvoll, wenn der erste Schritt die Frage nicht klärt.", "İlk adım soruyu netleştirmezse yararlıdır.", "Useful if the first step does not settle the question.")),
-    i("i03", "now", t("Ungezieltes Routinelabor ohne Fragestellung", "Sorusuz hedefsiz rutin laboratuvar", "Untargeted routine labs without a question"), "neutral",
-      t("Nicht bestimmt", "Bakılmadı", "Not measured"), "unnecessary",
-      st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Ohne klinische Frage heute nicht nötig.", "Klinik soru yokken bugün gerekli değil.", "Not needed today without a clinical question.")),
+    i("i01", "now", t("KOH vom feuchten Rand", "Nemli kenardan KOH", "Moist edge KOH"), "negative", t("Keine Pseudohyphen oder Sprosszellen.", "Psödohif ve tomurcuklanan hücre yok.", "No pseudohyphae or budding cells."),
+      "supported", explain(t("Bei neuen Satelliten erneut beproben.", "Yeni uyduda tekrar örnekleyin.", "Resample if satellites appear."))),
+    i("i02", "now", t("Wood-Licht", "Wood ışığı", "Wood lamp"), "negative", t("Keine korallenrote Fluoreszenz.", "Mercan kırmızısı floresans yok.", "No coral fluorescence."),
+      "alternative", explain(t("Erythrasma weniger gestützt.", "Eritrazma daha az olası.", "Less support for erythrasma.")))
   ],
   steps: [
-    d("d01", "differential", 1, [1, 2], t("Wie ordnen Sie den Befund ein?", "Bulguyu nasıl değerlendirirsiniz?", "How do you classify the findings?"), [
-      a("a01", "supported", t("Inverse Psoriasis, Abgrenzung zur Intertrigo", "İnvers psoriazis, intertrigodan ayırım", "Inverse psoriasis, separation from intertrigo"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Morphologie und Verlauf tragen diese Einordnung.", "Morfoloji ve seyir bu değerlendirmeyi taşır.", "Morphology and course carry this reading.")),
-      a("a02", "incomplete", t("Nur unspezifische Reizung", "Yalnızca özgül olmayan tahriş ve önceki seyri kaydetmek", "Only nonspecific irritation"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Das erklärt den typischen Befund nicht.", "Bu tipik bulguyu açıklamaz.", "This does not explain the typical finding.")),
-      a("a03", "conditional", t("Andere Ursache bei neuem Warnzeichen", "Yeni uyarıda başka neden", "Other cause if a new warning appears"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Nur bei Fieber, rascher Ausbreitung oder Schmerz.", "Yalnızca ateş, hızlı yayılma veya ağrıda.", "Only with fever, rapid spread or pain.")),
-      a("a04", "incomplete", t("Rein kosmetisches Problem", "Yalnızca kozmetik sorun", "Purely cosmetic problem"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Beschwerden und Befund sprechen dagegen.", "Yakınma ve bulgu buna karşıdır.", "Complaints and findings argue against this.")),
+    d("d01", "differential", 1, [1, 1], t("Plaquetyp?", "Plak tipi?", "Plaque type?"), [
+      a("a01", "supported", t("Inverse Psoriasis", "İnvers psoriasis", "Inverse psoriasis"),
+        explain(t("Glanz, Symmetrie und Fernherd trotz wenig Schuppen.", "Az skuama rağmen parlaklık, simetri ve uzak odak.", "Shine, symmetry and distant plaque despite scant scale."))),
+      a("a02", "incomplete", t("Candida-Intertrigo", "Kandidal intertrigo", "Candidal intertrigo"),
+        explain(t("Satelliten fehlen, Azol blieb wirkungslos.", "Uydu yok, azol etkisiz.", "No satellites, azole ineffective."))),
+      a("a03", "conditional", t("Irritative Intertrigo", "İrritan intertrigo", "Irritant intertrigo"),
+        explain(t("Reibung verstärkt, Ohrbefund bleibt offen.", "Sürtünme artırır, kulağı açıklamaz.", "Friction contributes but cannot explain ear.")))
     ]),
-    d("d02", "management", 1, [1, 1], t("Was ist heute der richtige Schritt?", "Bugün doğru adım nedir?", "What is the right step today?"), [
-      a("a01", "supported", t("Hautfalten und übrige Haut ansehen, Mykologie bei Zweifel, faltengeeignet behandeln", "Kıvrım ve diğer deriyi bakmak, şüphede mikoloji, kıvrıma uygun tedavi", "Inspect folds and rest of skin, mycology if in doubt, treat suitably for folds"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Satellitenpusteln und fehlende scharfe Plaques sprechen eher für Candida.", "Kaynak notu bu kararı destekler.", "The source note supports this decision.")),
-      a("a02", "alternative", t("Engmaschig kontrollieren und Plan schriftlich geben und den bisherigen Verlauf notieren", "Sık kontrol etmek ve planı yazılı vermek ve önceki seyri kaydetmek", "Review closely and give the plan in writing and note the previous course"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Vertretbar, wenn die Diagnose noch unsicher ist.", "Tanı hâlâ belirsizse kabul edilebilir.", "Acceptable if the diagnosis is still uncertain.")),
-      a("a03", "incomplete", t("Antipilzcreme weitere Wochen fortsetzen", "Antifungal kreme haftalarca devam etmek", "Continue antifungal cream for further weeks"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Das lässt die Ursache oder das Versagen unbearbeitet.", "Bu, nedeni veya başarısızlığı işlemez bırakır.", "This leaves the cause or the failure unaddressed.")),
-      a("a04", "unsafe", t("Ohne Untersuchung sofort stark behandeln", "İncelemeden hemen güçlü tedavi etmek", "Treat strongly at once without examination"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Ohne Befund und Gegenanzeigen ist das unsicher.", "Bulgu ve kontrendikasyon olmadan bu güvensizdir.", "Without findings and contraindications this is unsafe.")),
+    d("d02", "management", 1, [1, 1], t("Intakte Brustfalte?", "Sağlam meme altı?", "Intact breast fold?"), [
+      a("a01", "supported", t("Kurz schwaches Steroid", "Kısa zayıf steroid", "Brief weak steroid"),
+        explain(t("Falten erhöhen lokale Nebenwirkungsgefahr.", "Kıvrımda lokal yan etki riski yüksek.", "Folds increase local adverse effects."))),
+      a("a02", "alternative", t("Steroidfreie Option besprechen", "Steroidsiz seçenek tartış", "Discuss nonsteroidal option"),
+        explain(t("Calcineurinhemmer bei Rezidiven off-label erwägen.", "Nükste endikasyon dışı kalsinörin inhibitörü düşünülebilir.", "Consider off-label calcineurin inhibitor for relapse."))),
+      a("a03", "unsafe", t("Clobetasol unter Folie", "Film altında klobetazol", "Clobetasol under film"),
+        explain(t("Hohes Risiko für Striae.", "Stria riski yüksek.", "High striae risk.")))
     ]),
-    d("d03", "counselling", 1, [2, 3], t("Was muss die Person heute mitnehmen?", "Kişi bugün neyi öğrenmiş olarak çıkmalı?", "What must the person take away today?"), [
-      a("a01", "supported", t("Plan und Warnzeichen erklären", "Planı ve uyarıları anlatmak", "Explain the plan and warning signs"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Das sichert die Umsetzung.", "Bu uygulamayı güvenceye alır.", "This secures implementation.")),
-      a("a02", "supported", t("Bisherige Mittel mitbringen lassen", "Önceki ürünleri getirtmek", "Have previous products brought in"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Ohne Wirkstoff bleibt die Beurteilung unsicher.", "Etken madde olmadan değerlendirme belirsiz kalır.", "Without the ingredient the assessment stays uncertain.")),
-      a("a03", "supported", t("Kontrolle fest vereinbaren", "Kontrolü sabitlemek", "Fix a review appointment"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Ein festes Intervall verhindert Abbruch.", "Sabit aralık bırakmayı önler.", "A fixed interval prevents drop-out.")),
-      a("a04", "incomplete", t("Nur abwarten ohne Plan und den bisherigen Verlauf notieren", "Plansız yalnızca beklemek", "Only wait without a plan and note the previous course"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Ohne Plan bleibt der Verlauf unklar.", "Plan olmadan seyir belirsiz kalır.", "Without a plan the course stays unclear.")),
+    d("d03", "counselling", 1, [1, 1], t("Im Dienst?", "Nöbette?", "During shifts?"), [
+      a("a01", "supported", t("Trocken tupfen, Einlage wechseln", "Tamponla kurut, pedi değiştir", "Pat dry and change liner"),
+        explain(t("Reibung und Feuchte reduzieren.", "Sürtünme ve nemi azaltın.", "Reduce friction and moisture."))),
+      a("a02", "incomplete", t("Puder in dicker Schicht erneuern", "Kalın tabaka pudra tekrarla", "Reapply thick layers of powder"),
+        explain(t("Klumpen können scheuern.", "Topaklar sürtebilir.", "Clumps can chafe.")))
     ]),
-    d("d04", "followup", 1, [1, 1], t("Welche Kontrolle vereinbaren Sie?", "Nasıl bir kontrol planlarsınız?", "What review do you arrange?"), [
-      a("a01", "supported", t("Kontrolle in wenigen Wochen", "Birkaç hafta sonra kontrol", "Review in a few weeks"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Ein festes Intervall erlaubt die Beurteilung.", "Sabit aralık değerlendirmeye izin verir.", "A fixed interval allows judgement.")),
-      a("a02", "incomplete", t("Nur bei Bedarf wiederkommen", "Yalnızca gerekirse gelmek", "Return only if needed"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Dann fehlt der Zeitpunkt für die nächste Stufe.", "O zaman sonraki basamağın zamanı kalmaz.", "Then the moment for the next step is missing.")),
-      a("a03", "incomplete", t("Schon nach zwei Tagen Endurteil", "Daha iki gün sonra nihai karar", "Final judgement after only two days"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Zu früh.", "Çok erken.", "Too early.")),
-      a("a04", "alternative", t("Kontrolle nach acht Wochen", "Sekiz hafta sonra kontrol", "Review after eight weeks"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Möglich, wenn der Verlauf stabil ist.", "Seyir sabitse mümkün.", "Possible if the course is stable.")),
+    d("d04", "followup", 1, [1, 1], t("Wann erneut testen?", "Ne zaman tekrar test?", "When to resample?"), [
+      a("a01", "supported", t("Neue Randpusteln", "Yeni kenar püstülleri", "Fresh edge pustules"),
+        explain(t("Superinfektion kann hinzukommen.", "Ek enfeksiyon gelişebilir.", "Secondary infection may develop."))),
+      a("a02", "incomplete", t("Nur bei mehr Schuppen", "Yalnız skuam artarsa", "Only for extra scale"),
+        explain(t("Pusteln verändern die Differenzialdiagnose.", "Püstül ayırıcı tanıyı değiştirir.", "Pustules change the differential.")))
     ]),
-    d("d05", "management", 2, [1, 1], t("Wie gehen Sie in der Kontrolle vor?", "Kontrolde nasıl ilerlersiniz?", "How do you proceed at review?"), [
-      a("a01", "supported", t("Bei unzureichendem Ansprechen Stufe anpassen", "Yanıt yetersizse basamağı uyarlamak", "Adjust the step if response is inadequate"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Die Kontrolle prüft Wirkung und Verträglichkeit.", "Kontrol etki ve toleransı denetler.", "The review checks effect and tolerability.")),
-      a("a02", "incomplete", t("Unverändert weiter trotz fehlender Wirkung", "Etki yokken aynen sürdürmek", "Continue unchanged despite no effect"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Fehlende Wirkung verlangt eine Neubewertung.", "Etki yokluğu yeniden değerlendirme ister.", "Lack of effect requires reassessment.")),
-      a("a03", "unsafe", t("Warnzeichen ignorieren und abwarten", "Uyarıları yok sayıp beklemek", "Ignore warning signs and wait"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Warnzeichen ändern die Dringlichkeit.", "Uyarılar aciliyeti değiştirir.", "Warning signs change urgency.")),
-      a("a04", "alternative", t("Erhaltung nach gutem Ansprechen", "İyi yanıttan sonra idame", "Maintenance after a good response"),
-        st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Sinnvoll, wenn das Ziel erreicht ist.", "Hedef tuttuysa uygundur.", "Appropriate if the target is met.")),
-    ]),
+    d("d05", "followup", 2, [1, 1], t("Wie reagieren Sie auf diesen Verlauf?", "Bu seyirde ne yaparsınız?", "How would you act on this course?"), [
+      a("a01", "supported", t("Creme beenden", "Kremi kes", "Stop cream"),
+        explain(t("Keine Dauersteroide in Falten.", "Kıvrımda sürekli steroid yok.", "Avoid maintenance fold steroids.")), { adjust: [adj({"not": {"not": {"any": [{"picked": ["d02.a03"]}, {"not": {"tested": ["i01"]}}]}}}, "incomplete", explain(t("Keine Dauersteroide in Falten.", "Kıvrımda sürekli steroid yok.", "Avoid maintenance fold steroids.")))] }),
+      a("a02", "incomplete", t("KOH und Kultur", "KOH ve kültür", "KOH and culture"),
+        explain(t("Hefen vor weiterer Hemmung prüfen.", "Steroid öncesi maya araştırın.", "Check yeast before further suppression.")), { adjust: [adj({"all": [{"not": {"tested": ["i01"]}}, {"not": {"picked": ["d02.a03"]}}]}, "supported", explain(t("Hefen vor weiterer Hemmung prüfen.", "Steroid öncesi maya araştırın.", "Check yeast before further suppression.")))] }),
+      a("a03", "incomplete", t("Okklusion stoppen, Wunde prüfen", "Örtüyü kaldır, yarayı incele", "Stop occlusion, inspect wound"),
+        explain(t("Mazeration und Infektion abgrenzen.", "Maserasyon ve enfeksiyonu ayırın.", "Distinguish maceration from infection.")), { adjust: [adj({"picked": ["d02.a03"]}, "supported", explain(t("Mazeration und Infektion abgrenzen.", "Maserasyon ve enfeksiyonu ayırın.", "Distinguish maceration from infection.")))] })
+    ])
   ],
-  followup: { delayDays: 28, when: t("Kontrolle nach 4 Wochen", "4 hafta sonra kontrol", "Review after 4 weeks"), scenes: [
-    scene("s01", {"picked": ["d02.a03"]}, t("Die bisherige Behandlung wurde fortgesetzt. Der Befund ist kaum besser.", "Önceki tedavi sürdürüldü. Bulgu neredeyse düzelmedi.", "The previous treatment was continued. The finding is hardly better."), [
-      ["positive", t("Unzureichendes Ansprechen", "Yetersiz yanıt", "Inadequate response")],
+  followup: { delayDays: 10, when: t("Kontrolle nach 10 Tagen", "10 gün sonra kontrol", "Review after 10 days"), scenes: [
+    scene("s01", {"picked": ["d02.a03"]}, t("Unter Folie wund geworden.", "Film altında yara açıldı.", "Sore beneath film."), [
+      ["neutral", t("1 cm Erosion links.", "Solda 1 cm erozyon.", "Left 1 cm erosion.")]
     ]),
-    scene("s02", null, t("Der vereinbarte Plan wurde umgesetzt. Es geht besser, ganz weg ist es nicht.", "Kararlaştırılan plan uygulandı. Daha iyi ama tamamen geçmedi.", "The agreed plan was followed. It is better but not gone."), [
-      ["positive", t("Teilweises Ansprechen", "Kısmi yanıt", "Partial response")],
+    scene("s02", {"not": {"tested": ["i01"]}}, t("Keine Mikroskopie, jetzt Satelliten.", "Mikroskopi yok, yeni uydular.", "No microscopy, new satellites."), [
+      ["neutral", t("6 kleine Pusteln am Rand.", "Kenarda 6 küçük püstül.", "6 tiny edge pustules.")]
     ]),
+    scene("s03", null, t("Kein Brennen im Dienst.", "Nöbette yanma yok.", "No burning at work."), [
+      ["neutral", t("Nur blassrosa Restfläche.", "Hafif pembe alan kaldı.", "Faint pink residue only.")]
+    ])
   ] },
   report: {
-    objective: t("Die leitende Entscheidung dieser Vorstellung treffen.", "Bu başvurunun yönlendirici kararını vermek.", "Make the guiding decision of this visit."),
-    second: t("Vorbehandlung, Morphologie und Sicherheit zusammenführen.", "Ön tedavi, morfoloji ve güvenliği birleştirmek.", "Bring pretreatment, morphology and safety together."),
-    takeaway: st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Satellitenpusteln und fehlende scharfe Plaques sprechen eher für Candida.", "Bu olgunun ana kararı kaynak nota dayanır.", "The main decision of this case rests on the source note."),
-    summary: st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Patientin, 48 Jahre, Pflegehelferin. Leistenrötung nach Antipilzcreme. Scharf begrenzte rote Plaques in den Leisten ohne Satellitenpusteln", "Kadın hasta, 48 yaşında, bakım yardımcısı. Antifungal krem sonrası kasık kızarıklığı. Kasıkta keskin sınırlı kırmızı plaklar, uydu püstül yok", "Woman, 48, care assistant. Groin redness after antifungal cream. Sharply bordered red plaques in the groins without satellite pustules"),
-    diagnosis: st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Klinische Einordnung: Inverse Psoriasis, Abgrenzung zur Intertrigo", "Klinik değerlendirme: İnvers psoriazis, intertrigodan ayırım", "Clinical reading: Inverse psoriasis, separation from intertrigo"),
-    exam: st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Untersuchungsbefund: Scharf begrenzte rote Plaques in den Leisten ohne Satellitenpusteln", "Muayene bulgusu: Kasıkta keskin sınırlı kırmızı plaklar, uydu püstül yok", "Examination finding: Sharply bordered red plaques in the groins without satellite pustules"),
-    followup: st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Kontrolle in wenigen Wochen mit Blick auf Wirkung und Warnzeichen.", "Birkaç hafta sonra etki ve uyarı kontrolü.", "Review in a few weeks looking at effect and warning signs."),
-    changes: st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Neue Warnzeichen oder ein anderer Verlauf würden den Plan ändern.", "Yeni uyarılar veya farklı seyir planı değiştirirdi.", "New warning signs or a different course would change the plan."),
-    reconsider: st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Wer nur die Beschwerde hört, übersieht Morphologie und Vorbehandlung.", "Yalnızca yakınmayı dinleyen morfolojiyi ve ön tedaviyi kaçırır.", "Hearing only the complaint misses morphology and pretreatment."),
-    medication: st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Bisherige Mittel müssen über die Packung geklärt werden.", "Önceki ürünler kutu üzerinden netleştirilmelidir.", "Previous products must be clarified from the pack."),
+    objective: t("Faltenbefall erkennen", "Kıvrım tutulumunu tanı", "Recognise fold disease"),
+    second: t("Reibung und Feuchte reduzieren.", "Sürtünme ve nemi azaltın.", "Reduce friction and moisture."),
+    takeaway: explain(t("Feuchte verdeckt die typische Schuppung.", "Nem tipik skuamı gizler.", "Moisture masks typical scale.")),
+    summary: explain(combine(t("Pflegehelferin, 48", "Bakım yardımcısı, kadın, 48", "Female care aide, 48"), t("Rote Brustfalten", "Meme altı kızarıklığı", "Red breast folds"), t("Inverse Psoriasis", "İnvers psoriasis", "Inverse psoriasis"))),
+    diagnosis: explain(combine(t("Inverse Psoriasis", "İnvers psoriasis", "Inverse psoriasis"), t("Glanz, Symmetrie und Fernherd trotz wenig Schuppen.", "Az skuama rağmen parlaklık, simetri ve uzak odak.", "Shine, symmetry and distant plaque despite scant scale."))),
+    exam: explain(t("Glanz, Symmetrie und Fernherd trotz wenig Schuppen.", "Az skuama rağmen parlaklık, simetri ve uzak odak.", "Shine, symmetry and distant plaque despite scant scale.")),
+    medication: explain(t("Bei fehlenden Infektzeichen hier Hydrocortison 0,5 % Creme einmal täglich dünn inframammär für 5 Tage, nicht auf Rhagaden.", "Enfeksiyon bulgusu yoksa burada %0,5 hidrokortizon krem meme altına günde bir ince 5 gün, çatlağa değil.", "If no infection here, hydrocortisone 0.5% cream thinly once daily under breasts for 5 days, avoid fissures.")),
     differentials: [
-      ddx(t("Unspezifische Reizung", "Özgül olmayan tahriş", "Nonspecific irritation"), st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Dazu fehlten die typischen Primäreffloreszenzen.", "Buna tipik primer lezyonlar eşlik etmezdi.", "Typical primary lesions would be missing.")),
-      ddx(t("Andere entzündliche Dermatose", "Başka iltihaplı dermatoz", "Other inflammatory dermatosis"), st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Das bleibt möglich, wenn der Verlauf nicht passt.", "Seyir uymazsa bu mümkün kalır.", "This remains possible if the course does not fit.")),
-    ],
-    safety: [
-      st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Warnzeichen und Gegenanzeigen vor Therapie prüfen.", "Tedavi öncesi uyarıları ve kontrendikasyonları kontrol etmek.", "Check warning signs and contraindications before treatment."),
-    ],
-    detail: [
-      st("interpretation", "psl: upgrade criteria, PASI, DLQI, biologics, tuberculosis screening", "Satellitenpusteln und fehlende scharfe Plaques sprechen eher für Candida.", "Ayrıntı hekim incelemesine bırakılmıştır.", "The detail is left to physician review."),
-    ]
+    ddx(t("Candida-Intertrigo", "Kandidal intertrigo", "Candidal intertrigo"), explain(t("Satelliten fehlen, Azol blieb wirkungslos.", "Uydu yok, azol etkisiz.", "No satellites, azole ineffective."))),
+    ddx(t("Irritative Intertrigo", "İrritan intertrigo", "Irritant intertrigo"), explain(t("Reibung verstärkt, Ohrbefund bleibt offen.", "Sürtünme artırır, kulağı açıklamaz.", "Friction contributes but cannot explain ear.")))
+  ],
+    safety: [explain(t("Nicht bei Mykose oder Überempfindlichkeit, bei Verschlechterung sofort kontrollieren.", "Mikoz ve aşırı duyarlılıkta kullanmayın, kötüleşirse hemen kontrol.", "Avoid in mycosis or hypersensitivity, prompt review if worse."))],
+    detail: [explain(t("Falten erhöhen lokale Nebenwirkungsgefahr.", "Kıvrımda lokal yan etki riski yüksek.", "Folds increase local adverse effects."))],
+    followup: explain(t("Superinfektion kann hinzukommen.", "Ek enfeksiyon gelişebilir.", "Secondary infection may develop.")),
+    changes: explain(t("Mazeration und Infektion abgrenzen.", "Maserasyon ve enfeksiyonu ayırın.", "Distinguish maceration from infection.")),
+    reconsider: explain(t("Hefen vor weiterer Hemmung prüfen.", "Steroid öncesi maya araştırın.", "Check yeast before further suppression."))
   },
-  gaps: [
-    t("Einzelne Dosierungen und Intervalle sind redaktionell und brauchen ärztliche Prüfung.", "Bazı dozlar ve aralıklar editör seçimidir, hekim incelemesi gerekir.", "Some doses and intervals are editorial and need physician review."),
-  ]
+  gaps: [t("Off-label-Erhaltung bei Rückfall?", "Nükste endikasyon dışı idame?", "Off-label maintenance for relapse?")]
 })

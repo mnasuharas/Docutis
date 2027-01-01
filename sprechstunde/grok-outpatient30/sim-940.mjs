@@ -1,161 +1,119 @@
 import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
 
-// Chronic pruritus with few primary lesions
+const sources = "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes"
+const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
+const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
+
 export default visit({
   id: "sim-940", skill: "history", level: "resident",
-  patient: { who: t("Patient, 67 Jahre, Rentner", "Erkek hasta, 67 yaşında, emekli", "Man, 67, retired"), visit: t("Beschwerden fast ohne Ausschlag", "Neredeyse döküntüsüz yakınma", "Symptoms almost without a rash") },
-  opening: t("Seit drei Monaten ist die Haut am ganzen Körper unruhig. Einen richtigen Ausschlag sehe ich kaum. Schlafen kann ich schlecht.", "Üç aydır tüm vücut derim huzursuz. Gerçek bir döküntü neredeyse görmüyorum. Kötü uyuyorum.", "For three months the skin on my whole body feels unsettled. I hardly see a real rash. I sleep poorly."),
+  patient: { who: t("Rentner, 67", "Emekli, erkek, 67", "Retired man, 67"), visit: t("Nächtliches Kratzen", "Gece kaşıma", "Scratching at night") },
+  opening: t("Meine Frau räumt schon die Bürste weg. Ich komme am Rücken sonst nicht dran.", "Eşim fırçayı saklıyor. Yoksa sırtıma yetişemiyorum.", "My wife hides the brush now. I can't reach my back otherwise."),
   history: [
-    q("q01", "complaint", "useful", t("Was stört Sie heute am meisten?", "Bugün sizi en çok ne rahatsız ediyor?", "What bothers you most today?"),
-      t("Seit drei Monaten ist die Haut am ganzen Körper unruhig. Einen richtigen Ausschlag sehe ich kaum. Schlafen kann ich schlecht.", "Üç aydır tüm vücut derim huzursuz. Gerçek bir döküntü neredeyse görmüyorum. Kötü uyuyorum.", "For three months the skin on my whole body feels unsettled. I hardly see a real rash. I sleep poorly."),
-      "positive", t("Aktuelle Hauptbeschwerde", "Güncel ana yakınma", "Current main complaint")),
-    q("q02", "onset", "useful", t("Seit wann besteht das, und wie hat es sich entwickelt?", "Bu ne zamandır var, nasıl gelişti?", "How long has this been present, and how has it developed?"),
-      t("Seit mehreren Wochen bis Monaten, nicht nur seit gestern.", "Birkaç hafta ile ay arası, yalnızca dünden beri değil.", "For several weeks to months, not only since yesterday."),
-      "positive", t("Längerer Verlauf", "Uzun seyir", "Longer course")),
-    q("q03", "medication", "key", t("Welche Mittel haben Sie benutzt, und haben Sie die Packung dabei?", "Hangi ürünleri kullandınız, kutu yanınızda mı?", "Which products have you used, and do you have the pack?"),
-      t("Eine Creme, den Namen weiß ich nicht sicher. Die Packung habe ich dabei.", "Bir krem, adından emin değilim. Kutu yanımda.", "A cream, I am not sure of the name. I have the pack with me."),
-      "neutral", t("Packung liegt vor", "Kutu mevcut", "Pack is available"), { med: "m01", why: st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q04", "application", "key", t("Wie oft und wie haben Sie die Creme wirklich benutzt?", "Kremi gerçekte ne sıklıkla ve nasıl kullandınız?", "How often and how did you actually use the cream?"),
-      t("Fast täglich, aber oft nur dünn und unregelmäßig.", "Neredeyse her gün ama çoğu zaman ince ve düzensiz.", "Almost daily, but often only thinly and irregularly."),
-      "positive", t("Anwendung nicht durchgehend gesichert", "Uygulama kesintisiz doğrulanmadı", "Use not fully confirmed"), { after: { asked: ["q03"] }, why: st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q05", "previous", "useful", t("Was wurde früher schon versucht?", "Daha önce ne denendi?", "What has been tried before?"),
-      t("Hausmittel und eine Creme vom Hausarzt.", "Ev yöntemleri ve aile hekiminden bir krem.", "Home remedies and a cream from the GP."),
-      "positive", t("Vorbehandlung ohne klaren Wirkstoff", "Etkeni net olmayan ön tedavi", "Pretreatment without a clear ingredient")),
-    q("q06", "adverse", "useful", t("Hat die bisherige Behandlung Beschwerden gemacht?", "Önceki tedavi yakınma yaptı mı?", "Did previous treatment cause complaints?"),
-      t("Manchmal Brennen oder Spannen.", "Bazen yanma veya gerginlik.", "Sometimes burning or tightness."),
-      "positive", t("Gelegentliches Brennen", "Ara sıra yanma", "Occasional burning")),
-    q("q07", "comorbid", "useful", t("Haben Sie andere Erkrankungen oder nehmen Sie Medikamente?", "Başka hastalığınız var mı, ilaç alıyor musunuz?", "Do you have other conditions or take medicines?"),
-      t("Nichts Regelmäßiges.", "Düzenli bir şey yok.", "Nothing regular."),
-      "negative", t("Keine Dauermedikation angegeben", "Sürekli ilaç bildirilmiyor", "No regular medicine reported")),
-    q("q08", "allergy", "useful", t("Gab es Unverträglichkeiten gegen Medikamente?", "İlaçlara intolerans oldu mu?", "Have there been intolerances to medicines?"),
-      t("Nicht dass ich wüsste.", "Bildiğim kadarıyla yok.", "Not that I know of."),
-      "negative", t("Keine bekannte Unverträglichkeit", "Bilinen intolerans yok", "No known intolerance")),
-    q("q09", "occupation", "useful", t("Was machen Sie beruflich, und spielt das eine Rolle?", "Mesleğiniz nedir, bunun rolü var mı?", "What is your job, and does it play a role?"),
-      t("Patient, 67 Jahre, Rentner", "Erkek hasta, 67 yaşında, emekli", "Man, 67, retired"),
-      "positive", t("Beruf angegeben", "Meslek bildirildi", "Occupation stated")),
-    q("q10", "psychosocial", "useful", t("Wie sehr belastet Sie das im Alltag?", "Bu günlük hayatta sizi ne kadar yüklüyor?", "How much does this burden you in daily life?"),
-      t("Es stört bei der Arbeit und im Umgang mit anderen.", "İşte ve insanlarla ilişkide rahatsız ediyor.", "It bothers me at work and with other people."),
-      "positive", t("Alltagsbelastung angegeben", "Günlük yük bildirildi", "Daily burden reported")),
-    q("q11", "expectations", "useful", t("Was erwarten Sie von der heutigen Vorstellung?", "Bugünkü başvurudan ne bekliyorsunuz?", "What do you expect from today’s visit?"),
-      t("Eine klare Einschätzung und einen Plan, der im Alltag klappt.", "Net bir değerlendirme ve günlük hayatta işleyen bir plan.", "A clear assessment and a plan that works in daily life."),
-      "positive", t("Wunsch nach klarem Plan", "Net plan isteği", "Wish for a clear plan")),
-    q("q12", "family", "background", t("Gibt es ähnliche Beschwerden in der Familie?", "Ailede benzer yakınmalar var mı?", "Are there similar complaints in the family?"),
-      t("Nicht bekannt.", "Bilinen yok.", "None known."),
-      "negative", t("Keine familiäre Angabe", "Aile öyküsü yok", "No family history given")),
+    q("q01", "onset", "useful", t("Dauer und Beginn?", "Süre ve başlangıç?", "When and how?"),
+      t("Seit 4 Monaten, zuerst Schienbeine.", "4 aydır, önce kaval kemiklerimde.", "4 months, shins first."), "positive", t("Seit 4 Monaten, zuerst Schienbeine.", "4 aydır, önce kaval kemiklerimde.", "4 months, shins first."), {  }),
+    q("q02", "complaint", "key", t("Vor dem Kratzen sichtbar?", "Kaşımadan önce ne vardı?", "Visible before scratching?"),
+      t("Gar nichts außer trockener Haut.", "Sadece kuruluk.", "Nothing except dryness."), "positive", t("Gar nichts außer trockener Haut.", "Sadece kuruluk.", "Nothing except dryness."), { why: explain(t("Primär unveränderte Haut erweitert die Ursachensuche.", "Başlangıçta lezyon yoksa araştırma genişler.", "Initially normal skin broadens the workup.")) }),
+    q("q03", "symptoms", "useful", t("Stärke abends?", "Akşam şiddeti?", "Evening severity?"),
+      t("8/10, zweimal nachts wach.", "8/10, gece iki kez uyanıyorum.", "8/10, awake twice nightly."), "positive", t("8/10, zweimal nachts wach.", "8/10, gece iki kez uyanıyorum.", "8/10, awake twice nightly."), {  }),
+    q("q04", "environment", "useful", t("Duschgewohnheit?", "Duş alışkanlığı?", "Shower habits?"),
+      t("Heiß und lange mit Kernseife.", "Sıcak, uzun, kalıp sabunla.", "Long hot showers with bar soap."), "positive", t("Heiß und lange mit Kernseife.", "Sıcak, uzun, kalıp sabunla.", "Long hot showers with bar soap."), {  }),
+    q("q05", "contacts", "useful", t("Andere Betroffene?", "Evde başka yakınma?", "Others affected?"),
+      t("Frau und Enkel schlafen ruhig.", "Eşim ve torunum rahat uyuyor.", "Wife and grandson sleep well."), "negative", t("Frau und Enkel schlafen ruhig.", "Eşim ve torunum rahat uyuyor.", "Wife and grandson sleep well."), {  }),
+    q("q06", "medication", "useful", t("Neue Arznei vor Beginn?", "Öncesinde yeni ilaç?", "New medicine beforehand?"),
+      t("Amlodipin unverändert seit 6 Jahren.", "6 yıldır aynı amlodipin.", "Unchanged amlodipine for 6 years."), "positive", t("Amlodipin unverändert seit 6 Jahren.", "6 yıldır aynı amlodipin.", "Unchanged amlodipine for 6 years."), {  }),
+    q("q07", "previous", "useful", t("Selbsthilfe?", "Ne denediniz?", "Self-care?"),
+      t("Mentholspiritus abends eine Woche, brannte, weggelassen.", "Bir hafta akşam mentollü alkol, yakınca bıraktım.", "Menthol spirit nightly for a week, stopped for burning."), "positive", t("Mentholspiritus abends eine Woche, brannte, weggelassen.", "Bir hafta akşam mentollü alkol, yakınca bıraktım.", "Menthol spirit nightly for a week, stopped for burning."), {  }),
+    q("q08", "comorbid", "safety", t("Gewichtsverlust, Fieber, Nachtschweiß?", "Kilo kaybı, ateş, gece terlemesi?", "Weight loss, fever, night sweats?"),
+      t("Keines davon, Gewicht 78 kg.", "Hiçbiri yok, 78 kg.", "None, weight 78 kg."), "negative", t("Keines davon, Gewicht 78 kg.", "Hiçbiri yok, 78 kg.", "None, weight 78 kg."), { why: explain(t("B-Symptome beschleunigen Abklärung.", "B semptomlarında inceleme hızlanır.", "B symptoms accelerate workup.")) }),
+    q("q09", "symptoms", "useful", t("Dunkler Urin oder heller Stuhl?", "Koyu idrar veya açık dışkı?", "Dark urine or pale stools?"),
+      t("Keine Farbänderung.", "Renk değişmedi.", "No colour changes."), "negative", t("Keine Farbänderung.", "Renk değişmedi.", "No colour changes."), {  }),
+    q("q10", "psychosocial", "useful", t("Was fehlt im Alltag?", "Günlük hayatta etkisi?", "Daytime impact?"),
+      t("Zu müde zum Schach.", "Satranç için çok yorgunum.", "Too tired for chess."), "positive", t("Zu müde zum Schach.", "Satranç için çok yorgunum.", "Too tired for chess."), { after: { asked: ["q03"] } })
   ],
-  meds: [
-    med("m01", t("Bisherige Creme", "Önceki krem", "Previous cream"), "interpretation", "", [
-      ["ingredient", t("Wirkstoff noch zu klären", "Etken madde henüz netleşmedi", "Ingredient still to be clarified")],
-      ["use", t("Unregelmäßig", "Düzensiz", "Irregular")],
-    ]),
-  ],
+  meds: [],
   exam: [
-    e("e01", "key", t("Betroffene Region bei gutem Licht untersuchen", "Etkilenen bölgeyi iyi ışıkta incelemek", "Examine the affected region in good light"), [
-      ["distribution", "positive", t("Exkoriationen, trockene Haut, kaum Primäreffloreszenzen", "Ekskoriasyon, kuru deri, az primer lezyon", "Excoriations, dry skin, few primary lesions")],
-      ["secondary", "positive", t("Kratzspuren oder Schuppung je nach Bild", "Tabloya göre kaşıma izi veya skuam", "Scratch marks or scale depending on the picture")],
-      ["other", "negative", t("Keine Fieberzeichen", "Ateş bulgusu yok", "No signs of fever")],
-    ], { why: st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Morphologie und Verteilung tragen die Einordnung.", "Morfoloji ve dağılım değerlendirmeyi taşır.", "Morphology and distribution carry the reading.") }),
-    e("e02", "useful", t("Angrenzende Haut und Nägel mitbeurteilen", "Komşu deri ve tırnakları da değerlendirmek", "Also assess adjacent skin and nails"), [
-      ["nails", "neutral", t("Nägel mitbeurteilt, Befund dokumentiert", "Tırnaklar değerlendirildi, bulgu kaydedildi", "Nails assessed, finding documented")],
+    e("e01", "useful", t("Gesamte Haut", "Tüm deri", "Whole skin"), [
+      ["surface", "positive", t("Fein polygonale trockene Schuppen an Unterschenkeln, lineare Kratzspuren am Rücken, keine Primärpapeln.", "Baldırlarda ince çokgen kuru skuam, sırtta çizgisel ekskoriasyon, primer papül yok.", "Fine polygonal dry scale on legs, linear back excoriations, no primary papules.")]
     ]),
-    e("e03", "useful", t("Allgemeinzustand kurz prüfen", "Genel durumu kısaca kontrol etmek", "Briefly check general condition"), [
-      ["general", "negative", t("Wirkt nicht akut krank", "Akut hasta görünmüyor", "Does not look acutely ill")],
+    e("e02", "useful", t("Interdigital und Handgelenke", "Parmak arası ve bilek", "Webs and wrists"), [
+      ["dermoscopy", "negative", t("Keine Gänge oder Milbenzeichen.", "Tünel veya akar işareti yok.", "No burrows or mite signs.")]
     ]),
+    e("e03", "useful", t("Lymphknoten", "Lenf düğümleri", "Lymph nodes"), [
+      ["nodes", "negative", t("Zervikal, axillär und inguinal nicht vergrößert.", "Servikal, aksiller, inguinal büyüme yok.", "No cervical, axillary or groin enlargement.")]
+    ])
   ],
   tests: [
-    i("i01", "now", t("Gezielte Probe oder Messung je nach Fragestellung", "Soruya göre hedefli örnek veya ölçüm", "Targeted sample or measurement according to the question"), "neutral",
-      t("Heute geplant oder durchgeführt, Ergebnis je nach Test", "Bugün planlandı veya yapıldı, sonuç teste göre", "Planned or done today, result depending on the test"), "supported",
-      st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Die Untersuchung soll die Entscheidung tragen.", "İnceleme kararı taşımalıdır.", "The investigation should carry the decision.")),
-    i("i02", "later", t("Weiterführende Diagnostik mit späterem Ergebnis", "Sonucu sonra gelen ileri inceleme", "Further diagnostics with a later result"), "unknown",
-      t("Ergebnis steht aus", "Sonuç bekleniyor", "Result pending"), "conditional",
-      st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Sinnvoll, wenn der erste Schritt die Frage nicht klärt.", "İlk adım soruyu netleştirmezse yararlıdır.", "Useful if the first step does not settle the question.")),
-    i("i03", "now", t("Ungezieltes Routinelabor ohne Fragestellung", "Sorusuz hedefsiz rutin laboratuvar", "Untargeted routine labs without a question"), "neutral",
-      t("Nicht bestimmt", "Bakılmadı", "Not measured"), "unnecessary",
-      st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Ohne klinische Frage heute nicht nötig.", "Klinik soru yokken bugün gerekli değil.", "Not needed today without a clinical question.")),
+    i("i01", "later", t("Basislabor inklusive Ferritin", "Ferritin dahil temel tetkikler", "Baseline panel including ferritin"), "positive", t("Hb 10,8 g/dl, MCV 74 fl, Ferritin 7 µg/l, CRP, Nieren-, Leberwerte und TSH normal. Sofort rückgemeldet.", "Hb 10,8 g/dl, MCV 74 fl, ferritin 7 µg/l, CRP, böbrek, karaciğer ve TSH normal. Hemen bildirildi.", "Hb 10.8 g/dl, MCV 74 fl, ferritin 7 µg/l, normal CRP, renal and hepatic tests and TSH. Prompt callback."),
+      "supported", explain(t("Eisenmangelanämie zügig abklären, Kausalität für Jucken offen.", "Demir eksikliği anemisini hızla araştırın, kaşıntıyla nedensellik belirsiz.", "Investigate iron deficiency anaemia promptly, causal link to itch uncertain."))),
+    i("i02", "none", t("Biopsie einer Kratzspur", "Çizikten biyopsi", "Biopsy excoriation"), "unavailable", t("Kein Primärherd für Histologie.", "Histoloji için primer odak yok.", "No primary target."),
+      "unnecessary", explain(t("Bei neuen Blasen Histologie und Immunfluoreszenz prüfen.", "Yeni bülde histoloji ve immünfloresan düşünün.", "Consider histology and immunofluorescence for new bullae.")))
   ],
   steps: [
-    d("d01", "differential", 1, [1, 2], t("Wie ordnen Sie den Befund ein?", "Bulguyu nasıl değerlendirirsiniz?", "How do you classify the findings?"), [
-      a("a01", "supported", t("Chronischer Pruritus mit geringen Primäreffloreszenzen", "Az primer lezyonlu kronik pruritus", "Chronic pruritus with few primary lesions"),
-        st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Morphologie und Verlauf tragen diese Einordnung.", "Morfoloji ve seyir bu değerlendirmeyi taşır.", "Morphology and course carry this reading.")),
-      a("a02", "incomplete", t("Nur unspezifische Reizung", "Yalnızca özgül olmayan tahriş", "Only nonspecific irritation"),
-        st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Das erklärt den typischen Befund nicht.", "Bu tipik bulguyu açıklamaz.", "This does not explain the typical finding.")),
-      a("a03", "conditional", t("Andere Ursache bei neuem Warnzeichen und den bisherigen Verlauf notieren", "Yeni uyarıda başka neden", "Other cause if a new warning appears"),
-        st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Nur bei Fieber, rascher Ausbreitung oder Schmerz.", "Yalnızca ateş, hızlı yayılma veya ağrıda.", "Only with fever, rapid spread or pain.")),
-      a("a04", "incomplete", t("Rein kosmetisches Problem", "Yalnızca kozmetik sorun", "Purely cosmetic problem"),
-        st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Beschwerden und Befund sprechen dagegen.", "Yakınma ve bulgu buna karşıdır.", "Complaints and findings argue against this.")),
+    d("d01", "differential", 1, [1, 1], t("Ausgangssituation?", "Başlangıç tablosu?", "Initial category?"), [
+      a("a01", "supported", t("Pruritus bei Xerosis", "Kserozla kronik kaşıntı", "Chronic itch with xerosis"),
+        explain(t("Erst Trockenheit, dann sekundäre Kratzspuren.", "Önce kuruluk sonra ekskoriasyon.", "Dryness preceded secondary scratch marks."))),
+      a("a02", "incomplete", t("Skabies im Haushalt", "Ev içi uyuz", "Household scabies"),
+        explain(t("Fehlende Gänge und Kontaktfälle schwächen Verdacht.", "Tünel ve temaslı bulgusu yokluğu olasılığı azaltır.", "Absent burrows and contact symptoms lower suspicion."))),
+      a("a03", "conditional", t("Präbullöses Pemphigoid", "Prebüllöz pemfigoid", "Prebullous pemphigoid"),
+        explain(t("Bei anhaltendem Jucken im Alter mitbedenken.", "Yaşlıda kalıcı kaşıntıda düşünün.", "Reconsider if persistent in older age.")))
     ]),
-    d("d02", "management", 1, [1, 1], t("Was ist heute der richtige Schritt?", "Bugün doğru adım nedir?", "What is the right step today?"), [
-      a("a01", "supported", t("Medikamente und Allgemeinsymptome erfragen, Basis labor, Haut pflegen", "İlaç ve genel belirtileri sormak, temel laboratuvar, deri bakımı", "Ask medicines and general symptoms, basic labs, skin care"),
-        st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Chronisch heißt länger als sechs Wochen.", "Kaynak notu bu kararı destekler.", "The source note supports this decision.")),
-      a("a02", "alternative", t("Engmaschig kontrollieren und Plan schriftlich geben und den bisherigen Verlauf notieren", "Sık kontrol etmek ve planı yazılı vermek ve önceki seyri kaydetmek", "Review closely and give the plan in writing and note the previous course"),
-        st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Vertretbar, wenn die Diagnose noch unsicher ist.", "Tanı hâlâ belirsizse kabul edilebilir.", "Acceptable if the diagnosis is still uncertain.")),
-      a("a03", "incomplete", t("Nur ein starkes Kortison auf die ganze Haut", "Tüm deriye yalnızca güçlü kortizon", "Only a strong steroid on the whole skin"),
-        st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Das lässt die Ursache oder das Versagen unbearbeitet.", "Bu, nedeni veya başarısızlığı işlemez bırakır.", "This leaves the cause or the failure unaddressed.")),
-      a("a04", "unsafe", t("Ohne Untersuchung sofort stark behandeln", "İncelemeden hemen güçlü tedavi etmek", "Treat strongly at once without examination"),
-        st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Ohne Befund und Gegenanzeigen ist das unsicher.", "Bulgu ve kontrendikasyon olmadan bu güvensizdir.", "Without findings and contraindications this is unsafe.")),
+    d("d02", "management", 1, [1, 1], t("Erster Plan?", "İlk plan?", "First plan?"), [
+      a("a01", "supported", t("Barrierepflege und Stufendiagnostik", "Bariyer bakımı ve aşamalı inceleme", "Barrier care and staged workup"),
+        explain(t("Xerosis behandeln, systemische Mitursachen parallel suchen.", "Kserozu tedavi ederken sistemik nedenleri araştırın.", "Treat dryness while seeking systemic contributors."))),
+      a("a02", "alternative", t("Rückfettung mit hausärztlichem Labor", "Yağlı bakım ve aile hekiminde tetkik", "Emollients with GP laboratory review"),
+        explain(t("Befundverantwortung verbindlich festlegen.", "Sonucu kimin izleyeceğini belirleyin.", "Assign responsibility for results."))),
+      a("a03", "unsafe", t("Potentes Ganzkörpersteroid dauerhaft", "Sürekli tüm vücuda güçlü steroid", "Long-term potent whole-body steroid"),
+        explain(t("Kein entzündliches Ziel, hohe Exposition.", "İnflamatuvar hedef yok, maruziyet yüksek.", "High exposure without inflammatory target.")))
     ]),
-    d("d03", "counselling", 1, [2, 3], t("Was muss die Person heute mitnehmen?", "Kişi bugün neyi öğrenmiş olarak çıkmalı?", "What must the person take away today?"), [
-      a("a01", "supported", t("Plan und Warnzeichen erklären", "Planı ve uyarıları anlatmak", "Explain the plan and warning signs"),
-        st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Das sichert die Umsetzung.", "Bu uygulamayı güvenceye alır.", "This secures implementation.")),
-      a("a02", "supported", t("Bisherige Mittel mitbringen lassen", "Önceki ürünleri getirtmek", "Have previous products brought in"),
-        st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Ohne Wirkstoff bleibt die Beurteilung unsicher.", "Etken madde olmadan değerlendirme belirsiz kalır.", "Without the ingredient the assessment stays uncertain.")),
-      a("a03", "supported", t("Kontrolle fest vereinbaren", "Kontrolü sabitlemek", "Fix a review appointment"),
-        st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Ein festes Intervall verhindert Abbruch.", "Sabit aralık bırakmayı önler.", "A fixed interval prevents drop-out.")),
-      a("a04", "incomplete", t("Nur abwarten ohne Plan und den bisherigen Verlauf notieren", "Plansız yalnızca beklemek", "Only wait without a plan and note the previous course"),
-        st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Ohne Plan bleibt der Verlauf unklar.", "Plan olmadan seyir belirsiz kalır.", "Without a plan the course stays unclear.")),
+    d("d03", "counselling", 1, [1, 1], t("Duschberatung?", "Duş önerisi?", "Bathing advice?"), [
+      a("a01", "supported", t("Kurz lauwarm, danach eincremen", "Ilık duş ve nemlendirici", "Lukewarm wash, moisturise"),
+        explain(t("Heißes Wasser und Seife fördern Austrocknung.", "Sıcak su ve sabun kurutur.", "Heat and soap promote dryness."))),
+      a("a02", "incomplete", t("Heiß waschen und abbürsten", "Sıcak yıka ve fırçala", "Hot washing and brushing"),
+        explain(t("Verstärkt Exkoriationen.", "Ekskoriasyonu artırır.", "Aggravates excoriations.")))
     ]),
-    d("d04", "followup", 1, [1, 1], t("Welche Kontrolle vereinbaren Sie?", "Nasıl bir kontrol planlarsınız?", "What review do you arrange?"), [
-      a("a01", "supported", t("Kontrolle in wenigen Wochen", "Birkaç hafta sonra kontrol", "Review in a few weeks"),
-        st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Ein festes Intervall erlaubt die Beurteilung.", "Sabit aralık değerlendirmeye izin verir.", "A fixed interval allows judgement.")),
-      a("a02", "incomplete", t("Nur bei Bedarf wiederkommen", "Yalnızca gerekirse gelmek", "Return only if needed"),
-        st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Dann fehlt der Zeitpunkt für die nächste Stufe.", "O zaman sonraki basamağın zamanı kalmaz.", "Then the moment for the next step is missing.")),
-      a("a03", "incomplete", t("Schon nach zwei Tagen Endurteil", "Daha iki gün sonra nihai karar", "Final judgement after only two days"),
-        st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Zu früh.", "Çok erken.", "Too early.")),
-      a("a04", "alternative", t("Kontrolle nach acht Wochen", "Sekiz hafta sonra kontrol", "Review after eight weeks"),
-        st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Möglich, wenn der Verlauf stabil ist.", "Seyir sabitse mümkün.", "Possible if the course is stable.")),
+    d("d04", "followup", 1, [1, 1], t("Bei auffälligem Blutbild?", "Hemogram bozuksa?", "Abnormal blood count?"), [
+      a("a01", "supported", t("Zeitnah gezielt weiterklären", "Hızla hedefli incele", "Prompt directed workup"),
+        explain(t("Labor nach Eingang bearbeiten, Hautkontrolle in 4 Wochen.", "Sonuç çıkar çıkmaz değerlendirin, cilt kontrolü 4 haftada.", "Act on results as received, skin review in 4 weeks."))),
+      a("a02", "incomplete", t("Erst Pflegeerfolg abwarten", "Önce bakım yanıtını bekle", "Await skin response first"),
+        explain(t("Rückgang schließt Systemursache nicht aus.", "Düzelme sistemik nedeni dışlamaz.", "Relief cannot exclude systemic causes.")))
     ]),
-    d("d05", "management", 2, [1, 1], t("Wie gehen Sie in der Kontrolle vor?", "Kontrolde nasıl ilerlersiniz?", "How do you proceed at review?"), [
-      a("a01", "supported", t("Bei unzureichendem Ansprechen Stufe anpassen", "Yanıt yetersizse basamağı uyarlamak", "Adjust the step if response is inadequate"),
-        st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Die Kontrolle prüft Wirkung und Verträglichkeit.", "Kontrol etki ve toleransı denetler.", "The review checks effect and tolerability.")),
-      a("a02", "incomplete", t("Unverändert weiter trotz fehlender Wirkung", "Etki yokken aynen sürdürmek", "Continue unchanged despite no effect"),
-        st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Fehlende Wirkung verlangt eine Neubewertung.", "Etki yokluğu yeniden değerlendirme ister.", "Lack of effect requires reassessment.")),
-      a("a03", "unsafe", t("Warnzeichen ignorieren und abwarten", "Uyarıları yok sayıp beklemek", "Ignore warning signs and wait"),
-        st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Warnzeichen ändern die Dringlichkeit.", "Uyarılar aciliyeti değiştirir.", "Warning signs change urgency.")),
-      a("a04", "alternative", t("Erhaltung nach gutem Ansprechen", "İyi yanıttan sonra idame", "Maintenance after a good response"),
-        st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Sinnvoll, wenn das Ziel erreicht ist.", "Hedef tuttuysa uygundur.", "Appropriate if the target is met.")),
-    ]),
+    d("d05", "followup", 2, [1, 1], t("Wie reagieren Sie auf diesen Verlauf?", "Bu seyirde ne yaparsınız?", "How would you act on this course?"), [
+      a("a01", "supported", t("Pflege und Abklärung fortsetzen", "Bakım ve incelemeyi sürdür", "Continue care and workup"),
+        explain(t("Teilantwort bei möglichem Mischbild.", "Karma tabloda kısmi yanıt.", "Partial response, possible mixed causes.")), { adjust: [adj({"not": {"not": {"any": [{"picked": ["d02.a03"]}, {"not": {"tested": ["i01"]}}]}}}, "incomplete", explain(t("Teilantwort bei möglichem Mischbild.", "Karma tabloda kısmi yanıt.", "Partial response, possible mixed causes.")))] }),
+      a("a02", "incomplete", t("Heute Blutbild und Basislabor", "Bugün hemogram ve temel testler", "Blood count and panel today"),
+        explain(t("Anämie suchen statt symptomatisch eskalieren.", "Semptom tedavisini artırmadan anemi araştırın.", "Look for anaemia before escalating symptom relief.")), { adjust: [adj({"all": [{"not": {"tested": ["i01"]}}, {"not": {"picked": ["d02.a03"]}}]}, "supported", explain(t("Anämie suchen statt symptomatisch eskalieren.", "Semptom tedavisini artırmadan anemi araştırın.", "Look for anaemia before escalating symptom relief.")))] }),
+      a("a03", "incomplete", t("Steroidexposition und Labor prüfen", "Steroid ve tetkikleri incele", "Review steroid exposure and labs"),
+        explain(t("Hautschaden prüfen und Ursachenklärung sichern.", "Deri hasarını ve nedeni araştırın.", "Assess injury and ensure investigation.")), { adjust: [adj({"picked": ["d02.a03"]}, "supported", explain(t("Hautschaden prüfen und Ursachenklärung sichern.", "Deri hasarını ve nedeni araştırın.", "Assess injury and ensure investigation.")))] })
+    ])
   ],
-  followup: { delayDays: 28, when: t("Kontrolle nach 4 Wochen", "4 hafta sonra kontrol", "Review after 4 weeks"), scenes: [
-    scene("s01", {"picked": ["d02.a03"]}, t("Die bisherige Behandlung wurde fortgesetzt. Der Befund ist kaum besser.", "Önceki tedavi sürdürüldü. Bulgu neredeyse düzelmedi.", "The previous treatment was continued. The finding is hardly better."), [
-      ["positive", t("Unzureichendes Ansprechen", "Yetersiz yanıt", "Inadequate response")],
+  followup: { delayDays: 28, when: t("Kontrolle nach 28 Tagen", "28 gün sonra kontrol", "Review after 28 days"), scenes: [
+    scene("s01", {"picked": ["d02.a03"]}, t("Großflächig Steroid benutzt.", "Geniş alana steroid sürmüş.", "Extensive steroid use."), [
+      ["neutral", t("Neue Purpura, NRS 7/10.", "Yeni purpura, NRS 7/10.", "New purpura, NRS 7/10.")]
     ]),
-    scene("s02", null, t("Der vereinbarte Plan wurde umgesetzt. Es geht besser, ganz weg ist es nicht.", "Kararlaştırılan plan uygulandı. Daha iyi ama tamamen geçmedi.", "The agreed plan was followed. It is better but not gone."), [
-      ["positive", t("Teilweises Ansprechen", "Kısmi yanıt", "Partial response")],
+    scene("s02", {"not": {"tested": ["i01"]}}, t("Kein Labor, jetzt müde und blass.", "Tetkik yok, yorgun ve soluk.", "No tests, now pale and tired."), [
+      ["neutral", t("NRS 7/10, blasse Konjunktiven.", "NRS 7/10, soluk konjonktiva.", "NRS 7/10, pale conjunctivae.")]
     ]),
+    scene("s03", null, t("Hausarzt klärt Blutverlust ab.", "Aile hekimi kan kaybını araştırıyor.", "GP investigating blood loss."), [
+      ["neutral", t("Haut glatt, NRS 4/10.", "Cilt düz, NRS 4/10.", "Smooth skin, NRS 4/10.")]
+    ])
   ] },
   report: {
-    objective: t("Die leitende Entscheidung dieser Vorstellung treffen.", "Bu başvurunun yönlendirici kararını vermek.", "Make the guiding decision of this visit."),
-    second: t("Vorbehandlung, Morphologie und Sicherheit zusammenführen.", "Ön tedavi, morfoloji ve güvenliği birleştirmek.", "Bring pretreatment, morphology and safety together."),
-    takeaway: st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Chronisch heißt länger als sechs Wochen.", "Bu olgunun ana kararı kaynak nota dayanır.", "The main decision of this case rests on the source note."),
-    summary: st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Patient, 67 Jahre, Rentner. Beschwerden fast ohne Ausschlag. Exkoriationen, trockene Haut, kaum Primäreffloreszenzen", "Erkek hasta, 67 yaşında, emekli. Neredeyse döküntüsüz yakınma. Ekskoriasyon, kuru deri, az primer lezyon", "Man, 67, retired. Symptoms almost without a rash. Excoriations, dry skin, few primary lesions"),
-    diagnosis: st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Klinische Einordnung: Chronischer Pruritus mit geringen Primäreffloreszenzen", "Klinik değerlendirme: Az primer lezyonlu kronik pruritus", "Clinical reading: Chronic pruritus with few primary lesions"),
-    exam: st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Untersuchungsbefund: Exkoriationen, trockene Haut, kaum Primäreffloreszenzen", "Muayene bulgusu: Ekskoriasyon, kuru deri, az primer lezyon", "Examination finding: Excoriations, dry skin, few primary lesions"),
-    followup: st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Kontrolle in wenigen Wochen mit Blick auf Wirkung und Warnzeichen.", "Birkaç hafta sonra etki ve uyarı kontrolü.", "Review in a few weeks looking at effect and warning signs."),
-    changes: st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Neue Warnzeichen oder ein anderer Verlauf würden den Plan ändern.", "Yeni uyarılar veya farklı seyir planı değiştirirdi.", "New warning signs or a different course would change the plan."),
-    reconsider: st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Wer nur die Beschwerde hört, übersieht Morphologie und Vorbehandlung.", "Yalnızca yakınmayı dinleyen morfolojiyi ve ön tedaviyi kaçırır.", "Hearing only the complaint misses morphology and pretreatment."),
-    medication: st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Bisherige Mittel müssen über die Packung geklärt werden.", "Önceki ürünler kutu üzerinden netleştirilmelidir.", "Previous products must be clarified from the pack."),
+    objective: t("Primärbefund rekonstruieren", "Primer bulguyu belirle", "Reconstruct initial findings"),
+    second: t("Heißes Wasser und Seife fördern Austrocknung.", "Sıcak su ve sabun kurutur.", "Heat and soap promote dryness."),
+    takeaway: explain(t("Kratzspuren beweisen kein Ekzem.", "Ekskoriasyon egzama kanıtı değildir.", "Scratching does not establish eczema.")),
+    summary: explain(combine(t("Rentner, 67", "Emekli, erkek, 67", "Retired man, 67"), t("Nächtliches Kratzen", "Gece kaşıma", "Scratching at night"), t("Pruritus bei Xerosis", "Kserozla kronik kaşıntı", "Chronic itch with xerosis"))),
+    diagnosis: explain(combine(t("Pruritus bei Xerosis", "Kserozla kronik kaşıntı", "Chronic itch with xerosis"), t("Erst Trockenheit, dann sekundäre Kratzspuren.", "Önce kuruluk sonra ekskoriasyon.", "Dryness preceded secondary scratch marks."))),
+    exam: explain(t("Erst Trockenheit, dann sekundäre Kratzspuren.", "Önce kuruluk sonra ekskoriasyon.", "Dryness preceded secondary scratch marks.")),
+    medication: explain(t("Hier Harnstoff 5 % Creme morgens und abends auf trockene intakte Haut für 4 Wochen, bei Brennen wirkstofffreie Fettcreme.", "Burada kuru sağlam deriye %5 üre krem sabah akşam 4 hafta, yanarsa sade yağlı krem.", "Here use urea 5% cream morning and evening on intact dry skin for 4 weeks, bland emollient if stinging.")),
     differentials: [
-      ddx(t("Unspezifische Reizung", "Özgül olmayan tahriş", "Nonspecific irritation"), st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Dazu fehlten die typischen Primäreffloreszenzen.", "Buna tipik primer lezyonlar eşlik etmezdi.", "Typical primary lesions would be missing.")),
-      ddx(t("Andere entzündliche Dermatose", "Başka iltihaplı dermatoz", "Other inflammatory dermatosis"), st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Das bleibt möglich, wenn der Verlauf nicht passt.", "Seyir uymazsa bu mümkün kalır.", "This remains possible if the course does not fit.")),
-    ],
-    safety: [
-      st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Warnzeichen und Gegenanzeigen vor Therapie prüfen.", "Tedavi öncesi uyarıları ve kontrendikasyonları kontrol etmek.", "Check warning signs and contraindications before treatment."),
-    ],
-    detail: [
-      st("interpretation", "pru: definition after 6 weeks, stepwise laboratory work-up, drug causes", "Chronisch heißt länger als sechs Wochen.", "Ayrıntı hekim incelemesine bırakılmıştır.", "The detail is left to physician review."),
-    ]
+    ddx(t("Skabies im Haushalt", "Ev içi uyuz", "Household scabies"), explain(t("Fehlende Gänge und Kontaktfälle schwächen Verdacht.", "Tünel ve temaslı bulgusu yokluğu olasılığı azaltır.", "Absent burrows and contact symptoms lower suspicion."))),
+    ddx(t("Präbullöses Pemphigoid", "Prebüllöz pemfigoid", "Prebullous pemphigoid"), explain(t("Bei anhaltendem Jucken im Alter mitbedenken.", "Yaşlıda kalıcı kaşıntıda düşünün.", "Reconsider if persistent in older age.")))
+  ],
+    safety: [explain(t("Basisdiagnostik auch BSG, Glukose, LDH, Calcium und Urinstatus.", "Temelde sedimentasyon, glukoz, LDH, kalsiyum ve idrar da bakın.", "Include ESR, glucose, LDH, calcium and urinalysis in baseline workup."))],
+    detail: [explain(t("Xerosis behandeln, systemische Mitursachen parallel suchen.", "Kserozu tedavi ederken sistemik nedenleri araştırın.", "Treat dryness while seeking systemic contributors."))],
+    followup: explain(t("Labor nach Eingang bearbeiten, Hautkontrolle in 4 Wochen.", "Sonuç çıkar çıkmaz değerlendirin, cilt kontrolü 4 haftada.", "Act on results as received, skin review in 4 weeks.")),
+    changes: explain(t("Hautschaden prüfen und Ursachenklärung sichern.", "Deri hasarını ve nedeni araştırın.", "Assess injury and ensure investigation.")),
+    reconsider: explain(t("Anämie suchen statt symptomatisch eskalieren.", "Semptom tedavisini artırmadan anemi araştırın.", "Look for anaemia before escalating symptom relief."))
   },
-  gaps: [
-    t("Einzelne Dosierungen und Intervalle sind redaktionell und brauchen ärztliche Prüfung.", "Bazı dozlar ve aralıklar editör seçimidir, hekim incelemesi gerekir.", "Some doses and intervals are editorial and need physician review."),
-  ]
+  gaps: [t("Wann direkte Immunfluoreszenz ohne Blasen?", "Bül olmadan ne zaman direkt immünfloresan?", "When to obtain direct immunofluorescence without blisters?")]
 })
