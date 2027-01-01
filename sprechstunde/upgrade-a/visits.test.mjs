@@ -7,6 +7,7 @@ import { beforeDiscussion, contentProblems, course, paths, spoilers, statements 
 import { v2Visits as drafts } from './index.mjs'
 import { publications } from './publications.mjs'
 import { references } from './evidence.mjs'
+import { illustrated } from '../pilot/illustrated.mjs'
 import { spoilers as mine } from './spoilers.mjs'
 import { sourceProblems } from './check-sources.mjs'
 Object.assign(spoilers, mine)
@@ -255,6 +256,8 @@ test('learner modules load in the browser: no Node API, no dependency, no form t
 test('the three published pictures are kept apart from the invented patients', () => {
   for (const id of ['sim-781', 'sim-782', 'sim-783']) {
     const detail = drafts.find(d => d.id === id).report.detail
+    const compact = illustrated.find(d => d.id === id)
+    assert.ok(references(id, '2027-01-01').some(s => compact.sources.some(u => u.endsWith(s.doi))), id + ' cites the article of its picture')
     assert.ok(detail.some(s => /^Veröffentlichter Fall zum Bild/.test(s.text.de) && s.refs.length), id)
     assert.ok(detail.some(s => /^Erfunden sind/.test(s.text.de) && s.basis === 'interpretation' && !s.refs.length), id)
   }
