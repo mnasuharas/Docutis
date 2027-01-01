@@ -1,6 +1,6 @@
-# Sprechstunde · 69 outpatient simulations
+# Sprechstunde · 87 outpatient simulations
 
-The same waiting room serves 48 complete V2 visits and 21 short drafts in German, Turkish and English. The first eight new presentations rotate by simulated day. Results, unfinished work and completed visits remain separately accessible. The full inventory is available with one expansion.
+The same waiting room serves 48 complete V2 visits and 39 short drafts in German, Turkish and English. The first eight new presentations rotate by simulated day. Results, unfinished work and completed visits remain separately accessible. The full inventory is available with one expansion.
 
 ## Reconciliation
 
@@ -13,6 +13,7 @@ Checked against the 15 published visits at 738f7e3 and rebased on 670e954 (#395,
 | 721–744 | 24 | #391 5122f79, complete V2 adapter, follow-up probes, clinical evidence and gaps |
 | 751–762 | 12 | #392 a8c67de, full V2 scenarios, source locators, checklists and physician questions |
 | 781–783 | 3 | #393 033fe22, published figures, attribution and article links, separate from fictional histories |
+| 801–818 | 18 | New compact text visits, each with a separate clinical source and decision. No images or clinical sign-off. |
 
 The 36 abbreviated #394 adaptations matched the full records by ID and opening and are superseded. No photo research queues or new image assets were imported. #384 528988f audits earlier drafts. Its safety concerns informed the medication, escalation, uncertainty and late-question checks. It is not approval of this version.
 
@@ -20,7 +21,7 @@ The 36 abbreviated #394 adaptations matched the full records by ID and opening a
 
 All consultations remain unreviewed drafts. Short visits preserve their original single decision, confidence, rationale and debrief. They lack V2 conditional branches, comprehensive senior feedback and a second management decision. Their German summary records only elicited answers, the examination and the learner's choice. Do not infer a treatment recommendation from that choice.
 
-The clinical workbench and its expiry validator cover the original twelve V2 cases only. Generate the 69-visit physician handout with `node sprechstunde/pilot/review.mjs /tmp/clinic-review.html` using an unused output path. Review common-case uncertainties in each case's gap field and the rare-case questions in [the review queue](rare/physician-review-queue.md). Check current product information, emergency pathways, off-label regimens, paediatric use and expired references, including the cutaneous lupus guideline. No consent, evidence or clinician status is inferred from inclusion.
+The clinical workbench and its expiry validator cover the original twelve V2 cases only. Generate the 87-visit physician handout with `node sprechstunde/pilot/review.mjs /tmp/clinic-review.html` using an unused output path. Review common-case uncertainties in each case's gap field and the rare-case questions in [the review queue](rare/physician-review-queue.md). Check current product information, emergency pathways, off-label regimens, paediatric use and expired references, including the cutaneous lupus guideline. No consent, evidence or clinician status is inferred from inclusion.
 
 Clinical spot checks included [AWMF acne](https://register.awmf.org/assets/guidelines/013-017l_S2k_Therapie-Akne_2026-08.pdf), [EMA retinoids](https://www.ema.europa.eu/en/medicines/human/referrals/retinoid-containing-medicinal-products), [Valtrex section 4.2](https://www.fachinfo.de/fi/pdf/007173), [RKI community readmission](https://www.rki.de/DE/Aktuelles/Publikationen/RKI-Ratgeber/Wiederzulassung/Wiederzulassung_Tabelle.pdf?__blob=publicationFile&v=5) and [NICE NG141](https://www.nice.org.uk/guidance/ng141/chapter/Recommendations). The tests check structure, leakage, replay and citation mappings. They cannot establish clinical validity.
 

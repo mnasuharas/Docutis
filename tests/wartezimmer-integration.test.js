@@ -9,7 +9,7 @@ const { fresh, restore, migrate, queue, model, record, acknowledge, again, nextI
 const { course } = require('../sprechstunde/simulations/checks.mjs')
 const { replay } = require('../sprechstunde/engine/encounter.mjs')
 const ids = (start, count) => Array.from({ length: count }, (_, n) => 'sim-' + String(start + n).padStart(3, '0'))
-const expected = [...ids(1,12), ...ids(701,18), ...ids(721,24), ...ids(751,12), ...ids(781,3)]
+const expected = [...ids(1,12), ...ids(701,18), ...ids(721,24), ...ids(751,12), ...ids(781,3), ...ids(801,18)]
 const langs = ['de','tr','en']
 const events = d => d.version === 2 ? course(replay, d) : [
   ...d.history.map(q => ({ type:'ask', id:q.id })), { type:'examine' },
@@ -20,7 +20,7 @@ const play = (state, d, log = events(d)) => log.reduce((s, {day, ...e}) => recor
 test('one enrolment per reconciled ID, with original evidence and three dedicated figures', () => {
   assert.deepEqual(pack.map(x => x.id), expected)
   assert.equal(full.length,48)
-  assert.equal(short.length,21)
+  assert.equal(short.length,39)
   assert.deepEqual(Object.keys(figures), ids(781,3))
   for (const d of pack) {
     assert.equal(d.status,'clinician review required')
@@ -30,7 +30,7 @@ test('one enrolment per reconciled ID, with original evidence and three dedicate
   execFileSync(process.execPath,[require.resolve('../scripts/sprechstunde-public.mjs')])
 })
 
-test('all 69 play independently and together, with deterministic trilingual restore', () => {
+test('all 87 play independently and together, with deterministic trilingual restore', () => {
   let session = fresh()
   for (const d of pack) {
     const individual = play(fresh(), d)
@@ -53,7 +53,7 @@ test('all 69 play independently and together, with deterministic trilingual rest
     if (!level(d.id) && pack.some(x => level(x.id) && !session.seen.includes(x.id))) assert.ok(level(next))
   }
   assert.equal(nextId(session, pack.at(-1).id), null)
-  assert.equal(session.seen.length,69)
+  assert.equal(session.seen.length,87)
   assert.ok(queue(restore(JSON.stringify(session)), 'de').every(x => x.group === 'read'))
 })
 
@@ -103,5 +103,30 @@ test('safety and missing specimens are explicit, without disclosing a diagnosis 
     const d = full.find(x => x.id === 'sim-' + n)
     const s = play(fresh(),d,course(replay,d,{wanted:id=>id!=='i01'}))
     assert.match(model(s,d.id,'de').scene.text,/nicht dokumentiert/)
+  }
+})
+
+test('additional clinic visits preserve all three answers, keep sources blind and reveal urgent care without delay', () => {
+  const cases = short.filter(d => ids(801,18).includes(d.id))
+  assert.equal(cases.length,18)
+  assert.equal(new Set(cases.map(d => d.sources[0])).size,18)
+  for(const lang of langs) {
+    assert.equal(new Set(pack.map(d => (d.opening ?? d.complaint)[lang])).size,pack.length)
+    for(const d of cases) {
+      const log = events(d)
+      const before = play(fresh(),d,log.slice(0,4))
+      const exam = model(before,d.id,lang)
+      assert.equal(exam.stage,'exam')
+      assert.equal(exam.history.length,3)
+      assert.ok(exam.history.every((q,i) => q.answer === d.history[i].answer[lang]))
+      assert.ok(!exam.result && !exam.sources && !figures[d.id])
+      for(const action of d.actions) for(const reason of d.reasons) {
+        const state = record(before,d.id,{type:'commit',action:action.id,reason:reason.id,confidence:'high'})
+        const decision = model(state,d.id,lang)
+        if (['sim-808','sim-816'].includes(d.id)) assert.equal(decision.stage,'revealed')
+        const end = decision.stage === 'pending' ? record(state,d.id,{type:'reveal'}) : state
+        assert.deepEqual(model(end,d.id,lang).sources,d.sources)
+      }
+    }
   }
 })

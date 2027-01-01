@@ -1,6 +1,6 @@
 // Teaching complexity, independent of disease frequency. Never expose this as a diagnostic hint.
-const foundation = new Set([1,3,5,6,706,707,708,709,711,717,722,725,727,730,731,737,741,742])
-const advanced = new Set([8,10,11,12,701,702,703,704,705,710,713,714,715,718,724,728,732,734,743,744,751,753,754,755,756,759,760,761,783])
+const foundation = new Set([1,3,5,6,706,707,708,709,711,717,722,725,727,730,731,737,741,742,801,804,805,807,818])
+const advanced = new Set([8,10,11,12,701,702,703,704,705,710,713,714,715,718,724,728,732,734,743,744,751,753,754,755,756,759,760,761,783,806,808,809,810,811,812,813,816])
 export function level(id) {
   const n = Number(id.slice(4))
   return foundation.has(n) ? 0 : advanced.has(n) ? 2 : 1
@@ -9,8 +9,8 @@ export function level(id) {
 // Editorial case mix, not estimates of prevalence. Keep these out of the projection.
 const frequency = id => {
   const n = Number(id.slice(4))
-  if (n >= 751 || [701,703,704,714,715].includes(n)) return 'rare'
-  if ([10,12,702,705,710,713,716,717,718,729,734,743].includes(n)) return 'uncommon'
+  if ((n >= 751 && n <= 783) || [809,811,812,815,816].includes(n) || [701,703,704,714,715].includes(n)) return 'rare'
+  if ([10,12,702,705,710,713,716,717,718,729,734,743,802,806,808,813,814,817].includes(n)) return 'uncommon'
   return 'common'
 }
 

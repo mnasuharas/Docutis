@@ -1,3 +1,4 @@
+import { clinic } from './clinic.mjs'
 import { simulations } from '../simulations/index.mjs'
 import { simulations as commonVisits } from '../common/index.mjs'
 import { rareVisits } from '../rare/index.mjs'
@@ -15,10 +16,10 @@ import { publications } from '../rare/publications.mjs'
 import { evidence } from '../common/evidence.mjs'
 
 export const full = validatePack([...simulations, ...commonVisits, ...rareVisits])
-export const short = validateShort([...illustrated, ...rare, ...common, ...more, ...extra])
+export const short = validateShort([...illustrated, ...rare, ...common, ...more, ...extra, ...clinic])
 export const pack = [...full, ...short].sort((a,b) => a.id.localeCompare(b.id))
 export const drafts = new Map(pack.map(d => [d.id, d]))
-if (drafts.size !== 69 || pack.length !== drafts.size || pack.some(d => d.kind !== 'simulation')) throw Error('Invalid clinic inventory')
+if (drafts.size !== 87 || pack.length !== drafts.size || pack.some(d => d.kind !== 'simulation')) throw Error('Invalid clinic inventory')
 
 // Consult the previous text only for a log already begun on the production V1 page.
 // Restarting that ID always opens its current version.
