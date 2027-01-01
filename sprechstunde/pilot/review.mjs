@@ -38,7 +38,7 @@ const training = simulations.map(d => {
   return fold(d.id + ' · ' + d.patient.who.tr + ', ' + d.patient.visit.tr,
   block('Açık noktalar', d.gaps.map(g => g.tr)) +
   '<ul>' + sources.map(p => '<li>' + link(p.url,p.title) + ' · ' + esc(p.version) +
-    (p.validity?.expired ? ' · <strong>Süresi doldu ' + esc(p.validity.until) + '</strong>' : '') +
+    (p.validity?.expired ? ' · <strong>' + (p.validity.until ? 'Süresi doldu ' + esc(p.validity.until) : 'Kaynağın güncelliğini kontrol edin') + '</strong>' : '') +
     (p.read === 'abstract' ? ' · Yalnız özet' : '') + '</li>').join('') + '</ul>' + ['tr','de','en'].map(l => fold(l.toUpperCase(), '<div lang="'+l+'">' +
     list([d.opening[l], ...d.history.map(q => q.question[l]+' → '+q.answer[l])]) +
     block('İlaçlar', d.meds.map(m => m.name[l] + ': ' + m.rows.map(r => r.value[l]).join(' · '))) +

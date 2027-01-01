@@ -150,7 +150,7 @@ async function journey() {
   } catch (e) { parent.document.body.textContent = 'PILOT_ERROR ' + e.message }
 }
 
-test('Sprechstunde pilot in Chromium: history, commit, reload, calendar and debrief', {timeout:150000}, async t => {
+test('Sprechstunde pilot in Chromium: history, commit, reload, calendar and debrief', {timeout:process.env.SPRECHSTUNDE_SWEEP === '1' ? 600000 : 150000}, async t => {
   const bin = ['google-chrome','chromium','chromium-browser'].find(b => spawnSync(b,['--version']).status === 0)
   if (!bin && !process.env.CI) return t.skip('Chrome unavailable')
   assert.ok(bin, 'Chrome required in CI')

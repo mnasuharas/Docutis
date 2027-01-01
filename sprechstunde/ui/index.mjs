@@ -205,7 +205,7 @@ export function mount(root, model, emit, view = blankView(), extra = {}) {
       section('fu', w('fu'), say(r.followup)), section('changes', w('changes'), say(r.changes)), section('reconsider', w('reconsider'), say(r.reconsider)),
       section('detail', w('detail'), r.detail.map(s => say(s))),
       section('doc', w('doc'), [h('p', { class: 'sp-foot' }, w('docNote') + ' ' + w('choiceNote')), paper('de'), model.lang === 'de' ? null : paper(model.lang, true)]),
-      section('refs', w('refs'), [h('ol', { class: 'sp-refs' }, (extra.sources ?? []).filter(s => safeUrl(s.url)).map(s => h('li', null, h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.title), h('span', null, s.version + ' · ' + s.places.join(' · ')), s.validity ? h('span', { class: 'sp-late' }, w(s.validity.expired ? 'expired' : 'expiring', { a: s.validity.until })) : null))), h('h3', null, w('gaps')), h('ul', { class: 'sp-plain' }, r.gaps.map(g => h('li', null, g)))]))
+      section('refs', w('refs'), [h('ol', { class: 'sp-refs' }, (extra.sources ?? []).filter(s => safeUrl(s.url)).map(s => h('li', null, h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.title), h('span', null, s.version + ' · ' + s.places.join(' · ')), s.validity ? h('span', { class: 'sp-late' }, !s.validity.until ? w('checkSource') : w(s.validity.expired ? 'expired' : 'expiring', { a: s.validity.until })) : null))), h('h3', null, w('gaps')), h('ul', { class: 'sp-plain' }, r.gaps.map(g => h('li', null, g)))]))
   }
 
   // ---- Frame
