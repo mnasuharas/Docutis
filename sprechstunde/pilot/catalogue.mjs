@@ -45,7 +45,12 @@ export const resolveVisit = registry.resolveVisit
 export const full = pack.filter(d => d.version === 2)
 export const short = pack.filter(d => d.version === 1)
 
-export function references(id, today) {
+// A source whose version text says that it has run out is shown as expired, also without an exact date. This holds for every pack.
+const lapsed = /\bexpired\b|historical|older text|not yet replaced/i
+export const references = (id, today) => registered(id, today)
+  .map(r => lapsed.test(r.version) && !r.validity?.expired ? { ...r, validity:{ until:null, ...r.validity, expired:true } } : r)
+
+function registered(id, today) {
   const d = drafts.get(id)
   if (newCases.includes(d)) return newRefs(id, today)
   if (registry.routes.has(id)) return registry.routes.get(id)(id,today)
@@ -58,10 +63,8 @@ export function references(id, today) {
     const pub = library[key]
     if (!pub) throw Error(id + ' has no reference for ' + key)
     const until = pub.version.match(/valid to (\d{4}-\d{2}-\d{2})/)?.[1]
-    // A version text that says so counts as expired, also without an exact date.
-    const dated = /expired|historical|older text|not yet replaced/i.test(pub.version)
     const row = rows.get(key) ?? { ...pub, id:key, version:pub.version.replace(/, valid to .*/, ''), places:[],
-      validity:until || dated ? { until:until ?? null, expired:dated || until < today } : null }
+      validity:until ? { until, expired:until < today } : null }
     if (place && !row.places.includes(place)) row.places.push(place)
     rows.set(key,row)
   }

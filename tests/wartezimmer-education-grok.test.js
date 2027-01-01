@@ -210,7 +210,8 @@ test('owned visits keep option ids, grades, translations and essential digits', 
   const { visits, owned } = loadRegistered()
   const expected = {
     'sim-835': { d02: ['a01:supported', 'a02:unsafe', 'a03:incomplete', 'a04:unnecessary'] },
-    'sim-891': { d01: ['a01:supported', 'a02:unsafe', 'a03:incomplete', 'a04:unsafe'] },
+    // a03: waiting for the swab delays admission and antibiotics in a febrile child who does not drink (Children 2026, PMC13406476).
+    'sim-891': { d01: ['a01:supported', 'a02:unsafe', 'a03:unsafe', 'a04:unsafe'] },
     'sim-906': { d02: ['a01:supported', 'a02:incomplete', 'a03:unsafe', 'a04:incomplete'] }
   }
   for (const visit of visits.filter(v => owned.has(v.id))) {

@@ -43,7 +43,7 @@ These 69 upgrades replace existing slots. New visits use V2. Archived V1 definit
 
 1. Check urgency and escalation in 010, 821–822, 872–875, 880, 889, 891, 896 and 898. Review triage in 702, 808, 816 and 909 before release.
 2. Resolve perioperative interruption in 870, steroid taper and renal crisis in 873, immunosuppressant sequencing in 872, local availability in 880, device and ACE inhibitor decisions in 886 and the disputed INR target in 889. See the [specific systemic decisions](systemic20/physician-review-queue.md).
-3. The 2027-01-01 inventory flags 38 references across 34 visits (including historical guidance) and 68 abstract-only links across 32 visits. These counts overlap. A link is not evidence that a specific dose has been verified.
+3. The 2027-01-01 inventory flags 47 references across 41 visits (including historical guidance) and 52 abstract-only links across 27 visits. Counts, changes and open points of the last pass are in [CLINICAL-HARDENING-V3.md](CLINICAL-HARDENING-V3.md). These counts overlap. A link is not evidence that a specific dose has been verified.
 
 ## Review boundary
 

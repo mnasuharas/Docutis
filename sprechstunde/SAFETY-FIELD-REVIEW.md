@@ -58,7 +58,7 @@ Every field was compared with a source that was opened in full or by page. All 2
 
 Still open: no German guideline on decolonisation could be read for 944. The RKI site resets the connection. The warning in the visit stays.
 
-Read only as an abstract and marked as such: European dermatofibrosarcoma guideline 2024, S1 atypical fibroxanthoma 2026, S2k laser therapy, German review on dermatologic surgery in pregnancy, `rnc`, `atp`, `dpb`, `uGaRev`, `uOnyDe`.
+Read only as an abstract and marked as such: European dermatofibrosarcoma guideline 2024, S1 atypical fibroxanthoma 2026, German review on dermatologic surgery in pregnancy, `rnc`, `atp`, `dpb`, `uGaRev`.
 
 ## Scored decisions
 
