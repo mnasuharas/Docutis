@@ -56,5 +56,14 @@ export const publications = {
   hodg: { title: 'Nodular lymphocyte-predominant Hodgkin lymphoma, review · Haematologica · PMID 39234861', version: '2024', url: pmc(11532684) },
   liv: { title: 'AWMF 013-098 · S1-Leitlinie Diagnostik und Therapie der Livedovaskulopathie', version: '2025-10', url: 'https://register.awmf.org/assets/guidelines/013-098l_S1_Diagnostik-Therapie-Livedovaskulopathie_2026-05.pdf' },
   lvr: { title: 'Livedoid vasculopathy, diagnosis and treatment, review · Front Med · PMID 36262273', version: '2022', url: pmc(9574051) },
-  lvm: { title: 'Livedoid vasculopathy, review · Int J Womens Dermatol · PMID 35024414', version: '2021', url: pmc(8721056) }
+  lvm: { title: 'Livedoid vasculopathy, review · Int J Womens Dermatol · PMID 35024414', version: '2021', url: pmc(8721056) },
+  eap: { title: 'EULAR recommendations for antiphospholipid syndrome in adults · Ann Rheum Dis · PMID 31092409', version: '2019', url: pmc(11034817) },
+  apc: { title: '2023 ACR/EULAR antiphospholipid syndrome classification criteria, commentary · PMID 40854811', version: '2025', url: pmc(12382538) },
+  apl: { title: 'Catastrophic antiphospholipid syndrome, review · PMID 38534211', version: '2024', url: pmc(10967298) },
+  sne: { title: 'Sneddon syndrome, comprehensive review · Orphanet J Rare Dis · PMID 25551694', version: '2014', url: pmc(4302600) },
+  snp: { title: 'Sneddon syndrome, clinical review of 53 patients · J Neurol · PMID 33515066', version: '2021', url: pmc(8217002) },
+  snc: { title: 'Sneddon syndrome, case report with review · Cureus · PMID 38226111', version: '2023', url: pmc(10789474) },
+  sch: { title: 'Schnitzler syndrome, insights into diagnosis and treatment, review · PMID 38927050', version: '2024', url: pmc(11202231) },
+  scn: { title: 'Classical Schnitzler syndrome and Schnitzler-like syndromes, review · PMID 35089885', version: '2022', url: pmc(9337259) },
+  scv: { title: 'Schnitzler syndrome and VEXAS syndrome compared, cohort · PMID 41601749', version: '2026', url: pmc(12832553) }
 }
