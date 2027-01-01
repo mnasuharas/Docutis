@@ -14,7 +14,7 @@ export const spoilers = {
   'sim-811': /paget|karzinom|karsinom|carcinom|krebs|kanser|cancer/i,
   'sim-812': /merkel|karzinom|karsinom|carcinom|krebs|kanser|cancer/i,
   'sim-813': /decalvans|dekalvans|alopezie|alopesi|alopecia/i,
-  'sim-814': /trichotillo|trikotillo|areata|kreisrund|saçkıran/i,
+  'sim-814': /trichotillo|trikotillo|trichophag|trikofaj/i,
   'sim-815': /glomus/i,
   'sim-816': /kalziphyl|kalsifil|calciphyl|fasz?iitis|fasiit|fasciitis/i,
   'sim-817': /grover|akanthol|akantol|acanthol/i,
