@@ -38,7 +38,7 @@ export default visit({
       t('Was Schriftliches, dass ich nicht fremdgegangen bin. Scherz. Halber Scherz.', 'Aldatmadığıma dair bir kâğıt. Şaka. Yarı şaka.', 'Something in writing that I didn’t cheat. Joking. Half joking.'), 'neutral', t('Wünscht eine klare Erklärung, auch für die Partnerin', 'Partneri için de net bir açıklama istiyor', 'Wants a clear explanation, also for his partner'))
   ],
   meds: [ med('m01', t('Aciclovir', 'Asiklovir', 'Aciclovir'), 'open', '', [
-    ['ingredient', t('Aciclovir', 'Asiklovir', 'Aciclovir')], ['form', t('Tabletten 400 mg', 'Tablet 400 mg', 'Tablets 400 mg')],
+    ['ingredient', t('Aciclovir', 'Asiklovir', 'Aciclovir')], ['use', t('Jeweils bei einem Schub, für etwa 5 Tage', 'Her atakta yaklaşık 5 gün', 'With each flare, for about 5 days'), 'q02'], ['form', t('Tabletten 400 mg', 'Tablet 400 mg', 'Tablets 400 mg')],
     ['response', t('Dreimal genommen, jedes Mal ohne Einfluss auf die Dauer', 'Üç kez kullanılmış, süreye hiç etkisi olmamış', 'Taken three times, never any effect on duration'), 'q02'] ]) ],
   exam: [
     e('e01', 'key', t('Skrotum, Penis und Leisten mit gutem Licht untersuchen, nach Narben suchen', 'Skrotum, penis ve kasıkları iyi ışıkta incele, nedbe ara', 'Examine scrotum, penis and groins in good light, look for scars'), [

@@ -37,7 +37,7 @@ export default visit({
       'positive', t('Zweifelt selbst am Eingriff, traut sich nicht zu widersprechen', 'Ameliyattan kendisi de kuşkulu, itiraz edemiyor', 'Doubts the procedure himself, does not dare to object'))
   ],
   meds: [ med('m01', t('Adalimumab', 'Adalimumab', 'Adalimumab'), 'open', '', [
-    ['ingredient', t('Adalimumab', 'Adalimumab', 'Adalimumab')], ['form', t('Fertigpen 40 mg', 'Kalem 40 mg', 'Pen 40 mg')],
+    ['ingredient', t('Adalimumab', 'Adalimumab', 'Adalimumab')], ['use', t('Zurzeit nicht, seit der Operation ausgesetzt', 'Şu an yok, ameliyattan beri ara verilmiş', 'Not at present, paused since the operation'), 'q04'], ['form', t('Fertigpen 40 mg', 'Kalem 40 mg', 'Pen 40 mg')],
     ['response', t('Vor der Operation gut gewirkt, seit 5 Monaten nicht mehr gespritzt', 'Ameliyattan önce iyi gelmiş, 5 aydır yapılmamış', 'Worked well before the operation, not injected for 5 months'), 'q04'] ]) ],
   exam: [
     e('e01', 'key', t('Platte vollständig abnehmen, Wunde messen, Rand sondieren', 'Plağı tamamen çıkar, yarayı ölç, kenarı sondayla', 'Remove the plate completely, measure the wound, probe the edge'), [

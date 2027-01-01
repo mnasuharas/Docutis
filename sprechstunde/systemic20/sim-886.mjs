@@ -38,7 +38,7 @@ export default visit({
       t('Einen Wespentest und die Spritzen. Dann ist Ruhe.', 'Arı testi ve aşıları. Sonra rahat ederim.', 'A wasp test and the injections. Then I’m done.'), 'neutral', t('Wünscht Allergietest und Hyposensibilisierung', 'Alerji testi ve aşı tedavisi istiyor', 'Wants an allergy test and immunotherapy'))
   ],
   meds: [ med('m01', t('Ramipril', 'Ramipril', 'Ramipril'), 'open', '', [
-    ['ingredient', t('Ramipril', 'Ramipril', 'Ramipril')], ['form', t('Tabletten 5 mg', 'Tablet 5 mg', 'Tablets 5 mg')],
+    ['ingredient', t('Ramipril', 'Ramipril', 'Ramipril')], ['regimen', t('1 Tablette morgens', 'Sabah 1 tablet', '1 tablet in the morning')], ['form', t('Tabletten 5 mg', 'Tablet 5 mg', 'Tablets 5 mg')],
     ['indication', t('Bluthochdruck', 'Hipertansiyon', 'Hypertension')] ]) ],
   exam: [
     e('e01', 'key', t('Ganze Haut ansehen, besonders Oberschenkel und Rumpf', 'Bütün deriye, özellikle uyluk ve gövdeye bak', 'Look at all the skin, especially thighs and trunk'), [

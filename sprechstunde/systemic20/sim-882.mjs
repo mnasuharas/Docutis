@@ -35,7 +35,7 @@ export default visit({
       t('Dass sie meine Milch nicht verträgt und ich abstillen muss.', 'Sütümün dokunmasından, kesmek zorunda kalmaktan.', 'That she can’t tolerate my milk and I’ll have to stop.'), 'positive', t('Angst, abstillen zu müssen', 'Emzirmeyi bırakmaktan korkuyor', 'Afraid of having to stop breastfeeding'))
   ],
   meds: [ med('m01', t('Hydrocortison', 'Hidrokortizon', 'Hydrocortisone'), 'open', '', [
-    ['ingredient', t('Hydrocortison', 'Hidrokortizon', 'Hydrocortisone')], ['form', t('Creme 1 %', 'Krem %1', 'Cream 1%')],
+    ['ingredient', t('Hydrocortison', 'Hidrokortizon', 'Hydrocortisone')], ['use', t('Dünn auf die roten Stellen, mehrmals versucht', 'Kızarık yerlere ince, birkaç kez denenmiş', 'Thinly on the red areas, tried several times'), 'q02'], ['form', t('Creme 1 %', 'Krem %1', 'Cream 1%')],
     ['response', t('Besserung für höchstens 2 Tage', 'En fazla 2 gün düzelme', 'Improvement for 2 days at most'), 'q02'] ]) ],
   exam: [
     e('e01', 'key', t('Gesicht, Windelbereich, Hände und Füße ansehen', 'Yüz, bez bölgesi, el ve ayaklara bak', 'Look at face, nappy area, hands and feet'), [

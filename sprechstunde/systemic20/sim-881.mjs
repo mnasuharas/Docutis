@@ -37,7 +37,7 @@ export default visit({
   ],
   meds: [
     med('m01', t('Antimykotische Cremes', 'Antifungal kremler', 'Antifungal creams'), 'open', '', [
-      ['ingredient', t('Clotrimazol, Terbinafin, Nystatin', 'Klotrimazol, terbinafin, nistatin', 'Clotrimazole, terbinafine, nystatin')], ['response', t('Keine Wirkung', 'Etkisiz', 'No effect'), 'q02'] ]),
+      ['ingredient', t('Clotrimazol, Terbinafin, Nystatin', 'Klotrimazol, terbinafin, nistatin', 'Clotrimazole, terbinafine, nystatin')], ['use', t('Nacheinander auf die Flecken', 'Lekelere sırayla sürülmüş', 'One after another on the patches'), 'q02'], ['response', t('Keine Wirkung', 'Etkisiz', 'No effect'), 'q02'] ]),
     med('m02', t('Apixaban', 'Apiksaban', 'Apixaban'), 'open', '', [
       ['ingredient', t('Apixaban', 'Apiksaban', 'Apixaban')], ['duration', t('3 Monate', '3 ay', '3 months'), 'q04'] ]) ],
   exam: [

@@ -35,7 +35,7 @@ export default visit({
       t('Dass ich am Steuer einschlafe. Ich schlafe ja kaum.', 'Direksiyonda uyumak. Neredeyse hiç uyumuyorum.', 'Falling asleep at the wheel. I hardly sleep.'), 'positive', t('Angst, am Steuer einzuschlafen', 'Direksiyonda uyumaktan korkuyor', 'Afraid of falling asleep while driving'))
   ],
   meds: [ med('m01', t('Cetirizin', 'Setirizin', 'Cetirizine'), 'open', '', [
-    ['ingredient', t('Cetirizin', 'Setirizin', 'Cetirizine')], ['form', t('Tabletten 10 mg', 'Tablet 10 mg', 'Tablets 10 mg')],
+    ['ingredient', t('Cetirizin', 'Setirizin', 'Cetirizine')], ['duration', t('4 Wochen', '4 hafta', '4 weeks'), 'q04'], ['form', t('Tabletten 10 mg', 'Tablet 10 mg', 'Tablets 10 mg')],
     ['response', t('Keine Wirkung auf den Juckreiz', 'Kaşıntıya etkisiz', 'No effect on the itch'), 'q04'] ]) ],
   exam: [
     e('e01', 'key', t('Beine, Arme, Rumpf und Beugen vergleichen', 'Bacak, kol, gövde ve kıvrımları karşılaştır', 'Compare legs, arms, trunk and flexures'), [

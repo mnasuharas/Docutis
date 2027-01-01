@@ -36,7 +36,7 @@ export default visit({
       t('Irgendwas zum Austrocknen. Am Freitag fahr ich in Urlaub.', 'Kurutacak bir şey. Cuma tatile gidiyorum.', 'Something to dry them out. I’m off on holiday on Friday.'), 'neutral', t('Wünscht eine austrocknende Creme, reist am Freitag', 'Kurutucu krem istiyor, cuma tatile çıkıyor', 'Wants a drying cream, travels on Friday'))
   ],
   meds: [ med('m01', t('Benzoylperoxid', 'Benzoil peroksit', 'Benzoyl peroxide'), 'open', '', [
-    ['ingredient', t('Benzoylperoxid', 'Benzoil peroksit', 'Benzoyl peroxide')], ['form', t('Gel 5 %', 'Jel %5', 'Gel 5%')],
+    ['ingredient', t('Benzoylperoxid', 'Benzoil peroksit', 'Benzoyl peroxide')], ['use', t('Auf die Papeln, abends', 'Akşamları papüllere', 'On the papules in the evening'), 'q05'], ['form', t('Gel 5 %', 'Jel %5', 'Gel 5%')],
     ['response', t('Brennt, keine Besserung', 'Yakıyor, düzelme yok', 'Stings, no improvement'), 'q05'] ]) ],
   exam: [
     e('e01', 'key', t('Gesäß, Ellenbogen und Knie mit Lupe und seitlichem Licht ansehen', 'Kalça, dirsek ve dize büyüteç ve yandan ışıkla bak', 'Look at buttocks, elbows and knees with a lens and side light'), [

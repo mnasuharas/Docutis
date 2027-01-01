@@ -40,7 +40,7 @@ export default visit({
       'positive', t('Sohn 7 Jahre, gelegentlich Fußschmerzen', 'Oğlu 7 yaşında, ara sıra ayak ağrısı', 'Son aged 7, occasional foot pain'))
   ],
   meds: [ med('m01', t('Ibuprofen', 'İbuprofen', 'Ibuprofen'), 'open', '', [
-    ['ingredient', t('Ibuprofen', 'İbuprofen', 'Ibuprofen')], ['form', t('Tabletten 400 mg', 'Tablet 400 mg', 'Tablets 400 mg')],
+    ['ingredient', t('Ibuprofen', 'İbuprofen', 'Ibuprofen')], ['use', t('Bei Bedarf, an schlechten Tagen', 'Gerektiğinde, kötü günlerde', 'As needed, on bad days'), 'q08'], ['form', t('Tabletten 400 mg', 'Tablet 400 mg', 'Tablets 400 mg')],
     ['response', t('Hilft gegen das Brennen kaum', 'Yanmaya pek iyi gelmiyor', 'Hardly helps the burning'), 'q08'] ]) ],
   exam: [
     e('e01', 'key', t('Haut zwischen Nabel und Knien ansehen, Punkte auf Druck und mit dem Dermatoskop prüfen', 'Göbek ile diz arasına bak, noktaları bastırarak ve dermatoskopla incele', 'Look at the skin between navel and knees, test the dots by pressure and dermoscope'), [
