@@ -35,5 +35,12 @@ export const publications = {
   nmr: { title: 'Glucagonoma, a comprehensive review · PMID 41868867', version: '2025', url: pmc(13004814) },
   nmz: { title: 'Necrolytic migratory erythema with zinc deficiency, case report after gastric surgery · PMID 34061321', version: '2022', url: pmc(8964611) },
   aer: { title: 'Acrodermatitis enteropathica, systematic review of 231 cases · PMID 40584104', version: '2025', url: pmc(12202354) },
-  aei: { title: 'Acrodermatitis enteropathica, case report with review · An Bras Dermatol · PMID 29412435', version: '2018', url: pmc(6038791) }
+  aei: { title: 'Acrodermatitis enteropathica, case report with review · An Bras Dermatol · PMID 29412435', version: '2018', url: pmc(6038791) },
+  xlp: { title: 'Dyslipidaemia, practical guide to diagnosis and treatment · PMID 41504909', version: '2026', url: pmc(12823703) },
+  xpa: { title: 'Hypertriglyceridaemia and acute pancreatitis, review of management · PMID 30148167', version: '2018', url: pmc(6083537) },
+  xap: { title: 'Hypertriglyceridaemic acute pancreatitis, review · PMID 42713496', version: '2026', url: pmc(13552488) },
+  xca: { title: 'Eruptive xanthoma, case report with review · PMID 27631252', version: '2017', url: pmc(5402595) },
+  amy: { title: 'American Society of Hematology 2026 guidelines, diagnosis of light chain amyloidosis · PMID 41592868', version: '2026', url: pmc(13425172) },
+  amb: { title: 'Light chain amyloidosis, Brazilian expert guidance on diagnosis and management · PMID 42229103', version: '2026', url: pmc(13251756) },
+  amr: { title: 'Systemic light chain amyloidosis, treatment review · PMID 34006856', version: '2021', url: pmc(8130794) }
 }
