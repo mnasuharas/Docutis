@@ -163,7 +163,7 @@ Uygulamada olgunun sonunda da görünür.
 
 **sim-718**
 
-- S3 melanom kılavuzu 3.3, 31.07.2025’e kadar geçerliydi. Yeni sürümü okunmadı.
+- S3 melanom kılavuzu 3.3, 31.07.2025’e kadar geçerliydi. 01.01.2027’de daha yeni bir sürüm bulunamadı.
 - Biyopsi için iki hafta klinik bir ölçüttür, okunan bir kaynağın koşulu değildir.
 
 **sim-781**

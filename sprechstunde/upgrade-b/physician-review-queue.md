@@ -6,16 +6,16 @@
 
 | No | Vaka | Karar | Neden size soruluyor |
 | --- | --- | --- | --- |
-| B1 | sim-816 | Diyaliz hastasında ağrılı nekroz: hemen ambulans, kalsifilaksi ve nekrotizan enfeksiyon birlikte, fenprokumon, kalsiyum ve D vitamini kesilir, morfin yok | “Morfin yok” kuralının ayrı kaynağı yok. Enfeksiyon kılavuzu 2014 tarihli |
+| B1 | sim-816 | Diyaliz hastasında ağrılı nekroz: hemen ambulans, kalsifilaksi ve nekrotizan enfeksiyon birlikte, fenprokumon, kalsiyum ve D vitamini kesilir, morfin yok | “Morfin yok” kuralının ayrı kaynağı yok. Enfeksiyon kılavuzu 2014 tarihli. Yeni eklendi: günde 2 kez 75 mg pregabalin ve INR 3,4 ile dünkü düşme. Kafa görüntülemesi gerekip gerekmediği vakada açık |
 | B2 | sim-832 | Prednizolonu kendisi 25 mg’dan 5 mg’a indirmiş hasta: aynı gün plandaki doza dönüş | Plandan yüksek doz gerekip gerekmediği ve acile gönderme eşiği kesin değil |
 | B3 | sim-817 | Stentten 5 hafta sonra 4 gündür klopidogrel almıyor: aynı gün kardiyoloji ve yeniden başlama | Yükleme dozu için kardiyoloji kılavuzu incelenmedi |
-| B4 | sim-808 | Göz tutulumlu ekzema herpetikum: şüpheyle asiklovir, hastane | Doz kaynaklara göre 5 mg/kg ile 10 mg/kg arasında |
+| B4 | sim-808 | Göz tutulumlu ekzema herpetikum: şüpheyle asiklovir, hastane | Doz kaynaklara göre 5 mg/kg ile 10 mg/kg arasında. Yeni eklendi: yüzde takrolimus merhem, göze kaçan steroidli krem |
 | B5 | sim-806 | Sistemik skleroz şüphesinde prednizolonun azaltmadan kesilmesi, tansiyon 158’e 96 ve kreatinin 104 µmol/l | 6 gün sonra birden kesme klinik değerlendirme. Böbrek krizi sınırı açık bırakıldı |
 | B6 | sim-802 | Gebelikte kutanöz larva migrans tedavisi | Kılavuz ivermektini dışlıyor, ürün bilgisi zorunluysa izin veriyor. Topikal albendazol açık |
 | B7 | sim-812 | Nakilli hastada Merkel hücreli karsinom: bağışıklık baskılamayı kim, ne kadar azaltır, apiksaban | Çalışmayla belirlenmiş bir ölçü yok |
 | B8 | sim-834 | Diyabetli şoförde iltihaplı kist: fluktuasyon yokken antibiyotiksiz ve açmadan 2 gün izleme | IDSA 2014 iltihaplı kisti genel olarak açmayı öneriyor |
-| B9 | sim-810, sim-833 | Kuşkulu lezyonda tam çıkarma, süre ve sınır | Alman melanom kılavuzu açılmadı. Süreler öneridir |
-| B10 | sim-818 | Gebelik isteyen hastada yüksek doz A vitamininin bırakılması | Sınır doz için kaynak incelenmedi, bu yüzden sayı verilmedi |
+| B9 | sim-810, sim-833 | Kuşkulu lezyonda tam çıkarma, süre ve sınır | sim-810’da 1,6 mm için 1 cm sınır artık S3 kılavuzu 3.3’ten (S. 44), ama geçerliliği 31.07.2025’te bitti. Sentinel sınırı okunmadı. sim-833 değişmedi. Süreler öneridir |
+| B10 | sim-818 | Gebelik isteyen hastada yüksek doz A vitamininin bırakılması | Artık EFSA 2024 sınırı veriliyor: günde en çok 3000 µg. Bu bir alım sınırı, anomali eşiği değil. Hasta günde 15 000 µg alıyor |
 
 ## 2. Tedavi ve doz soruları
 
@@ -33,13 +33,21 @@
 | T10 | sim-811 | Sonuç çıkana dek hormon bandı ne olacak |
 | T11 | sim-829 | Erişkin yüzünde düz siğil: izlem yeterli mi, topikal retinoid eklenmeli mi |
 | T12 | sim-830 | Halo nevüslü, teyzesi vitiligolu çocukta yılda bir kontrol uygun mu |
+| T13 | sim-801 | Klindamisin losyon %1 ve alüminyum klorür %20: güç ve sıklık uygun mu, akne dışı kullanım böyle anlatılabilir mi |
+| T14 | sim-802 | Erken gebelikte prednikarbat krem %0,25, günde 1 kez, 5 gün |
+| T15 | sim-805 | Perniyoda betametazon krem %0,1, günde 1 kez, 7 gün |
+| T16 | sim-807 | Işık erüpsiyonunda mometazon krem, günde 1 kez, 3 ile 5 gün |
+| T17 | sim-813 | Folikülit dekalvansta günde 100 mg doksisiklin 3 ay, kenara klobetazol losyon %0,05 |
+| T18 | sim-817 | Grover hastalığında hidrokortizon bütirat losyon %0,1, 2 hafta |
+
+T13 ile T18, önceden yalnız “krem” veya “steroid” denen yerlerde etken madde, güç ve süre yazılınca doğan sorulardır. Kaynaklar çoğunda yalnız ilaç grubunu adlandırıyor.
 
 ## 3. Kaynakların durumu
 
 - Kısmen okunan: folikülit dekalvans EADV önerisi yalnız özet, akne S2k ve RKI uyuz metninin son bölümü hariç, IDSA 2014 metninin son bölümü hariç, sistemik skleroz kılavuzunun kısa sürümü, meme kanseri S3 kılavuzunun kısa sürümü.
 - Eski: kutanöz larva migrans S1 (2014, yenisi bulunamadı), IDSA (2014), açılabilen doksisiklin ürün bilgisi (2015), trikotillomani derlemesi (2016), polimorf ışık erüpsiyonu derlemesi (2018), ekzema herpetikum için NICE ölçütü (2013, çocuklar için).
 - Bulunamayan Alman kılavuzu: çukurcuklu keratoliz, eritrazma, perniyo, polimorf ışık erüpsiyonu, glomus tümörü, keratozis pilaris.
-- Var olduğu bilinip tam metni okunmayan: atopik dermatit, melanom, HPV ilişkili deri lezyonları, yumuşak doku enfeksiyonları.
+- Var olduğu bilinip tam metni okunmayan: atopik dermatit, melanom (yalnız güvenlik sınırı tablosu okundu), HPV ilişkili deri lezyonları, yumuşak doku enfeksiyonları.
 - Kaynakların çeliştiği yerler: dermatofibromda nüks (sim-833), Wood lambasında pitiriyazis alba (sim-830), larva migransta ivermektin ve gebelik (sim-802), doksisiklin süresi (sim-803).
 - Kılavuz geçerlilik tarihi olanlardan 1 Ocak 2027’de süresi dolmuş olan yok. Yukarıdaki eski kaynakların çoğunda böyle bir tarih yazmıyor.
 
