@@ -6,9 +6,9 @@ Hiçbir olgu onaylı değildir. Karar kaydedilene kadar her şey `clinician revi
 
 | No | Olgu | Soru | Kaynaklar ne diyor | Metindeki şimdiki hâl |
 | --- | --- | --- | --- | --- |
-| K1 | sim-913 | Asiklovir dozu hangisi? | Alman ürün bilgisi: 200 mg, günde 5 kez, 5 gün. 2024 Avrupa kılavuzu ilk atakta 400 mg, günde 3 kez de sayar. | Fark açık yazıldı, seçim hekime bırakıldı |
+| K1 | sim-913 | Asiklovir dozu hangisi? | Bu olgu nükstür. Alman ürün bilgisi: 200 mg, günde 5 kez, 5 gün. 2024 Avrupa kılavuzu nükste 800 mg, günde 3 kez, 2 gün de sayar. | İlk atak dozuyla karıştırılmadı, seçim hekime bırakıldı |
 | K2 | sim-913 | Emzirmede asiklovir | Ürün bilgisi: tedavi sırasında emzirilmemeli | Güvenlik maddesi olarak yazıldı |
-| K3 | sim-901 | Sefaleksin ve çocukluk penisilin döküntüsü | Ürün bilgisi çapraz alerji uyarısı verir | Alerji netleşmeden beta laktam güvensiz |
+| K3 | sim-901 | Sefaleksin ve çocukluk penisilin döküntüsü | Ürün bilgisi ağır ani tepkide kontrendikasyon, daha hafif tepkide özel dikkat ister | Alerji netleşmeden beta laktam güvensiz. Çocukluk döküntüsü otomatik ağır alerji sayılmadı |
 | K4 | sim-902 | Amoksisilin bu deri enfeksiyonu için ruhsatlı mı? | Alman ürün bilgisi bu tabloyu ayrı yazmaz, resmi kılavuzlara bakılmasını ister | IDSA dozu Alman ruhsatı gibi sunulmadı |
 | K5 | sim-905, sim-906, sim-907 | Terbinafin 250 mg | Ürün bilgisi erişkin dozu ve karaciğer uyarısı verir. Çocuklarda önerilmez | Doz ve karaciğer yazıldı, kilo uydurulmadı |
 | K6 | sim-914 | İlk tedavi hangisi? | 2019 Avrupa kılavuzu tek bir en iyi yöntem söylemez, şu an yenileniyor | Tedavi seçimi açık bırakıldı |
@@ -32,4 +32,5 @@ Hiçbir olgu onaylı değildir. Karar kaydedilene kadar her şey `clinician revi
 - Anogenital siğil Avrupa kılavuzu 2019, yenileniyor olarak işaretli.
 - Onychomykose S1, 30.04.2027 tarihine kadar geçerli.
 - Tinea capitis S1, 15.12.2030 tarihine kadar geçerli.
+- Mastozytose S1 013-058 süresi dolmuş. 17.06.2026 kaydı var, 01.01.2027 kontrolünde yeni tam metin yok.
 - Fotoğraf eklenmedi. Bütün hastalar ve kontrol sahneleri kurgudur.

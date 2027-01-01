@@ -787,9 +787,9 @@ export default {
           },
           why: {
             text: {
-              de: "Bei Verdacht auf eine der genannten Krankheiten gelten Betretungsverbote. Die Rückkehr richtet sich nach dem ärztlichen Urteil, nicht nach einem festen Kalendertag allein.",
-              tr: "Sayılan hastalıklardan biri düşünülüyorsa kuruma devam kısıtı vardır. Dönüş yalnızca takvime değil, hekim değerlendirmesine bağlıdır.",
-              en: "If one of the named diseases is suspected, attendance rules apply. Return follows a medical judgement, not a calendar day alone."
+              de: "Das staphylogene Schälbild steht nicht als Impetigo in § 34 Abs. 1. Wird zusätzlich Impetigo oder eine andere gelistete Krankheit vermutet, gelten die Betretungsverbote. Die Rückkehr richtet sich nach dem ärztlichen Urteil.",
+              tr: "Stafilokoksik soyulma tablosu § 34 Abs. 1 içinde impetigo olarak yazılı değildir. Ayrıca impetigo veya listelenmiş başka bir hastalık düşünülürse devam kısıtı geçerlidir. Dönüş hekim kararına bağlıdır.",
+              en: "The staphylococcal peeling picture is not listed as impetigo in § 34 paragraph 1. If impetigo or another listed disease is also suspected, attendance rules apply. Return follows a medical judgement."
             },
             basis: "guideline",
             refs: [

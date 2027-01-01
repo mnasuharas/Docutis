@@ -111,7 +111,7 @@ export const publications = {
   },
   zoster: {
     title: 'S2k Zoster und Postzosterneuralgie · AWMF 013-023',
-    version: '2019-05-24, valid to 2024-05-23, listed as in revision',
+    version: '2019-05-24, valid to 2024-05-23, listed as in revision, rechecked 2027-01-01, no replacement published',
     url: 'https://register.awmf.org/de/leitlinien/detail/ll/013-023.html',
     section: 'Zoster ophthalmicus'
   },
@@ -120,6 +120,12 @@ export const publications = {
     version: '2020',
     url: 'https://onlinelibrary.wiley.com/doi/10.1111/ddg.14013_g',
     section: 'Ophthalmic zoster and antiviral timing'
+  },
+  fiaci: {
+    title: 'Fachinformation · Aciclovir-ratiopharm 200/400/800 mg Tabletten',
+    version: 'accessed 2027-01-01',
+    url: 'https://www.fachinfo.de/fi/pdf/011761',
+    section: '4.2 herpes zoster 800 mg five times daily'
   },
   scab: {
     title: 'RKI-Ratgeber Skabies',
@@ -195,7 +201,7 @@ export const publications = {
   },
   hpv: {
     title: '2019 IUSTI-Europe guideline for the management of anogenital warts',
-    version: '2019, listed as under review',
+    version: '2019, listed as under review, rechecked 2027-01-01, no replacement published',
     url: 'https://iusti.org/wp-content/uploads/2026/03/IUSTIHPVGuidelines2020.pdf',
     section: 'Diagnosis and atypical lesions'
   },
@@ -237,7 +243,7 @@ export const matrix = {
   'sim-893': ['leish', 'leishwho'],
   'sim-894': ['scab', 'scabll', 'ifsg34', 'rkiwz'],
   'sim-895': ['syph', 'syphrki', 'csdnote'],
-  'sim-896': ['zoster', 'zosterj'],
+  'sim-896': ['zoster', 'zosterj', 'fiaci'],
   'sim-897': ['indo', 'ecdc', 'tinea', 'cap'],
   'sim-898': ['mpox', 'mpoxfd', 'ifsg34', 'rkiwz'],
   'sim-899': ['tb', 'tbfd'],

@@ -149,7 +149,7 @@ export default visit({
         st('interpretation', '', 'Dann ändert sich die Dringlichkeit.',
           'O zaman aciliyet değişir.',
           'Then urgency changes.')),
-      a('a04', 'incomplete', t('Abwarten, bis der Knoten von selbst aufplatzt und den bisherigen Verlauf notieren', 'Nodül kendiliğinden patlayana kadar beklemek ve önceki seyri kaydetmek', 'Wait until the lump bursts by itself and note the previous course'),
+      a('a04', 'incomplete', t('Abwarten, bis der Knoten von selbst aufplatzt, ohne die übrigen Befunde mitzuwerten', 'Nodül kendiliğinden patlayana kadar beklemek, diğer bulguları birlikte değerlendirmeden', 'Wait until the lump bursts by itself, without weighing the other findings'),
         st('interpretation', '', 'Das ist kein verlässlicher Verlauf.',
           'Bu güvenilir bir seyir değildir.',
           'This is not a reliable course.'))

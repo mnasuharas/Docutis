@@ -72,9 +72,9 @@ export default visit({
     e('e02', 'safety', t('Allgemeinzustand und Organe prüfen, ohne den Fleck zu provozieren', 'Genel durumu ve organları kontrol etmek, lekeyi uyarmamak', 'Check general condition and organs without provoking the patch'), [
       ['general', 'negative', t('Kind munter, keine Atemnot', 'Çocuk canlı, nefes darlığı yok', 'Child lively, no breathlessness')],
       ['other', 'negative', t('Keine Organvergrößerung tastbar', 'Ele gelen organ büyümesi yok', 'No palpable organ enlargement')]
-    ], { why: st('interpretation', 'mastc: Mastocytoma and Darier testing in young children', 'Bei jungen Kindern kann kräftiges Reiben eine Allgemeinreaktion auslösen. Deshalb nicht provozieren.',
-      'Küçük çocuklarda kuvvetli ovma genel tepki başlatabilir. Bu yüzden uyarılmamalıdır.',
-      'In young children hard rubbing can trigger a general reaction. Therefore do not provoke.') }),
+    ], { why: st('interpretation', 'mastc: Mastocytoma and Darier testing in young children', 'Die Anamnese der Schwellung nach Abtrocknen trägt die Einordnung. Kräftiges Reiben in der Praxis ist bei diesem Kleinkind nicht nötig und kann eine Allgemeinreaktion auslösen.',
+      'Kurulama sonrası şişme öyküsü yorumu taşır. Bu küçük çocukta muayenede kuvvetli ovma gerekli değildir ve genel tepki başlatabilir.',
+      'The history of swelling after towelling carries the reading. Hard rubbing in clinic is not needed in this toddler and can trigger a general reaction.') }),
     e('e03', 'useful', t('Übrige Haut nach weiteren Herden absuchen', 'Diğer deride başka odak aramak', 'Look for further lesions on the rest of the skin'), [
       ['distribution', 'negative', t('Keine weiteren Plaques', 'Başka plak yok', 'No further plaques')]
     ]),
@@ -149,7 +149,7 @@ export default visit({
         st('interpretation', 'mastc: Mastocytoma and Darier testing in young children', 'Dann muss die Abklärung erweitert werden.',
           'O zaman inceleme genişletilmelidir.',
           'Then the work-up must be widened.')),
-      a('a04', 'incomplete', t('Den Fleck täglich reiben, damit er sich gewöhnt und den bisherigen Verlauf notieren', 'Alışsın diye lekeyi her gün ovmak ve önceki seyri kaydetmek', 'Rub the patch daily so it gets used to it and note the previous course'),
+      a('a04', 'incomplete', t('Den Fleck täglich reiben, damit er sich gewöhnt', 'Alışsın diye lekeyi her gün ovmak, diğer bulguları birlikte değerlendirmeden', 'Rub the patch daily so it gets used to it, without weighing the other findings'),
         st('interpretation', '', 'Das löst Schübe aus und kann gefährlich sein.',
           'Bu alevlenme başlatır ve tehlikeli olabilir.',
           'This triggers flares and can be dangerous.'))
@@ -159,15 +159,15 @@ export default visit({
         st('interpretation', '', 'Bei einem Einzelherd ohne Allgemeinzeichen reicht ein Sicherheitsnetz.',
           'Genel belirti olmadan tek odakta güvenlik ağı yeter.',
           'With a single lesion and no general signs a safety net is enough.')),
-      a('a02', 'alternative', t('Kontrolle in 3 Monaten zur Verlaufsbeobachtung und den bisherigen Verlauf notieren', 'Seyir için 3 ay sonra kontrol ve önceki seyri kaydetmek', 'Review in 3 months to follow the course and note the previous course'),
+      a('a02', 'alternative', t('Kontrolle in 3 Monaten zur Verlaufsbeobachtung', 'Seyir için 3 ay sonra kontrol, uyarı işaretleri net konuşulduysa', 'Review in 3 months to follow the course'),
         st('interpretation', 'mast: Darier sign, triggers and course', 'Sinnvoll, wenn die Eltern unsicher bleiben.',
           'Aile kararsız kalırsa anlamlıdır.',
           'Useful if the parents remain unsure.')),
-      a('a03', 'incomplete', t('Keine Warnzeichen nennen und den bisherigen Verlauf notieren', 'Uyarı işareti söylememek ve önceki seyri kaydetmek', 'Give no warning signs and note the previous course'),
+      a('a03', 'incomplete', t('Keine Warnzeichen nennen', 'Uyarı işareti söylememek, diğer bulguları birlikte değerlendirmeden', 'Give no warning signs'),
         st('guideline', 'anaph: Breathing and circulatory warning signs', 'Notfallzeichen müssen bekannt sein.',
           'Acil işaretler bilinmelidir.',
           'Emergency signs must be known.')),
-      a('a04', 'unnecessary', t('Sofortige Knochenmarkuntersuchung und den bisherigen Verlauf notieren', 'Hemen kemik iliği incelemesi ve önceki seyri kaydetmek', 'Immediate bone-marrow examination and note the previous course'),
+      a('a04', 'unnecessary', t('Sofortige Knochenmarkuntersuchung', 'Hemen kemik iliği incelemesi, bugün bunun için gerekçe yokken', 'Immediate bone-marrow examination'),
         st('interpretation', 'mastc: Mastocytoma and Darier testing in young children', 'Bei typischem Einzelherd ohne Allgemeinzeichen nicht begründet.',
           'Genel belirti olmadan tipik tek odakta gerekçesizdir.',
           'Not justified in a typical single lesion without general signs.'))
@@ -256,18 +256,18 @@ export default visit({
       'Tanıyı kesinleştirmek için lekeyi ovan, tam da tehlikeli olan tepkiyi başlatabilir. Öykü çoğu zaman yeter.',
       'Anyone who rubs the patch to secure the diagnosis can trigger exactly the reaction that is dangerous. The history is often enough.'),
     detail: [
-      st('interpretation', 'mastc: Mastocytoma and Darier testing in young children', 'Bei Mastozytom im Kleinkindalter wird das Darier Zeichen zurückhaltend geprüft.',
-        'Küçük çocukta mastositomada Darier işareti temkinli bakılır.',
-        'In a young child with mastocytoma the Darier sign is checked cautiously.')
+      st('interpretation', 'mastc: Mastocytoma and Darier testing in young children', 'Bei Mastozytom im Kleinkindalter wird das Darier Zeichen nicht durch kräftiges Reiben erzwungen. Die wiederholte Schwellung nach Alltagsreibung reicht oft für die klinische Einordnung.',
+        'Küçük çocukta mastositomada Darier işareti kuvvetli ovarak zorlanmaz. Günlük sürtünme sonrası tekrarlayan şişme klinik yorum için çoğu zaman yeter.',
+        'In a young child with mastocytoma the Darier sign is not forced by hard rubbing. Repeated swelling after everyday friction is often enough for the clinical reading.')
     ]
   },
   gaps: [
     t('Ob bei typischem Einzelherd eine Serumtryptase nötig ist, bleibt eine ärztliche Ermessensfrage.',
       'Tipik tek odakta serum triptazının gerekli olup olmadığı hekim takdirine kalır.',
       'Whether serum tryptase is needed in a typical single lesion remains a matter for clinical judgement.'),
-    t('Die Angaben stammen aus Konsensus und Übersichtsliteratur, nicht aus einer aktuellen deutschen Leitlinie.',
-      'Bilgiler uzlaşı ve derleme literatüründen gelir, güncel bir Alman kılavuzundan değil.',
-      'The statements come from consensus and review literature, not from a current German guideline.'),
+    t('Die deutsche S1 Leitlinie Mastozytose 013-058 ist abgelaufen. Eine Neufassung war am 17.06.2026 angemeldet, geplant bis 31.12.2026, und lag bei Prüfung am 01.01.2027 nicht als neuer Volltext vor.',
+      'Alman Mastozytose S1 kılavuzu 013-058 süresi dolmuştur. Yeni metin 17.06.2026 tarihinde kaydedilmiş, 31.12.2026 hedeflenmiş ve 01.01.2027 incelemesinde yeni tam metin olarak yoktu.',
+      'The German S1 mastocytosis guideline 013-058 has expired. A revision was registered on 17.06.2026, planned to 31.12.2026, and was not available as a new full text when checked on 01.01.2027.'),
     t('Es wurde kein Körpergewicht erfunden.',
       'Vücut ağırlığı uydurulmadı.',
       'No body weight was invented.')

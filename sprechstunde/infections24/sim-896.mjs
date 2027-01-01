@@ -1007,15 +1007,19 @@ export default {
     },
     medication: {
       text: {
-        de: "Keine Dosis in diesem Entwurf. Die Leitlinie nennt bei Augenbeteiligung eine systemische antivirale Therapie. Ob oral oder intravenös, entscheidet die Klinik, besonders bei Sehverlust.",
-        tr: "Bu taslakta doz yok. Kılavuz göz tutulumunda sistemik antiviral tedavi belirtir. Ağızdan veya damardan olacağına, özellikle görme kaybında, klinik karar verir.",
-        en: "No dose in this draft. The guideline names systemic antiviral treatment when the eye is involved. Whether oral or intravenous is a clinical decision, especially with vision loss."
+        de: "Die deutsche Fachinformation nennt bei Herpes zoster 800 mg Aciclovir 5 mal täglich. Ob in diesem Augenfall oral oder intravenös behandelt wird, entscheidet die Klinik, besonders bei Sehverlust.",
+        tr: "Alman ürün bilgisi herpes zostarda günde 5 kez 800 mg asiklovir belirtir. Bu göz olgusunda ağızdan veya damardan tedaviye, özellikle görme kaybında, klinik karar verir.",
+        en: "The German product information names aciclovir 800 mg 5 times daily for herpes zoster. Whether this eye case is treated orally or intravenously is a clinical decision, especially with vision loss."
       },
       basis: "guideline",
       refs: [
         [
           "zosterj",
           "Ophthalmic zoster and antiviral timing"
+        ],
+        [
+          "fiaci",
+          "4.2 herpes zoster 800 mg five times daily"
         ]
       ]
     },

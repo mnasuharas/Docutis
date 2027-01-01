@@ -66,7 +66,7 @@ export const publications = {
   },
   tinea: {
     title: 'S1 Tinea der freien Haut · AWMF 013-002',
-    version: 'last revision 2008-10, expired 2013-12, revision registered 2025-09-15, planned completion 2026-12-31, full text not yet replaced',
+    version: 'last revision 2008-10, expired 2013-12, revision registered 2025-09-15, planned completion 2026-12-31 not met, full text still not replaced, rechecked 2027-01-01',
     url: 'https://www.oegstd.at/net/images/doc/leitlinien/013-002.pdf',
     section: 'Microscopy, culture, deep infection and systemic treatment'
   },
@@ -300,7 +300,7 @@ export const publications = {
   },
   hpv: {
     title: '2019 IUSTI-Europe guideline for the management of anogenital warts',
-    version: '2019, listed as under review',
+    version: '2019, listed as under review, rechecked 2027-01-01, no replacement published',
     url: 'https://iusti.org/wp-content/uploads/2026/03/IUSTIHPVGuidelines2020.pdf',
     section: 'Diagnosis, atypical lesions and partner assessment'
   }
