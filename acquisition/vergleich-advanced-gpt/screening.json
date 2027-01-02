@@ -1,0 +1,22 @@
+{
+  "base": "a2e4962993536c25b44784e5bfa6edbe875f5b7b",
+  "checkedAt": "2027-01-02",
+  "privateOnly": true,
+  "publicationAllowed": false,
+  "eligibleForTraining": false,
+  "clinicalReview": null,
+  "count": 81,
+  "uniqueDOIs": 81,
+  "categories": {
+    "Tırnak": 5,
+    "Damar ve ülser": 13,
+    "İnflamasyon ve otoimmünite": 20,
+    "Kaşıntı ve bül": 24,
+    "Tümör ve vasküler anomali": 19
+  },
+  "hashMethod": "64-bit pHash, Pillow L 32x32 Lanczos, DCT-II unnormalised upper 8x8, > median, MSB first",
+  "distanceTrigger": 10,
+  "mainRasterFiles": 810,
+  "additionalRecordedHashes": 166,
+  "xmlScreened": 712
+}
