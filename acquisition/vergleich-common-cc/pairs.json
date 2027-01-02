@@ -1,0 +1,548 @@
+{
+ "schema": "docutis-acquisition-candidates/1",
+ "created": "2027-01-02",
+ "status": "AI-assisted draft. Owner privacy review pending. Clinician review required. Not integrated, photographs are not in this repository.",
+ "method": "README.md",
+ "pairs": [
+  {
+   "a": "cc-002",
+   "b": "cc-003",
+   "region": "face",
+   "photoAloneCannotDistinguish": false,
+   "note": {
+    "de": "Gelbliche Schuppen in der Nasolabialfalte sprechen hier eher für das seborrhoische Ekzem; kleine Papeln perioral bei freiem Lippenrotrand eher für periorale Dermatitis.",
+    "tr": "Burada nazolabial kıvrımdaki sarımsı skuam daha çok seboreik dermatiti, dudak kenarını koruyan küçük papüller daha çok perioral dermatiti düşündürür.",
+    "en": "Here, yellowish scale in the nasolabial fold points more to seborrhoeic dermatitis; small papules sparing the vermilion border point more to perioral dermatitis."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-003",
+   "b": "cc-004",
+   "region": "face",
+   "photoAloneCannotDistinguish": false,
+   "note": {
+    "de": "Bei der Akne sind Pusteln und Narben zu sehen, die periorale Dermatitis zeigt nur kleine Papeln. Komedonen sind in keinem der Bilder sicher erkennbar.",
+    "tr": "Aknede püstül ve skarlar, perioral dermatitte ise yalnız küçük papüller görülüyor. Komedon iki fotoğrafta da kesin seçilemiyor.",
+    "en": "The acne photo shows pustules and scars, the perioral dermatitis photo only small papules. Comedones cannot be identified with certainty in either."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-006",
+   "b": "cc-081",
+   "region": "face",
+   "photoAloneCannotDistinguish": true,
+   "note": {
+    "de": "Flache braune gegenüber kuppelförmigen, teils gedellten Papeln. Die Delle imitiert ein Molluscum; die Diagnose stellte erst die Histologie.",
+    "tr": "Bir fotoğrafta düz kahverengi, diğerinde kubbe biçimli ve bir kısmı çukurlu papüller var. Çukurluk molluskumu taklit ediyor; tanıyı histoloji koydu.",
+    "en": "Flat brown papules versus dome-shaped, partly umbilicated papules. The dell mimics molluscum; only histology made the diagnosis."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-007",
+   "b": "cc-009",
+   "region": "arm",
+   "photoAloneCannotDistinguish": true,
+   "note": {
+    "de": "Form und Lage am Sensor stützen das Kontaktekzem. Ohne Anamnese und Epikutantest trennt das Foto beide Ekzeme nicht.",
+    "tr": "Biçim ve sensöre yakınlık kontakt dermatiti destekler. Öykü ve yama testi olmadan fotoğraf iki egzamayı ayırmaz.",
+    "en": "Shape and position next to the sensor support contact dermatitis. Without history and patch testing the photo does not separate the two eczemas."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-012",
+   "b": "cc-074",
+   "region": "trunk-arm",
+   "photoAloneCannotDistinguish": false,
+   "note": {
+    "de": "Flächige Vesikulation gegenüber gruppierten Bläschen in einem Band. Im Zweifel klärt die VZV-PCR.",
+    "tr": "Birinde yaygın vezikülasyon, diğerinde bant içinde gruplanmış veziküller var. Kuşkuda VZV PCR'ı yol gösterir.",
+    "en": "Diffuse vesiculation versus grouped vesicles in a band. If in doubt, VZV PCR helps."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-013",
+   "b": "cc-014",
+   "region": "hand",
+   "photoAloneCannotDistinguish": false,
+   "note": {
+    "de": "Kleine tiefe Bläschen gegenüber vielen Pusteln und braunroten Krusten. Mischbilder kommen vor; Tinea manuum vorher ausschließen.",
+    "tr": "Birinde küçük derin veziküller, diğerinde çok sayıda püstül ve kahverengi-kırmızı krut var. Karışık tablolar olur; önce tinea manuum dışlanmalı.",
+    "en": "Small deep vesicles versus many pustules and brown-red crusts. Overlap occurs; exclude tinea manuum first."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-013",
+   "b": "cc-017",
+   "region": "hand",
+   "photoAloneCannotDistinguish": true,
+   "note": {
+    "de": "Beide Bilder wirken ekzemartig. Erst wiederholte Biopsien zeigten beim zweiten Fall ein Lymphom.",
+    "tr": "İki fotoğraf da egzama gibi görünüyor. İkinci olguda lenfomayı ancak tekrarlanan biyopsiler gösterdi.",
+    "en": "Both look eczematous. Only repeat biopsies revealed lymphoma in the second case."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-014",
+   "b": "cc-016",
+   "region": "hand",
+   "photoAloneCannotDistinguish": false,
+   "note": {
+    "de": "Pustel- und Krustenpunkte gegenüber schuppenden Plaques ohne sichtbare Pusteln.",
+    "tr": "Birinde püstül ve krut noktaları, diğerinde püstülsüz skuamlı plaklar var.",
+    "en": "Pustular and crusted dots versus scaly plaques without visible pustules."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-016",
+   "b": "cc-042",
+   "region": "hand",
+   "photoAloneCannotDistinguish": true,
+   "note": {
+    "de": "Umschriebene Plaques gegenüber diffuser orangeroter Verdickung. Die Handfläche allein genügt nicht; Rumpf, Follikel und Histologie beachten.",
+    "tr": "Birinde sınırlı plaklar, diğerinde yaygın turuncu-kırmızı kalınlaşma var. Yalnız avuç içi yetmez; gövde, foliküller ve histoloji değerlendirilmeli.",
+    "en": "Circumscribed plaques versus diffuse orange-red thickening. The palm alone is not enough; consider trunk, follicles and histology."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-015",
+   "b": "cc-041",
+   "region": "foot",
+   "photoAloneCannotDistinguish": false,
+   "note": {
+    "de": "Gelbe Pusteln auf Rötung gegenüber gleichmäßiger gelb-oranger Keratodermie ohne sichtbare Pusteln.",
+    "tr": "Birinde kızarık zeminde sarı püstüller, diğerinde püstülsüz, tekdüze sarı-turuncu keratoderma var.",
+    "en": "Yellow pustules on redness versus uniform yellow-orange keratoderma without visible pustules."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-060",
+   "b": "cc-016",
+   "region": "hand",
+   "photoAloneCannotDistinguish": true,
+   "note": {
+    "de": "Körnige Schuppung in den Fingerzwischenräumen sollte an Scabies crustosa denken lassen. Beweisend ist der Milbennachweis.",
+    "tr": "Parmak aralarındaki tanecikli skuam krutlu skabiyezi akla getirmeli. Kanıt, akarın gösterilmesidir.",
+    "en": "Granular scale in the web spaces should raise suspicion of crusted scabies. Proof requires finding the mite."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-062",
+   "b": "cc-042",
+   "region": "hand",
+   "photoAloneCannotDistinguish": false,
+   "note": {
+    "de": "Dicke, rissige gelbe Auflagerungen gegenüber diffuser Verdickung ohne Krusten.",
+    "tr": "Birinde kalın çatlaklı sarı krutlar, diğerinde krutsuz yaygın kalınlaşma var.",
+    "en": "Thick fissured yellow crusts versus diffuse thickening without crusts."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-018",
+   "b": "cc-021",
+   "region": "trunk",
+   "photoAloneCannotDistinguish": true,
+   "note": {
+    "de": "Beide sind bogig begrenzt. Schuppen von der Randzone mikroskopisch und kulturell untersuchen.",
+    "tr": "İkisi de yay biçimli sınırlı. Kenardan alınan skuam mikroskopi ve kültürle incelenmeli.",
+    "en": "Both have arcuate borders. Examine scale from the edge by microscopy and culture."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-018",
+   "b": "cc-109",
+   "region": "trunk",
+   "photoAloneCannotDistinguish": false,
+   "note": {
+    "de": "Beim Granuloma anulare ist keine Schuppung sichtbar. Die Tinea wurde kulturell gesichert, nicht durch das Foto.",
+    "tr": "Granüloma anülarede skuam görünmüyor. Tinea tanısını fotoğraf değil, kültür doğruladı.",
+    "en": "No scale is visible in granuloma annulare. The tinea was confirmed by culture, not by the photo."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-019",
+   "b": "cc-035",
+   "region": "leg",
+   "photoAloneCannotDistinguish": true,
+   "note": {
+    "de": "Beide zeigen schuppende, teils bogige Plaques. Pilzdiagnostik und bei Persistenz Biopsie entscheiden.",
+    "tr": "İkisinde de skuamlı, yer yer yay biçimli plaklar var. Mantar incelemesi, sürüyorsa biyopsi belirleyicidir.",
+    "en": "Both show scaly, partly arcuate plaques. Fungal testing and, if persistent, biopsy decide."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-022",
+   "b": "cc-023",
+   "region": "foot",
+   "photoAloneCannotDistinguish": false,
+   "note": {
+    "de": "Gewundene Linien sind in beiden Bildern sichtbar; rechts sind sie kürzer und mit Papeln vermischt. Beide zeigen dieselbe Diagnose.",
+    "tr": "Kıvrımlı çizgiler iki fotoğrafta da görülüyor; sağdakiler daha kısa ve papüllerle karışık. Tanı ikisinde de aynı.",
+    "en": "Winding lines are visible in both; on the right they are shorter and mixed with papules. Both show the same diagnosis."
+   },
+   "kind": "same-diagnosis-variation"
+  },
+  {
+   "a": "cc-020",
+   "b": "cc-025",
+   "region": "trunk",
+   "photoAloneCannotDistinguish": true,
+   "note": {
+    "de": "Ovale rote Herde mit Schuppensaum kommen bei beiden vor. Verlauf über Monate und die Histologie sprechen für Pityriasis lichenoides.",
+    "tr": "Kenarı skuamlı oval kırmızı lezyonlar ikisinde de olur. Aylar süren seyir ve histoloji pitiriyazis likenoidesi destekler.",
+    "en": "Oval red lesions with a scaly rim occur in both. A course over months and histology support pityriasis lichenoides."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-020",
+   "b": "cc-036",
+   "region": "trunk",
+   "photoAloneCannotDistinguish": true,
+   "note": {
+    "de": "Kleine ovale Herde gegenüber zusammenfließenden psoriatischen Flecken; die Schuppung ist auf beiden Fotos kaum beurteilbar. Lues bedenken.",
+    "tr": "Birinde küçük oval lezyonlar, diğerinde birleşen psoriatik yamalar var; skuam iki fotoğrafta da zor değerlendiriliyor. Sifiliz akılda tutulmalı.",
+    "en": "Small oval lesions versus merging psoriatic patches; scale is hard to judge in both photos. Consider syphilis."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-025",
+   "b": "cc-018",
+   "region": "trunk",
+   "photoAloneCannotDistinguish": true,
+   "note": {
+    "de": "Schuppensaum und ovale Form allein sind nicht spezifisch. Pilzdiagnostik und Histologie entscheiden.",
+    "tr": "Skuam halkası ve oval biçim tek başına özgül değildir. Mantar incelemesi ve histoloji belirleyicidir.",
+    "en": "A scaly collarette and oval shape are not specific on their own. Fungal testing and histology decide."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-037",
+   "b": "cc-043",
+   "region": "trunk",
+   "photoAloneCannotDistinguish": true,
+   "note": {
+    "de": "Beide zeigen eine Erythrodermie. Der orangerote Ton und Hautinseln stützen PRP, beweisen sie aber nicht.",
+    "tr": "İkisinde de eritrodermi var. Turuncu-kırmızı ton ve deri adaları PRP'yi destekler ama kanıtlamaz.",
+    "en": "Both show erythroderma. The orange-red hue and skin islands support PRP but do not prove it."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-033",
+   "b": "cc-040",
+   "region": "trunk",
+   "photoAloneCannotDistinguish": true,
+   "note": {
+    "de": "Zusammenfließende rote Plaques in beiden; ausgesparte Inseln sind bei der PRP deutlicher. Die Histologie war dort zunächst irreführend.",
+    "tr": "İkisinde de birleşen kırmızı plaklar var; korunmuş adalar PRP'de daha belirgin. O olguda histoloji başta yanıltıcıydı.",
+    "en": "Merging red plaques in both; spared islands are clearer in PRP. Histology was initially misleading in that case."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-031",
+   "b": "cc-035",
+   "region": "limb",
+   "photoAloneCannotDistinguish": true,
+   "note": {
+    "de": "Psoriasiforme Plaques in beiden Bildern; der Lymphomfall wurde zuerst als Psoriasis behandelt. Bei Therapieversagen biopsieren.",
+    "tr": "İki fotoğrafta da psoriaziform plaklar var; lenfoma olgusu önce psoriasis olarak tedavi edildi. Tedaviye yanıtsızlıkta biyopsi yapılmalı.",
+    "en": "Psoriasiform plaques in both; the lymphoma case was first treated as psoriasis. Biopsy if treatment fails."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-034",
+   "b": "cc-080",
+   "region": "limb",
+   "photoAloneCannotDistinguish": true,
+   "note": {
+    "de": "Lineare Papeln in beiden. Blaugraue Farbe spricht für Lichen planus; die Biopsie sicherte ihn.",
+    "tr": "İkisinde de çizgisel papüller var. Mavi-gri renk liken planusu destekler; tanıyı biyopsi doğruladı.",
+    "en": "Linear papules in both. Blue-grey colour supports lichen planus; biopsy confirmed it."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-045",
+   "b": "cc-056",
+   "region": "scalp",
+   "photoAloneCannotDistinguish": true,
+   "note": {
+    "de": "Nässende, pustulöse Plaque gegenüber zusammenfließenden Knoten. Vor Steroiden Pilzkultur und PCR.",
+    "tr": "Birinde sızıntılı püstüler plak, diğerinde birleşen nodüller var. Steroidden önce mantar kültürü ve PCR gerekir.",
+    "en": "Oozing pustular plaque versus merging nodules. Fungal culture and PCR before steroids."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-045",
+   "b": "cc-054",
+   "region": "scalp",
+   "photoAloneCannotDistinguish": true,
+   "note": {
+    "de": "Krusten, Rötung und Haarverlust kommen in beiden vor. Mykologie entscheidet; Narben sind auf Fotos schwer zu beurteilen.",
+    "tr": "Krut, kızarıklık ve saç kaybı ikisinde de var. Mikolojik inceleme belirleyicidir; skar fotoğrafta zor değerlendirilir.",
+    "en": "Crusts, redness and hair loss occur in both. Mycology decides; scarring is hard to judge in photos."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-046",
+   "b": "cc-049",
+   "region": "scalp",
+   "photoAloneCannotDistinguish": false,
+   "note": {
+    "de": "Unregelmäßige Herde mit Resthaaren gegenüber einem glatten runden Herd. Die Trichoskopie hilft weiter.",
+    "tr": "Birinde içinde saç kalan düzensiz alanlar, diğerinde düz yuvarlak bir alan var. Trikoskopi yardımcı olur.",
+    "en": "Irregular areas with remaining hairs versus one smooth round patch. Trichoscopy helps."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-047",
+   "b": "cc-054",
+   "region": "scalp",
+   "photoAloneCannotDistinguish": false,
+   "note": {
+    "de": "Bei Alopecia areata wirkt die Haut glatt und reizlos; im zweiten Bild sind Rötung und Krusten sichtbar.",
+    "tr": "Alopesi areatada deri düz ve sakin görünüyor; ikinci fotoğrafta kızarıklık ve krut var.",
+    "en": "In alopecia areata the skin looks smooth and quiet; the second photo shows redness and crusts."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-055",
+   "b": "cc-071",
+   "region": "scalp",
+   "photoAloneCannotDistinguish": true,
+   "note": {
+    "de": "Rötung und Papeln bei erhaltenem Haar in beiden. Die HSV-PCR aus dem Abstrich klärte den ersten Fall.",
+    "tr": "İkisinde de saç korunmuşken kızarıklık ve papüller var. İlk olguyu sürüntüden HSV PCR'ı aydınlattı.",
+    "en": "Redness and papules with preserved hair in both. HSV PCR from a swab clarified the first case."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-061",
+   "b": "cc-067",
+   "region": "leg",
+   "photoAloneCannotDistinguish": true,
+   "note": {
+    "de": "Zerkratzte Papeln in beiden. Zehenzwischenräume, Dermatoskopie und Milbennachweis sind entscheidend.",
+    "tr": "İkisinde de kaşınmış papüller var. Parmak araları, dermoskopi ve akarın gösterilmesi belirleyicidir.",
+    "en": "Excoriated papules in both. Web spaces, dermoscopy and finding the mite are decisive."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-063",
+   "b": "cc-068",
+   "region": "limb",
+   "photoAloneCannotDistinguish": true,
+   "note": {
+    "de": "Zentrale Kruste in beiden. Reiseanamnese und PCR sicherten die Rickettsiose.",
+    "tr": "İkisinde de ortada krut var. Riketsiyozu seyahat öyküsü ve PCR doğruladı.",
+    "en": "A central crust in both. Travel history and PCR established the rickettsial infection."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-064",
+   "b": "cc-070",
+   "region": "trunk",
+   "photoAloneCannotDistinguish": false,
+   "note": {
+    "de": "Ungleichmäßig verteilte, zerkratzte Knoten gegenüber gleichförmigen follikulären Papeln und Pusteln.",
+    "tr": "Birinde düzensiz dağılmış kaşınmış nodüller, diğerinde tekdüze foliküler papül ve püstüller var.",
+    "en": "Irregularly scattered excoriated nodules versus uniform follicular papules and pustules."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-069",
+   "b": "cc-063",
+   "region": "limb",
+   "photoAloneCannotDistinguish": false,
+   "note": {
+    "de": "Die austretende Larve ist beweisend. Ohne sie ähneln die Knoten Furunkeln oder Stichreaktionen.",
+    "tr": "Dışarı çıkan larva tanı koydurur. Larva görünmese nodüller fronkül veya ısırık reaksiyonuna benzerdi.",
+    "en": "The protruding larva is diagnostic. Without it, the nodules resemble boils or bite reactions."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-072",
+   "b": "cc-076",
+   "region": "leg",
+   "photoAloneCannotDistinguish": true,
+   "note": {
+    "de": "Dunkle Krusten in beiden; einzeln stehende Ulzera gegenüber einer Gruppe. Serologie und VZV-Nachweis entscheiden.",
+    "tr": "İkisinde de koyu krutlar var; birinde ayrı ülserler, diğerinde tek grup görülüyor. Seroloji ve VZV testi belirleyicidir.",
+    "en": "Dark crusts in both; separate ulcers versus one cluster. Serology and VZV testing decide."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-073",
+   "b": "cc-078",
+   "region": "trunk",
+   "photoAloneCannotDistinguish": false,
+   "note": {
+    "de": "Das vollständige Band ist leicht zu erkennen; eine einzelne Gruppe kann Herpes simplex oder Kontaktekzem ähneln. Beide zeigen Zoster.",
+    "tr": "Tam bant kolay tanınır; tek grup herpes simpleks veya kontakt dermatite benzeyebilir. İkisi de zosterdir.",
+    "en": "The complete band is easy to recognise; a single cluster can resemble herpes simplex or contact dermatitis. Both are zoster."
+   },
+   "kind": "same-diagnosis-variation"
+  },
+  {
+   "a": "cc-086",
+   "b": "cc-085",
+   "region": "leg-foot",
+   "photoAloneCannotDistinguish": true,
+   "note": {
+    "de": "Violette flache Papeln in beiden. Medikamentenanamnese und Gesamtbild unterscheiden, nicht das Foto.",
+    "tr": "İkisinde de mor düz papüller var. Ayrımı fotoğraf değil, ilaç öyküsü ve genel tablo sağlar.",
+    "en": "Violaceous flat papules in both. Drug history and the overall picture separate them, not the photo."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-090",
+   "b": "cc-032",
+   "region": "leg",
+   "photoAloneCannotDistinguish": false,
+   "note": {
+    "de": "Einzelne dicke, rot gesäumte Plaques gegenüber einer großen, weiß schuppenden Plaque. Bei Zweifel biopsieren.",
+    "tr": "Birinde kırmızı kenarlı ayrı kalın plaklar, diğerinde beyaz skuamlı geniş plak var. Kuşkuda biyopsi yapılmalı.",
+    "en": "Separate thick red-rimmed plaques versus one large white-scaling plaque. Biopsy if in doubt."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-097",
+   "b": "cc-100",
+   "region": "trunk",
+   "photoAloneCannotDistinguish": false,
+   "note": {
+    "de": "Kreideweiße, scharf begrenzte Areale gegenüber nur helleren, vielen kleinen Flecken. Sensibilität prüfen; Lepra wurde mikroskopisch gesichert.",
+    "tr": "Birinde süt beyazı keskin sınırlı alanlar, diğerinde yalnızca açık renkli çok sayıda küçük leke var. Duyu muayenesi yapılmalı; lepra mikroskopiyle doğrulandı.",
+    "en": "Chalk-white sharply bordered areas versus many small, merely paler macules. Test sensation; leprosy was confirmed by microscopy."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-098",
+   "b": "cc-099",
+   "region": "trunk",
+   "photoAloneCannotDistinguish": false,
+   "note": {
+    "de": "Einmal liegt die Entzündung im weißen Areal, einmal spart sie es aus. Beide zeigen Vitiligo mit einer zweiten Dermatose.",
+    "tr": "Birinde inflamasyon beyaz alanın içinde, diğerinde o alanı koruyor. İkisinde de vitiligoya ikinci bir dermatoz eşlik ediyor.",
+    "en": "In one the inflammation lies within the white area, in the other it spares it. Both show vitiligo with a second dermatosis."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-103",
+   "b": "cc-106",
+   "region": "axilla",
+   "photoAloneCannotDistinguish": false,
+   "note": {
+    "de": "Knoten und strangförmige Narben gegenüber netzartiger Pigmentierung ohne sichtbare Knoten. Beide Erkrankungen können gemeinsam auftreten.",
+    "tr": "Birinde nodül ve şerit biçimli skarlar, diğerinde görünür nodül olmadan ağsı pigmentasyon var. İki hastalık birlikte olabilir.",
+    "en": "Nodules and cord-like scars versus reticulate pigmentation without visible nodules. The two diseases can coexist."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-102",
+   "b": "cc-103",
+   "region": "axilla",
+   "photoAloneCannotDistinguish": true,
+   "note": {
+    "de": "Ein einzelner Herd kann auch ein Furunkel sein. Erst Wiederholung, Lage und Narben sichern die Hidradenitis.",
+    "tr": "Tek odak fronkül de olabilir. Hidradeniti yineleme, yerleşim ve skarlar destekler.",
+    "en": "A single focus may also be a boil. Recurrence, site and scars support hidradenitis."
+   },
+   "kind": "same-diagnosis-variation"
+  },
+  {
+   "a": "cc-110",
+   "b": "cc-114",
+   "region": "arm",
+   "photoAloneCannotDistinguish": true,
+   "note": {
+    "de": "Ringe ohne sichtbare Schuppung in beiden. Flüchtigkeit spricht für Urtikaria; Bestand über Wochen für Granuloma anulare.",
+    "tr": "İkisinde de görünür skuamsız halkalar var. Lezyonların geçici olması ürtikeri, haftalarca kalması granüloma anülareyi düşündürür.",
+    "en": "Rings without visible scale in both. Transience suggests urticaria; persistence for weeks suggests granuloma annulare."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-115",
+   "b": "cc-111",
+   "region": "trunk",
+   "photoAloneCannotDistinguish": true,
+   "note": {
+    "de": "Flache rote Erhebungen in beiden. Dauer der Einzelläsion, Systemzeichen, monoklonales Protein und Biopsie entscheiden.",
+    "tr": "İkisinde de yassı kırmızı kabartılar var. Tek lezyonun süresi, sistemik belirtiler, monoklonal protein ve biyopsi belirleyicidir.",
+    "en": "Flat red elevations in both. Duration of single lesions, systemic signs, monoclonal protein and biopsy decide."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-117",
+   "b": "cc-119",
+   "region": "trunk",
+   "photoAloneCannotDistinguish": true,
+   "note": {
+    "de": "Quaddeln in beiden. Das Foto zeigt weder Dauer noch Fieber oder Entzündungswerte.",
+    "tr": "İkisinde de kabartılar var. Fotoğraf süreyi, ateşi veya inflamasyon belirteçlerini göstermez.",
+    "en": "Wheals in both. A photo shows neither duration nor fever nor inflammatory markers."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-113",
+   "b": "cc-122",
+   "region": "leg",
+   "photoAloneCannotDistinguish": true,
+   "note": {
+    "de": "Livid-rote Flecken am Oberschenkel in beiden. Der Metastasenfall wurde zuerst als Erysipel behandelt; bei Persistenz biopsieren.",
+    "tr": "İkisinde de uylukta morumsu kırmızı lekeler var. Metastaz olgusu önce erizipel olarak tedavi edildi; sürerse biyopsi yapılmalı.",
+    "en": "Violaceous-red patches on the thigh in both. The metastasis was first treated as erysipelas; biopsy if persistent."
+   },
+   "kind": "differential"
+  },
+  {
+   "a": "cc-120",
+   "b": "cc-123",
+   "region": "hand-arm",
+   "photoAloneCannotDistinguish": false,
+   "note": {
+    "de": "Schwellung ohne Rötung gegenüber Schwellung mit leichter Rötung. Eine Infektion lässt sich per Foto weder beweisen noch ausschließen.",
+    "tr": "Birinde kızarıklık olmadan, diğerinde hafif kızarıklıkla birlikte şişlik var. Fotoğraf enfeksiyonu ne kanıtlar ne dışlar.",
+    "en": "Swelling without redness versus swelling with mild redness. A photo neither proves nor excludes infection."
+   },
+   "kind": "differential"
+  }
+ ]
+}
