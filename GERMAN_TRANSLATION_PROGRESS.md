@@ -4,6 +4,10 @@ Published preview baseline: PR #165. Run the coverage and rendered-language chec
 
 Status: partial translation preview; educational drafts requiring clinician review. Publication is performed after passing local and GitHub checks; consult GitHub deployment status. English fallback is intentional for untranslated sections. Publication authorized by the user on 2026-12-03. See the current pull request and deployment status for publication confirmation.
 
+## Atlas overview alternative-name checkpoint (2027-01-02)
+
+- Localized the separately rendered alternative-name field label in the Atlas overview. All six flagship disease views use this shared German label and the existing translated alternative-name values, including the naevus value previously available only in the combined phrase. Source records, citation titles, EN/TR display and clinical/review data remain unchanged. This checkpoint covers only this field, not the whole Atlas.
+
 ## Pattern and context source figure checkpoint (2027-01-01)
 
 - Localized nine stored figure-description suffixes in the source links after revealing a case and in the final lesson comparison. The current four lesson models contain ten rows; three lessons (eight rows with seven translated descriptions and one unchanged ISIC identifier) are playable under the existing quarantine. The two rows of the held lesson remain unavailable. Citation titles, panel designations, source links, original records, EN/TR display and quarantine remain unchanged.

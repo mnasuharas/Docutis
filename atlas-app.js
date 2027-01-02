@@ -150,6 +150,17 @@
   }
 
   // Case titles have translations; the stable case-ID suffix is not part of that dictionary key.
+  // Atlas renders the alternative-name label and value separately. Some German
+  // reference values (e.g. the naevus) exist only in the combined translation.
+  // Keep existing EN/TR lookups and the original records unchanged.
+  function localizedAlternativeName(value, language, translate) {
+    if (language !== "de") return { label: translate("Alternative name"), value: translate(value) };
+    const label = "Alternativbezeichnung";
+    const prefix = label + ": ";
+    const whole = translate("Alternative name: " + value);
+    return { label, value: whole.startsWith(prefix) ? whole.slice(prefix.length) : translate(value) };
+  }
+
   function localizedGalleryCaption(item, language, translate) {
     const raw = item.caption || "";
     const whole = translate(raw);
@@ -747,7 +758,8 @@
       if (cp.etiology?.text) sec.appendChild(el("p", "", locText(cp.etiology.text)));
       if (disease.alternative) {
         const p = el("p");
-        p.append(el("strong", "", `${locText("Alternative name")}: `), document.createTextNode(locText(disease.alternative)));
+        const alternative = localizedAlternativeName(disease.alternative, langCode(), locText);
+        p.append(el("strong", "", alternative.label + ": "), document.createTextNode(alternative.value));
         sec.appendChild(p);
       }
     });
@@ -1093,6 +1105,7 @@
     render,
     buildAtlasModel,
     localizedGalleryCaption,
+    localizedAlternativeName,
     auditFlagshipCoverage
   });
 });
