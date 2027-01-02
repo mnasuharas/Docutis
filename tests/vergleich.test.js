@@ -347,7 +347,7 @@ test("quick pairs use distinct photographs and labels, without recycling a detai
     labels.set(id, t.station[dx] || data.other[dx]);
   }
   const pool = Object.values(data.quickGroups).flatMap(group => group.split(" "));
-  assert.equal(pool.length, 114);
+  assert.equal(pool.length, 132);
   for (const key of pool) {
     const ids = key.split("-");
     assert.equal(ids.length, 2);
@@ -376,7 +376,7 @@ test("quick pairs use distinct photographs and labels, without recycling a detai
 
 test("additional quick photos match the consent, pixels and evidence of the original clinical case", () => {
   const cases = new Map(loadCaseData().cases.map(c => [c.id, c]));
-  const extra = media.filter(m => data.photos[m.id].label);
+  const extra = media.filter(m => m.caseId && data.photos[m.id].label);
   assert.equal(extra.length, 23);
   for (const m of extra) {
     const r = registry.get(m.src);
@@ -391,4 +391,17 @@ test("additional quick photos match the consent, pixels and evidence of the orig
     assert.equal(require("node:crypto").createHash("sha256").update(fs.readFileSync(path.join(root, m.src))).digest("hex"), r.SHA256);
     assert.notEqual(data.photos[m.id].basis, "doc");
   }
+});
+
+test("the three approved figure selections are separate patients with intact credits and hashes", () => {
+  const sources = new Set();
+  for (const id of ["v52", "v53", "v54"]) {
+    const m = byId.get(id), r = registry.get(m.src);
+    sources.add(r.sourceUrl);
+    assert.deepEqual(r.permittedUses, ["free-academy"]);
+    assert.equal(r.privacyReviewStatus, "approved");
+    assert.equal(require("node:crypto").createHash("sha256").update(fs.readFileSync(path.join(root, m.src))).digest("hex"), r.SHA256);
+  }
+  assert.equal(sources.size, 3);
+  assert.equal(data.photos.v54.basis, "clin");
 });

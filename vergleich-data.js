@@ -293,14 +293,17 @@
    quickGroups:{
     "scalp": "v25-v18 v25-v31 v46-v18 v46-v09",
     "rings": "c29-v08 c29-v33 c29-v41 v03-v51 v08-v33 v41-v08 v37-v08 c29-v03 c29-v51 v37-v33 v37-v41",
-    "leg": "c33-v20 c33-v05 c35-v01 c35-v12 c39-v28 c42-v05 c42-v11 c42-v12 v01-v12 v05-v39 v28-v20 v29-v01 v13-v39 v04-v11 c33-v01 c33-v28 c33-v04 c35-v05",
-    "wound": "c34-v10 c34-v38 c36-c34 c36-v10 c36-v24 v32-v38 v24-c03 c36-c02 v19-v06 v27-c02 c01-v43 c34-c03 c36-v38 c36-v32 v10-v32",
+    "leg": "v52-c33 v52-v39 v53-v12 v53-v39 v53-v29 v53-v11 v54-v11 v54-v39 v54-v05 v53-v54 c33-v20 c33-v05 c35-v01 c35-v12 c39-v28 c42-v05 c42-v11 c42-v12 v01-v12 v05-v39 v28-v20 v29-v01 v13-v39 v04-v11 c33-v01 c33-v28 c33-v04 c35-v05",
+    "wound": "v52-v38 v52-c03 v52-v32 v52-v10 c34-v10 c34-v38 c36-c34 c36-v10 c36-v24 v32-v38 v24-c03 c36-c02 v19-v06 v27-c02 c01-v43 c34-c03 c36-v38 c36-v32 v10-v32",
     "hands": "c26-c38 c26-v23 c38-c04 v14-v41 v23-c10 c40-c06 c40-c10 c40-v43 c26-c06 c26-c10 v34-v41 v34-v33 v21-v41 v40-v33",
-    "rash": "c41-v17 c41-v29 c41-c39 c41-v39 c40-v44 c05-v26 c05-v11 v22-v15 v15-c05 v07-c07 v16-v44 v16-c05 v45-v08 v44-v03 v47-v23 v37-v27 c02-v43 v06-v26 v43-v26 v36-v02 v47-v02 v49-v26 c41-v26 c41-v12 c41-c42 c39-v29",
+    "rash": "v54-v03 v54-v44 v54-v16 v54-v08 c41-v17 c41-v29 c41-c39 c41-v39 c40-v44 c05-v26 c05-v11 v22-v15 v15-c05 v07-c07 v16-v44 v16-c05 v45-v08 v44-v03 v47-v23 v37-v27 c02-v43 v06-v26 v43-v26 v36-v02 v47-v02 v49-v26 c41-v26 c41-v12 c41-c42 c39-v29",
     "nail": "c20-v48 c20-v50 c20-c08 c21-c08 c21-v35 c21-v30 c08-v50 c09-v35 v48-v35 c20-v35 c20-v30 c21-v50 c09-v30",
     "pigment": "c11-c12 c11-c13 c14-c12 c14-c13 c18-c43 c18-c19 c16-c19 c17-c19 c49-c43 c43-c19 c16-c43 c17-c43 c18-c17"
 },
    photos:{
+    v52:{"label":["Kutane Polyarteriitis nodosa","Kutanöz poliarteritis nodoza","Cutaneous polyarteritis nodosa"],"note":["Kleines Ulkus in einem unregelmäßig braunvioletten Areal oberhalb der Ferse. Drei Ansichten desselben Fußes.","Topuğun üzerinde düzensiz kahverengi-mor alan içinde küçük ülser. Aynı ayağın üç görünümü.","Small ulcer within an irregular brown-purple area above the heel. Three views of the same foot."],"basis":"support"},
+    v53:{"label":["Erworbene reaktive perforierende Kollagenose","Edinsel reaktif perforan kollajenoz","Acquired reactive perforating collagenosis"],"note":["Mehrere einzelne rötlich-braune Papeln an den Beinen. Die Ausschnitte zeigen eine dunkle zentrale Einsenkung.","Bacaklarda ayrı ayrı duran kırmızı-kahverengi papüller. Yakın çekimlerde ortada koyu renkli çöküntü seçiliyor.","Discrete red-brown papules on the legs. The insets show a dark central depression."],"basis":"support"},
+    v54:{"label":["Nummuläres Ekzem","Nummüler egzama","Nummular eczema"],"note":["Beidseits am Unterschenkel mehrere rundliche rote Herde mit feinen Schuppen. Klinische Zuordnung im Fallbericht.","Her iki bacakta ince skuamlı, yuvarlak eritemli odaklar. Yayında tanı klinik olarak konmuş.","Several round, red, finely scaly lesions on both lower legs. Clinical diagnosis in the case report."],"basis":"clin"},
     c11:{"label":["Akralmelanom in situ","Akral melanom in situ","Acral melanoma in situ"],"note":["Brauner Fleck an der Ferse.","Topukta kahverengi makül.","Brown macule on the heel."],"basis":"cohort"},
     c12:{"label":["Gruppierte melanozytäre Nävi","Kümelenmiş melanositik nevüsler","Agminated melanocytic nevi"],"note":["Gruppierte kleine Flecken in verschiedenen Brauntönen an der Sohle.","Tabanda farklı kahverengi tonlarında küçük makül kümesi.","Cluster of small plantar macules in several shades of brown."],"basis":"sample"},
     c13:{"label":["Akraler Nävus","Akral nevüs","Acral nevus"],"note":["Ein kleiner dunkler Fleck mittig an der Fußsohle.","Tabanın ortasında tek küçük koyu makül.","Single small dark macule in the middle of the sole."],"basis":"stable"},
