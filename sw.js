@@ -12,7 +12,7 @@
 importScripts("image-quarantine.js");
 const onHold = url => self.DOCUTIS_QUARANTINE.isHidden(url);
 
-const VERSION = "docutis-sw-vergleich-20270102";
+const VERSION = "docutis-sw-vergleich-20270102b";
 const SHELL_CACHE = VERSION + "-shell";
 // Photographs have stable URLs: a UI release must not discard the image library.
 const IMAGE_CACHE = "docutis-sw-media-v1-images";
@@ -73,7 +73,7 @@ async function precache() {
   // The small recognition shell uses the same stamped dependencies as the Academy.
   // Large case and workbench records remain demand-driven.
   for (const path of ["blickdiagnosen.html","blick.js?v=confirmation-20261226","blick.css?v=integration-221",
-    "blick-pool.js","vergleich.html","vergleich.css?v=vergleich-20270102","vergleich-media.js?v=vergleich-20270102","vergleich-data.js?v=vergleich-20270102","vergleich-engine.js?v=vergleich-20270102","vergleich-app.js?v=vergleich-20270102",
+    "blick-pool.js","vergleich.html","vergleich.css?v=vergleich-20270102b","vergleich-media.js?v=vergleich-20270102b","vergleich-data.js?v=vergleich-20270102b","vergleich-engine.js?v=vergleich-20270102b","vergleich-app.js?v=vergleich-20270102b",
     "assets/brand/academy.svg","annotation-workbench.html","clinician-review-workbench.html",
     "scores.html","scores.css?v=scores-header-20261231","scores-engine.js?v=scores-20261226","scores-app.js?v=scores-compact-20261231",
     "scores-words.js?v=scores-compact-20261231","scores-art.js?v=scores-20261226",

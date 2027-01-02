@@ -186,3 +186,13 @@ Checked on 30 December 2026 in PubMed. Marked *full text* where the statements w
 - Miyashiro et al., Front Oncol 2023: [10.3389/fonc.2023.1141108](https://doi.org/10.3389/fonc.2023.1141108) (*full text*)
 - Gu et al., Int J Womens Dermatol 2021: [10.1016/j.ijwd.2021.01.021](https://doi.org/10.1016/j.ijwd.2021.01.021) (*full text*)
 - Marzano et al., J Allergy Clin Immunol 2022: [10.1016/j.jaci.2022.02.007](https://doi.org/10.1016/j.jaci.2022.02.007)
+
+## Additional quick comparisons, 2027-01-02
+
+Three adult case reports. One asset per patient. The owner approved the specified views for free Academy use subject to the project rules. Formal clinical review remains pending. The publisher links the licence in each report to CC BY 4.0. Each ethics statement explicitly covers image publication. No separate figure restriction was found. The first two reports describe supportive histopathology. The last reports a clinical diagnosis. These images do not assess treatment effects.
+
+- `v52` Joo Hu, Jaederlund, Lohse, Karsulovic and Hojman, Frontiers in Medicine 2026, Figure 1, all three views. [Report](https://doi.org/10.3389/fmed.2026.1861077) · [Figure](https://www.frontiersin.org/files/Articles/1861077/xml-images/fmed-13-1861077-g0001.webp) · [Licence](https://creativecommons.org/licenses/by/4.0/). Crop WxH+X+Y `1949x723+0+0`. Source SHA-256 `a8d3fa6e59b86eb434d55449122ee565049c7f7e483ca99a4d287a5e29b9ed48`. Output SHA-256 `6b07de9a9d3081cfcdb176dab49b4cf221bee1b3246558507a70d3ff4f9801c7`.
+
+- `v53` Liu, Zhao, Zhang, Gao, Han and Qin, Frontiers in Medicine 2024, Figure 1 C–D. [Report](https://doi.org/10.3389/fmed.2024.1415545) · [Figure](https://www.frontiersin.org/files/Articles/1415545/xml-images/fmed-11-1415545-g001.webp) · [Licence](https://creativecommons.org/licenses/by/4.0/). Crop WxH+X+Y `1520x835+7+843`. Source SHA-256 `e485ac9b07fda2aa75f41fed1d8f4c60fc9a5d8d844c02c28516e20c61fa9602`. Output SHA-256 `f737f91cb963f9c84543faab705cbc3c363f57c1cf414a1be94067e6c7e2f098`.
+
+- `v54` Pan, Yu, Ye and Liang, Frontiers in Medicine 2026, Figure 1, baseline column. [Report](https://doi.org/10.3389/fmed.2026.1917396) · [Figure](https://www.frontiersin.org/files/Articles/1917396/xml-images/fmed-13-1917396-g001.webp) · [Licence](https://creativecommons.org/licenses/by/4.0/). Crop WxH+X+Y `309x895+177+7`. Source SHA-256 `68eb5603ff3be3caa3d7bc992f9b7052533dbf441efe90b5de1748acefb8e9e4`. Output SHA-256 `d0afb8e39b89853275b98095f16e93ad160c19b9d42741252a3c41bb0a9ea78c`.

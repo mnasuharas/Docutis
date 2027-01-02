@@ -13,7 +13,7 @@ The table below is built from [`image-registry.json`](image-registry.json). To a
 
 <!-- image-table:start - built by scripts/image-registry.js, do not edit by hand -->
 
-Total third-party raster media files catalogued: **761**.
+Total third-party raster media files catalogued: **764**.
 
 | File | Module | Author / Attribution | License | Source | Changes |
 | --- | --- | --- | --- | --- | --- |
@@ -778,5 +778,8 @@ Total third-party raster media files catalogued: **761**.
 | `assets/media/vergleich/v49.jpg` | Fine Distinctions | Nisal Punchihewa, Senhong Lee, Chin-Guan Tan, Peter Foley | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Source](https://doi.org/10.1016/j.jdcr.2024.08.019) | cropped and re-encoded |
 | `assets/media/vergleich/v50.jpg` | Fine Distinctions | Qian Yu, Yuanyuan Wang, Hong Yang, Wei Li, Lianjuan Yang | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Source](https://doi.org/10.3389/fmed.2022.991918) | cropped and re-encoded |
 | `assets/media/vergleich/v51.jpg` | Fine Distinctions | Anish Singh, Nelly Garza, Angela Bowers | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Source](https://doi.org/10.1016/j.jdcr.2026.03.020) | cropped and re-encoded |
+| `assets/media/vergleich/v52.jpg` | Fine Distinctions | Joo Hu, Jaederlund, Lohse, Karsulovic and Hojman | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Source](https://doi.org/10.3389/fmed.2026.1861077) | re-encoded |
+| `assets/media/vergleich/v53.jpg` | Fine Distinctions | Liu, Zhao, Zhang, Gao, Han and Qin | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Source](https://doi.org/10.3389/fmed.2024.1415545) | cropped, re-encoded |
+| `assets/media/vergleich/v54.jpg` | Fine Distinctions | Pan, Yu, Ye and Liang | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Source](https://doi.org/10.3389/fmed.2026.1917396) | cropped, re-encoded |
 
 <!-- image-table:end -->
