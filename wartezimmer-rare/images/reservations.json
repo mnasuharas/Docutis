@@ -1,0 +1,1228 @@
+{
+ "owner": "duet/wartezimmer-rare",
+ "note": "Every picture from these articles is held here so that parallel branches do not use the same patient. A reservation is not a clearance.",
+ "reservations": [
+  {
+   "doi": "10.3389/fmed.2025.1548941",
+   "pmcid": "PMC12148840",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-001"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2024.03.001",
+   "pmcid": "PMC11035012",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-002"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2024.01.025",
+   "pmcid": "PMC10907501",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-003"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2024.02.027",
+   "pmcid": "PMC10998041",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-004"
+   ]
+  },
+  {
+   "doi": "10.1002/ccr3.70153",
+   "pmcid": "PMC11865349",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-005"
+   ]
+  },
+  {
+   "doi": "10.1186/s13256-022-03282-1",
+   "pmcid": "PMC8876404",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-006"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2025.07.001",
+   "pmcid": "PMC12410475",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-007",
+    "WZR-008"
+   ]
+  },
+  {
+   "doi": "10.1002/ccr3.3713",
+   "pmcid": "PMC7981773",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-009"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2026.04.073",
+   "pmcid": "PMC13445478",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-010",
+    "WZR-011"
+   ]
+  },
+  {
+   "doi": "10.3389/fonc.2026.1613243",
+   "pmcid": "PMC12995666",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-012",
+    "WZR-013"
+   ]
+  },
+  {
+   "doi": "10.1155/2024/3123953",
+   "pmcid": "PMC11108696",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-014"
+   ]
+  },
+  {
+   "doi": "10.1177/2050313X251341561",
+   "pmcid": "PMC12078985",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-015"
+   ]
+  },
+  {
+   "doi": "10.3390/jcm13154356",
+   "pmcid": "PMC11313387",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-016"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2026.06.066",
+   "pmcid": "PMC13476548",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-017"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2026.09.029",
+   "pmcid": "PMC13744802",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-018"
+   ]
+  },
+  {
+   "doi": "10.3389/fimmu.2025.1685695",
+   "pmcid": "PMC12679825",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-019"
+   ]
+  },
+  {
+   "doi": "10.3389/fmed.2021.803852",
+   "pmcid": "PMC8885599",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-020"
+   ]
+  },
+  {
+   "doi": "10.3389/fmed.2022.1009135",
+   "pmcid": "PMC9715583",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-021"
+   ]
+  },
+  {
+   "doi": "10.3389/fimmu.2025.1432927",
+   "pmcid": "PMC11914793",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-022"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2023.06.045",
+   "pmcid": "PMC10480444",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-023"
+   ]
+  },
+  {
+   "doi": "10.3389/fmed.2023.1295777",
+   "pmcid": "PMC10720432",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-024"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2026.05.018",
+   "pmcid": "PMC13316690",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-025"
+   ]
+  },
+  {
+   "doi": "10.3389/fimmu.2026.1752884",
+   "pmcid": "PMC12913504",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-026"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2025.03.037",
+   "pmcid": "PMC12180946",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-027"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2026.04.047",
+   "pmcid": "PMC13325318",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-028"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2024.05.023",
+   "pmcid": "PMC11259983",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-029"
+   ]
+  },
+  {
+   "doi": "10.3389/fmed.2026.1817500",
+   "pmcid": "PMC13402175",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-030"
+   ]
+  },
+  {
+   "doi": "10.1186/s13256-018-1956-9",
+   "pmcid": "PMC6340172",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-031"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2026.03.015",
+   "pmcid": "PMC13091949",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-032"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2025.05.052",
+   "pmcid": "PMC12423694",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-033"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2026.04.059",
+   "pmcid": "PMC13285223",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-034"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2023.10.004",
+   "pmcid": "PMC10696304",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-035"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2026.04.035",
+   "pmcid": "PMC13251496",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-036"
+   ]
+  },
+  {
+   "doi": "10.1097/MD.0000000000037335",
+   "pmcid": "PMC10906587",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-037"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2026.06.010",
+   "pmcid": "PMC13380004",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-038",
+    "WZR-039"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2025.01.031",
+   "pmcid": "PMC11992385",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-040"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2026.03.054",
+   "pmcid": "PMC13195536",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-041"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2026.08.030",
+   "pmcid": "PMC13635490",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-042"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2024.08.032",
+   "pmcid": "PMC11564780",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-043",
+    "WZR-044"
+   ]
+  },
+  {
+   "doi": "10.3389/fonc.2025.1674823",
+   "pmcid": "PMC12620237",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-045"
+   ]
+  },
+  {
+   "doi": "10.3389/fmed.2021.570921",
+   "pmcid": "PMC8220808",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-046"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2025.01.045",
+   "pmcid": "PMC12256337",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-047"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2025.09.010",
+   "pmcid": "PMC12664414",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-048"
+   ]
+  },
+  {
+   "doi": "10.3389/fmed.2025.1651033",
+   "pmcid": "PMC12433856",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-049"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2024.04.030",
+   "pmcid": "PMC11179169",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-050"
+   ]
+  },
+  {
+   "doi": "10.1097/MD.0000000000018697",
+   "pmcid": "PMC6959887",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-051"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2026.04.023",
+   "pmcid": "PMC13241964",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-052"
+   ]
+  },
+  {
+   "doi": "10.3389/fimmu.2025.1606027",
+   "pmcid": "PMC12259569",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-053"
+   ]
+  },
+  {
+   "doi": "10.1097/MD.0000000000033407",
+   "pmcid": "PMC10063299",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-054"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2025.04.004",
+   "pmcid": "PMC12310056",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-055"
+   ]
+  },
+  {
+   "doi": "10.3389/fmed.2026.1981047",
+   "pmcid": "PMC13754728",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-056"
+   ]
+  },
+  {
+   "doi": "10.3389/fonc.2026.1710502",
+   "pmcid": "PMC12929094",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-057"
+   ]
+  },
+  {
+   "doi": "10.3389/fonc.2021.658907",
+   "pmcid": "PMC8023327",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-058"
+   ]
+  },
+  {
+   "doi": "10.3389/fonc.2026.1767218",
+   "pmcid": "PMC13437339",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-059"
+   ]
+  },
+  {
+   "doi": "10.3389/fimmu.2020.579894",
+   "pmcid": "PMC7544958",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-060"
+   ]
+  },
+  {
+   "doi": "10.3389/fonc.2022.842123",
+   "pmcid": "PMC8977601",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-061"
+   ]
+  },
+  {
+   "doi": "10.3389/fmed.2025.1591462",
+   "pmcid": "PMC12379098",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-062"
+   ]
+  },
+  {
+   "doi": "10.1186/s13256-021-02777-7",
+   "pmcid": "PMC8054400",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-063"
+   ]
+  },
+  {
+   "doi": "10.3389/fmed.2022.907345",
+   "pmcid": "PMC9174420",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-064"
+   ]
+  },
+  {
+   "doi": "10.3389/fimmu.2026.1813490",
+   "pmcid": "PMC13135943",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-065"
+   ]
+  },
+  {
+   "doi": "10.3389/fimmu.2024.1354578",
+   "pmcid": "PMC10985253",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-066"
+   ]
+  },
+  {
+   "doi": "10.1097/MD.0000000000040994",
+   "pmcid": "PMC11666216",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-067"
+   ]
+  },
+  {
+   "doi": "10.3389/fimmu.2026.1801541",
+   "pmcid": "PMC13286886",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-068"
+   ]
+  },
+  {
+   "doi": "10.3389/fimmu.2026.1880139",
+   "pmcid": "PMC13677913",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-069"
+   ]
+  },
+  {
+   "doi": "10.3389/fimmu.2024.1409556",
+   "pmcid": "PMC11330783",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-070"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2026.04.040",
+   "pmcid": "PMC13224119",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-071"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2023.08.041",
+   "pmcid": "PMC10590713",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-072"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2024.07.037",
+   "pmcid": "PMC11763885",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-073"
+   ]
+  },
+  {
+   "doi": "10.3389/fimmu.2023.1214011",
+   "pmcid": "PMC10371012",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-074",
+    "WZR-075"
+   ]
+  },
+  {
+   "doi": "10.3389/fmed.2023.1093827",
+   "pmcid": "PMC10267980",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-076"
+   ]
+  },
+  {
+   "doi": "10.3389/fmed.2025.1707841",
+   "pmcid": "PMC12807948",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-077"
+   ]
+  },
+  {
+   "doi": "10.1186/s13256-025-05324-w",
+   "pmcid": "PMC13292329",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-078",
+    "WZR-079"
+   ]
+  },
+  {
+   "doi": "10.3389/fimmu.2022.903174",
+   "pmcid": "PMC9198329",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-080"
+   ]
+  },
+  {
+   "doi": "10.3389/fmed.2022.1052145",
+   "pmcid": "PMC9714672",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-081"
+   ]
+  },
+  {
+   "doi": "10.3389/fimmu.2023.1149119",
+   "pmcid": "PMC10033602",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-082"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2026.06.057",
+   "pmcid": "PMC13452412",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-083"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2025.10.012",
+   "pmcid": "PMC12648687",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-084"
+   ]
+  },
+  {
+   "doi": "10.3389/fped.2025.1537133",
+   "pmcid": "PMC12116427",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-085"
+   ]
+  },
+  {
+   "doi": "10.3389/fmed.2026.1861077",
+   "pmcid": "PMC13259734",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-086"
+   ]
+  },
+  {
+   "doi": "10.1097/MD.0000000000036563",
+   "pmcid": "PMC10727645",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-087"
+   ]
+  },
+  {
+   "doi": "10.3389/fmed.2025.1622599",
+   "pmcid": "PMC12682690",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-088"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2026.09.014",
+   "pmcid": "PMC13741967",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-089"
+   ]
+  },
+  {
+   "doi": "10.1097/MD.0000000000035609",
+   "pmcid": "PMC10589551",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-090"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2023.07.015",
+   "pmcid": "PMC10477728",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-091"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2024.12.020",
+   "pmcid": "PMC11833746",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-092"
+   ]
+  },
+  {
+   "doi": "10.1155/2021/5572583",
+   "pmcid": "PMC8169277",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-093"
+   ]
+  },
+  {
+   "doi": "10.3389/fonc.2024.1408506",
+   "pmcid": "PMC11693641",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-094"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2026.05.041",
+   "pmcid": "PMC13320245",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-095"
+   ]
+  },
+  {
+   "doi": "10.1186/s12886-021-02069-0",
+   "pmcid": "PMC8381498",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-096"
+   ]
+  },
+  {
+   "doi": "10.12688/f1000research.21431.1",
+   "pmcid": "PMC7372526",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-097"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2025.12.025",
+   "pmcid": "PMC12887727",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-098"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2025.03.029",
+   "pmcid": "PMC12214121",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-099"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2025.02.006",
+   "pmcid": "PMC11984533",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-100"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2025.12.005",
+   "pmcid": "PMC12887650",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-101"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2023.10.010",
+   "pmcid": "PMC10753040",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-102"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2025.05.036",
+   "pmcid": "PMC12329544",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-103"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2026.09.054",
+   "pmcid": "PMC13834485",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-104"
+   ]
+  },
+  {
+   "doi": "10.3389/fimmu.2021.749669",
+   "pmcid": "PMC8777097",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-105"
+   ]
+  },
+  {
+   "doi": "10.3389/fimmu.2023.1134587",
+   "pmcid": "PMC9950552",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-106"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2025.05.047",
+   "pmcid": "PMC12418836",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-107"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2025.07.007",
+   "pmcid": "PMC12477906",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-108"
+   ]
+  },
+  {
+   "doi": "10.1186/s13256-023-03981-3",
+   "pmcid": "PMC10265877",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-109"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2023.11.029",
+   "pmcid": "PMC10909655",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-110"
+   ]
+  },
+  {
+   "doi": "10.1155/crdm/8262393",
+   "pmcid": "PMC12549199",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-111"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2024.04.032",
+   "pmcid": "PMC11176598",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-112"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2025.02.024",
+   "pmcid": "PMC12063007",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-113"
+   ]
+  },
+  {
+   "doi": "10.3389/fimmu.2026.1926608",
+   "pmcid": "PMC13724510",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-114"
+   ]
+  },
+  {
+   "doi": "10.1097/MD.0000000000034450",
+   "pmcid": "PMC10403021",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-115"
+   ]
+  },
+  {
+   "doi": "10.3389/fimmu.2026.1835278",
+   "pmcid": "PMC13395646",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-116"
+   ]
+  },
+  {
+   "doi": "10.1097/MD.0000000000051791",
+   "pmcid": "PMC13869061",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-117"
+   ]
+  },
+  {
+   "doi": "10.3389/fendo.2026.1764866",
+   "pmcid": "PMC12982105",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-118"
+   ]
+  },
+  {
+   "doi": "10.1002/ccr3.6554",
+   "pmcid": "PMC9664537",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-119"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2026.02.014",
+   "pmcid": "PMC13091018",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-120"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2026.03.016",
+   "pmcid": "PMC13092688",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-121"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2023.06.001",
+   "pmcid": "PMC10345849",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-122"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2025.10.050",
+   "pmcid": "PMC12723274",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-123"
+   ]
+  },
+  {
+   "doi": "10.3389/fmed.2026.1870746",
+   "pmcid": "PMC13349754",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-124"
+   ]
+  },
+  {
+   "doi": "10.3389/fimmu.2024.1388274",
+   "pmcid": "PMC11284048",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-125"
+   ]
+  },
+  {
+   "doi": "10.1097/MD.0000000000046992",
+   "pmcid": "PMC12794958",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-126"
+   ]
+  },
+  {
+   "doi": "10.1186/s13256-020-02385-x",
+   "pmcid": "PMC7318768",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-127"
+   ]
+  },
+  {
+   "doi": "10.1097/MD.0000000000017155",
+   "pmcid": "PMC6750297",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-128"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2025.09.032",
+   "pmcid": "PMC12805233",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-129"
+   ]
+  },
+  {
+   "doi": "10.1186/s12879-017-2639-7",
+   "pmcid": "PMC5540292",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-130"
+   ]
+  },
+  {
+   "doi": "10.3389/fmed.2024.1396224",
+   "pmcid": "PMC11286409",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-131"
+   ]
+  },
+  {
+   "doi": "10.3389/fmed.2026.1842447",
+   "pmcid": "PMC13262189",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-132"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2026.09.008",
+   "pmcid": "PMC13675806",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-133"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2024.08.044",
+   "pmcid": "PMC12063003",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-134"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2026.03.008",
+   "pmcid": "PMC13133942",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-135"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2026.03.061",
+   "pmcid": "PMC13137036",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-136"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2025.06.010",
+   "pmcid": "PMC12328671",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-137"
+   ]
+  },
+  {
+   "doi": "10.1016/j.jdcr.2025.04.006",
+   "pmcid": "PMC12256333",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-138"
+   ]
+  },
+  {
+   "doi": "10.1099/acmi.0.000128",
+   "pmcid": "PMC7497834",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-139"
+   ]
+  },
+  {
+   "doi": "10.1186/s12879-025-12422-z",
+   "pmcid": "PMC12752392",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-140"
+   ]
+  },
+  {
+   "doi": "10.3389/fimmu.2026.1832860",
+   "pmcid": "PMC13230126",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-141"
+   ]
+  },
+  {
+   "doi": "10.1002/jha2.70262",
+   "pmcid": "PMC12976801",
+   "scope": "all figures and patients of this article",
+   "status": "provisional reservation, no image cleared",
+   "candidates": [
+    "WZR-142"
+   ]
+  }
+ ]
+}

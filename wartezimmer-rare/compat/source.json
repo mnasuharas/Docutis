@@ -1,0 +1,16 @@
+{
+ "repository": "mnasuharas/Docutis",
+ "branch": "cc/sprechstunde-v2",
+ "commit": "0a1385afe5fcaedf801c1ea9afc1cbd8625c142e",
+ "pullRequest": 388,
+ "note": "Unchanged copies of sprechstunde/<file> at this commit. Drop the folder once V2 is in main.",
+ "sha256": {
+  "shared/contract.mjs": "65294ee8b9f29e9de03c0e4b3f185de6d336007db82396060bf890ae4f8c50ff",
+  "engine/encounter.mjs": "fa632986fda2e4f01bfe4b67ce9b4ea668740b1182c04b42e074ab620074907a",
+  "engine/index.mjs": "f79d2542700efa2fcae8a0bf15be0a9d09ef5fe7260c5ae561f0cf8c4d04e8dd",
+  "engine/second-look.mjs": "50afce5a2349f1c268676fafb23657857f50e6b86b6856a969c4dff362583ddd",
+  "engine/strict.mjs": "d03f50accb2623f79bb394c078ccad801cc01c670e9c00e0b550978b8e590687",
+  "simulations/format.mjs": "800227ca8661f39407eb22829deb5d8a2c32f24067d505c95a8d568cda8d7bb1",
+  "simulations/checks.mjs": "8dd05fc707ec227f287e07954eac723f716f7de45519c7f166f3dfe09cc8f423"
+ }
+}

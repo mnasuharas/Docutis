@@ -1,0 +1,836 @@
+[
+ {
+  "disease": "Sweet syndrome",
+  "articlesScreened": 73,
+  "patientsA": 2,
+  "patientsB": 4,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "covered",
+  "candidates": [
+   "WZR-001",
+   "WZR-002",
+   "WZR-003",
+   "WZR-004",
+   "WZR-005",
+   "WZR-006"
+  ],
+  "gap": ""
+ },
+ {
+  "disease": "Necrobiosis lipoidica",
+  "articlesScreened": 19,
+  "patientsA": 1,
+  "patientsB": 0,
+  "patientsC": 2,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-009",
+   "WZR-010",
+   "WZR-011"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "Morphea",
+  "articlesScreened": 63,
+  "patientsA": 0,
+  "patientsB": 4,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-015",
+   "WZR-016",
+   "WZR-017",
+   "WZR-018"
+  ],
+  "gap": "No classic plaque type with lilac ring in an adult that is large enough."
+ },
+ {
+  "disease": "Cutaneous sarcoidosis",
+  "articlesScreened": 58,
+  "patientsA": 0,
+  "patientsB": 4,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-019",
+   "WZR-020",
+   "WZR-021",
+   "WZR-022"
+  ],
+  "gap": "No lupus pernio (face)."
+ },
+ {
+  "disease": "Pityriasis rubra pilaris",
+  "articlesScreened": 9,
+  "patientsA": 0,
+  "patientsB": 3,
+  "patientsC": 1,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-023",
+   "WZR-024",
+   "WZR-025",
+   "WZR-026"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "Dermatitis herpetiformis",
+  "articlesScreened": 15,
+  "patientsA": 0,
+  "patientsB": 2,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-027",
+   "WZR-028"
+  ],
+  "gap": "Two discreet pictures. No classic grouped lesions on elbows, knees or buttocks."
+ },
+ {
+  "disease": "Porphyria cutanea tarda",
+  "articlesScreened": 6,
+  "patientsA": 3,
+  "patientsB": 0,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "covered",
+  "candidates": [
+   "WZR-029",
+   "WZR-030",
+   "WZR-031"
+  ],
+  "gap": ""
+ },
+ {
+  "disease": "Hailey-Hailey disease",
+  "articlesScreened": 22,
+  "patientsA": 3,
+  "patientsB": 2,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "covered",
+  "candidates": [
+   "WZR-032",
+   "WZR-033",
+   "WZR-034",
+   "WZR-035",
+   "WZR-036"
+  ],
+  "gap": ""
+ },
+ {
+  "disease": "Darier disease",
+  "articlesScreened": 27,
+  "patientsA": 1,
+  "patientsB": 4,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-037",
+   "WZR-038",
+   "WZR-039",
+   "WZR-040",
+   "WZR-041",
+   "WZR-042"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "Erythema elevatum diutinum",
+  "articlesScreened": 23,
+  "patientsA": 0,
+  "patientsB": 0,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "gap",
+  "candidates": [],
+  "gap": "No article with licence CC BY 4.0, explicit written picture consent and a usable photograph."
+ },
+ {
+  "disease": "Eosinophilic fasciitis",
+  "articlesScreened": 25,
+  "patientsA": 2,
+  "patientsB": 1,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "covered",
+  "candidates": [
+   "WZR-012",
+   "WZR-013",
+   "WZR-014"
+  ],
+  "gap": ""
+ },
+ {
+  "disease": "Subacute cutaneous lupus erythematosus",
+  "articlesScreened": 13,
+  "patientsA": 2,
+  "patientsB": 1,
+  "patientsC": 0,
+  "comparisonImages": 1,
+  "status": "covered",
+  "candidates": [
+   "WZR-043",
+   "WZR-044",
+   "WZR-045",
+   "WZR-046",
+   "WZR-047"
+  ],
+  "gap": ""
+ },
+ {
+  "disease": "Disseminated superficial actinic porokeratosis",
+  "articlesScreened": 12,
+  "patientsA": 0,
+  "patientsB": 3,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-048",
+   "WZR-049",
+   "WZR-050"
+  ],
+  "gap": "No picture of the actinic type. Three eruptive disseminated forms are listed under disseminated superficial porokeratosis and must not be labelled actinic."
+ },
+ {
+  "disease": "Porokeratosis of Mibelli",
+  "articlesScreened": 1,
+  "patientsA": 0,
+  "patientsB": 1,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-051"
+  ],
+  "gap": "Only a giant form with squamous cell carcinoma. No small classic plaque."
+ },
+ {
+  "disease": "Lymphomatoid papulosis",
+  "articlesScreened": 8,
+  "patientsA": 0,
+  "patientsB": 2,
+  "patientsC": 0,
+  "comparisonImages": 1,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-052",
+   "WZR-053",
+   "WZR-054"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "Primary cutaneous anaplastic large-cell lymphoma",
+  "articlesScreened": 10,
+  "patientsA": 1,
+  "patientsB": 1,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-055",
+   "WZR-056"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "Cutaneous B-cell lymphoma",
+  "articlesScreened": 8,
+  "patientsA": 1,
+  "patientsB": 1,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-057",
+   "WZR-058",
+   "WZR-059"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "Sézary syndrome",
+  "articlesScreened": 5,
+  "patientsA": 1,
+  "patientsB": 0,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-060",
+   "WZR-061"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "Kaposi sarcoma",
+  "articlesScreened": 14,
+  "patientsA": 2,
+  "patientsB": 1,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "covered",
+  "candidates": [
+   "WZR-062",
+   "WZR-063",
+   "WZR-064"
+  ],
+  "gap": ""
+ },
+ {
+  "disease": "Erythrodermic psoriasis",
+  "articlesScreened": 5,
+  "patientsA": 1,
+  "patientsB": 0,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-065"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "Generalized pustular psoriasis",
+  "articlesScreened": 23,
+  "patientsA": 4,
+  "patientsB": 0,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "covered",
+  "candidates": [
+   "WZR-066",
+   "WZR-067",
+   "WZR-068",
+   "WZR-069"
+  ],
+  "gap": ""
+ },
+ {
+  "disease": "Linear IgA bullous dermatosis",
+  "articlesScreened": 16,
+  "patientsA": 1,
+  "patientsB": 2,
+  "patientsC": 1,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-070",
+   "WZR-071",
+   "WZR-072",
+   "WZR-073"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "Epidermolysis bullosa acquisita",
+  "articlesScreened": 6,
+  "patientsA": 2,
+  "patientsB": 1,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "covered",
+  "candidates": [
+   "WZR-074",
+   "WZR-075",
+   "WZR-076"
+  ],
+  "gap": ""
+ },
+ {
+  "disease": "Pemphigus foliaceus",
+  "articlesScreened": 9,
+  "patientsA": 1,
+  "patientsB": 2,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-077",
+   "WZR-078",
+   "WZR-079"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "Mucous membrane pemphigoid",
+  "articlesScreened": 10,
+  "patientsA": 1,
+  "patientsB": 2,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-080",
+   "WZR-081",
+   "WZR-082"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "Livedoid vasculopathy",
+  "articlesScreened": 17,
+  "patientsA": 1,
+  "patientsB": 2,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-083",
+   "WZR-084",
+   "WZR-085"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "Cutaneous polyarteritis nodosa",
+  "articlesScreened": 13,
+  "patientsA": 1,
+  "patientsB": 1,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-086",
+   "WZR-087"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "Calciphylaxis",
+  "articlesScreened": 13,
+  "patientsA": 0,
+  "patientsB": 2,
+  "patientsC": 1,
+  "comparisonImages": 1,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-088",
+   "WZR-089",
+   "WZR-090",
+   "WZR-091"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "Eosinophilic cellulitis (Wells)",
+  "articlesScreened": 22,
+  "patientsA": 0,
+  "patientsB": 1,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-092"
+  ],
+  "gap": "One discreet picture."
+ },
+ {
+  "disease": "Neutrophilic dermatosis of the dorsal hands",
+  "articlesScreened": 6,
+  "patientsA": 0,
+  "patientsB": 0,
+  "patientsC": 1,
+  "comparisonImages": 0,
+  "status": "gap",
+  "candidates": [
+   "WZR-007",
+   "WZR-008"
+  ],
+  "gap": "One patient, consent wording does not say written."
+ },
+ {
+  "disease": "Acrodermatitis enteropathica",
+  "articlesScreened": 4,
+  "patientsA": 0,
+  "patientsB": 1,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-093"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "Necrolytic migratory erythema",
+  "articlesScreened": 4,
+  "patientsA": 0,
+  "patientsB": 2,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-094",
+   "WZR-095"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "Pseudoxanthoma elasticum",
+  "articlesScreened": 28,
+  "patientsA": 2,
+  "patientsB": 3,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "covered",
+  "candidates": [
+   "WZR-096",
+   "WZR-097",
+   "WZR-098",
+   "WZR-099",
+   "WZR-100"
+  ],
+  "gap": ""
+ },
+ {
+  "disease": "Scleromyxedema",
+  "articlesScreened": 15,
+  "patientsA": 2,
+  "patientsB": 2,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "covered",
+  "candidates": [
+   "WZR-101",
+   "WZR-102",
+   "WZR-103",
+   "WZR-104"
+  ],
+  "gap": ""
+ },
+ {
+  "disease": "Multicentric reticulohistiocytosis",
+  "articlesScreened": 4,
+  "patientsA": 1,
+  "patientsB": 0,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-105"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "Cutaneous mastocytosis",
+  "articlesScreened": 16,
+  "patientsA": 1,
+  "patientsB": 0,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-106"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "Extragenital lichen sclerosus",
+  "articlesScreened": 20,
+  "patientsA": 2,
+  "patientsB": 0,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "covered",
+  "candidates": [
+   "WZR-107",
+   "WZR-108"
+  ],
+  "gap": ""
+ },
+ {
+  "disease": "Lupus erythematosus tumidus",
+  "articlesScreened": 4,
+  "patientsA": 2,
+  "patientsB": 0,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "covered",
+  "candidates": [
+   "WZR-109",
+   "WZR-110"
+  ],
+  "gap": ""
+ },
+ {
+  "disease": "Chronic discoid lupus erythematosus",
+  "articlesScreened": 24,
+  "patientsA": 2,
+  "patientsB": 1,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "covered",
+  "candidates": [
+   "WZR-111",
+   "WZR-112",
+   "WZR-113"
+  ],
+  "gap": ""
+ },
+ {
+  "disease": "Eosinophilic granulomatosis with polyangiitis",
+  "articlesScreened": 21,
+  "patientsA": 1,
+  "patientsB": 1,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-114",
+   "WZR-115"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "Erythema gyratum repens",
+  "articlesScreened": 3,
+  "patientsA": 1,
+  "patientsB": 1,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-116",
+   "WZR-117"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "Acrokeratosis paraneoplastica (Bazex)",
+  "articlesScreened": 11,
+  "patientsA": 0,
+  "patientsB": 0,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "gap",
+  "candidates": [],
+  "gap": "No article with all three requirements."
+ },
+ {
+  "disease": "Eruptive xanthomas",
+  "articlesScreened": 10,
+  "patientsA": 0,
+  "patientsB": 1,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-118"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "Necrobiotic xanthogranuloma",
+  "articlesScreened": 10,
+  "patientsA": 1,
+  "patientsB": 0,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-119"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "Granuloma faciale",
+  "articlesScreened": 7,
+  "patientsA": 0,
+  "patientsB": 1,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-120"
+  ],
+  "gap": "Extrafacial form only. A facial picture raises a privacy question by nature."
+ },
+ {
+  "disease": "Interstitial granulomatous dermatitis",
+  "articlesScreened": 4,
+  "patientsA": 1,
+  "patientsB": 1,
+  "patientsC": 1,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-121",
+   "WZR-122",
+   "WZR-123"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "Reactive perforating collagenosis",
+  "articlesScreened": 12,
+  "patientsA": 3,
+  "patientsB": 0,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "covered",
+  "candidates": [
+   "WZR-124",
+   "WZR-125",
+   "WZR-126"
+  ],
+  "gap": ""
+ },
+ {
+  "disease": "Sporotrichosis",
+  "articlesScreened": 24,
+  "patientsA": 0,
+  "patientsB": 2,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-127",
+   "WZR-128"
+  ],
+  "gap": "No lymphocutaneous line."
+ },
+ {
+  "disease": "Cutaneous leishmaniasis",
+  "articlesScreened": 60,
+  "patientsA": 0,
+  "patientsB": 2,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-129",
+   "WZR-130"
+  ],
+  "gap": "No classic ulcer with raised border from one infection."
+ },
+ {
+  "disease": "Chromoblastomycosis",
+  "articlesScreened": 9,
+  "patientsA": 0,
+  "patientsB": 3,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-131",
+   "WZR-132",
+   "WZR-133"
+  ],
+  "gap": "No classic verrucous plaque in an immunocompetent patient with an unmarked photograph."
+ },
+ {
+  "disease": "Scleredema",
+  "articlesScreened": 18,
+  "patientsA": 0,
+  "patientsB": 1,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-142"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "Pretibial myxedema",
+  "articlesScreened": 4,
+  "patientsA": 1,
+  "patientsB": 1,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-134",
+   "WZR-135"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "Erythromelalgia",
+  "articlesScreened": 3,
+  "patientsA": 1,
+  "patientsB": 0,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-136"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "Primary cutaneous amyloidosis",
+  "articlesScreened": 6,
+  "patientsA": 2,
+  "patientsB": 0,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "covered",
+  "candidates": [
+   "WZR-137",
+   "WZR-138"
+  ],
+  "gap": ""
+ },
+ {
+  "disease": "Phaeohyphomycosis",
+  "articlesScreened": 11,
+  "patientsA": 1,
+  "patientsB": 1,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-139",
+   "WZR-140"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "IgA pemphigus",
+  "articlesScreened": 1,
+  "patientsA": 0,
+  "patientsB": 1,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "partly covered",
+  "candidates": [
+   "WZR-141"
+  ],
+  "gap": "Second independent strong patient is missing"
+ },
+ {
+  "disease": "Pemphigus vegetans",
+  "articlesScreened": 11,
+  "patientsA": 0,
+  "patientsB": 0,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "gap",
+  "candidates": [],
+  "gap": "Eligible articles show a face, or weak pictures."
+ },
+ {
+  "disease": "Lupus vulgaris / cutaneous tuberculosis",
+  "articlesScreened": 4,
+  "patientsA": 0,
+  "patientsB": 0,
+  "patientsC": 0,
+  "comparisonImages": 0,
+  "status": "gap",
+  "candidates": [],
+  "gap": "No article with all three requirements."
+ }
+]
