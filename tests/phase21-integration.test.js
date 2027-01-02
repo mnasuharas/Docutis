@@ -160,6 +160,26 @@ test("German Atlas case-gallery captions retain the exact ID and translate the c
   assert.equal(atlas.localizedGalleryCaption({caption:"Unknown title (case-id)",caseId:"case-id"}, "de", x => x), "Unknown title (case-id)");
 });
 
+test("German Atlas alternative-name field uses all six existing reference phrases and preserves EN/TR lookups", () => {
+  const ctx = vm.createContext({ window: { DOCUTIS_LOCALE: { refresh() {} } } });
+  for (const file of ["data.js", "outpatient-data.js", "german-case-locale.js", "german-locale.js", "german-reference-locale.js"]) vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), ctx);
+  const dictionary = { ...ctx.window.DOCUTIS_GERMAN_LOCALE, ...ctx.window.DOCUTIS_GERMAN_REFERENCE };
+  const translate = text => dictionary[text] || text;
+  for (const id of atlas.FLAGSHIP_IDS) {
+    const record = ctx.window.DOCUTIS_DATA.diseases.find(row => row.id === id);
+    const original = record.alternative;
+    const expected = dictionary["Alternative name: " + original];
+    assert.ok(expected?.startsWith("Alternativbezeichnung: "), id);
+    const rendered = atlas.localizedAlternativeName(original, "de", translate);
+    assert.equal(rendered.label + ": " + rendered.value, expected, id);
+    assert.deepEqual(atlas.localizedAlternativeName(original, "en", x => x), { label: "Alternative name", value: original });
+    const turkish = text => text === "Alternative name" ? "existing label" : "existing value";
+    assert.deepEqual(atlas.localizedAlternativeName(original, "tr", turkish), { label: "existing label", value: "existing value" });
+    assert.equal(record.alternative, original);
+  }
+  assert.deepEqual(atlas.localizedAlternativeName("Unknown value", "de", x => x), { label: "Alternativbezeichnung", value: "Unknown value" });
+});
+
 test("Atlas reusable template renders all 13 sections for melanoma and omits missing sections without fabrication", () => {
   const caseData = loadCaseData();
   const patternData = loadPatternData();
@@ -417,6 +437,10 @@ test("End-to-end browser QA: Focus, Melanoma Atlas, shared viewer, continuity, a
       await new Promise(r => setTimeout(r, 350));
       const overflow = await evalJs(`document.documentElement.scrollWidth - document.documentElement.clientWidth`);
       assert.ok(overflow <= 2, `horizontal overflow ${overflow}px at ${item.width}px (${item.lang}, dark=${item.dark}, ${item.hash})`);
+      if (item.hash === "#atlasModule" && item.lang === "de") {
+        await waitFor(`document.querySelector("#atlas-sec-overview strong")?.textContent === "Alternativbezeichnung: "`, "German alternative-name label");
+        assert.doesNotMatch(await evalJs(`document.querySelector("#atlas-sec-overview").innerText`), /Alternative name:/);
+      }
     }
 
     // Cross-document return must restore feedback, not advance to the next question.

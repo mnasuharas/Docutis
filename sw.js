@@ -12,7 +12,7 @@
 importScripts("image-quarantine.js");
 const onHold = url => self.DOCUTIS_QUARANTINE.isHidden(url);
 
-const VERSION = "docutis-sw-vergleich-20270102b";
+const VERSION = "docutis-sw-de-atlas-alternative-20270102";
 const SHELL_CACHE = VERSION + "-shell";
 // Photographs have stable URLs: a UI release must not discard the image library.
 const IMAGE_CACHE = "docutis-sw-media-v1-images";
