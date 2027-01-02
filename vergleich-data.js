@@ -7,7 +7,7 @@
   "use strict";
   const DOCUTIS_VERGLEICH = {
    reviewStatus:"clinician review required",
-   checkedAt:"2026-12-31",
+   checkedAt:"2027-01-02",
    stations:[
     {id:"ring", title:["Ringe auf der Haut","Halka şeklinde lezyonlar","Rings on the skin"],
      a:["Granuloma anulare","Granüloma anülare","Granuloma annulare"], b:["Tinea corporis","Tinea korporis","Tinea corporis"],
@@ -289,7 +289,41 @@
         note:["Die Dauer fehlt. Das zweite Urtikariabild stammt von derselben Person wie im ersten Durchgang. Kein unabhängiger Fall.","Lezyon süresi bilinmiyor. İki turdaki ürtiker fotoğrafları aynı kişiye ait. Bu tekrar bağımsız bir vaka sayılmaz.","Duration is missing. Both urticaria photographs show the same person. This repeat is not an independent case."]}]}
    ],
    // dx: side of the station, or a key of "other". basis: how the source established the diagnosis.
+   // Source-case recall only. Each unordered pair occurs once, outside spaced repetition.
+   quickGroups:{
+    "scalp": "v25-v18 v25-v31 v46-v18 v46-v09",
+    "rings": "c29-v08 c29-v33 c29-v41 v03-v51 v08-v33 v41-v08 v37-v08 c29-v03 c29-v51 v37-v33 v37-v41",
+    "leg": "c33-v20 c33-v05 c35-v01 c35-v12 c39-v28 c42-v05 c42-v11 c42-v12 v01-v12 v05-v39 v28-v20 v29-v01 v13-v39 v04-v11 c33-v01 c33-v28 c33-v04 c35-v05",
+    "wound": "c34-v10 c34-v38 c36-c34 c36-v10 c36-v24 v32-v38 v24-c03 c36-c02 v19-v06 v27-c02 c01-v43 c34-c03 c36-v38 c36-v32 v10-v32",
+    "hands": "c26-c38 c26-v23 c38-c04 v14-v41 v23-c10 c40-c06 c40-c10 c40-v43 c26-c06 c26-c10 v34-v41 v34-v33 v21-v41 v40-v33",
+    "rash": "c41-v17 c41-v29 c41-c39 c41-v39 c40-v44 c05-v26 c05-v11 v22-v15 v15-c05 v07-c07 v16-v44 v16-c05 v45-v08 v44-v03 v47-v23 v37-v27 c02-v43 v06-v26 v43-v26 v36-v02 v47-v02 v49-v26 c41-v26 c41-v12 c41-c42 c39-v29",
+    "nail": "c20-v48 c20-v50 c20-c08 c21-c08 c21-v35 c21-v30 c08-v50 c09-v35 v48-v35 c20-v35 c20-v30 c21-v50 c09-v30",
+    "pigment": "c11-c12 c11-c13 c14-c12 c14-c13 c18-c43 c18-c19 c16-c19 c17-c19 c49-c43 c43-c19 c16-c43 c17-c43 c18-c17"
+},
    photos:{
+    c11:{"label":["Akralmelanom in situ","Akral melanom in situ","Acral melanoma in situ"],"note":["Brauner Fleck an der Ferse.","Topukta kahverengi makül.","Brown macule on the heel."],"basis":"cohort"},
+    c12:{"label":["Gruppierte melanozytäre Nävi","Kümelenmiş melanositik nevüsler","Agminated melanocytic nevi"],"note":["Gruppierte kleine Flecken in verschiedenen Brauntönen an der Sohle.","Tabanda farklı kahverengi tonlarında küçük makül kümesi.","Cluster of small plantar macules in several shades of brown."],"basis":"sample"},
+    c13:{"label":["Akraler Nävus","Akral nevüs","Acral nevus"],"note":["Ein kleiner dunkler Fleck mittig an der Fußsohle.","Tabanın ortasında tek küçük koyu makül.","Single small dark macule in the middle of the sole."],"basis":"stable"},
+    c14:{"label":["Akrolentiginöses Melanom in situ","Akral lentijinöz melanom in situ","Acral lentiginous melanoma in situ"],"note":["Ovaler Fleck mit mehreren Brauntönen am Kleinfingeransatz.","Serçe parmak tabanında birkaç kahverengi ton içeren oval leke.","Oval patch with several shades of brown at the base of the little finger."],"basis":"path"},
+    c16:{"label":["Noduläres Basalzellkarzinom über Dermatofibrom","Dermatofibrom üzerinde nodüler bazal hücreli karsinom","Nodular BCC over a dermatofibroma"],"note":["Kleine rosa Papel am Bein neben sichtbaren Venen.","Bacakta belirgin venlerin yanında küçük pembe papül.","Small pink papule beside visible leg veins."],"basis":"path"},
+    c17:{"label":["Infiltratives Basalzellkarzinom mit Dermatofibrom","Dermatofibrom ile birlikte infiltratif bazal hücreli karsinom","Infiltrative BCC with dermatofibroma"],"note":["Rosarote Papel auf gesprenkelter Haut am Schienbein.","Tibia önünde benekli deri üzerinde pembe-kırmızı papül.","Pink-red papule on a freckled shin."],"basis":"path"},
+    c18:{"label":["Melanozytärer Nävus bei idiopathischer guttater Hypomelanose","İdiyopatik guttat hipomelanoz zemininde melanositik nevüs","Melanocytic nevus on idiopathic guttate hypomelanosis"],"note":["Braune Papel in einem runden hellen Fleck.","Yuvarlak açık renkli leke içinde kahverengi papül.","Brown papule within a round pale patch."],"basis":"clin"},
+    c19:{"label":["Dermatofibrom mit Cornu cutaneum","Kutanöz boynuzlu dermatofibrom","Dermatofibroma with a cutaneous horn"],"note":["Gelblicher Hornkegel auf rosa Papel.","Pembe papül üzerinde sarımsı keratotik çıkıntı.","Yellow horn projecting from a pink papule."],"basis":"path"},
+    c20:{"label":["Pigmentiertes Plattenepithelkarzinom in situ des Nagels","Tırnakta pigmente skuamöz hücreli karsinom in situ","Pigmented nail SCC in situ"],"note":["Blasse Nagelplatte mit seitlich abgebrochener freier Kante.","Soluk tırnak plağının serbest kenarı yanda kırılmış.","Pale nail plate with a broken lateral free edge."],"basis":"path"},
+    c21:{"label":["Chemotherapiebedingte Melanonychia striata","Kemoterapiye bağlı longitudinal melanonişi","Chemotherapy-related longitudinal melanonychia"],"note":["Schmaler brauner Längsstreifen am Daumennagel.","Başparmak tırnağında ince kahverengi boyuna bant.","Thin longitudinal brown band on the thumbnail."],"basis":"matrix"},
+    c26:{"label":["Herpes simplex","Herpes simpleks","Herpes simplex"],"note":["Eine schmale Reihe rotvioletter Bläschen am Handballen.","Avuç tabanında ince bir sıra kırmızı-mor vezikül.","Narrow row of red-purple vesicles near the base of the palm."],"basis":"viral"},
+    c29:{"label":["Erythema anulare centrifugum","Eritema anülare santrifüj","Erythema annulare centrifugum"],"note":["Dünner rosa Ring mit fast unauffälliger Mitte am Oberarm.","Üst kolda ortası normale yakın ince pembe halka.","Thin pink ring with nearly normal skin centrally on the upper arm."],"basis":"path"},
+    c33:{"label":["Leukozytoklastische Vaskulitis","Lökositoklastik vaskülit","Leukocytoclastic vasculitis"],"note":["Flächige Rötung beider Unterschenkel bis zu den Knöcheln.","Her iki bacakta ayak bileklerine uzanan yaygın eritem.","Broad redness of both lower legs down to the ankles."],"basis":"path"},
+    c34:{"label":["Pyoderma gangraenosum","Piyoderma gangrenozum","Pyoderma gangrenosum"],"note":["Breiter unregelmäßiger Defekt mit gelbgrauen Krusten über dem Knöchel.","Ayak bileği üzerinde sarı-gri krutlarla kaplı geniş düzensiz defekt.","Broad irregular wound with yellow-gray crusts above the ankle."],"basis":"support"},
+    c35:{"label":["Bullöses Erysipel","Büllöz erizipel","Bullous erysipelas"],"note":["Geschwollener Fuß und Unterschenkel mit großen violetten Arealen.","Şiş ayak ve bacak üzerinde geniş mor alanlar.","Swollen foot and lower leg with large purple patches."],"basis":"micro"},
+    c36:{"label":["Lokalisiertes bullöses Pemphigoid","Lokalize büllöz pemfigoid","Localized bullous pemphigoid"],"note":["Schuppen, gelbbraune Krusten und Erosionen am Schienbein.","Tibia önünde skuam, sarı-kahverengi krut ve erozyonlar.","Scale, yellow-brown crusts and erosions on the shin."],"basis":"bp"},
+    c38:{"label":["Erythema multiforme","Eritema multiforme","Erythema multiforme"],"note":["Runde rosa bis livide Flecken an beiden Handflächen.","İki avuçta yuvarlak pembe-mor lekeler.","Round pink to dusky spots on both palms."],"basis":"support"},
+    c39:{"label":["Lichenoides Arzneiexanthem","Likenoid ilaç erüpsiyonu","Lichenoid drug eruption"],"note":["Am Bein fließen rotviolette Flecken bis zum Fuß zusammen.","Bacak boyunca ayağa uzanan birleşik kırmızı-mor lekeler.","Confluent red-purple patches extending down the leg to the foot."],"basis":"support"},
+    c40:{"label":["Lichen ruber planus","Liken planus","Lichen planus"],"note":["Band aus rotvioletten Papeln am Oberschenkel.","Uylukta bant şeklinde dizilen kırmızı-mor papüller.","Band of red-purple papules across the thigh."],"basis":"support"},
+    c41:{"label":["Toxische epidermale Nekrolyse","Toksik epidermal nekroliz","Toxic epidermal necrolysis"],"note":["Zahlreiche unregelmäßige dunkelrote Flecken fließen zusammen.","Çok sayıda düzensiz koyu kırmızı leke birleşiyor.","Numerous irregular dark red spots merge into patches."],"basis":"systemic"},
+    c42:{"label":["DRESS-Syndrom","DRESS sendromu","DRESS syndrome"],"note":["Beide Unterschenkel sind fast zirkulär dunkelrot bis violett.","Her iki bacağı neredeyse çepeçevre saran koyu kırmızı-mor eritem.","Deep red-purple discoloration nearly encircles both lower legs."],"basis":"dress"},
+    c43:{"label":["Pigmentiertes Basalzellkarzinom","Pigmente bazal hücreli karsinom","Pigmented basal cell carcinoma"],"note":["Einzelne scharf begrenzte dunkelbraune Papel am Haaransatz.","Saç çizgisinde keskin sınırlı tek koyu kahverengi papül.","Solitary sharply defined dark brown papule near the hairline."],"basis":"path"},
+    c49:{"label":["Kutane Rosai-Dorfman-Erkrankung","Kutanöz Rosai-Dorfman hastalığı","Cutaneous Rosai-Dorfman disease"],"note":["Braunvioletter Knoten mit mehreren glatten Lappen.","Birden çok düzgün lobülden oluşan kahverengi-mor nodül.","Brown-purple nodule with several smooth lobules."],"basis":"path"},
     c01:{dx:"a", basis:"doc", note:["Runde, hellrote Erosionen am Arm, keine intakte Blase im Bild.","Kolda yuvarlak, parlak kırmızı erozyonlar, görüntüde sağlam bül yok.","Round, bright-red erosions on the arm, no intact blister in view."]},
     c02:{dx:"b", basis:"doc", note:["Verkrustete Erosionen und eine offene rote Erosion auf sonst ruhiger Haut.","Sakin deri üzerinde krutlu erozyonlar ve açık kırmızı bir erozyon.","Crusted erosions and one open red erosion on otherwise quiet skin."]},
     c03:{dx:"b", basis:"doc", note:["Rundes, klar begrenztes Ulkus, die Haut ringsum dunkel verfärbt.","Yuvarlak, belirgin sınırlı ülser, çevre deri koyu renkli.","Round, clearly bordered ulcer, surrounding skin darkly discoloured."]},

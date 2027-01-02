@@ -294,6 +294,23 @@ test("browser: no leak before the answer, reload keeps the round, library cases 
     assert.ok(await click(".vg-list li button"));
     assert.ok(await wide() <= 0, `round ${width}`);
   }
+  await size(320);
+  for (const lang of ["de", "tr", "en"]) {
+    await go("?lang=" + lang);
+    assert.ok(await click(".vg-short button"));
+    assert.equal(await js("document.querySelectorAll('.vg-quick img').length"), 2);
+    assert.equal(await js("document.querySelectorAll('main .vg-study,main .dv-credit').length"), 0);
+    await js("Promise.all([...document.querySelectorAll('.vg-quick img')].map(img => img.decode()))");
+    assert.ok(await click(".vg-quick .vg-choice"));
+    assert.equal(await js("document.querySelectorAll('.vg-study').length"), 2);
+    assert.ok(await click(".vg-study"));
+    assert.ok(await js("document.querySelector('.vg-card').open"));
+    assert.ok(await click(".vg-all"));
+    assert.ok(await js("document.querySelectorAll('.vg-strip img').length >= 4"));
+    assert.ok(await click(".vg-times button"));
+    assert.ok(await js("!!document.querySelector('.vg-match')"));
+    assert.ok(await wide() <= 0);
+  }
   assert.deepEqual(errors, []);
 });
 
@@ -320,4 +337,58 @@ test("v34 cannot establish hand eczema from its crop, even when the source repor
   assert.equal(engine.judge(trial, "v34", data.photos), "bold");
   assert.equal(data.photos.v34.basis, "patch");
   assert.match(trial.note[1], /eklemler/);
+});
+
+test("quick pairs use distinct photographs and labels, without recycling a detailed trial", () => {
+  const keys = new Set(trials.map(t => [...t.photos].sort().join()));
+  const labels = new Map(), used = new Set();
+  for (const t of trials) for (const id of t.photos) {
+    const dx = data.photos[id].dx;
+    labels.set(id, t.station[dx] || data.other[dx]);
+  }
+  const pool = Object.values(data.quickGroups).flatMap(group => group.split(" "));
+  assert.equal(pool.length, 114);
+  for (const key of pool) {
+    const ids = key.split("-");
+    assert.equal(ids.length, 2);
+    const canonical = [...ids].sort().join();
+    assert.ok(!keys.has(canonical), key);
+    keys.add(canonical);
+    const names = ids.map(id => {
+      used.add(id);
+      assert.ok(byId.has(id));
+      return labels.get(id) || data.photos[id].label;
+    });
+    for (let n = 0; n < 3; n++) {
+      assert.ok(names.every(name => name[n].trim()));
+      assert.notEqual(names[0][n], names[1][n], key);
+    }
+  }
+  assert.equal(used.size, media.length);
+  const seen = new Set();
+  while (seen.size < pool.length) {
+    const deck = engine.quickDeck(pool, seen, () => .42);
+    assert.ok(deck.length && deck.length <= 10);
+    assert.equal(new Set(deck.flatMap(k => k.split("-"))).size, deck.length * 2);
+    for (const key of deck) { assert.ok(!seen.has(key)); seen.add(key); }
+  }
+});
+
+test("additional quick photos match the consent, pixels and evidence of the original clinical case", () => {
+  const cases = new Map(loadCaseData().cases.map(c => [c.id, c]));
+  const extra = media.filter(m => data.photos[m.id].label);
+  assert.equal(extra.length, 23);
+  for (const m of extra) {
+    const r = registry.get(m.src);
+    const i = cases.get(m.caseId).images.find(i => i.src === m.src);
+    assert.equal(i.patientIdentifiable, false);
+    assert.ok(i.consentBasis && r.consentEvidence);
+    assert.equal(r.consentStatus, "image-publication-consent");
+    assert.ok(r.permittedUses.includes("free-academy"));
+    assert.equal(i.sourceUrl, m.sourceUrl);
+    assert.equal(i.dimensions.width, m.width);
+    assert.equal(i.dimensions.height, m.height);
+    assert.equal(require("node:crypto").createHash("sha256").update(fs.readFileSync(path.join(root, m.src))).digest("hex"), r.SHA256);
+    assert.notEqual(data.photos[m.id].basis, "doc");
+  }
 });

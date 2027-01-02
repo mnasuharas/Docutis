@@ -51,8 +51,23 @@
   let state = engine.clean(stored, stations);
   const persist = () => save(KEY, JSON.stringify(state));
   const station = id => stations.find(s => s.id === id);
-  const diagnosis = (s, id) => { const dx = data.photos[id].dx; return say(dx === "a" || dx === "b" ? s[dx] : data.other[dx]); };
+  const diagnosis = (s, id) => {
+    const { label, dx } = data.photos[id];
+    return say(label || (dx === "a" || dx === "b" ? s[dx] : data.other[dx]));
+  };
   const BASIS = {
+    path: ["Histopathology reported in the article", "Makalede bildirilen histopatoloji", "Histopathologie laut Fallbericht"],
+    cohort: ["Histology required for melanomas in this study", "Çalışmaya yalnızca histolojik doğrulamalı melanomlar alınmış", "Histologische Bestätigung als Einschlusskriterium für Melanome"],
+    sample: ["One spot biopsied, cluster followed over time", "Kümedeki tek odaktan biyopsi ve izlem", "Biopsie eines einzelnen Flecks und Verlaufskontrolle der Gruppe"],
+    stable: ["Dermoscopy and at least five years of stability, no biopsy", "Dermoskopi ve en az beş yıl stabil seyir, biyopsi yok", "Dermatoskopie und mindestens fünf Jahre stabiler Verlauf ohne Biopsie"],
+    matrix: ["Matrix biopsy showed melanosis without atypia. The drug association is clinical.", "Matriks biyopsisinde atipisiz melanoz. İlaç ilişkisi klinik değerlendirmeye dayanıyor.", "Matrixbiopsie mit Melanose ohne Atypien. Der Arzneimittelbezug ist klinisch begründet."],
+    viral: ["HSV PCR from vesicles", "Vezikülden HSV PCR", "HSV-PCR aus Bläschen"],
+    support: ["Clinical course and supportive histopathology", "Klinik seyir ve destekleyici histopatoloji", "Klinischer Verlauf und stützende Histopathologie"],
+    micro: ["Clinical findings, blister culture and sequencing", "Klinik bulgular, bül sıvısı kültürü ve dizileme", "Klinik, Kultur aus Blasenflüssigkeit und Sequenzierung"],
+    bp: ["Histology and BP180/BP230 antibodies. Direct immunofluorescence was inconclusive.", "Histoloji ve BP180/BP230 antikorları. Direkt immünfloresan değerlendirilememiş.", "Histologie und BP180/BP230-Antikörper. Direkte Immunfluoreszenz nicht beurteilbar."],
+    systemic: ["Clinical course with detachment and mucosal involvement beyond this view. No biopsy reported.", "Kadraj dışında epidermal ayrışma ve mukoza tutulumu ile klinik tanı. Biyopsi bildirilmemiş.", "Klinische Diagnose mit Ablösung und Schleimhautbefall außerhalb des Bildes. Keine Biopsie angegeben."],
+    dress: ["Drug history, fever, liver tests, eosinophilia and an arm biopsy", "İlaç öyküsü, ateş, karaciğer testleri, eozinofili ve koldan alınan biyopsi", "Arzneimittelanamnese, Fieber, Leberwerte, Eosinophilie und Biopsie am Arm"],
+
     histo: ["Biopsy", "Biyopsi", "Biopsie"], dif: ["Biopsy and direct immunofluorescence", "Biyopsi ve direkt immünofloresan", "Biopsie und direkte Immunfluoreszenz"],
     clin: ["Clinical diagnosis", "Klinik tanı", "Klinische Diagnose"], myc: ["Mycology", "Mikolojik inceleme", "Mykologie"], cult: ["Culture", "Kültür", "Kultur"],
     pcr: ["Biopsy and PCR", "Biyopsi ve PCR", "Biopsie und PCR"], us: ["Venous ultrasound", "Venöz ultrason", "Venensonographie"], lab: ["CK and myositis antibodies", "CK ve miyozit antikorları", "CK und Myositis-Antikörper"],
@@ -95,7 +110,190 @@
   function credit(parent, id, blind) {
     const m = media.get(id);
     parent.append(window.DOCUTIS_VIEWER.imageCredit({ creator: m.credit, sourceUrl: m.sourceUrl, license: m.license, licenseUrl: m.licenseUrl,
-      modificationStatus: m.changes === "none" ? "unmodified" : "cropped" }, { blind }));
+      modificationStatus: m.changes === "none" ? "unmodified" : m.changes === "re-encoded" ? "other-described" : "cropped" }, { blind }));
+  }
+
+  // Quick comparisons ask for the published case, never a definitive diagnosis.
+  const owner = new Map();
+  for (const s of stations) for (const trial of s.trials) for (const id of trial.photos) owner.set(id, s);
+  const pool = Object.values(data.quickGroups || {}).flatMap(group => group.split(" "))
+    .filter(key => key.split("-").every(id => media.has(id) && !onHold(id) && (owner.has(id) || data.photos[id]?.label)));
+  const seenKey = KEY + "-quick";
+  function seenPairs() {
+    try {
+      const keys = JSON.parse(read(seenKey));
+      return new Set(Array.isArray(keys) ? keys.filter(k => pool.includes(k)) : []);
+    } catch { return new Set(); }
+  }
+
+  const cardKey = KEY + "-cards";
+  const topics = {
+    scalp: ["Kopfhaut und Haare", "Saç ve saçlı deri", "Hair and scalp"],
+    rings: ["Ringförmige Herde", "Halkalı lezyonlar", "Annular lesions"],
+    leg: ["Rötung und Purpura", "Eritem ve purpura", "Erythema and purpura"],
+    wound: ["Blasen und Ulzera", "Büller ve ülserler", "Blisters and ulcers"],
+    hands: ["Akren und lineare Herde", "Akral ve çizgisel lezyonlar", "Acral and linear lesions"],
+    rash: ["Flecken und Plaques", "Makül ve plaklar", "Macules and plaques"],
+    nail: ["Nagelveränderungen und Tumoren", "Tırnak değişiklikleri ve tümörleri", "Nail changes and tumours"],
+    pigment: ["Pigment und Knoten", "Pigment ve nodüller", "Pigment and nodules"]
+  };
+  const galleries = Object.entries(data.quickGroups || {}).map(([key, group]) => ({
+    title: say(topics[key]), ids: [...new Set(group.split(" ").filter(k => pool.includes(k)).flatMap(k => k.split("-")))]
+  }));
+  function schedule() {
+    try {
+      const raw = JSON.parse(read(cardKey));
+      return Object.fromEntries(Object.entries(raw || {}).filter(([id, due]) =>
+        Number.isFinite(due) && galleries.some(g => g.ids.includes(id))));
+    } catch { return {}; }
+  }
+  function card(id, recall = false) {
+    const group = galleries.find(g => g.ids.includes(id));
+    if (!group) return;
+    const dialog = el(document.body, "dialog", null, "vg-card");
+    dialog.setAttribute("aria-labelledby", "vg-card-title");
+    dialog.onclose = () => { dialog.remove(); if (recall) home(); };
+    const top = el(dialog, "div", null, "vg-bar");
+    el(top, "strong", group.title);
+    btn(top, t("Close", "Kapat", "Schließen"), () => dialog.close(), "vg-quiet");
+    const title = el(dialog, "h2", t("Recall the diagnosis", "Tanıyı hatırla", "Diagnose abrufen"));
+    title.id = "vg-card-title";
+    const view = el(dialog, "div");
+    const label = x => diagnosis(owner.get(x), x);
+    function revealCard() {
+      title.textContent = label(id);
+      view.replaceChildren();
+      const ids = [id, ...group.ids.filter(x => x !== id)];
+      const strip = el(view, "div", null, "vg-strip");
+      function add(x) {
+        const fig = photo(strip, [x], 0, true, label);
+        expose(x);
+        el(fig, "small", label(x));
+        credit(fig, x, false);
+      }
+      ids.slice(0, 3).forEach(add);
+      if (ids.length > 3) btn(view, t(`Show all ${ids.length} photos`, `${ids.length} fotoğrafın tümünü göster`, `Alle ${ids.length} Fotos anzeigen`), e => {
+        ids.slice(3).forEach(add);
+        e.currentTarget.remove();
+      }, "vg-all");
+      const sections = [];
+      const row = el(view, "div", null, "row");
+      for (const open of [true, false]) btn(row, open ? t("Expand all", "Tümünü aç", "Alle öffnen") : t("Collapse all", "Tümünü kapat", "Alle schließen"),
+        () => sections.forEach(section => section.open = open), "vg-quiet");
+      function section(text, open = false) {
+        const box = el(view, "details");
+        box.open = open;
+        sections.push(box);
+        el(box, "summary", text);
+        return box;
+      }
+      el(section(t("Visible findings", "Görünür bulgular", "Sichtbarer Befund"), true), "p", say(data.photos[id].note));
+      const related = pool.filter(k => k.split("-").includes(id)).map(k => k.split("-").find(x => x !== id));
+      const compare = section(t("Compare cases", "Vakaları karşılaştır", "Fälle vergleichen"));
+      for (const x of related) {
+        el(compare, "strong", label(x));
+        el(compare, "p", say(data.photos[x].note));
+        credit(compare, x, false);
+      }
+      if (owner.has(id) && ["a","b"].includes(data.photos[id].dx)) teaching(section(say(owner.get(id).title)), owner.get(id));
+      const source = section(t("Diagnosis and source", "Tanı dayanağı ve kaynak", "Diagnose und Quelle"));
+      el(source, "p", words(BASIS[data.photos[id].basis]));
+      credit(source, id, false);
+      el(view, "h3", t("Review again in", "Tekrar zamanı", "Wiederholen in"));
+      const choices = el(view, "div", null, "vg-times");
+      for (const [minutes, text] of [[10,t("10 min","10 dk","10 Min.")],[1440,t("1 day","1 gün","1 Tag")],[4320,t("3 days","3 gün","3 Tage")],[10080,t("1 week","1 hafta","1 Woche")]]) {
+        btn(choices, text, () => {
+          save(cardKey, JSON.stringify({ ...schedule(), [id]: Date.now() + minutes * 60000 }));
+          dialog.close();
+        });
+      }
+    }
+    if (recall) {
+      photo(view, [id], 0, false);
+      btn(view, t("Reveal", "Yanıtı göster", "Auflösen"), revealCard, "primary");
+    } else revealCard();
+    dialog.showModal();
+  }
+
+  function quickStart() {
+    const seen = seenPairs();
+    if (seen.size === pool.length) seen.clear();
+    const keys = engine.quickDeck(pool, seen);
+    const run = { at: 0, items: keys.map(key => ({ key, ids: engine.shuffle(key.split("-")), target: engine.shuffle(key.split("-"))[0] })) };
+    function show() {
+      const item = run.items[run.at], { ids, target, outcome } = item;
+      clear("#vg-quick");
+      bar(run);
+      const title = el(main, "h1", null, "vg-question");
+      title.id = "vg-quick";
+      title.tabIndex = -1;
+      const label = id => diagnosis(owner.get(id), id);
+      if (!outcome) {
+        el(title, "small", t("Which case had this reported diagnosis?", "Kaynakta hangi vaka bu tanıyla bildirildi?", "Welcher Fall wurde so beschrieben?"));
+        el(title, "strong", label(target));
+        el(main, "small", t("Match the case report. Some diagnoses require findings outside the photograph.",
+          "Yayımlanmış vakayı eşleştir. Bazı tanılar fotoğraf dışında ek bulgular gerektirir.",
+          "Ordne den publizierten Fall zu. Manche Diagnosen erfordern zusätzliche Befunde."));
+      } else {
+        title.className = "vg-result vg-" + outcome;
+        title.textContent = (outcome === "uncertain" ? t("Published case", "Yayımlanan vaka", "Publizierter Fall") : outcome === "right" ? t("Correct", "Doğru", "Richtig") : t("Correct answer", "Doğru yanıt", "Richtige Antwort")) +
+          " · " + "AB"[ids.indexOf(target)] + " · " + label(target);
+      }
+      const pair = el(main, "div", null, "vg-pair vg-quick");
+      const picks = [];
+      ids.forEach((id, i) => {
+        const fig = photo(pair, ids, i, !!outcome, outcome ? label : undefined);
+        if (outcome) {
+          if (id === target) fig.classList.add("vg-match");
+          caption(fig, owner.get(id), id, "AB"[i]);
+        } else {
+          const pick = btn(fig, t("Photo ", "Fotoğraf ", "Foto ") + "AB"[i], () => {
+            item.outcome = id === target ? "right" : "wrong";
+            ids.forEach(expose);
+            seen.add(item.key);
+            save(seenKey, JSON.stringify([...seen]));
+            show();
+          }, "vg-choice");
+          pick.disabled = true;
+          picks.push(pick);
+        }
+      });
+      if (!outcome) {
+        const images = [...pair.querySelectorAll("img")];
+        const ready = () => {
+          if (images.every(img => img.complete && img.naturalWidth)) picks.forEach(b => b.disabled = false);
+        };
+        images.forEach(img => img.addEventListener("load", ready));
+        ready();
+        const hint = el(main, "details", null, "card");
+        el(hint, "summary", t("Show a clue", "İpucu göster", "Hinweis zeigen"));
+        hint.ontoggle = () => {
+          if (hint.open && !hint.querySelector("p")) el(hint, "p", say(data.photos[target].note).split(" (")[0]);
+        };
+        btn(main, OPEN, () => {
+          item.outcome = "uncertain";
+          ids.forEach(expose);
+          show();
+        }, "vg-quiet");
+        btn(main, t("Skip", "Atla", "Überspringen"), next, "vg-quiet");
+      } else {
+        btn(main, run.at + 1 < keys.length ? t("Next", "Sonraki", "Weiter") : t("Finish", "Bitir", "Abschließen"), next, "primary");
+      }
+    }
+    function next() {
+      if (++run.at < keys.length) return show();
+      clear("#vg-end");
+      const title = el(main, "h1", t("Round complete", "Tur tamamlandı", "Runde beendet"));
+      title.id = "vg-end";
+      title.tabIndex = -1;
+      const answered = run.items.filter(i => i.outcome && i.outcome !== "uncertain");
+      const correct = answered.filter(i => i.outcome === "right").length;
+      el(main, "p", t("Answered", "Yanıtlanan", "Beantwortet") + " " + answered.length + " / " + keys.length +
+        " · " + t("Correct", "Doğru", "Richtig") + " " + correct);
+      btn(main, t("New round", "Yeni tur", "Neue Runde"), quickStart, "primary");
+      btn(main, t("Overview", "Genel bakış", "Übersicht"), home, "vg-quiet");
+    }
+    show();
   }
 
   function begin(run) {
@@ -120,8 +318,21 @@
     const count = Math.min(5, stations.length);
     btn(row, t(`Practise ${count} pairs`, `${count} çift çalış`, `${count} Paare üben`), () => begin(engine.mixed(stations, state.progress, Date.now(), count)), state.run ? "" : "primary");
 
+    const cards = schedule();
+    const due = Object.keys(cards).sort((a,b) => cards[a] - cards[b]).filter(id => cards[id] <= now);
+    if (pool.length) {
+      const quick = el(main, "section", null, "card vg-short");
+      const total = new Set(pool.flatMap(k => k.split("-"))).size;
+      el(quick, "h2", t("Quick comparisons", "Hızlı karşılaştırma", "Schnellvergleich"));
+      el(quick, "p", t(`${pool.length} comparisons · ${total} photos`, `${pool.length} eşleşme · ${total} fotoğraf`, `${pool.length} Vergleiche · ${total} Fotos`));
+      el(quick, "p", t("Match the published case to its diagnosis. A photo alone may be inconclusive.",
+        "Tanıyı kaynakta bildirilen vakayla eşleştir. Fotoğraf tek başına tanı için yeterli olmayabilir.",
+        "Ordne die Diagnose dem publizierten Fall zu. Ein Foto allein reicht dafür nicht immer aus."));
+      btn(quick, t("Start quick round", "Hızlı turu başlat", "Schnellrunde starten"), quickStart, "primary");
+    }
+    if (due.length) btn(main, t("Review cards", "Kartları tekrarla", "Karten wiederholen") + " (" + due.length + ")", () => card(due[0], true), "primary");
     const box = el(main, "section");
-    el(box, "h2", t("All pairs", "Tüm çiftler", "Alle Paare"));
+    el(box, "h2", t("Detailed comparisons", "Ayrıntılı karşılaştırmalar", "Ausführliche Vergleiche"));
     const list = el(box, "ul", null, "vg-list");
     for (const s of stations) {
       const e = state.progress[s.id], item = el(list, "li");
@@ -134,9 +345,11 @@
       btn(actions, t("Read", "Oku", "Nachlesen"), () => reference(s.id)).ariaLabel = t("Read", "Oku", "Nachlesen") + ": " + say(s.title);
     }
     el(box, "small", t("Progress stays on this device.", "İlerleme bu cihazda kalır.", "Der Fortschritt bleibt auf diesem Gerät."));
-    if (done.length) btn(box, t("Delete progress", "İlerlemeyi sil", "Fortschritt löschen"), e => {
+    if (done.length || seenPairs().size || Object.keys(cards).length) btn(box, t("Delete progress", "İlerlemeyi sil", "Fortschritt löschen"), e => {
       if (!e.target.dataset.sure) { e.target.dataset.sure = "1"; e.target.textContent = t("Delete all progress now?", "Tüm ilerleme silinsin mi?", "Wirklich alles löschen?"); return; }
       state = engine.clean(null, stations);
+      save(seenKey, "[]");
+      save(cardKey, "{}");
       persist();
       home();
     }, "vg-quiet");
@@ -257,6 +470,7 @@
     el(cap, "strong", (letter ? letter + " · " : "") + diagnosis(s, id));
     el(cap, "span", say(data.photos[id].note));
     el(cap, "small", t("Established by: ", "Tanı dayanağı: ", "Gesichert durch: ") + words(BASIS[data.photos[id].basis]));
+    if (galleries.some(g => g.ids.includes(id))) btn(cap, t("Study card", "Bilgi kartı", "Karteikarte"), () => card(id), "vg-study");
     credit(figure, id, false);
   }
   function teaching(parent, s) {
