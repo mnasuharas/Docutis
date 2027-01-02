@@ -56,6 +56,18 @@
     return say(label || (dx === "a" || dx === "b" ? s[dx] : data.other[dx]));
   };
   const BASIS = {
+    path: ["Histopathology reported in the article", "Makalede bildirilen histopatoloji", "Histopathologie laut Fallbericht"],
+    cohort: ["Histology required for melanomas in this study", "Çalışmaya yalnızca histolojik doğrulamalı melanomlar alınmış", "Histologische Bestätigung als Einschlusskriterium für Melanome"],
+    sample: ["One spot biopsied, cluster followed over time", "Kümedeki tek odaktan biyopsi ve izlem", "Biopsie eines einzelnen Flecks und Verlaufskontrolle der Gruppe"],
+    stable: ["Dermoscopy and at least five years of stability, no biopsy", "Dermoskopi ve en az beş yıl stabil seyir, biyopsi yok", "Dermatoskopie und mindestens fünf Jahre stabiler Verlauf ohne Biopsie"],
+    matrix: ["Matrix biopsy showed melanosis without atypia. The drug association is clinical.", "Matriks biyopsisinde atipisiz melanoz. İlaç ilişkisi klinik değerlendirmeye dayanıyor.", "Matrixbiopsie mit Melanose ohne Atypien. Der Arzneimittelbezug ist klinisch begründet."],
+    viral: ["HSV PCR from vesicles", "Vezikülden HSV PCR", "HSV-PCR aus Bläschen"],
+    support: ["Clinical course and supportive histopathology", "Klinik seyir ve destekleyici histopatoloji", "Klinischer Verlauf und stützende Histopathologie"],
+    micro: ["Clinical findings, blister culture and sequencing", "Klinik bulgular, bül sıvısı kültürü ve dizileme", "Klinik, Kultur aus Blasenflüssigkeit und Sequenzierung"],
+    bp: ["Histology and BP180/BP230 antibodies. Direct immunofluorescence was inconclusive.", "Histoloji ve BP180/BP230 antikorları. Direkt immünfloresan değerlendirilememiş.", "Histologie und BP180/BP230-Antikörper. Direkte Immunfluoreszenz nicht beurteilbar."],
+    systemic: ["Clinical course with detachment and mucosal involvement beyond this view. No biopsy reported.", "Kadraj dışında epidermal ayrışma ve mukoza tutulumu ile klinik tanı. Biyopsi bildirilmemiş.", "Klinische Diagnose mit Ablösung und Schleimhautbefall außerhalb des Bildes. Keine Biopsie angegeben."],
+    dress: ["Drug history, fever, liver tests, eosinophilia and an arm biopsy", "İlaç öyküsü, ateş, karaciğer testleri, eozinofili ve koldan alınan biyopsi", "Arzneimittelanamnese, Fieber, Leberwerte, Eosinophilie und Biopsie am Arm"],
+
     histo: ["Biopsy", "Biyopsi", "Biopsie"], dif: ["Biopsy and direct immunofluorescence", "Biyopsi ve direkt immünofloresan", "Biopsie und direkte Immunfluoreszenz"],
     clin: ["Clinical diagnosis", "Klinik tanı", "Klinische Diagnose"], myc: ["Mycology", "Mikolojik inceleme", "Mykologie"], cult: ["Culture", "Kültür", "Kultur"],
     pcr: ["Biopsy and PCR", "Biyopsi ve PCR", "Biopsie und PCR"], us: ["Venous ultrasound", "Venöz ultrason", "Venensonographie"], lab: ["CK and myositis antibodies", "CK ve miyozit antikorları", "CK und Myositis-Antikörper"],
@@ -98,7 +110,7 @@
   function credit(parent, id, blind) {
     const m = media.get(id);
     parent.append(window.DOCUTIS_VIEWER.imageCredit({ creator: m.credit, sourceUrl: m.sourceUrl, license: m.license, licenseUrl: m.licenseUrl,
-      modificationStatus: m.changes === "none" ? "unmodified" : "cropped" }, { blind }));
+      modificationStatus: m.changes === "none" ? "unmodified" : m.changes === "re-encoded" ? "other-described" : "cropped" }, { blind }));
   }
 
   // Quick comparisons ask for the published case, never a definitive diagnosis.
@@ -123,8 +135,7 @@
     hands: ["Akren und lineare Herde", "Akral ve çizgisel lezyonlar", "Acral and linear lesions"],
     rash: ["Flecken und Plaques", "Makül ve plaklar", "Macules and plaques"],
     nail: ["Nagelveränderungen und Tumoren", "Tırnak değişiklikleri ve tümörleri", "Nail changes and tumours"],
-    pigment: ["Pigment und Knoten", "Pigment ve nodüller", "Pigment and nodules"],
-    oral: ["Mund und Lippen", "Ağız ve dudaklar", "Mouth and lips"]
+    pigment: ["Pigment und Knoten", "Pigment ve nodüller", "Pigment and nodules"]
   };
   const galleries = Object.entries(data.quickGroups || {}).map(([key, group]) => ({
     title: say(topics[key]), ids: [...new Set(group.split(" ").filter(k => pool.includes(k)).flatMap(k => k.split("-")))]
@@ -220,9 +231,12 @@
       if (!outcome) {
         el(title, "small", t("Which case had this reported diagnosis?", "Kaynakta hangi vaka bu tanıyla bildirildi?", "Welcher Fall wurde so beschrieben?"));
         el(title, "strong", label(target));
+        el(main, "small", t("Match the case report. Some diagnoses require findings outside the photograph.",
+          "Yayımlanmış vakayı eşleştir. Bazı tanılar fotoğraf dışında ek bulgular gerektirir.",
+          "Ordne den publizierten Fall zu. Manche Diagnosen erfordern zusätzliche Befunde."));
       } else {
         title.className = "vg-result vg-" + outcome;
-        title.textContent = (outcome === "right" ? t("Correct", "Doğru", "Richtig") : t("Correct answer", "Doğru yanıt", "Richtige Antwort")) +
+        title.textContent = (outcome === "uncertain" ? t("Published case", "Yayımlanan vaka", "Publizierter Fall") : outcome === "right" ? t("Correct", "Doğru", "Richtig") : t("Correct answer", "Doğru yanıt", "Richtige Antwort")) +
           " · " + "AB"[ids.indexOf(target)] + " · " + label(target);
       }
       const pair = el(main, "div", null, "vg-pair vg-quick");
@@ -256,6 +270,11 @@
         hint.ontoggle = () => {
           if (hint.open && !hint.querySelector("p")) el(hint, "p", say(data.photos[target].note).split(" (")[0]);
         };
+        btn(main, OPEN, () => {
+          item.outcome = "uncertain";
+          ids.forEach(expose);
+          show();
+        }, "vg-quiet");
         btn(main, t("Skip", "Atla", "Überspringen"), next, "vg-quiet");
       } else {
         btn(main, run.at + 1 < keys.length ? t("Next", "Sonraki", "Weiter") : t("Finish", "Bitir", "Abschließen"), next, "primary");
@@ -267,7 +286,7 @@
       const title = el(main, "h1", t("Round complete", "Tur tamamlandı", "Runde beendet"));
       title.id = "vg-end";
       title.tabIndex = -1;
-      const answered = run.items.filter(i => i.outcome);
+      const answered = run.items.filter(i => i.outcome && i.outcome !== "uncertain");
       const correct = answered.filter(i => i.outcome === "right").length;
       el(main, "p", t("Answered", "Yanıtlanan", "Beantwortet") + " " + answered.length + " / " + keys.length +
         " · " + t("Correct", "Doğru", "Richtig") + " " + correct);

@@ -373,3 +373,22 @@ test("quick pairs use distinct photographs and labels, without recycling a detai
     for (const key of deck) { assert.ok(!seen.has(key)); seen.add(key); }
   }
 });
+
+test("additional quick photos match the consent, pixels and evidence of the original clinical case", () => {
+  const cases = new Map(loadCaseData().cases.map(c => [c.id, c]));
+  const extra = media.filter(m => data.photos[m.id].label);
+  assert.equal(extra.length, 23);
+  for (const m of extra) {
+    const r = registry.get(m.src);
+    const i = cases.get(m.caseId).images.find(i => i.src === m.src);
+    assert.equal(i.patientIdentifiable, false);
+    assert.ok(i.consentBasis && r.consentEvidence);
+    assert.equal(r.consentStatus, "image-publication-consent");
+    assert.ok(r.permittedUses.includes("free-academy"));
+    assert.equal(i.sourceUrl, m.sourceUrl);
+    assert.equal(i.dimensions.width, m.width);
+    assert.equal(i.dimensions.height, m.height);
+    assert.equal(require("node:crypto").createHash("sha256").update(fs.readFileSync(path.join(root, m.src))).digest("hex"), r.SHA256);
+    assert.notEqual(data.photos[m.id].basis, "doc");
+  }
+});
