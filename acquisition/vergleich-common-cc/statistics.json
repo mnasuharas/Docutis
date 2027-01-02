@@ -1,0 +1,585 @@
+{
+ "schema": "docutis-acquisition-candidates/1",
+ "created": "2027-01-02",
+ "status": "AI-assisted draft. Owner privacy review pending. Clinician review required. Not integrated, photographs are not in this repository.",
+ "method": "README.md",
+ "screening": {
+  "articles": 25549,
+  "articles passed": 1135,
+  "no consent that names images": 14096,
+  "figure: not clinical by legend": 11650,
+  "no figures": 2154,
+  "figure: third-party wording": 176,
+  "licence not 4.0, or NC/ND, or unclear": 1983,
+  "child": 1167,
+  "no clinical figure left": 2113,
+  "diagnosis not in title or legend": 2833,
+  "article already in Docutis": 67,
+  "no open full text": 1
+ },
+ "figuresDownloaded": 2153,
+ "figuresAfterSkinPresort": 1459,
+ "markedOnContactSheets": 518,
+ "articlesShortlisted": 213,
+ "figuresViewedLarge": "about 240",
+ "cropsMade": 142,
+ "cropsRejected": 19,
+ "accepted": {
+  "photographs": 123,
+  "patients": 122,
+  "articles": 117,
+  "targetDiagnosis": 88,
+  "mimic": 35,
+  "perTopic": {
+   "1": 5,
+   "2": 7,
+   "3": 4,
+   "4": 23,
+   "5": 12,
+   "6": 14,
+   "7": 4,
+   "8": 10,
+   "9": 2,
+   "10": 9,
+   "11": 9,
+   "12": 6,
+   "13": 5,
+   "14": 13
+  },
+  "perDiagnosis": {
+   "Psoriasis": 13,
+   "Herpes zoster": 8,
+   "Alopecia areata": 6,
+   "Vitiligo": 6,
+   "Pityriasis rubra pilaris": 5,
+   "Prurigo nodularis": 5,
+   "Hidradenitis suppurativa": 5,
+   "Contact dermatitis": 4,
+   "Crusted scabies": 4,
+   "Checkpoint inhibitor-associated lichenoid eruption": 4,
+   "Granuloma annulare": 4,
+   "Cutaneous larva migrans": 3,
+   "Urticarial eruption in Schnitzler or Schnitzler-like syndrome": 3,
+   "Urticaria": 3,
+   "Seborrhoeic dermatitis": 2,
+   "Acne": 2,
+   "Atopic dermatitis": 2,
+   "Palmoplantar pustular psoriasis": 2,
+   "Mycosis fungoides": 2,
+   "Tinea corporis": 2,
+   "Folliculitis decalvans": 2,
+   "Dissecting cellulitis of the scalp": 2,
+   "Folliculitis": 2,
+   "Lichen planus": 2,
+   "Hypertrophic lichen planus": 2,
+   "Urticarial vasculitis": 2,
+   "Perioral dermatitis": 1,
+   "Flat warts (verruca plana)": 1,
+   "Dyshidrotic eczema": 1,
+   "Palmar psoriasis": 1,
+   "Pityriasis rosea": 1,
+   "Erythema annulare centrifugum": 1,
+   "Pityriasis lichenoides chronica": 1,
+   "Kerion (inflammatory tinea capitis)": 1,
+   "Trichotillomania": 1,
+   "HSV-1 folliculitis of the scalp": 1,
+   "Exaggerated insect-bite reaction (in CLL)": 1,
+   "African tick-bite fever": 1,
+   "Furuncular myiasis": 1,
+   "Malignant syphilis (lues maligna)": 1,
+   "Zosteriform lichen planus": 1,
+   "Cutaneous Rosai-Dorfman disease": 1,
+   "Common wart (verruca vulgaris)": 1,
+   "Psoriasis within a vitiligo patch": 1,
+   "Segmental vitiligo in atopic dermatitis": 1,
+   "Lepromatous leprosy": 1,
+   "Dowling-Degos disease": 1,
+   "Solar urticaria": 1,
+   "Hereditary angioedema": 1,
+   "Angioedema": 1,
+   "Cutaneous metastasis of urothelial carcinoma": 1,
+   "Soft-tissue tuberculosis (cellulitis-like)": 1
+  },
+  "perBasis": {
+   "clinical": 61,
+   "histology": 44,
+   "microscopy": 4,
+   "culture": 3,
+   "PCR": 3,
+   "genetics": 2,
+   "serology": 1,
+   "CSF-PCR": 1,
+   "immunohistochemistry": 1,
+   "skin test": 1,
+   "provocation test": 1,
+   "PCR and culture": 1
+  }
+ },
+ "pairs": {
+  "total": 45,
+  "photoAloneCannotDistinguish": 26,
+  "sameDiagnosisVariation": 3
+ },
+ "duplicateCheck": {
+  "archiveImages": 810,
+  "sha256Matches": 0,
+  "doiOrPmcidMatches": 0,
+  "smallestPerceptualDistance": 12,
+  "note": "64-bit DCT hash, mirrored copies included; the closest hits were viewed and show different subjects"
+ },
+ "targetDiagnosesWithoutUsablePhotograph": [
+  "rosacea",
+  "nummular eczema",
+  "sebopsoriasis",
+  "superficial tinea capitis",
+  "classic scabies",
+  "papular urticaria",
+  "impetigo",
+  "ecthyma",
+  "furuncle",
+  "molluscum contagiosum",
+  "classic herpes simplex",
+  "plantar wart",
+  "corn (clavus)",
+  "lichen simplex chronicus",
+  "pityriasis alba",
+  "pityriasis versicolor",
+  "acne conglobata",
+  "erythema migrans",
+  "erysipelas"
+ ],
+ "rejectedArticles": [
+  {
+   "pmcid": "PMC10203157",
+   "reason": "panel below 300 px"
+  },
+  {
+   "pmcid": "PMC10824681",
+   "reason": "diagnosis mixed, histology does not separate contact dermatitis and psoriasis"
+  },
+  {
+   "pmcid": "PMC11012359",
+   "reason": "panel below 300 px"
+  },
+  {
+   "pmcid": "PMC11101899",
+   "reason": "arrows or circles on the lesion"
+  },
+  {
+   "pmcid": "PMC11334725",
+   "reason": "arrows or circles on the lesion"
+  },
+  {
+   "pmcid": "PMC11467468",
+   "reason": "pen marks on the skin"
+  },
+  {
+   "pmcid": "PMC11709212",
+   "reason": "arrows or circles on the lesion"
+  },
+  {
+   "pmcid": "PMC11763913",
+   "reason": "panel below 300 px"
+  },
+  {
+   "pmcid": "PMC11873552",
+   "reason": "reflections hide the lesion"
+  },
+  {
+   "pmcid": "PMC12173697",
+   "reason": "pen marks on the skin"
+  },
+  {
+   "pmcid": "PMC12513320",
+   "reason": "anogenital or groin area"
+  },
+  {
+   "pmcid": "PMC12514525",
+   "reason": "anogenital or groin area"
+  },
+  {
+   "pmcid": "PMC12812716",
+   "reason": "anogenital or groin area"
+  },
+  {
+   "pmcid": "PMC12964215",
+   "reason": "histology not typical for the stated diagnosis"
+  },
+  {
+   "pmcid": "PMC13041226",
+   "reason": "image pixelated"
+  },
+  {
+   "pmcid": "PMC13084644",
+   "reason": "age of the photographed patient not documented"
+  },
+  {
+   "pmcid": "PMC13084717",
+   "reason": "tattoo"
+  },
+  {
+   "pmcid": "PMC13276013",
+   "reason": "digitally enhanced image"
+  },
+  {
+   "pmcid": "PMC13316661",
+   "reason": "pen marks on the skin"
+  },
+  {
+   "pmcid": "PMC13376864",
+   "reason": "panel below 300 px"
+  },
+  {
+   "pmcid": "PMC13482008",
+   "reason": "diagnosis rests on presumptive serology only"
+  },
+  {
+   "pmcid": "PMC13579010",
+   "reason": "image looks processed, authenticity could not be verified"
+  },
+  {
+   "pmcid": "PMC13627859",
+   "reason": "verbal consent only"
+  },
+  {
+   "pmcid": "PMC13911792",
+   "reason": "anogenital or groin area"
+  },
+  {
+   "pmcid": "PMC6556623",
+   "reason": "permission given only for the study, photograph by courtesy of another person"
+  },
+  {
+   "pmcid": "PMC7390863",
+   "reason": "age of the photographed patient not documented"
+  },
+  {
+   "pmcid": "PMC7725546",
+   "reason": "panel below 300 px"
+  },
+  {
+   "pmcid": "PMC8673861",
+   "reason": "tattoo"
+  },
+  {
+   "pmcid": "PMC8987973",
+   "reason": "panel below 300 px"
+  },
+  {
+   "pmcid": "PMC9509278",
+   "reason": "too dark"
+  },
+  {
+   "pmcid": "PMC9607313",
+   "reason": "age of the photographed patient not documented, cohort includes children"
+  },
+  {
+   "pmcid": "PMC9909191",
+   "reason": "age: series covers 16 to 70 years, photographed patient not identified as adult"
+  },
+  {
+   "pmcid": "PMC10041958",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC10058499",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC10466787",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC10491801",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC10520620",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC10523424",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC10605860",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC10629098",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC10731593",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC10884771",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC10885484",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC11000452",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC11033076",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC11332323",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC11384154",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC11421332",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC11519144",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC11564348",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC11564789",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC11686594",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC11719283",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC11755844",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC11845973",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC11993177",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC12063010",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC12240130",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC12242322",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC12370731",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC12500517",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC12528032",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC12597037",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC12599791",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC12679825",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC12696406",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC12757815",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC12887728",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC12890835",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC12907605",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC12951671",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC13053677",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC13073832",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC13081279",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC13101618",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC13139693",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC13181735",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC13191258",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC13269179",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC13285226",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC13299381",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC13322422",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC13370105",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC13471221",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC13524704",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC13586810",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC13598507",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC13623755",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC13635784",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC13642846",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC13648316",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC13658615",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC13778309",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC13785234",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC13797010",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC13836601",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC4399363",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC5297191",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC6689180",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC7099040",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC7526128",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC7708088",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC8814757",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC9074255",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC9149281",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC9204359",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC9612129",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  },
+  {
+   "pmcid": "PMC9967301",
+   "reason": "viewed and not selected: quality, size, marks or body region; single reason not recorded"
+  }
+ ]
+}

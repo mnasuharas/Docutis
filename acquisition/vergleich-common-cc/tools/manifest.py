@@ -1,0 +1,58 @@
+"""Writes the public research records (no photographs) and the private review package (VG_WORK/package)."""
+import html, shutil
+from build import *
+from collections import Counter
+TODAY = '2027-01-02'
+TOPICS = {1: 'Seboreik dermatit, rozasea, perioral dermatit, akne', 2: 'Atopik dermatit, kontakt dermatit, dishidrotik egzama', 3: 'Nummüler egzama, dermatofitozlar, pitiriyazis rozea', 4: 'Psoriasis, sebopsoriasis, PRP', 5: 'Tinea kapitis, kerion, alopesi areata, trikotillomani', 6: 'Skabiyez, papüler ürtiker, böcek reaksiyonları', 7: 'İmpetigo, folikülit, ektima, fronkül', 8: 'HSV, zoster, molluskum', 9: 'Verruca vulgaris, plantar siğil, klavus', 10: 'Liken planus, liken simpleks kronikus', 11: 'Vitiligo, pitiriyazis alba, versikolor', 12: 'Hidradenitis suppurativa, akne konglobata', 13: 'Granüloma anülare, eritema migrans', 14: 'Ürtiker, anjiyoödem, erizipel'}
+GAPS = ['rosacea', 'nummular eczema', 'sebopsoriasis', 'superficial tinea capitis', 'classic scabies', 'papular urticaria', 'impetigo', 'ecthyma', 'furuncle', 'molluscum contagiosum', 'classic herpes simplex', 'plantar wart', 'corn (clavus)', 'lichen simplex chronicus', 'pityriasis alba', 'pityriasis versicolor', 'acne conglobata', 'erythema migrans', 'erysipelas']
+RISK = {'face': 'medium: part of the face, eyes not shown', 'neck': 'medium: neck or jaw', 'buttock': 'medium: buttock, genital area not shown', 'beard': 'medium: part of the face, eyes not shown', 'axilla': 'medium: axilla'}
+b = load('built.json'); items, pairs = b['items'], b['pairs']; st = load('stats.json'); by = {i['id']: i for i in items}
+for i in items:
+    diff = [p['b'] if p['a'] == i['id'] else p['a'] for p in pairs if i['id'] in (p['a'], p['b']) and p['kind'] == 'differential']
+    i['targetDifferentials'] = [by[d]['diagnosis'] for d in diff]
+    i['identifiabilityRisk'] = RISK.get(i['region'], 'low: limb, trunk or scalp detail') if i['selectionNumber'] not in (94, 97) else 'medium: region close to a sensitive area or face'
+    i['limits'] = ['diagnosis stated by the authors on clinical grounds, no laboratory proof reported for this photograph'] if i['diagnosisBasis'] == 'clinical' else []
+    if min(i['crop']['width'], i['crop']['height']) < 400: i['limits'].append('small source file: short side below 400 px')
+    if i['selectionNumber'] in (1, 4, 6): i['identifiabilityRisk'] = 'medium to high: nose, mouth and chin together, eyes not shown'
+    if i['selectionNumber'] in (47, 51, 87): i['limits'].append('strong colour cast in the published photograph, left unchanged')
+    if i['selectionNumber'] == 139: i['limits'].append('background blackened by the authors')
+    if i['source']['pmcid'] == 'PMC10480444': i['limits'].append('the same figure is also selected in the open draft pull request 392')
+    i['reviewStatus'] = {'copyright': 'evidence-checked', 'privacy': 'pending', 'clinical': 'pending'}
+rej = table('rejected.tsv'); acc = {i['source']['pmcid'] for i in items}
+short = sorted({'PMC' + x for x in re.findall(r'(\d{6,8}):', (WORK / 'short.txt').read_text())} - acc); known = {'PMC' + r['pmcid']: r['reason'] for r in rej}
+stats = {'screening': st, 'figuresDownloaded': 2153, 'figuresAfterSkinPresort': 1459, 'markedOnContactSheets': 518, 'articlesShortlisted': 213, 'figuresViewedLarge': 'about 240', 'cropsMade': 142, 'cropsRejected': 142 - len(items),
+    'accepted': {'photographs': len(items), 'patients': len({i['patientKey'] for i in items}), 'articles': len({i['source']['doi'] for i in items}), 'targetDiagnosis': sum(i['role'] == 'target' for i in items), 'mimic': sum(i['role'] == 'mimic' for i in items), 'perTopic': dict(sorted(Counter(i['topicGroup'] for i in items).items())), 'perDiagnosis': dict(Counter(i['diagnosis']['en'] for i in items).most_common()), 'perBasis': dict(Counter(i['diagnosisBasis'] for i in items).most_common())},
+    'pairs': {'total': len(pairs), 'photoAloneCannotDistinguish': sum(p['photoAloneCannotDistinguish'] for p in pairs), 'sameDiagnosisVariation': sum(p['kind'] != 'differential' for p in pairs)},
+    'duplicateCheck': {'archiveImages': len(load('archive.json')), 'sha256Matches': 0, 'doiOrPmcidMatches': 0, 'smallestPerceptualDistance': load('near.json')[0][0], 'note': '64-bit DCT hash, mirrored copies included; the closest hits were viewed and show different subjects'},
+    'targetDiagnosesWithoutUsablePhotograph': GAPS}
+head = {'schema': 'docutis-acquisition-candidates/1', 'created': TODAY, 'status': 'AI-assisted draft. Owner privacy review pending. Clinician review required. Not integrated, photographs are not in this repository.', 'method': 'README.md'}
+def put(name, obj): (ROOT / name).write_text(json.dumps(obj, ensure_ascii=False, indent=1) + '\n')
+put('manifest.json', {**head, 'items': items}); put('pairs.json', {**head, 'pairs': pairs})
+put('statistics.json', {**head, **stats, 'rejectedArticles': [{'pmcid': k, 'reason': v} for k, v in sorted(known.items())] + [{'pmcid': k, 'reason': 'viewed and not selected: quality, size, marks or body region; single reason not recorded'} for k in short if k not in known]})
+put('integration-records.json', {**head, 'note': 'Field names follow image-registry.json. assetId and final path are assigned at integration. privacyReviewStatus must stay pending until the owner has decided.', 'records': [{
+    'assetId': None, 'candidateId': i['id'], 'path': None, 'packagePath': f"photos/{i['id']}.jpg", 'modules': ['Fine Distinctions'], 'title': i['source']['title'], 'sourceUrl': i['source']['url'], 'originalImageUrl': i['source']['fileUrl'], 'sourceFigure': f"Figure {i['source']['figure']}" + (f", panel {i['source']['panel']}" if i['source']['panel'] else ''), 'author': i['source']['authors'], 'copyrightHolder': None, 'license': 'CC BY', 'licenseVersion': '4.0', 'licenseUrl': i['licence']['url'], 'attributionText': i['attribution'], 'modifications': f"{i['crop']['width']}x{i['crop']['height']}+{i['crop']['box'][0]}+{i['crop']['box'][1]}, {i['crop']['format']}, metadata stripped, no scaling or colour adjustments.", 'commercialLicenseStatus': 'allowed', 'consentStatus': 'image-publication-consent', 'consentEvidence': i['consentEvidence'], 'identifiabilityRisk': i['identifiabilityRisk'], 'permittedUses': [], 'restrictions': ['not for publication before owner privacy review', 'credit, licence link and change note required', 'no advertising or AI use without a separate decision'], 'verificationDate': TODAY, 'reviewStatus': i['reviewStatus'], 'privacyReviewStatus': 'pending', 'SHA256': i['crop']['sha256']} for i in items]})
+# private package
+pk = WORK / 'package'; e = html.escape
+for f in ('manifest.json', 'pairs.json', 'statistics.json', 'integration-records.json'): shutil.copy(ROOT / f, pk / f)
+BAS = {'histology': 'histoloji', 'clinical': 'klinik (yazarların tanısı)', 'culture': 'kültür', 'genetics': 'genetik', 'PCR': 'PCR', 'CSF-PCR': 'BOS PCR', 'serology': 'seroloji', 'microscopy': 'mikroskopi', 'immunohistochemistry': 'immünohistokimya', 'skin test': 'deri testi', 'provocation test': 'provokasyon testi', 'PCR and culture': 'PCR ve kültür', 'IHC': 'immünohistokimya'}
+RTR = {'medium to high': 'orta-yüksek: burun, ağız ve çene birlikte görünüyor, gözler yok', 'medium: part of': 'orta: yüzün bir bölümü, gözler yok', 'medium: neck': 'orta: boyun veya çene', 'medium: buttock': 'orta: gluteal bölge, genital alan yok', 'medium: axilla': 'orta: koltuk altı', 'medium: region': 'orta: hassas bölgeye veya yüze yakın', 'low': 'düşük'}
+LTR = {'diagnosis stated': 'tanı yazarların klinik tanısı, bu fotoğraf için laboratuvar kanıtı bildirilmemiş', 'small source': 'kaynak dosya küçük', 'strong colour': 'yayımlanan fotoğrafta belirgin renk sapması var, değiştirilmedi', 'background': 'arka plan yazarlarca karartılmış', 'the same figure': 'aynı figür açık PR 392’de de seçilmiş'}
+def tr(d, s): return next(v for k, v in d.items() if s.startswith(k))
+def who(s): return re.sub(r'^F\b ?|^F(?=\d)', 'kadın ', re.sub(r'^M\b ?|^M(?=\d)', 'erkek ', s)).replace('adult', 'erişkin').replace(' or ', ' veya ').replace('PRP series', 'trombositten zengin plazma serisi').replace('steroid series', 'steroid serisi')
+def card(i):
+    s = i['source']; fig = f"Figure {s['figure']}" + (f" / {s['panel']}" if s['panel'] else ''); d = i['diagnosis']; m = i['visibleMorphology']
+    return f"""<article id="{i['id']}"><img src="photos/{i['id']}.jpg" alt=""><div><h3>{i['id']} · {e(d['tr'])}</h3><p class="n">{e(d['de'])} · {e(d['en'])}</p>
+<p><b>TR</b> {e(m['tr'])}<br><b>DE</b> {e(m['de'])}<br><b>EN</b> {e(m['en'])}</p>
+<p>Hasta: {e(who(i['patient']))} · Tanı dayanağı: {e(BAS[i['diagnosisBasis']])} · Ayırıcı tanı: {e(', '.join(x['tr'] for x in i['targetDifferentials']) or 'çift kurulmadı')}</p>
+<p class="s">{e(i['attribution'])} {s['pmcid']}, {fig}. Kaynak {s['width']}×{s['height']}, kırpım {i['crop']['width']}×{i['crop']['height']}.<br>Onam: “{e(i['consentEvidence'])}”<br>Gizlilik riski: {e(tr(RTR, i['identifiabilityRisk']))}{'<br>Sınırlılık: ' + e('; '.join(tr(LTR, x) for x in i['limits'])) if i['limits'] else ''}</p>
+<p class="c">☐ Uygun &nbsp; ☐ Uygun değil &nbsp; Not: ____________________</p></div></article>"""
+def pair(n, p):
+    A, B = by[p['a']], by[p['b']]; v = 'Yalnız fotoğrafla ayırt edilemez' if p['photoAloneCannotDistinguish'] else 'Fotoğraf ipucu verir, tanı koydurmaz'
+    if p['kind'] != 'differential': v = 'Aynı tanının iki görünümü'
+    return f"""<section class="p"><h3>Çift {n} · {e(A['diagnosis']['tr'])} / {e(B['diagnosis']['tr'])}</h3><div class="two">{''.join(f'<figure><img src="photos/{x["id"]}.jpg" alt=""><figcaption>{x["id"]} · {e(x["diagnosis"]["tr"])}</figcaption></figure>' for x in (A, B))}</div><p class="v">{v}</p><p><b>TR</b> {e(p['note']['tr'])}<br><b>DE</b> {e(p['note']['de'])}<br><b>EN</b> {e(p['note']['en'])}</p></section>"""
+CSS = "body{font:15px/1.5 system-ui,sans-serif;max-width:1000px;margin:24px auto;padding:0 16px;color:#1d2a30}h2{margin-top:36px;border-bottom:1px solid #b9c6cc;break-after:avoid}article{display:grid;grid-template-columns:300px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid #dde5e8;break-inside:avoid}article img{width:300px;max-height:420px;object-fit:contain;object-position:top}h3{margin:0 0 4px;font-size:17px}p{margin:6px 0}.n{color:#4b5d65}.s{font-size:12px;color:#4b5d65;overflow-wrap:anywhere}.p{break-inside:avoid;padding:14px 0;border-bottom:1px solid #dde5e8}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}figure{margin:0}.two img{width:100%;height:330px;object-fit:contain}figcaption{font-size:13px}.v{font-weight:600}@media(max-width:640px){article{grid-template-columns:1fr}article img{width:100%}}"
+def page(title, body): return f'<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>{title}</title><style>{CSS}</style><h1>{title}</h1><p><b>Özel inceleme paketi, paylaşma.</b> Tüm görseller gizlilik incelemesi ve hekim incelemesi bekliyor. Tanımlar yapay zekâ destekli taslaktır, tanı aracı değildir. Aday numaraları manifest ile aynıdır.</p>{body}</html>'
+a = stats['accepted']
+(pk / 'katalog.html').write_text(page('İnce Ayrım: aday fotoğraf kataloğu', f"<p>{a['photographs']} fotoğraf, {a['patients']} hasta, {a['articles']} makale. {a['targetDiagnosis']} fotoğraf hedef hastalığı, {a['mimic']} fotoğraf onu taklit eden bir hastalığı gösterir.</p>" + ''.join(f'<h2>{t}. {e(n)}</h2>' + ''.join(card(i) for i in items if i['topicGroup'] == t) for t, n in TOPICS.items())))
+(pk / 'ciftler.html').write_text(page('İnce Ayrım: öğretim çiftleri', ''.join(pair(n, p) for n, p in enumerate(pairs, 1))))
+print(json.dumps({**stats['accepted'], 'perDiagnosis': None}, ensure_ascii=False), stats['pairs'])

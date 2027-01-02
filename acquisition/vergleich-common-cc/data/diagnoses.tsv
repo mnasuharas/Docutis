@@ -1,0 +1,52 @@
+sebd|Seborrhoisches Ekzem|Seboreik dermatit|Seborrhoeic dermatitis|1|t
+perioral|Periorale Dermatitis|Perioral dermatit|Perioral dermatitis|1|t
+acne|Akne|Akne|Acne|1|t
+flatwart|Plane Warzen (Verrucae planae)|Düz siğil (verruca plana)|Flat warts (verruca plana)|9|t
+ad|Atopisches Ekzem|Atopik dermatit|Atopic dermatitis|2|t
+acd|Kontaktekzem|Kontakt dermatit|Contact dermatitis|2|t
+dys|Dyshidrotisches Ekzem|Dishidrotik egzama|Dyshidrotic eczema|2|t
+ppp|Palmoplantare pustulöse Psoriasis|Palmoplantar püstüler psoriasis|Palmoplantar pustular psoriasis|4|m
+psopalm|Palmare Psoriasis|Palmar psoriasis|Palmar psoriasis|4|t
+mf|Mycosis fungoides|Mikozis fungoides|Mycosis fungoides|4|m
+tinea|Tinea corporis|Tinea korporis|Tinea corporis|3|t
+pr|Pityriasis rosea|Pitiriyazis rozea|Pityriasis rosea|3|t
+eac|Erythema anulare centrifugum|Eritema anülare sentrifugum|Erythema annulare centrifugum|13|m
+clm|Larva migrans cutanea|Kutanöz larva migrans|Cutaneous larva migrans|6|m
+plc|Pityriasis lichenoides chronica|Pitiriyazis likenoides kronika|Pityriasis lichenoides chronica|3|m
+pso|Psoriasis|Psoriasis|Psoriasis|4|t
+prp|Pityriasis rubra pilaris|Pitiriyazis rubra pilaris|Pityriasis rubra pilaris|4|t
+kerion|Kerion (Tinea capitis profunda)|Kerion (derin tinea kapitis)|Kerion (inflammatory tinea capitis)|5|t
+ttm|Trichotillomanie|Trikotillomani|Trichotillomania|5|t
+aa|Alopecia areata|Alopesi areata|Alopecia areata|5|t
+fd|Folliculitis decalvans|Folikülitis dekalvans|Folliculitis decalvans|5|m
+hsvf|HSV-1-Follikulitis der Kopfhaut|Saçlı deride HSV-1 foliküliti|HSV-1 folliculitis of the scalp|8|t
+dcs|Dissezierende Zellulitis der Kopfhaut|Saçlı derinin disekan selüliti|Dissecting cellulitis of the scalp|5|m
+pn|Prurigo nodularis|Prurigo nodularis|Prurigo nodularis|6|m
+scabcr|Scabies crustosa|Krutlu skabiyez|Crusted scabies|6|t
+bite|Überschießende Insektenstichreaktion (bei CLL)|KLL'de abartılı böcek ısırığı reaksiyonu|Exaggerated insect-bite reaction (in CLL)|6|t
+tbf|Afrikanisches Zeckenbissfieber|Afrika kene ısırığı ateşi|African tick-bite fever|6|m
+myiasis|Furunkuloide Myiasis|Fronküloid miyazis|Furuncular myiasis|7|m
+follic|Follikulitis|Folikülit|Folliculitis|7|t
+syph|Lues maligna|Malign sifiliz|Malignant syphilis (lues maligna)|7|m
+zoster|Herpes zoster|Herpes zoster|Herpes zoster|8|t
+lpz|Zosteriformer Lichen planus|Zosteriform liken planus|Zosteriform lichen planus|10|t
+rdd|Kutane Rosai-Dorfman-Erkrankung|Kutanöz Rosai-Dorfman hastalığı|Cutaneous Rosai-Dorfman disease|8|m
+wart|Verruca vulgaris|Verruca vulgaris|Common wart (verruca vulgaris)|9|t
+lich|Lichenoide Reaktion unter Checkpoint-Inhibitor|Kontrol noktası inhibitörüne bağlı likenoid reaksiyon|Checkpoint inhibitor-associated lichenoid eruption|10|m
+lp|Lichen planus|Liken planus|Lichen planus|10|t
+lph|Hypertropher Lichen planus|Hipertrofik liken planus|Hypertrophic lichen planus|10|t
+vit|Vitiligo|Vitiligo|Vitiligo|11|t
+vitpso|Psoriasis innerhalb eines Vitiligo-Areals|Vitiligo alanı içinde psoriasis|Psoriasis within a vitiligo patch|11|t
+vitad|Segmentale Vitiligo bei atopischem Ekzem|Atopik dermatitte segmental vitiligo|Segmental vitiligo in atopic dermatitis|11|t
+leprosy|Lepromatöse Lepra|Lepromatöz lepra|Lepromatous leprosy|11|m
+hs|Hidradenitis suppurativa|Hidradenitis suppurativa|Hidradenitis suppurativa|12|t
+ddd|Morbus Dowling-Degos|Dowling-Degos hastalığı|Dowling-Degos disease|12|m
+ga|Granuloma anulare|Granüloma anülare|Granuloma annulare|13|t
+schn|Urtikarielles Exanthem bei Schnitzler- oder Schnitzler-ähnlichem Syndrom|Schnitzler veya benzeri sendromda ürtikeryal döküntü|Urticarial eruption in Schnitzler or Schnitzler-like syndrome|14|m
+uv|Urtikarielle Vaskulitis|Ürtikeryal vaskülit|Urticarial vasculitis|14|m
+urt|Urtikaria|Ürtiker|Urticaria|14|t
+solurt|Lichturtikaria|Solar ürtiker|Solar urticaria|14|t
+hae|Hereditäres Angioödem|Herediter anjiyoödem|Hereditary angioedema|14|t
+ang|Angioödem|Anjiyoödem|Angioedema|14|t
+mets|Kutane Metastase eines Urothelkarzinoms|Ürotelyal karsinomun deri metastazı|Cutaneous metastasis of urothelial carcinoma|14|m
+tb|Weichteiltuberkulose (zellulitisartig)|Yumuşak doku tüberkülozu (selülit benzeri)|Soft-tissue tuberculosis (cellulitis-like)|14|m
